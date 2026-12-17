@@ -1,0 +1,51 @@
+change,url,project,status,closed_at,human,human_plus_ai,all_activity,inline,gerrit_inline,n_human,n_ai,n_bot,n_event,n_command,n_notice,subject
+791487,https://review.opendev.org/791487,openstack/swift,MERGED,2026-11-20 18:34:44,36,36,57,36,36,36,0,12,8,1,16,smsr: enable analyze command to open a db file
+982997,https://review.opendev.org/982997,starlingx/ansible-playbooks,MERGED,2026-11-20 05:46:41,28,28,80,28,28,28,0,18,27,7,15,Remove obsolete kubernetes versions and update to v1beta4 API
+1011454,https://review.opendev.org/1011454,zuul/zuul,MERGED,2026-11-12 17:23:40,22,22,68,24,24,22,0,16,24,6,18,Stream command tasks via a callback hook
+1011841,https://review.opendev.org/1011841,openstack/neutron,MERGED,2026-11-07 01:27:30,14,14,50,13,13,14,0,22,5,9,6,l3: Add conntrack TCP established timeout option
+1016996,https://review.opendev.org/1016996,wandertracks/wandertracks,MERGED,2026-11-23 21:48:29,0,11,25,6,6,0,11,4,9,1,6,Verify and store Bluetooth sighting uploads
+1015658,https://review.opendev.org/1015658,wandertracks/wandertracks,MERGED,2026-11-15 18:02:09,0,9,19,4,4,0,9,4,5,1,2,Re-process an unchanged file on overwrite
+1015723,https://review.opendev.org/1015723,wandertracks/wandertracks-web,MERGED,2026-11-15 22:33:57,0,8,19,4,4,0,8,6,3,2,2,"Show one flight status for a group leg, not a person"
+1016784,https://review.opendev.org/1016784,wandertracks/wandertracks-android,MERGED,2026-11-21 14:13:39,0,7,16,4,4,0,7,3,4,2,2,Keep temporary vehicles in a per-context vehicle cache
+1014795,https://review.opendev.org/1014795,starlingx/openstack-armada-app,MERGED,2026-11-13 22:08:38,6,6,19,6,6,6,0,5,6,2,4,Spread Masakari api and engine across controllers
+1017045,https://review.opendev.org/1017045,wandertracks/wandertracks-android,MERGED,2026-11-24 15:11:21,1,6,19,3,3,1,5,3,9,1,3,Add Bluetooth presence contract tests
+1012862,https://review.opendev.org/1012862,openstack/neutron,MERGED,2026-11-06 17:22:13,4,4,26,5,5,4,0,15,4,3,3,ovn: Backfill dynamic-routing-advertise=false for EVPN
+1014207,https://review.opendev.org/1014207,openstack/releases,MERGED,2026-11-13 10:56:26,4,4,11,4,4,4,0,4,2,1,4,[manila-tempest-plugin] Tag 2025.1-last
+1016517,https://review.opendev.org/1016517,wandertracks/wandertracks,MERGED,2026-11-20 16:01:15,0,4,11,2,2,0,4,3,3,1,2,Refuse owner-only features on a temporary vehicle
+1017588,https://review.opendev.org/1017588,starlingx/test,MERGED,2026-11-26 16:09:29,4,4,16,4,4,4,0,5,5,2,4,Add get_mgmt_affecting_alarm_labels to GetFmKeywords
+983147,https://review.opendev.org/983147,openstack/cinder,MERGED,2026-11-11 14:04:23,4,4,38,3,3,4,0,29,3,2,2,api-ref: remove multiattach from volume-create request sample
+1010600,https://review.opendev.org/1010600,openstack/magnum-capi-helm,MERGED,2026-11-10 16:53:15,3,3,9,3,3,3,0,4,2,0,3,Fix unit tests that used novaclient
+1012129,https://review.opendev.org/1012129,starlingx/config,MERGED,2026-11-02 15:23:37,3,3,21,4,4,3,0,8,6,4,4,openbao: disable puppet configs during upgrade
+1014023,https://review.opendev.org/1014023,openstack/neutron,MERGED,2026-11-18 19:21:59,3,3,15,3,3,3,0,7,2,3,3,Stop the ProcessMonitor thread promptly
+1014343,https://review.opendev.org/1014343,openstack/heat-tempest-plugin,MERGED,2026-11-06 13:14:57,3,3,10,3,3,3,0,4,3,0,3,Use HEAT_SIGNAL in ParallelDeploymentsTest
+1010453,https://review.opendev.org/1010453,openstack/neutron,MERGED,2026-11-20 15:04:03,1,1,12,2,2,1,0,7,2,2,2,bgp: Connect provider switch when created
+1013873,https://review.opendev.org/1013873,openstack/openstack-ansible-openstack_hosts,MERGED,2026-11-25 13:03:28,1,1,14,2,2,1,0,7,3,3,2,Update OpenStack Release name
+1014429,https://review.opendev.org/1014429,openstack/python-ironicclient,MERGED,2026-11-16 15:24:32,1,1,10,1,1,1,0,4,3,2,1,Show purpose and attachment in baremetal node vif list
+1014799,https://review.opendev.org/1014799,starlingx/docs,MERGED,2026-11-10 19:19:58,1,1,10,1,1,1,0,5,3,1,1,"Explicitly specify logical cores for default channel values (cp ds r13, cp r13)"
+1014842,https://review.opendev.org/1014842,openstack/neutron,MERGED,2026-11-16 11:43:08,1,1,10,1,1,1,0,5,2,2,1,l3: publish ROUTER_GATEWAY events for extra gateway ports
+1015821,https://review.opendev.org/1015821,openstack/releases,MERGED,2026-11-18 17:36:17,1,1,8,1,1,1,0,4,2,1,1,Release python-mistralclient for Indri-1 milestone
+1016102,https://review.opendev.org/1016102,starlingx/ha,MERGED,2026-11-30 16:54:08,1,1,22,2,2,1,0,7,7,7,2,sm-db: manage dnsmasq as a systemd service
+1016111,https://review.opendev.org/1016111,openstack/project-config,MERGED,2026-11-17 18:56:20,1,1,11,1,1,1,0,4,2,4,1,Update StarlingX docs promote job for R13 release
+1016440,https://review.opendev.org/1016440,openstack/requirements,MERGED,2026-11-19 18:32:43,1,1,7,1,1,1,0,4,2,0,1,update constraint for python-manilaclient to new release 6.4.0
+1016888,https://review.opendev.org/1016888,openstack/neutron,MERGED,2026-11-24 01:06:28,1,1,9,1,1,1,0,4,2,2,1,[CI] Switch rally jobs to Ubuntu Resolute
+1017577,https://review.opendev.org/1017577,openstack/charm-nova-compute-nvidia-vgpu,MERGED,2026-11-26 15:25:00,1,1,7,1,1,1,0,3,2,1,1,Apply VFIO vGPU profiles at boot
+1017585,https://review.opendev.org/1017585,openstack/kolla-ansible,MERGED,2026-11-30 11:47:42,1,1,14,2,2,1,0,9,2,2,2,CI: Reduce 16GB node usage and narrow scenario triggers
+1017753,https://review.opendev.org/1017753,openstack/kolla-ansible,MERGED,2026-11-27 17:47:06,1,1,7,1,1,1,0,4,2,0,1,CI: Disable Ubuntu Noble cephadm jobs
+943407,https://review.opendev.org/943407,openstack/python-openstackclient,ABANDONED,2026-11-20 12:39:00,1,1,10,2,2,1,0,3,4,2,2,Add support for showing finish_time
+1009171,https://review.opendev.org/1009171,openstack/cinder,ABANDONED,2026-11-24 05:19:09,0,0,44,15,15,0,0,37,2,5,5,DNM - 2026_10_07 - please ignore
+1009567,https://review.opendev.org/1009567,starlingx/ha,MERGED,2026-11-04 15:23:58,0,0,8,0,0,0,0,4,2,2,0,Update .gitreview for r/stx.13.0
+1011070,https://review.opendev.org/1011070,openstack/octavia,MERGED,2026-11-19 09:40:16,0,0,10,0,0,0,0,5,3,2,0,Lock the row instead of SERIALIZABLE when deleting a flavor or AZ
+1012254,https://review.opendev.org/1012254,x/group-based-policy,MERGED,2026-11-02 19:50:13,0,0,12,1,1,0,0,4,3,5,1,Fix RPC notifier intiialization
+1015029,https://review.opendev.org/1015029,openstack/puppet-barbican,MERGED,2026-11-11 12:05:22,0,0,6,0,0,0,0,3,2,1,0,Update .gitreview for stable/2026.2
+1015072,https://review.opendev.org/1015072,openstack/puppet-neutron,MERGED,2026-11-11 12:09:06,0,0,7,0,0,0,0,4,2,1,0,Update TOX_CONSTRAINTS_FILE for stable/2026.2
+1015115,https://review.opendev.org/1015115,openstack/puppet-zaqar,MERGED,2026-11-11 12:01:46,0,0,7,0,0,0,0,4,2,1,0,Update TOX_CONSTRAINTS_FILE for stable/2026.2
+1015374,https://review.opendev.org/1015374,openstack/openstacksdk,MERGED,2026-11-12 19:45:23,0,0,8,0,0,0,0,4,2,2,0,fix: Close underlying keystoneauth connection on exit
+1015455,https://review.opendev.org/1015455,openstack/openstack-helm,MERGED,2026-11-13 20:02:44,0,0,8,0,0,0,0,4,2,2,0,cinder: Use the rootwrap filters from the image
+1015576,https://review.opendev.org/1015576,openstack/swift,ABANDONED,2026-11-15 00:35:20,0,0,4,0,0,0,0,2,2,0,0,sq? Make test_load_pkg_resource_importlib pass on py315
+1016119,https://review.opendev.org/1016119,openstack/networking-bgpvpn,ABANDONED,2026-11-25 08:09:47,0,0,3,0,0,0,0,1,2,0,0,DNM: test master
+1016431,https://review.opendev.org/1016431,openstack/neutron,MERGED,2026-11-20 14:39:00,0,0,9,0,0,0,0,5,2,2,0,[stable-only] ml2: commit VLAN allocation deletion in ``delete_physical_networks``
+1016471,https://review.opendev.org/1016471,zuul/zuul,ABANDONED,2026-11-19 13:14:00,0,0,2,0,0,0,0,0,2,0,0,Throw exception if fetch default branch returns non 200 status code
+1017349,https://review.opendev.org/1017349,starlingx/ansible-playbooks,ABANDONED,2026-11-25 14:49:56,0,0,3,0,0,0,0,1,2,0,0,Remove bare metal Ceph from backup and restore
+1017670,https://review.opendev.org/1017670,openstack/openstack-ansible-os_manila,MERGED,2026-11-26 19:55:23,0,0,7,0,0,0,0,4,2,1,0,Update .gitreview for unmaintained/2025.1
+1017872,https://review.opendev.org/1017872,openstack/ceilometer,MERGED,2026-11-30 10:27:40,0,0,8,0,0,0,0,4,2,2,0,Fix Keystone UUID to name resolution
+1018012,https://review.opendev.org/1018012,openstack/neutron-lib,MERGED,2026-11-30 18:32:28,0,0,8,0,0,0,0,4,2,2,0,[2026.2 only] Switch to 2026.2 neutron-tempest-plugin jobs
