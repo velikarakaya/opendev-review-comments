@@ -3,14 +3,14 @@
 Why do some reports on [OpenDev](https://review.opendev.org) receive several code
 review comments? This repository studies Gerrit changes closed in November 2026.
 
-**Status:** in progress. So far only a random sample of 50 changes has been downloaded.
+**Status:** in progress.
 
 - [DECISIONS.md](DECISIONS.md): study decisions, with reasons and open points
 - [ai_sessions/](ai_sessions/): AI assistant prompts and trajectories
 
 ## Running the sample
 
-Requires Python 3.12 and no extra packages. Run from the repository root:
+Uses only the Python standard library (tested with Python 3.9). Run from the repository root:
 
 ```bash
 python3 scripts/download_sample.py
@@ -21,6 +21,21 @@ python3 -m unittest discover tests
 1. The first command finds all changes closed in November 2026 and saves 50 of them to
    `data/raw/sample/`. The seed is fixed, but if a change is reopened or closed again
    later, the list and therefore the sample can differ.
-2. The second labels every comment and writes `data/sample/changes.csv` (one row per
-   change) and `data/sample/comments.csv` (one row per comment or message).
-3. The third tests the closing-time and labelling rules.
+2. The second writes `data/sample/changes.csv` (one row per change, with counts) and
+   `data/sample/comments.csv` (one row per comment, with its Gerrit ID and link).
+3. The third tests the rules for closing time, bots, authors, message text and emails.
+
+## The whole month
+
+```bash
+python3 scripts/download_all.py
+python3 scripts/plot_distribution.py   # needs: pip install matplotlib
+```
+
+1. The first command saves every change closed in November 2026, with its comments and
+   messages, to `data/raw/november/` (not in Git). It then writes `changes.csv` and
+   `comments.csv` to `data/november/`. If it is interrupted, run it again to continue.
+2. The second draws `figures/comment_distribution.png`.
+
+`changes.csv` gives each count twice: all comments, and human comments, which leave out
+bots and the change's own author. Inline and change-level comments are separate columns.

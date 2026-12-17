@@ -5,6 +5,7 @@ Saves one JSON file per change, holding its details, messages and inline comment
 Uses only the Python standard library.
 """
 import argparse
+import http.client
 import json
 import random
 import sys
@@ -32,7 +33,7 @@ def get_json(path, attempts=4):
             if error.code != 429 and error.code < 500:
                 raise
             problem = error
-        except OSError as error:
+        except (OSError, http.client.HTTPException) as error:
             problem = error
         if attempt == attempts - 1:
             raise problem
