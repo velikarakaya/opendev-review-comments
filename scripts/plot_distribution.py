@@ -46,11 +46,13 @@ def panel(axis, names, counts, color, title):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=Path("data/november/changes.csv"))
-    parser.add_argument("--out", type=Path, default=Path("figures/comment_distribution.png"))
+    parser.add_argument("--all", action="store_true",
+                        help="all changes, instead of the primary analysis (sensitivity)")
     args = parser.parse_args()
+    out = Path("figures/comment_distribution" + ("_all" if args.all else "") + ".png")
 
     with args.input.open(newline="", encoding="utf-8") as handle:
-        rows = list(csv.DictReader(handle))
+        rows = [r for r in csv.DictReader(handle) if args.all or not r["excluded"]]
     everything = [int(r["all_comments"]) for r in rows]
     human = [int(r["human_comments"]) for r in rows]
     names = [bin_name(low, high) for low, high in BINS]
@@ -62,14 +64,16 @@ def main():
     left.set_xlim(0, max(group(everything) + group(human)) * 1.25)
     left.invert_yaxis()
     left.set_ylabel("Comments on a change", color=MUTED, fontsize=11, labelpad=14)
-    figure.suptitle("Nearly every change has comments, but half have none from a human reviewer",
+    figure.suptitle("Nearly every change has comments, but more than half have none from a human reviewer",
                     x=0.02, ha="left", fontsize=16, color=INK)
     figure.text(0.02, 0.02, color=MUTED, fontsize=10, s=(
-        f"Bars: number of changes, out of {len(rows):,} closed on OpenDev in November 2026 (UTC). "
-        "Most comments are\nCI results from bots. Human comments leave out bots and the change's own author."))
-    figure.tight_layout(rect=(0.01, 0.08, 1, 0.97), w_pad=3)
-    args.out.parent.mkdir(exist_ok=True)
-    figure.savefig(args.out, dpi=160, facecolor="white")
+        f"Bars: number of changes, out of {len(rows):,} closed on OpenDev in November 2026 (UTC)"
+        + (", all changes. " if args.all else ", without DNM changes and changes by bots or AI agents. ")
+        + "Most comments\nare CI results from bots. Human comments leave out bots, the change's own author, "
+        "CI commands such as \u201crecheck\u201d, and Done, Acknowledged, LGTM and Thanks."))
+    figure.tight_layout(rect=(0.01, 0.09, 1, 0.97), w_pad=3)
+    out.parent.mkdir(exist_ok=True)
+    figure.savefig(out, dpi=160, facecolor="white")
 
     print(f"{'range':>6} {'all':>7} {'human':>7}  (changes)")
     for name, a, h in zip(names, group(everything), group(human)):
@@ -79,7 +83,7 @@ def main():
         group_counts = [c for c in human if c >= t]
         print(f"{t:>6} {len(group_counts):7,} changes ({len(group_counts) / len(human):.1%}), "
               f"{sum(group_counts) / sum(human):.1%} of human comments")
-    print(f"Saved {args.out}")
+    print(f"Saved {out}")
 
 
 if __name__ == "__main__":

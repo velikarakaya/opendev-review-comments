@@ -22,6 +22,17 @@ BASE = "https://review.opendev.org"
 RAW = Path("data/raw/sample")
 OUT = Path("data/sample")
 
+# Not review content (DECISIONS.md, point 7). Kept in the raw count.
+CI_COMMAND = re.compile(r"recheck\b|run-\S[^\n]*$", re.I)
+ACKNOWLEDGEMENTS = {"done", "acknowledged", "lgtm", "thanks"}
+# Changes left out of the primary analysis (point 7), identified by account.
+AUTOMATED_OWNERS = {
+    38816: "AI agent (Sword Nimi)",
+    22816: "OpenStack Release Bot",
+    11131: "OpenStack Proposal Bot",
+}
+DNM = re.compile(r"DNM|do not merge", re.I)
+
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 # Accounts that say they are automated. Whole words only: "bot" is part of real surnames.
@@ -95,6 +106,7 @@ def comment_rows(record):
             "author": redact(author.get("display_name") or author.get("name", "")),
             "is_bot": bot,
             "by_author": author["_account_id"] in authors,
+            "not_review": not_review_content(text),
             "text": redact(text),
         })
 
@@ -118,25 +130,58 @@ def comment_rows(record):
 
 
 def is_human(row):
+    """Raw human count: not a bot and not the author."""
     return not row["is_bot"] and not row["by_author"]
+
+
+def not_review_content(text):
+    """Return "ci_command", "acknowledgement" or "" for a comment's text."""
+    text = text.strip()
+    if CI_COMMAND.match(text):
+        return "ci_command"
+    # Only the whole comment, ignoring case and a final full stop or exclamation mark.
+    if text.lower().rstrip(".!") in ACKNOWLEDGEMENTS:
+        return "acknowledgement"
+    return ""
+
+
+def is_human_review(row):
+    """Primary human count: also leaves out CI commands and acknowledgements."""
+    return is_human(row) and not row["not_review"]
+
+
+def excluded_because(change):
+    """Return why a change is left out of the primary analysis, or ""."""
+    owner = change["owner"]["_account_id"]
+    if owner in AUTOMATED_OWNERS:
+        return AUTOMATED_OWNERS[owner]
+    if DNM.search(change["subject"]):
+        return "DNM in title"
+    return ""
 
 
 def summarise(record, rows):
     change = record["change"]
     every = Counter(r["kind"] == "inline" for r in rows)
-    human = Counter(r["kind"] == "inline" for r in rows if is_human(r))
+    raw = Counter(r["kind"] == "inline" for r in rows if is_human(r))
+    human = Counter(r["kind"] == "inline" for r in rows if is_human_review(r))
     return {
         "change": change["_number"],
         "url": f"{BASE}/c/{change['project']}/+/{change['_number']}?tab=comments",
         "project": change["project"],
         "status": change["status"],
         "closed_at": record["closed_at"][:19],
+        "excluded": excluded_because(change),
         "all_comments": len(rows),
+        "bot_comments": sum(r["is_bot"] for r in rows),
         "human_comments": sum(human.values()),
+        "human_comments_raw": sum(raw.values()),
         "inline_all": every[True],
         "inline_human": human[True],
+        "inline_human_raw": raw[True],
         "change_level_all": every[False],
         "change_level_human": human[False],
+        "change_level_human_raw": raw[False],
         # These two must be equal, or comments are missing.
         "comments_tab": sum(r["kind"] != "message" for r in rows),
         "gerrit_total": change["total_comment_count"],
@@ -165,8 +210,8 @@ def write_tables(records, out):
     write_csv(out / "comments.csv", comments)
 
     print(f"{len(changes)} changes saved in {out}")
-    for name in ("all_comments", "human_comments", "inline_all", "inline_human",
-                 "change_level_all", "change_level_human"):
+    for name in ("all_comments", "bot_comments", "human_comments", "human_comments_raw",
+                 "inline_human", "change_level_human"):
         print(f"  {name:19}{sum(c[name] for c in changes):7,}")
     wrong = [c["change"] for c in changes if c["comments_tab"] != c["gerrit_total"]]
     print("Comments tab differs from Gerrit:", wrong or "none")

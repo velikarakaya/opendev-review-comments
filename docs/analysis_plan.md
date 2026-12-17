@@ -158,7 +158,7 @@ and scipy, in a local `.venv` (already ignored by Git) and add a `requirements.t
 ## Answers to the open questions (Veli, 2026-12-18)
 
 ```text
-Q1: b. Exclude every "recheck" comment, with or without a reason. A reason
+Q1: a. Exclude every "recheck" comment, with or without a reason. A reason
     does not make it review content, it is still a CI command.
 Q2: Exclude Done, Acknowledged, LGTM and Thanks, as a fixed list written in
     DECISIONS.md. Votes already record approval separately. The raw count
@@ -199,8 +199,9 @@ Q14: Yes. Install pandas, statsmodels and scipy in a local .venv, pin
     versions in requirements.txt, and do not commit .venv.
 ```
 
-Note: in Q1 the letter (b) and the text differ. Option b kept "recheck" with a reason;
-the text excludes every "recheck". The text is followed, pending confirmation.
+Correction (Veli, 2026-12-18): Q1 was first answered "b", but its text excludes every
+"recheck", which is option a. Veli confirmed that "a" is correct, and the label above
+was changed from "b" to "a".
 
 ## Data we already have
 

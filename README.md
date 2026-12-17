@@ -39,7 +39,8 @@ python3 scripts/download_revisions.py
    `comments.csv` to `data/november/`. If it is interrupted, run it again to continue.
 2. The second saves every patch set of those changes, with its files and commit message,
    to `data/raw/november/revisions/`.
-3. The third draws `figures/comment_distribution.png`. It needs the packages in
+3. The third draws `figures/comment_distribution.png` for the changes in the primary
+   analysis. Add `--all` to draw `figures/comment_distribution_all.png` for every change. It needs the packages in
    `requirements.txt`, installed in a local environment:
 
    ```bash
