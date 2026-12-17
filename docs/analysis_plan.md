@@ -65,9 +65,22 @@ H8: First human review = first human comment or vote (Code-Review +/-1,
     comment or vote are excluded and the number reported.
 ```
 
-**H5, definition of "ambiguous" (to be written by Veli before reading any case):**
+### H5: definition of "ambiguous" (to be written by Veli before reading any case)
 
-> _placeholder_
+Write the definition below and commit it before the 20 cases are drawn. The cases are
+drawn with a fixed seed only after that commit, so the definition cannot be shaped by
+them. Questions the definition may need to answer:
+
+- What makes a bot comment ambiguous: unclear what is wrong, unclear what to do, unclear
+  whether it applies to this change, or something else?
+- Is it judged from the bot comment alone, or with the code it points to?
+- What counts as a human "follow-up question": any human reply in the same thread, or
+  only one that asks something?
+
+> _placeholder: Veli's definition_
+
+Cases to draw afterwards: 20 bot comments, seed fixed in advance, spread across Archon
+[review agent], teim-ci and Zuul, with or without a human reply.
 
 ## Open questions (to answer before any hypothesis is tested)
 
