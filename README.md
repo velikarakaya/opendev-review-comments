@@ -5,7 +5,8 @@ review comments? This repository studies Gerrit changes closed in November 2026.
 
 **Status:** in progress.
 
-- [DECISIONS.md](DECISIONS.md): study decisions, with reasons and open points
+- [DECISIONS.md](DECISIONS.md): study decisions, with reasons and open points, and the hypotheses
+- [docs/analysis_plan.md](docs/analysis_plan.md): how each hypothesis is tested
 - [ai_sessions/](ai_sessions/): AI assistant prompts and trajectories
 
 ## Running the sample
@@ -29,13 +30,22 @@ python3 -m unittest discover tests
 
 ```bash
 python3 scripts/download_all.py
-python3 scripts/plot_distribution.py   # needs: pip install matplotlib
+python3 scripts/download_revisions.py
+.venv/bin/python scripts/plot_distribution.py
 ```
 
 1. The first command saves every change closed in November 2026, with its comments and
    messages, to `data/raw/november/` (not in Git). It then writes `changes.csv` and
    `comments.csv` to `data/november/`. If it is interrupted, run it again to continue.
-2. The second draws `figures/comment_distribution.png`.
+2. The second saves every patch set of those changes, with its files and commit message,
+   to `data/raw/november/revisions/`.
+3. The third draws `figures/comment_distribution.png`. It needs the packages in
+   `requirements.txt`, installed in a local environment:
+
+   ```bash
+   python3 -m venv .venv
+   .venv/bin/pip install -r requirements.txt
+   ```
 
 `changes.csv` gives each count twice: all comments, and human comments, which leave out
 bots and the change's own author. Inline and change-level comments are separate columns.

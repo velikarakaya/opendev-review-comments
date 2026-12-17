@@ -92,32 +92,75 @@ name a subset, and this allows comparison between projects.
 Routine automated changes, such as bot-generated updates, stay in the dataset but are
 not marked yet. Whether and how to recognise them is an open point.
 
-## 5. "Several" comments means more than one (decided 2026-12-17)
+## 5. "Several" is tested at five thresholds (decided 2026-12-18)
 
-The exercise does not define "several". We read it as more than once: 2 or more comments.
+The exercise does not define "several", so no single cut-off is chosen. Each analysis is
+run for changes with at least 2, 3, 4, 5 and 6 human comments. A finding that holds at
+every threshold does not depend on the definition; one that does not is reported as such.
 
-| What is counted | 2 or more | 10 or more |
-|---|---|---|
-| Comments tab (everyone, including some bots) | 1,696 (40%) | 415 (10%) |
-| All comments | 3,990 (95%) | 1,294 (31%) |
-| Human comments | 1,166 (28%), holding 91% of them | 197 (5%), holding 52% |
+| Human comments | Exactly | At least | Share of all human comments held (at least) |
+|---|---|---|---|
+| 0 | 2,221 (52.9%) | 4,202 | 100% |
+| 1 | 815 (19.4%) | 1,981 (47.1%) | 100% |
+| 2 | 366 (8.7%) | 1,166 (27.7%) | 91.1% |
+| 3 | 218 (5.2%) | 800 (19.0%) | 83.1% |
+| 4 | 122 (2.9%) | 582 (13.9%) | 75.9% |
+| 5 | 87 (2.1%) | 460 (10.9%) | 70.6% |
+| 6+ | 373 (8.9%) | 373 (8.9%) | 65.8% |
 
-**Proposed, not decided:** use human comments for the hypotheses. With all comments, CI
-results alone put almost every change in the group. Also check main findings at 10 or more.
+Human comments are used because CI results alone give 95% of changes 2 or more comments.
+The five groups overlap (every change with 6 also has at least 2), so agreement between
+them shows robustness, not five independent confirmations.
 
-## 6. Hypotheses
+## 6. Hypotheses (written by Veli, 2026-12-18)
 
 Written before testing. Already seen at that point: the sample of 50 changes, the
-distribution of comment counts, and the titles of the most-commented changes.
+distribution of comment counts, and the titles of the most-commented changes. Copied
+word for word. How each is tested, and every definition, is in
+[docs/analysis_plan.md](docs/analysis_plan.md).
 
-### H1:
+```text
+H1 (size): changes with more lines changed and more files changed get more
+   human_comments.
+H2 (small changes): very small changes have a higher comment density
+   (human_comments per changed line) than medium-sized changes.
+H3 (tests and explanation): changes with no test files in the diff, or with
+   a short commit message lacking rationale (no explanation of why, no
+   linked bug), get more bot_comments and more human_comments.
+H4 (core files): changes touching files in the top decile of change
+   frequency in their project over the prior 12 months get more
+   human_comments.
+H5 (bot clarity, exploratory): for a few case studies, check whether
+   ambiguous bot comments are followed by human follow-up questions.
+H6 (newcomers): authors with fewer than 3 prior changes in the project get
+   more human_comments.
+H7 (CI failure): changes with a failing Verified/Zuul result get a
+   different number of human_comments (direction to be determined).
+H8 (latency): longer time to first human review is associated with more
+   human_comments, controlling for size.
+```
 
-- Why I expect this:
-- What I should see in the data if it is true:
-- What would show it is wrong:
+Confirmatory: H1, H3, H4, H6, H7. Exploratory: H2, H5, H8.
+
+## 7. Human comments for the hypotheses (decided 2026-12-18)
+
+The primary count of human comments also leaves out comments that are not review
+content. The count from point 2, which keeps them, is the sensitivity analysis.
+
+- **CI commands:** every comment that starts with "recheck", with or without a reason,
+  and one-line comments starting with "run-".
+- **Acknowledgements, fixed list:** comments consisting only of "Done", "Acknowledged",
+  "LGTM" or "Thanks". Votes already record approval separately.
+
+Changes left out of the primary analysis, and kept in a sensitivity run on all 4,202:
+
+- Titles containing "DNM" or "do not merge", applied mechanically (78 changes).
+- Changes owned by automated accounts, identified by account: the AI agent Sword Nimi
+  (289 changes), OpenStack Release Bot (324) and OpenStack Proposal Bot (98).
 
 ## Still to decide
 
-4. Language and tools
-7. Cases to study, including ones that contradict the hypotheses
-8. Report format and length
+- Language and tools: Python, with pandas, statsmodels and scipy for the models
+  (pinned in requirements.txt)
+- Cases to study, including ones that contradict the hypotheses
+- Report format and length

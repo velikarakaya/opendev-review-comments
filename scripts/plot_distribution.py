@@ -12,8 +12,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-# Ranges get wider, because most changes have few comments and a few have hundreds.
-BINS = [(0, 0), (1, 1), (2, 2), (3, 4), (5, 9), (10, 19), (20, 49), (50, 99), (100, None)]
+BINS = [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, None)]
+THRESHOLDS = [2, 3, 4, 5, 6]  # readings of "several", see DECISIONS.md
 BLUE, GRAY, INK, MUTED = "#257de0", "#8c8c8c", "#191919", "#666666"
 
 
@@ -74,6 +74,11 @@ def main():
     print(f"{'range':>6} {'all':>7} {'human':>7}  (changes)")
     for name, a, h in zip(names, group(everything), group(human)):
         print(f"{name:>6} {a:7,} {h:7,}")
+    print("\nHuman comments, at least:")
+    for t in THRESHOLDS:
+        group_counts = [c for c in human if c >= t]
+        print(f"{t:>6} {len(group_counts):7,} changes ({len(group_counts) / len(human):.1%}), "
+              f"{sum(group_counts) / sum(human):.1%} of human comments")
     print(f"Saved {args.out}")
 
 
