@@ -38,8 +38,10 @@ NOT_CODE_YAML_AS_CODE = re.compile(DOCS)
 
 
 def touches_no_code(paths, yaml_is_code=False):
+    """Return True if no human-authored code file is touched (including empty or generated-only)."""
     rule = NOT_CODE_YAML_AS_CODE if yaml_is_code else NOT_CODE
-    return bool(paths) and all(rule.search(p) for p in paths)
+    relevant = [p for p in paths if not generated_kind(p)]
+    return all(rule.search(p) for p in relevant)
 
 
 def generated_kind(path):

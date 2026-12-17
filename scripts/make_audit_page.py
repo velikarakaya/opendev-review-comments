@@ -99,7 +99,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   <section class="card" aria-live="polite">
     <div class="meta">
       <span>Comment</span><b id="m-id"></b>
-      <span>Author</span><b id="m-author"></b>
+      <span>Comment by</span><b id="m-author"></b>
+      <span>Change owner</span><b id="m-owner"></b>
       <span>Where</span><b id="m-where"></b>
       <span>Date</span><b id="m-date"></b>
       <span>Link</span><b><a id="m-link" target="_blank" rel="noopener noreferrer">Open on OpenDev</a></b>
@@ -177,6 +178,11 @@ function show(i) {
   // Comment text is untrusted: only ever set as text, never as HTML.
   $("m-id").textContent = row.audit_id + " of " + ROWS.length;
   $("m-author").textContent = row.author;
+  const owner = row.change_owner || "";
+  const uploader = row.patch_set_uploader || "";
+  $("m-owner").textContent = uploader && uploader !== owner
+    ? owner + " (patch set uploaded by " + uploader + ")"
+    : owner || "(unknown)";
   $("m-where").textContent = row.kind + (row.file ? " · " + row.file : "");
   $("m-date").textContent = row.date;
   const link = $("m-link");
@@ -243,7 +249,7 @@ $("export").addEventListener("click", () => {
   link.href = URL.createObjectURL(blob);
   link.download = "audit_200_labels.csv";
   link.click();
-  URL.revokeObjectURL(link.href);
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });
 
 show(ROWS.findIndex((r, i) => !answer(i).label) >= 0 ? ROWS.findIndex((r, i) => !answer(i).label) : 0);

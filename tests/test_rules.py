@@ -82,6 +82,9 @@ class ReviewContent(unittest.TestCase):
             ("Please recheck if this also happens here", ""),
         ]:
             self.assertEqual(not_review_content(text), expected, text)
+        # CI commands only trigger on change-level comments, never inline file comments.
+        self.assertEqual(not_review_content("recheck if similar issue exists here?", "inline"), "")
+        self.assertEqual(not_review_content("Done", "inline"), "acknowledgement")
 
     def test_changes_left_out(self):
         def change(owner, subject):
@@ -159,6 +162,13 @@ class Rows(unittest.TestCase):
         self.assertEqual({r["id"]: r["kind"] for r in rows},
                          {"a": "inline", "b": "patchset_level", "c": "message"})
 
+    def test_dedup_is_per_patch_set(self):
+        rows = comment_rows(self.record(
+            {"/PATCHSET_LEVEL": [self.comment("a", self.REVIEWER, "recheck", patch_set=2)]},
+            [self.message("b", self.REVIEWER, "Patch Set 1:\n\nrecheck", patch_set=1),
+             self.message("c", self.REVIEWER, "Patch Set 2:\n\nrecheck", patch_set=2)]))
+        self.assertEqual({r["id"] for r in rows}, {"a", "b"})
+
 
 class FileRules(unittest.TestCase):
     def test_generated_files(self):
@@ -189,7 +199,9 @@ class FileRules(unittest.TestCase):
         self.assertFalse(touches_no_code(["zuul.d/jobs.yaml"], yaml_is_code=True))
         self.assertFalse(touches_no_code(["setup.cfg"]))
         self.assertFalse(touches_no_code(["Dockerfile", "README.md"]))
-        self.assertFalse(touches_no_code([]))
+        self.assertTrue(touches_no_code([]))
+        self.assertTrue(touches_no_code(["locale/zh_Hans/LC_MESSAGES/django.po"]))
+        self.assertFalse(touches_no_code(["nova/compute.py", "locale/django.po"]))
 
 
 class Privacy(unittest.TestCase):

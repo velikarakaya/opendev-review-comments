@@ -1,5 +1,5 @@
 change,url,project,status,closed_at,excluded,all_comments,bot_comments,human_comments,human_comments_raw,inline_all,inline_human,inline_human_raw,change_level_all,change_level_human,change_level_human_raw,comments_tab,gerrit_total,subject
-982997,https://review.opendev.org/c/starlingx/ansible-playbooks/+/982997?tab=comments,starlingx/ansible-playbooks,MERGED,2026-11-20 05:46:41,,46,18,14,15,22,10,11,24,4,4,28,28,Remove obsolete kubernetes versions and update to v1beta4 API
+982997,https://review.opendev.org/c/starlingx/ansible-playbooks/+/982997?tab=comments,starlingx/ansible-playbooks,MERGED,2026-11-20 05:46:41,,46,18,15,15,22,11,11,24,4,4,28,28,Remove obsolete kubernetes versions and update to v1beta4 API
 1011454,https://review.opendev.org/c/zuul/zuul/+/1011454?tab=comments,zuul/zuul,MERGED,2026-11-12 17:23:40,,41,16,12,13,22,12,12,19,0,1,24,24,Stream command tasks via a callback hook
 1011841,https://review.opendev.org/c/openstack/neutron/+/1011841?tab=comments,openstack/neutron,MERGED,2026-11-07 01:27:30,,39,22,8,8,10,5,5,29,3,3,13,13,l3: Add conntrack TCP established timeout option
 791487,https://review.opendev.org/c/openstack/swift/+/791487?tab=comments,openstack/swift,MERGED,2026-11-20 18:34:44,,48,12,8,8,20,1,1,28,7,7,36,36,smsr: enable analyze command to open a db file

@@ -1,157 +1,271 @@
-audit_id,url,change,kind,file,date,author,text,your_label,note
-1,https://review.opendev.org/c/openstack/bifrost/+/920057/comment/4e68d6cc_691c12f2/,920057,inline,playbooks/roles/bifrost-ironic-install/defaults/main.yml,2026-09-23 14:18:55,Zuul,linters: 26 Jinja2 template rewrite recommendation: `{%- if use_tinyipa | bool -%} {{ tarballs_base_url }}/tinyipa/files/tinyipa-{{ ipa_upstream_release }}.vmlinuz{%- else -%} {{ tarballs_base_url }}/dib/files/ipa-{{ ipa_download_distro }}-{{ ipa_upstream_release }}.kernel{%- endif -%}`.,,
-2,https://review.opendev.org/c/openstack/nova/+/738432/comment/9f560f44_7e89d324/,738432,inline,nova/objects/migrate_data.py,2020-07-27 13:18:24,sean mooney,"profile = self.profile
-dest_devname = profile.pop('dest_devname', None)
-self.profile = profile",,
-3,https://review.opendev.org/c/starlingx/integ/+/1011451#message-89d8082933039b940ff31ddb635111d5e9d07a1b,1011451,message,,2026-10-21 13:50:36,Zuul,"Build succeeded (check pipeline).
-https://zuul.opendev.org/t/openstack/buildset/5e565efc641f4386b085acc68bfdf080
-
-- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/94683267518a463d9020b063c9f48407 : SUCCESS in 2m 57s
-- build-openstack-releasenotes https://zuul.opendev.org/t/openstack/build/cd83b070d4e8477b83d214db41cfbfc8 : SUCCESS in 2m 35s
-- integ-tox-pep8 https://zuul.opendev.org/t/openstack/build/c4276ffbe3af4bf696f41d5a6db0c573 : SUCCESS in 2m 48s
-- integ-tox-linters https://zuul.opendev.org/t/openstack/build/9801843a505143738da0fd36176d1049 : SUCCESS in 1m 55s
-- integ-tox-pylint https://zuul.opendev.org/t/openstack/build/a24c11f0f7424b909df94b8f0f48c12d : SUCCESS in 2m 23s
-- integ-tox-coverage https://zuul.opendev.org/t/openstack/build/c9f3176e88094ce2bf8fe67c430d204b : SUCCESS in 3m 58s (non-voting)
-- integ-tox-coverage-cpp https://zuul.opendev.org/t/openstack/build/128a3581171c4dcaa1ccc9e49b3789f4 : SUCCESS in 2m 14s (non-voting)
-- integ-tox-coverage-go https://zuul.opendev.org/t/openstack/build/7d89f5cb562b4505902c48ad18483a01 : SUCCESS in 2m 54s (non-voting)
-- integ-tox-bandit https://zuul.opendev.org/t/openstack/build/c9d2c714b6a249aca64693474dc64656 : SUCCESS in 3m 53s (non-voting)
-- integ-tox-pep8-trixie https://zuul.opendev.org/t/openstack/build/278f0f882e51468cb4b1457b77a98820 : SUCCESS in 1m 49s (non-voting)
-- integ-tox-linters-trixie https://zuul.opendev.org/t/openstack/build/b3d845f1b8bd42c8821e673ec6341c20 : SUCCESS in 3m 19s (non-voting)
-- integ-tox-pylint-trixie https://zuul.opendev.org/t/openstack/build/45a80a53f5ed4170aea15a06efeaaa7d : SUCCESS in 3m 01s (non-voting)
-- integ-tox-coverage-trixie https://zuul.opendev.org/t/openstack/build/5ce4837795a644a08f1ed189087afad7 : SUCCESS in 2m 35s (non-voting)
-- integ-tox-coverage-cpp-trixie https://zuul.opendev.org/t/openstack/build/af5b58bdbba748d59ea3b5d185949274 : SUCCESS in 3m 46s (non-voting)
-- integ-tox-coverage-go-trixie https://zuul.opendev.org/t/openstack/build/b435a3b5ae1d4bba9 [...]",,
-4,https://review.opendev.org/c/opendev/lodgeit/+/982311#message-a9bcf117bb827afaf01ed3dfed7cc619d8f82e1e,982311,message,,2026-11-04 16:44:05,fungi,Seems like the manage entrypoint was probably meant as a directly runnable tool in the long-long-ago.,,
-5,https://review.opendev.org/c/openstack/swift/+/981400/comment/6b7e94c9_b4a87317/,981400,patchset_level,/PATCHSET_LEVEL,2026-10-16 10:13:11,Christian Schwede,"There are still a few open blockers?
-
-Ideas how to fix them: 1010842: sq? add prom metrics to dispersion report | https://review.opendev.org/c/openstack/swift/+/1010842",,
-6,https://review.opendev.org/c/starlingx/election/+/1012176/comment/8b765243_bda75fe8/,1012176,patchset_level,/PATCHSET_LEVEL,2026-11-02 13:29:17,Ildiko Vancsa,"Hi Ghada,
-
-Thank you for your nomination for the Security PL role.
-
-Ghada is an OpenInfra Foundation Individual Member and as the current Security PL she is eligible to hold the Security project PL role.
-
-Thanks,
-Ildikó",,
-7,https://review.opendev.org/c/openstack/neutron-vpnaas/+/1016204/comment/b7a2760b_93146988/,1016204,inline,devstack/plugin.sh,2026-11-20 09:29:59,Rodolfo Alonso,"That implies in newer versions, the `vpn_device_driver` cannot be `StrongSwanDriver`, only `SwanctlDriver` or `LibreSwanDriver` (or the corresponding OVN ones).
-
-We need a follow-up patch for this. I've created a topic for the next Neutron meeting in order to deprecate AND remove the `StrongSwanDriver` and all the references in the code.",,
-8,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1015345/comment/1f35ce99_aeba8ecd/,1015345,inline,upstream/openstack/python-glance/debian/trixie/stx-glance.stable_docker_image,2026-11-12 22:11:07,Alex Figueiredo,trailling back-slash,,
-9,https://review.opendev.org/c/openstack/cinder/+/971174/comment/2e57362a_2b4d3c0b/,971174,inline,cinder/volume/drivers/netapp/dataontap/block_base.py,2026-09-24 04:51:56,Anoop Shukla,Yes — ASAr2 LUNs always have space allocation and it cannot be changed. setting discard=True matches that. We can add a short comment pointing at that platform behavior.,,
-10,https://review.opendev.org/c/x/tobiko/+/1014753/comment/e6531916_4f39c39d/,1014753,inline,tobiko/tests/scenario/designate/test_unbound_stub_zones.py,2026-11-09 15:46:26,Zuul,pep8: E501 line too long (85 > 79 characters),,
-11,https://review.opendev.org/c/inaugust/inaugust.com/+/1016103/comment/30e59e89_c70a7630/,1016103,inline,src/zuul-agents-lightning.rst,2026-11-17 16:18:34,Archon [review agent],"The opening slide links to the original Gerrit talk, not this newly published deck. Once the lightning version is shortened, attendees following this URL will still get the longer presentation. Change it to `https://inaugust.com/decks/zuul-agents-lightning.html` to match the output name registered in `DECKS`.",,
-12,https://review.opendev.org/c/starlingx/test/+/1017296/comment/5a4a49a1_a91653c0/,1017296,patchset_level,/PATCHSET_LEVEL,2026-11-25 15:59:23,Anand Soraganvi,"I'd keep this on the object. It's derived state computed only from fields the object already holds, and our Output/Object convention puts that kind of logic in the object instead of repeating it in each test. The consumer (backup/restore test) currently inlines the same four-counter comparison, and the existing wait_for_daemonset_ready can't be used there because it rejects DaemonSets with a nodeAffinity (the per-host nova-compute DaemonSets on AIO-DX). Moving it here lets the test drop its local copy.
-
-One thing to align: this returns True when desired == 0, while the inlined version in the test requires desired > 0. Can we use desired > 0 here (or document why 0 counts as rolled out) so the test can switch over without changing behaviour?",,
-13,https://review.opendev.org/c/openstack/ironic/+/1016262/comment/e4e46d33_21cb6b5f/,1016262,patchset_level,/PATCHSET_LEVEL,2026-11-18 22:35:20,Doug Goldstein,recheck post failure,,
-14,https://review.opendev.org/c/openstack/nova/+/1014542/comment/c79ecf74_aa9174b8/,1014542,inline,api-ref/source/parameters.yaml,2026-11-06 15:33:56,Sylvain Bauza,perfect wording,,
-15,https://review.opendev.org/c/openstack/swift/+/791487/comment/5010bdbb_5373d81e/,791487,patchset_level,/PATCHSET_LEVEL,2026-10-22 00:16:30,Matthew Allen,"I confirmed that this related patch resolves the quarantine issue: 1005958: db: Do not quarantine from operator-supplied paths | https://review.opendev.org/c/openstack/swift/+/1005958
-(though it does not fix the same-name db bug).
-
-I also proposed a fix for the bugs @[email removed] identified by making the choice of json vs. db explicit: 1011793: sq: enable analyze command to open a db file with --db | https://review.opendev.org/c/openstack/swift/+/1011793",,
-16,https://review.opendev.org/c/openstack/manila/+/996212/comment/7762876e_dbcc263f/,996212,patchset_level,/PATCHSET_LEVEL,2026-08-06 15:16:51,Gireesh,"Thanks for working on this, provided one minor issue.",,
-17,https://review.opendev.org/c/starlingx/tools/+/1015421/comment/cd57918c_e2050b5e/,1015421,inline,/COMMIT_MSG,2026-11-19 14:59:36,Ahmed S,Nit: do we use needed by or depends on?,,
-18,https://review.opendev.org/c/openstack/ironic/+/1016987/comment/e5dc59e9_112623b1/,1016987,patchset_level,/PATCHSET_LEVEL,2026-11-23 15:38:12,JayF,The previous patchset hit a lot more codepaths. Let's do the change in both places?,,
-19,https://review.opendev.org/c/starlingx/test/+/1013047/comment/233a5dc2_be1172b0/,1013047,inline,keywords/cloud_platform/applications/object/interface_metrics_output.py,2026-10-30 20:34:39,Christian Roy,We should be storing the data in a list/map of objects instead of a raw dictionary.,,
-20,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1001461/comment/e6fe9847_5ba44812/,1001461,inline,helm-charts/custom/scst-iscsi-gateway-helm/debian/all/deb_folder/changelog,2026-10-13 13:50:19,SaiSirisha,"Done - changelog trailer set to the authoring developer,
-Sai sirisha <[email removed]>, matching the sibling
-scst kernel package. The control Maintainer stays as the StarlingX list.",,
-21,https://review.opendev.org/c/openstack/glance_store/+/969482/comment/dde00137_6332a864/,969482,inline,glance_store/tests/unit/test_s3_store_base.py,2026-11-12 09:56:54,Max,Done,,
-22,https://review.opendev.org/c/openstack/neutron/+/1014191/comment/f25f7afa_220c7767/,1014191,patchset_level,/PATCHSET_LEVEL,2026-11-04 23:38:18,Doug Goldstein,recheck github was down when cloning OVN,,
-23,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/04af4545_d987fa01/,1008081,inline,specs/2027.1/approved/cross-cell-live-migration.rst,2026-10-09 08:29:36,Sylvain Bauza,++,,
-24,https://review.opendev.org/c/openstack/kolla-ansible/+/988735#message-7f58609873bddea635e3bc4d8dddc75cb4fd4ea8,988735,message,,2026-11-13 05:30:34,Zuul,Starting gate jobs.,,
-25,https://review.opendev.org/c/openstack/cinder-tempest-plugin/+/1011526#message-8d13eb28bfe8e801e163cc8e1700d05e1dfc2e22,1011526,message,,2026-11-07 01:54:36,Zuul,"Build succeeded (check pipeline).
-https://zuul.opendev.org/t/openstack/buildset/9128bd92bcbe4d1384254a61f013226a
-
-- openstack-tox-pep8 https://zuul.opendev.org/t/openstack/build/4e8693f23a554ebab730f8dbe8481978 : SUCCESS in 2m 20s
-- cinder-tempest-plugin-multi-ceph-replication https://zuul.opendev.org/t/openstack/build/bdfe66038a3c4e809fbc6cb03e3fb9af : FAILURE in 36m 09s (non-voting)
-- cinder-tempest-plugin-lvm-multiattach https://zuul.opendev.org/t/openstack/build/e04efaded50b4808b3b5fb7aace836f2 : SUCCESS in 1h 35m 32s
-- cinder-tempest-plugin-lvm-concurrency-tests https://zuul.opendev.org/t/openstack/build/e53d995b9d314a1996b6f87e738bef8a : FAILURE in 37m 54s (non-voting)
-- cinder-tempest-plugin-lvm-lio-barbican https://zuul.opendev.org/t/openstack/build/a0feb045a56c4efbba0e2f9e16d50683 : SUCCESS in 1h 34m 54s
-- cinder-tempest-plugin-lvm-lio-barbican-centos-9-stream-py311 https://zuul.opendev.org/t/openstack/build/3500fcbd75ef413a8d5d266a5084c934 : SUCCESS in 1h 34m 07s (non-voting)
-- cinder-tempest-plugin-lvm-tgt-barbican https://zuul.opendev.org/t/openstack/build/beb3cea535a841768950ca1359b1b699 : FAILURE in 2h 16m 28s (non-voting)
-- cinder-tempest-plugin-lvm-lio-barbican-fips-py311 https://zuul.opendev.org/t/openstack/build/a1d7014b57cd4fdaa1e0a93b584694b8 : SUCCESS in 1h 38m 23s (non-voting)
-- cinder-tempest-plugin-lvm-nvmet-barbican https://zuul.opendev.org/t/openstack/build/ddf0f224f9494f2e96bda9c72880eb93 : SUCCESS in 1h 55m 27s
-- nova-ceph-multistore https://zuul.opendev.org/t/openstack/build/b9c61886a3e147af9982624b2fdf87ef : SUCCESS in 54m 04s (non-voting)
-- cinder-tempest-plugin-cbak-ceph https://zuul.opendev.org/t/openstack/build/7bb48607e0284723a9844c3a7fab4063 : SUCCESS in 1h 30m 35s
-- cinder-tempest-plugin-cbak-s3 https://zuul.opendev.org/t/openstack/build/78ae16f95a2e4e73a8100d78494701b3 : SUCCESS in 40m 05s
-- cinder-tempest-plugin-basic-2026-1 https://zuul.opendev.org/t/openstack/build/011cb195e86a446486902a6e52c01404 : SUCCESS in 25m 01s
-- cinde [...]",,
-26,https://review.opendev.org/c/openstack/openstack-ansible-os_nova/+/990008/comment/0fb2a007_418c91aa/,990008,inline,defaults/main.yml,2026-05-25 20:42:21,Ivan Anfimov,"```suggestion
-## Availability Zones
-```",,
-27,https://review.opendev.org/c/openstack/python-openstackclient/+/420416#message-2848e7e7e38a0442e2b972b2cfecfee2f8454426,420416,message,,2021-03-19 16:33:09,stephenfin,Fixed the merge conflicts. This looks eminently sensibe,,
-28,https://review.opendev.org/c/openstack/cyborg/+/997055#message-22240c372d751fc11ae7797693677db49c3f30af,997055,message,,2026-07-29 11:43:41,Zuul,"Build succeeded (check pipeline).
-https://zuul.opendev.org/t/openstack/buildset/dacb26c4d3fb44188f2018285191959b
-
-- openstack-tox-cover https://zuul.opendev.org/t/openstack/build/37e06bb21d8541258e9cce3064a27fed : SUCCESS in 5m 08s
-- build-openstack-releasenotes https://zuul.opendev.org/t/openstack/build/7ca0fa1e7d2445078a2810962950a2b9 : SUCCESS in 4m 38s
-- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/e020d33caf4b449f823ef60c5db0d00d : SUCCESS in 10m 08s
-- openstack-tox-pep8 https://zuul.opendev.org/t/openstack/build/4003573a8ed54ea9b7c0eacd867ed73f : SUCCESS in 4m 29s
-- openstack-tox-py311 https://zuul.opendev.org/t/openstack/build/181dac4e50304844be0a333dde4b13d6 : SUCCESS in 4m 16s
-- openstack-tox-py313 https://zuul.opendev.org/t/openstack/build/03b5e99b93cf419c9c1fef998d5b2cc1 : SUCCESS in 4m 24s
-- openstack-tox-py314 https://zuul.opendev.org/t/openstack/build/37f3677c8de248c2a91cac4fae039d4d : SUCCESS in 7m 27s (non-voting)
-- openstack-tox-functional https://zuul.opendev.org/t/openstack/build/8c83018184454797a1cfabac81380a2b : SUCCESS in 5m 29s
-- cyborg-tempest-py3 https://zuul.opendev.org/t/openstack/build/7fd2981be8e74f68b92ad37d0f9682b8 : SUCCESS in 55m 28s
-- cyborg-tempest-ipv6 https://zuul.opendev.org/t/openstack/build/7c1e231c016447f6b3ce2087b705fa31 : SUCCESS in 44m 33s
-- cyborg-grenade https://zuul.opendev.org/t/openstack/build/506239714c144e309f788019a05e9a19 : SUCCESS in 1h 03m 39s
-- cyborg-grenade-skip-level-always https://zuul.opendev.org/t/openstack/build/5ad295355af54ae98d460dac6e9d8b82 : SUCCESS in 1h 04m 02s
-- cyborg-tempest-srbac https://zuul.opendev.org/t/openstack/build/04329d316e4e49779f00508c52dc3b50 : SUCCESS in 52m 45s",,
-29,https://review.opendev.org/c/openstack/cinder/+/971174#message-f34d384f7d669cadf03cbf64a51be506532c8a66,971174,message,,2026-09-09 10:52:09,StorPool OpenStack CI,"Build failed.
-
-- cinder-storpool-tempest build/fa8c9c0e12c3418d9fc92dbe0f57f3dc : RETRY_LIMIT in 16m 24s
-- cinder-storpool-tempest-iscsi-multipath build/48111ddbcd624ea5a24ff446b5dba4f2 : RETRY_LIMIT in 17m 53s",,
-30,https://review.opendev.org/c/starlingx/oidc-auth-armada-app/+/1013556#message-ef6206d50d4c34cbb21e08bd7f991f5ca77cda0d,1013556,message,,2026-11-03 18:50:14,Zuul,"Build succeeded (check pipeline).
-https://zuul.opendev.org/t/openstack/buildset/994ab4cc6b7e4a43b89fe269e1b183d8
-
-- openstack-tox-linters https://zuul.opendev.org/t/openstack/build/280d28703f014318aaf8f55d2b396c32 : SUCCESS in 5m 02s
-- k8sapp-oidc-tox-py39 https://zuul.opendev.org/t/openstack/build/3654a79b88934fc1a76ae79314585d57 : SUCCESS in 11m 17s
-- k8sapp-oidc-tox-flake8 https://zuul.opendev.org/t/openstack/build/dfa7770fe279462c9ca70fd1e5416033 : SUCCESS in 4m 10s
-- k8sapp-oidc-tox-pylint https://zuul.opendev.org/t/openstack/build/b49b30676e7542a987c68b10e85fc359 : SUCCESS in 8m 53s
-- k8sapp-oidc-tox-metadata https://zuul.opendev.org/t/openstack/build/d643f215a1c64988a30efd7442d4c9d9 : SUCCESS in 11m 10s
-- k8sapp-oidc-tox-bandit https://zuul.opendev.org/t/openstack/build/5d33f60b993c47ffb6335ac60630cc3a : SUCCESS in 4m 11s
-- k8sapp-oidc-tox-coverage https://zuul.opendev.org/t/openstack/build/75178f7a56fa440abdaef41290e4d97e : SUCCESS in 7m 46s
-- k8sapp-oidc-tox-security https://zuul.opendev.org/t/openstack/build/93a9e7c80372411cbc4463fff4df22d3 : SUCCESS in 3m 28s
-- k8sapp-oidc-tox-py313 https://zuul.opendev.org/t/openstack/build/9009e195d3d74c3f9a63f83d35527c24 : SUCCESS in 11m 07s
-- k8sapp-oidc-tox-coverage-trixie https://zuul.opendev.org/t/openstack/build/263ac670f23a4968b3f17d556ab0a9ae : SUCCESS in 6m 32s
-- k8sapp-oidc-tox-security-trixie https://zuul.opendev.org/t/openstack/build/42da14a72d7f48d0a9e1014f5e2506e5 : SUCCESS in 5m 54s
-- k8sapp-oidc-tox-flake8-trixie https://zuul.opendev.org/t/openstack/build/6f65fb8d04f6462e96abe5e93fdafec6 : SUCCESS in 4m 00s
-- k8sapp-oidc-tox-pylint-trixie https://zuul.opendev.org/t/openstack/build/8cf73a993417460d9f6a4e66cdc35781 : SUCCESS in 10m 03s",,
-31,https://review.opendev.org/c/starlingx/docs/+/1013144/comment/4b67d28c_f8eaa1b0/,1013144,inline,doc/source/node_management/kubernetes/openvswitch-operator-application-overview-db76edcae51b.rst,2026-11-03 19:53:11,Juanita-Balaraj,Virtual Ethernet Pair?? can this be added to the glossary file (terms.rst)...,,
-32,https://review.opendev.org/c/starlingx/config/+/1001459/comment/ae7aa106_d0ac37e5/,1001459,inline,sysinv/sysinv/sysinv/scripts/kube-cert-rotation.sh,2026-10-14 19:47:32,Andy Ning,"With help from kiro:
-
-  h3. Per-member etcd cert spec: four issuers, no shared source, already diverging
-
-  This is the third/fourth place that issues a fixed-member etcd certificate. Across the topic there are now four independent re-implementations of the same cert spec, each in a different syntax:
-
-  || path || mechanism || keyUsage ||
-  | create-etcd-certs (ansible, bootstrap fixed-0) | openssl_csr module | digitalSignature, keyEncipherment (non-critical) |
-  | etcd.pp membership exec (fixed-1 at unlock) | printf extfile | digitalSignature, keyEncipherment (non-critical) |
-  | etcd_cert_sans.py (SAN top-up / reissue) | CONFIG v3_req | digitalSignature, keyEncipherment (non-critical) |
-  | this change, kube-cert-rotation.sh (renewal) | heredoc v3_req | *critical*, Digital Signature, Key Encipherment |
-
-  They already disagree: this renewal path marks keyUsage {{critical}}; the other three do not. So a renewed fixed-member cert is not byte-identical to the issued one, even though {{etcd_cert_sans.py}}'s docstring and the etcd.pp comment both state the regenerated/renewed cert is ""identical to the issued one"". (It is functionally equivalent -- Go's crypto/x509 honours keyUsage regardless of the critical bit, and both carry the same EKU/SAN/CA -- so this is not a TLS break, but the ""identical"" claim is now false, and etcd_cert_sans.py in this same series already had to correct a keyEncipherment,dataEncipherment mistake, which shows the drift is real.)
-
-  Please (a) make the keyUsage critical flag consistent across all four paths (dropping {{critical}} here is the smallest change and matches the existing three), and ideally (b) factor the member-cert spec -- key size (4096), validity (365d), keyUsage, EKU -- into a single shared definition the four paths consume, so this cannot silently drift again.",,
-33,https://review.opendev.org/c/openstack/manila/+/1007782/comment/e1ee200e_3fbe685e/,1007782,patchset_level,/PATCHSET_LEVEL,2026-10-05 12:40:29,Thomas Bechtold,@[email removed] hey - do you still do manila nowadays?,,
-34,https://review.opendev.org/c/openstack/swift/+/981400#message-0f0e6336e98ef8308cbae24d011450f6b7d74ee3,981400,message,,2026-08-12 21:46:38,Zuul,"Build succeeded (ARM64 pipeline).
-https://zuul.opendev.org/t/openstack/buildset/dc4aaaebef1148bf9974bc5f1fb32a81
-
-- swift-tox-py312-arm64 https://zuul.opendev.org/t/openstack/build/c66fc625d4944a449a55d65c28e0b275 : SUCCESS in 1h 03m 17s",,
-35,https://review.opendev.org/c/starlingx/gui/+/1015349#message-c046fc3b0b8c62a8df302cb524bf11356d7e3ad0,1015349,message,,2026-11-13 14:38:10,Zuul,Starting gate jobs.,,
-36,https://review.opendev.org/c/openstack/swift/+/981400/comment/c161bcf9_6225a9a3/,981400,inline,swift/cli/dispersion_report.py,2026-08-12 19:47:14,Clay Gerrard,"more readable as `increment(name)` instead of `add(name, 1)` ??",,
-37,https://review.opendev.org/c/starlingx/docs/+/1016141#message-4cc0f47ef5a3b5650c1f70f002c439b8a324a885,1016141,message,,2026-11-17 20:43:44,Zuul,"Build succeeded (gate pipeline).
+audit_id,url,change,kind,file,date,author,change_owner,patch_set_uploader,text,your_label,note
+1,https://review.opendev.org/c/starlingx/docs/+/1013144/comment/159d740c_a65c2672/,1013144,inline,doc/source/node_management/kubernetes/openvswitch-operator-application-overview-db76edcae51b.rst,2026-11-03 19:53:11,Juanita-Balaraj,Ferdinando Terada,Ferdinando Terada,same as above...everywhere OpenvSwitch,,
+2,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1001461/comment/5feb0e1d_654efd10/,1001461,inline,scst-iscsi-gateway/debian/all/docker/entrypoint.sh,2026-09-03 12:05:34,Zuul,SaiSirisha,SaiSirisha,linters: E006 Line too long,,
+3,https://review.opendev.org/c/starlingx/docs/+/1016141#message-4cc0f47ef5a3b5650c1f70f002c439b8a324a885,1016141,message,,2026-11-17 20:43:44,Zuul,Juanita-Balaraj,Juanita-Balaraj,"Build succeeded (gate pipeline).
 https://zuul.opendev.org/t/openstack/buildset/4467340775a7489bbb8cb3e2a1f5d172
 
 - openstack-tox-linters https://zuul.opendev.org/t/openstack/build/d6516c8b043d482dbd6345ed67745343 : SUCCESS in 1m 42s
 - openstack-tox-docs https://zuul.opendev.org/t/openstack/build/7b4a2562adc1431a8bbe2548081e06fd : SUCCESS in 14m 13s",,
-38,https://review.opendev.org/c/openstack/nova/+/1009084#message-586bc794f4c0626c10b757183bf21dd02fd87a15,1009084,message,,2026-10-06 16:54:03,Zuul,"Build succeeded (ARM64 pipeline).
-https://zuul.opendev.org/t/openstack/buildset/45c9a57e1baa4377ab81bd4bbe90f6d6
+4,https://review.opendev.org/c/starlingx/app-dell-storage/+/1012034/comment/b26f2a99_7ed3cf95/,1012034,patchset_level,/PATCHSET_LEVEL,2026-11-13 12:39:20,Gabriel Cremel,Gabriel Cremel,Gabriel Cremel,Ready for review,,
+5,https://review.opendev.org/c/openstack/manila/+/996212/comment/0d8a759a_aea74700/,996212,patchset_level,/PATCHSET_LEVEL,2026-08-04 06:29:36,Anoop Shukla,Sailaja Mada,Sailaja Mada,Looks good to me.,,
+6,https://review.opendev.org/c/openstack/octavia/+/810996#message-18e1c2ac7b1bf94254b2e09706bf75f840f101c6,810996,message,,2026-11-04 13:39:59,Zuul,Adam Harwell,Adam Harwell,"Build succeeded (gate pipeline).
+https://zuul.opendev.org/t/openstack/buildset/b0313e6bc1784625a2b3626f2a57ea00
 
-- openstack-tox-py311-arm64 https://zuul.opendev.org/t/openstack/build/1269ef29041443cb8114fca6c2c3ea56 : SUCCESS in 15m 59s (non-voting)
-- openstack-tox-py314-arm64 https://zuul.opendev.org/t/openstack/build/12bb664c97e64f78a4c99961ee4f16aa : SUCCESS in 20m 40s (non-voting)",,
-39,https://review.opendev.org/c/openstack/glance/+/967371/comment/2c7d5936_77ff6a78/,967371,inline,glance/opts.py,2026-09-10 13:22:42,Sebastian Krott,"AFAIK the `keystone_authtoken` option group is actually dedicated to keystonemiddleware. Glance is reusing it, but not sure if it is recommendable to officially document the usage for glance operators?",,
-40,https://review.opendev.org/c/openstack/horizon/+/992501#message-c7fd6e3613f42ad3de2636193f7d68fe62644811,992501,message,,2026-10-30 21:02:22,Zuul,"Build failed (gate pipeline).  For information on how to proceed, see
+- openstack-tox-pep8 https://zuul.opendev.org/t/openstack/build/9635e6fdad1945aba71218d6cb83a896 : SUCCESS in 4m 45s
+- openstack-tox-py311 https://zuul.opendev.org/t/openstack/build/a5d256c4c58b4ef0a4fc23690cf9f90e : SUCCESS in 3m 54s
+- openstack-tox-py314 https://zuul.opendev.org/t/openstack/build/d986a312d5094a68be9ea408af49dfb9 : SUCCESS in 7m 15s
+- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/bd14817c0adb4535b5ce0863ff4520d4 : SUCCESS in 7m 51s
+- build-openstack-releasenotes https://zuul.opendev.org/t/openstack/build/f7194b1578814f2eb79819de86a9b804 : SUCCESS in 5m 34s
+- openstack-tox-pip-check-reqs https://zuul.opendev.org/t/openstack/build/d4a0a00e9dd24ce9a26578beb4c7e5c2 : SUCCESS in 2m 34s
+- openstack-tox-functional-py314 https://zuul.opendev.org/t/openstack/build/1edafb34b0dd4f0ca6003a6c085ec92c : SUCCESS in 6m 51s
+- octavia-v2-dsvm-noop-api https://zuul.opendev.org/t/openstack/build/8dd92f0ead0545cda90bc36feebeb8e4 : SUCCESS in 1h 11m 37s
+- octavia-v2-dsvm-scenario-traffic-ops https://zuul.opendev.org/t/openstack/build/ccbb6a15531c4210b3299dd52679ba26 : SUCCESS in 1h 19m 15s
+- octavia-v2-dsvm-scenario-non-traffic-ops https://zuul.opendev.org/t/openstack/build/ac822a14277b4efdbc428a05e45ea749 : SUCCESS in 1h 03m 45s
+- octavia-v2-dsvm-tls-barbican https://zuul.opendev.org/t/openstack/build/258f8dcf6b9e440baf3ecaee0530d76d : SUCCESS in 37m 12s
+- octavia-grenade https://zuul.opendev.org/t/openstack/build/fc6705aefe1443d8a4ce6bb4cba1335d : SUCCESS in 42m 11s
+- octavia-grenade-skip-level https://zuul.opendev.org/t/openstack/build/8609b5e230644011a1965329d5bb4762 : SUCCESS in 45m 03s",,
+7,https://review.opendev.org/c/starlingx/test/+/1013047/comment/fe24aeae_7be58de0/,1013047,inline,keywords/cloud_platform/applications/object/exporter_workload_output.py,2026-10-30 20:34:39,Christian Roy,Ewerton Luna,Ewerton Luna,We have k8s keywords to find ready pods. Why is this living in this file and how do we define pods as 'ready'?,,
+8,https://review.opendev.org/c/openstack/neutron/+/989565/comment/31d8f47f_87123b07/,989565,patchset_level,/PATCHSET_LEVEL,2026-11-09 23:31:42,Brian Haley,Marcin Wilk,Marcin Wilk,"Thanks for all the work Marcin, lgtm.",,
+9,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/777fdb91_3007a51f/,997050,inline,cyborg/accelerator/drivers/mdev/devspec.py,2026-10-20 17:54:45,sean mooney,jgilaber,jgilaber,"you should ideally be providing a json schmea to validate against
+
+https://github.com/openstack/nova/blob/master/nova/pci/request.py#L73-L121",,
+10,https://review.opendev.org/c/openstack/charm-nova-compute-nvidia-vgpu/+/1017576/comment/4adcba70_143787f3/,1017576,patchset_level,/PATCHSET_LEVEL,2026-11-26 14:28:23,Hemanth Nakkina,Felipe Reyes,Felipe Reyes,LGTM,,
+11,https://review.opendev.org/c/openstack/swift/+/981400/comment/6b7e94c9_b4a87317/,981400,patchset_level,/PATCHSET_LEVEL,2026-10-16 10:13:11,Christian Schwede,Shreeya Deshpande,Shreeya Deshpande,"There are still a few open blockers?
+
+Ideas how to fix them: 1010842: sq? add prom metrics to dispersion report | https://review.opendev.org/c/openstack/swift/+/1010842",,
+12,https://review.opendev.org/c/starlingx/update/+/1017003/comment/2c15d444_2231cd20/,1017003,patchset_level,/PATCHSET_LEVEL,2026-11-23 19:25:28,Cole Walker,Cole Walker,Cole Walker,recheck,,
+13,https://review.opendev.org/c/openstack/releases/+/1017782/comment/abac7df4_d7187033/,1017782,patchset_level,/PATCHSET_LEVEL,2026-11-30 10:05:03,Elod Illes,stephenfin,stephenfin,"oh, so indeed some folk used the broken behaviour o:) interesting. (release patch LGTM)",,
+14,https://review.opendev.org/c/openstack/swift/+/981400/comment/c161bcf9_6225a9a3/,981400,inline,swift/cli/dispersion_report.py,2026-08-12 19:47:14,Clay Gerrard,Shreeya Deshpande,Shreeya Deshpande,"more readable as `increment(name)` instead of `add(name, 1)` ??",,
+15,https://review.opendev.org/c/openstack/keystone/+/1002453/comment/2d41fd47_4fce617c/,1002453,inline,keystone/tests/unit/test_v3_auth.py,2026-11-16 11:10:13,Zuul,Tobias Urdin,Tobias Urdin,pep8: E501 line too long (84 > 79 characters),,
+16,https://review.opendev.org/c/openstack/ironic/+/1016987/comment/259271be_98116c99/,1016987,inline,/COMMIT_MSG,2026-11-23 15:25:01,JayF,Adam McArthur,Adam McArthur,"nit: we prefer ""Assisted-by: Harness (Specific Model)""",,
+17,https://review.opendev.org/c/starlingx/integ/+/1017382/comment/8701e768_cdd81b63/,1017382,patchset_level,/PATCHSET_LEVEL,2026-11-25 15:41:12,Rahul Roshan Kachchap,Rahul Roshan Kachchap,Rahul Roshan Kachchap,recheck,,
+18,https://review.opendev.org/c/openstack/mistral/+/1013967#message-98f6289589b9c2f5c17ec670434a34d65e13b575,1013967,message,,2026-11-03 19:52:14,Zuul,Arnaud Morin,Arnaud Morin,"Build succeeded (check pipeline).
+https://zuul.opendev.org/t/openstack/buildset/97ddb9ac60c54b0c8c54c957d29aa901
+
+- openstack-tox-pep8 https://zuul.opendev.org/t/openstack/build/06825907a2494babb9415a04674bb3c2 : SUCCESS in 5m 24s
+- openstack-tox-py311 https://zuul.opendev.org/t/openstack/build/4207b1c9d8284750aa48107390486495 : SUCCESS in 11m 27s
+- openstack-tox-py314 https://zuul.opendev.org/t/openstack/build/72453cb12d21486a954c45beccc47b80 : SUCCESS in 13m 55s
+- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/d70ad5039a4442cfa0117b2c8936fc39 : SUCCESS in 9m 48s
+- build-openstack-releasenotes https://zuul.opendev.org/t/openstack/build/866cc5eea1ed48a8a8d95ed4fce6bf24 : SUCCESS in 5m 03s
+- openstack-tox-cover https://zuul.opendev.org/t/openstack/build/00075d91e0d5443598e6696fe2476907 : SUCCESS in 14m 44s (non-voting)
+- mistral-devstack https://zuul.opendev.org/t/openstack/build/5ac23034b73041d893ad6ce895eba891 : SUCCESS in 38m 05s
+- mistral-devstack-tempest-ipv6-only https://zuul.opendev.org/t/openstack/build/a172b7cbe3e645e1888660f8a42b8640 : SUCCESS in 38m 27s",,
+19,https://review.opendev.org/c/starlingx/test/+/1014794/comment/4430263d_794ea235/,1014794,inline,/COMMIT_MSG,2026-11-12 21:55:42,Vatsal Chavda,Magdi,Magdi,nit: Signed-off-by uses the username. Use the full name if the repo expects it.,,
+20,https://review.opendev.org/c/openstack/nova/+/738432/comment/9f560f44_7e89d324/,738432,inline,nova/objects/migrate_data.py,2020-07-27 13:18:24,sean mooney,renminmin,renminmin,"profile = self.profile
+dest_devname = profile.pop('dest_devname', None)
+self.profile = profile",,
+21,https://review.opendev.org/c/openstack/ironic/+/1016094#message-7099ac8d183b4561603abd3cdd08f189268b475b,1016094,message,,2026-11-17 18:08:59,Zuul,Nicholas Kuechler,Nicholas Kuechler,"Build succeeded (check pipeline).
+https://zuul.opendev.org/t/openstack/buildset/a431015493e3404ba405653cbf729972
+
+- openstack-tox-cover https://zuul.opendev.org/t/openstack/build/966b5f18639642f4be7e2d17b321e981 : SUCCESS in 12m 03s
+- openstack-tox-pep8 https://zuul.opendev.org/t/openstack/build/bbbcf515296b43f28c8fec24e639ed9c : SUCCESS in 7m 34s
+- openstack-tox-py311 https://zuul.opendev.org/t/openstack/build/1d79552902cd446b9d86cd1dbd4ab501 : SUCCESS in 8m 07s
+- openstack-tox-py314 https://zuul.opendev.org/t/openstack/build/96abb80d4793424aa37e8a9809f4f528 : SUCCESS in 6m 33s
+- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/96003cee88bf4cc8b08dac86dd709314 : SUCCESS in 10m 10s
+- build-openstack-releasenotes https://zuul.opendev.org/t/openstack/build/e4bb7077c1c74519834905c326fff242 : SUCCESS in 14m 29s
+- ironic-tox-mypy https://zuul.opendev.org/t/openstack/build/7b444b88d9764e939d7f86cfce87f29e : SUCCESS in 4m 25s
+- ironic-tox-unit-mysql-migrations https://zuul.opendev.org/t/openstack/build/034f2cd710e14506a0aa0befc76ce3c0 : SUCCESS in 5m 40s
+- ironic-tox-unit-with-driver-libs https://zuul.opendev.org/t/openstack/build/857acf17231545bcab78609d821efe9e : SUCCESS in 5m 25s
+- ironic-cross-sushy https://zuul.opendev.org/t/openstack/build/cea16b1e990a44688b080bbfec2bd24b : SUCCESS in 8m 43s (non-voting)
+- ironic-tempest-functional-python3 https://zuul.opendev.org/t/openstack/build/a255d475d5e147e8a68ab628257c7812 : SUCCESS in 50m 08s
+- ironic-standalone-redfish https://zuul.opendev.org/t/openstack/build/c75663e75cd544b28b457e2bdbbea2b3 : SUCCESS in 53m 24s (non-voting)
+- ironic-tempest-vnc-container https://zuul.opendev.org/t/openstack/build/d46d16faa3f14b06ba037e6659117de0 : SUCCESS in 34m 22s (non-voting)
+- ironic-tempest-standalone-advanced https://zuul.opendev.org/t/openstack/build/3ca19554bf8745158a17400292a2d105 : SUCCESS in 45m 48s (non-voting)
+- ironic-tempest-bios-redfish-pxe https://zuul.opendev.org/t/openstack/build/5fb9d0fdab1a425d955b56030b [...]",,
+22,https://review.opendev.org/c/openstack/cinder/+/971174/comment/c817487f_0886002d/,971174,inline,cinder/volume/drivers/netapp/dataontap/client/client_cmode_rest_asar2.py,2026-05-19 12:01:07,Gireesh,Gireesh,Gireesh,"The RestClientASAr2 class in this file inherits from the RestClient class. Since the parent class (RestClient) contains a destroy_namespace method, we maintain the same method name in the child class to ensure consistency and proper override functionality.",,
+23,https://review.opendev.org/c/openstack/openstack-helm/+/1015640#message-84c750978b38b91cbe4264279588f19dd3a52901,1015640,message,,2026-11-16 15:44:45,Zuul,Sergiy Markin,Sergiy Markin,Starting gate jobs.,,
+24,https://review.opendev.org/c/openstack/rally-openstack/+/1003244/comment/36446fbc_18d50eb3/,1003244,inline,rally_openstack/task/scenarios/neutron/taas.py,2026-11-05 19:17:29,Andriy Kurilin,Janeesh,Janeesh,"Why do not we flatten this? like have 2 ""top-level"" args direction and description
+
+PS: missed this in previous changes",,
+25,https://review.opendev.org/c/openstack/releases/+/1014529/comment/c53ef8fc_beeec361/,1014529,inline,deliverables/gazpacho/ironic-tempest-plugin.yaml,2026-11-12 12:08:14,Elod Illes,Riccardo Pittau,Riccardo Pittau,"tempest plugins do not have stable branches, so we don't release stable releases from them.",,
+26,https://review.opendev.org/c/openstack/nova/+/812796#message-6814dcf55da581b484981f0292c8945f3cc50035,812796,message,,2021-10-08 08:07:21,norman shen,Jinsheng Zhang,Jinsheng Zhang,recheck,,
+27,https://review.opendev.org/c/openstack/ironic-specs/+/1006205/comment/c6724d55_be073f27/,1006205,inline,specs/approved/bmc-workflows.rst,2026-10-20 18:11:44,Michael Sherman,Dmitry Tantsur,Dmitry Tantsur,"Even without rollback, what about something for retry behavior if interrupted somehow? E.g. try redfish_new_password if present, then previous, and then give up?",,
+28,https://review.opendev.org/c/openstack/cinder/+/971174/comment/da035fc9_b7069159/,971174,patchset_level,/PATCHSET_LEVEL,2026-10-20 16:10:07,Anoop Shukla,Gireesh,Gireesh,Run-NetApp CI,,
+29,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1008789/comment/063eb5d4_aa0ae791/,1008789,inline,stx-rook-ceph-helm/debian/all/docker/stx-scst-iscsi-gateway/entrypoint.sh,2026-11-09 07:36:07,Zuul,SaiSirisha,SaiSirisha,linters: E006 Line too long,,
+30,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1001461/comment/162a953d_7781252a/,1001461,inline,scst-iscsi-gateway/debian/all/docker/entrypoint.sh,2026-08-24 11:23:46,Zuul,SaiSirisha,SaiSirisha,linters: E006 Line too long,,
+31,https://review.opendev.org/c/starlingx/update/+/1017337#message-860f7fa059650e3ab3ef28186308d8320c08e5d2,1017337,message,,2026-11-25 12:10:42,Zuul,Abhishek Ahuja,Abhishek Ahuja,"Build succeeded (check pipeline).
+https://zuul.opendev.org/t/openstack/buildset/c3eba530b29342b3b7a660c8932f8b5e
+
+- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/0531fb5e0c1449cd900ddbdfb590ba32 : SUCCESS in 4m 55s
+- openstack-tox-linters https://zuul.opendev.org/t/openstack/build/02b40bcd882849dab5d6318d58482f25 : SUCCESS in 4m 01s
+- py3-bandit https://zuul.opendev.org/t/openstack/build/94988a197ae44a84837b2cf0a440c30c : SUCCESS in 2m 06s
+- py3-flake8 https://zuul.opendev.org/t/openstack/build/1693cd6bfd54485fa58d168fb7a64fd8 : SUCCESS in 5m 30s
+- software-tox-flake8 https://zuul.opendev.org/t/openstack/build/ca41a8a3b2404cf0981821bbebbf1bcf : SUCCESS in 3m 58s
+- software-tox-pylint https://zuul.opendev.org/t/openstack/build/1e2b929098e640df841c64ffb761783c : SUCCESS in 6m 37s
+- software-tox-py39 https://zuul.opendev.org/t/openstack/build/9904f0b0a06a44c6b6e5b5a40206f6c8 : SUCCESS in 2m 58s
+- software-tox-coverage https://zuul.opendev.org/t/openstack/build/9eb34d90e1a24e7ea2a2f9e0d2d0145d : SUCCESS in 6m 19s (non-voting)
+- py3-bandit-trixie https://zuul.opendev.org/t/openstack/build/4744921d0dff4e86bc505574bb3881c5 : SUCCESS in 2m 57s (non-voting)
+- py3-flake8-trixie https://zuul.opendev.org/t/openstack/build/d1e2a64f35404898b692edc053d62b18 : SUCCESS in 4m 42s (non-voting)
+- software-tox-flake8-trixie https://zuul.opendev.org/t/openstack/build/61e1e1dd9421456bb3a8f65aedcd4401 : SUCCESS in 2m 44s (non-voting)
+- software-tox-pylint-trixie https://zuul.opendev.org/t/openstack/build/c4b29ff524ab4924a17564ab461c81dd : SUCCESS in 8m 25s (non-voting)
+- software-tox-py313-trixie https://zuul.opendev.org/t/openstack/build/f011ba9b9eb4479eb5ab5f08300b868b : SUCCESS in 3m 05s (non-voting)
+- software-tox-coverage-trixie https://zuul.opendev.org/t/openstack/build/3aef08881590480fb20fba15e5ce296d : SUCCESS in 8m 28s (non-voting)",,
+32,https://review.opendev.org/c/opendev/lodgeit/+/982311#message-a9bcf117bb827afaf01ed3dfed7cc619d8f82e1e,982311,message,,2026-11-04 16:44:05,fungi,Clark Boylan,Clark Boylan,Seems like the manage entrypoint was probably meant as a directly runnable tool in the long-long-ago.,,
+33,https://review.opendev.org/c/openstack/openstack-ansible-os_octavia/+/1005287#message-b971b5fa8ff7d7cc24fc24a4b7582a351783a5eb,1005287,message,,2026-11-25 21:54:55,Zuul,Ivan Anfimov,Dmitriy Rabotyagov,"Build succeeded (promote pipeline).
+https://zuul.opendev.org/t/openstack/buildset/9ac83b32dc844effb44845dc89918b64
+
+- promote-openstack-tox-docs https://zuul.opendev.org/t/openstack/build/5721f032d2ac4cd383e600762d0b20b3 : SUCCESS in 40s",,
+34,https://review.opendev.org/c/openstack/glance_store/+/977323#message-82c140fadf091b80774368893f1483f287f4ccaa,977323,message,,2026-11-18 18:22:51,Zuul,Sebastian Krott,Sebastian Krott,"Build succeeded (gate pipeline).
+https://zuul.opendev.org/t/openstack/buildset/011b7dd10ff640108ca8833417ad54ce
+
+- tempest-full-py3 https://zuul.opendev.org/t/openstack/build/28cb3ee2edea4e74825413a2273eb4e8 : SUCCESS in 1h 28m 54s
+- openstack-tox-pep8 https://zuul.opendev.org/t/openstack/build/da873ccba90041e48a6b3b47ae158187 : SUCCESS in 2m 31s
+- openstack-tox-py311 https://zuul.opendev.org/t/openstack/build/09b8d6fd47c747e78a0ba745de3b7873 : SUCCESS in 4m 46s
+- openstack-tox-py314 https://zuul.opendev.org/t/openstack/build/f09557e68a31483bb798aea8f0c9a0aa : SUCCESS in 7m 20s
+- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/c63557e7d65c4c519b6d53728c041c1a : SUCCESS in 3m 14s
+- build-openstack-releasenotes https://zuul.opendev.org/t/openstack/build/8ab641be24044928924de3929432c892 : SUCCESS in 3m 22s",,
+35,https://review.opendev.org/c/openstack/watcher-dashboard/+/1015292/comment/1d86c651_c46ffbb1/,1015292,inline,/COMMIT_MSG,2026-11-12 04:25:22,teim-ci,Chandan Kumar,Chandan Kumar,"The commit message ends with two Change-Id footers: If99da9e53be6174d7f4c1698d6dd11a8f876bbae and If8c8e5b84e5b5fafd0218a24448c5e4da96ab6a3. A commit must carry exactly one Change-Id; Gerrit keys the review off the last footer and ignores the other. The stale duplicate (likely residue from cherry-picking or squashing the fix) permanently pollutes the commit history and is not caught by code linters.
+
+**Severity**: SUGGESTION | **Confidence**: 0.95
+
+**Impact**: Later inspection of the merged commit cannot tell which Change-Id identifies its Gerrit review, and tooling that parses Change-Id footers may associate the commit with the wrong review.
+
+**Recommendation**:
+Amend the commit message to keep only the Change-Id under which this Gerrit review is tracked (the last footer, If8c8e5b84e5b5fafd0218a24448c5e4da96ab6a3, is the one Gerrit uses) and delete the duplicate before merge.",,
+36,https://review.opendev.org/c/openstack/neutron/+/1009882/comment/13b81847_a1a4a6f1/,1009882,patchset_level,/PATCHSET_LEVEL,2026-10-13 18:37:31,Michael Still,Michael Still,Michael Still,recheck node-provider,,
+37,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/d5992333_d0a114e1/,1016341,inline,doc/source/system_configuration/kubernetes/convert-a-gnss-only-configuration-to-hybrid-timing-811541396655.rst,2026-11-26 13:20:43,Elisamara Aoki Gonçalves,Elisamara Aoki Gonçalves,Elisamara Aoki Gonçalves,Done,,
+38,https://review.opendev.org/c/openstack/cinder/+/995001/comment/afa38e6d_caca017e/,995001,inline,cinder/image/image_utils.py,2026-10-19 20:38:44,Adam Harwell,Adam Harwell,Adam Harwell,Answered above.,,
+39,https://review.opendev.org/c/starlingx/config/+/1001459/comment/aa5eb22a_f2bfbb26/,1001459,inline,sysinv/sysinv/sysinv/scripts/kube-cert-rotation.sh,2026-10-13 21:04:34,Andy Ning,bdhikale,bdhikale,"Consistency with the other two issuance paths — this is now the third place that issues an etcd member cert (puppet membership exec -extfile, etcd_cert_sans.py config, and now renew_cert_by_openssl config). All three must agree on key size (4096), validity (365d), SAN shape, EKU. They currently do, but as I noted on 1001458, three implementations of the same cert spec will drift.",,
+40,https://review.opendev.org/c/openstack/nova/+/1013899#message-dd776eb914eea1c76adad6ddff4415778813b913,1013899,message,,2026-11-12 16:59:31,Zuul,Mike Lowe,Mike Lowe,"Build failed (gate pipeline).  For information on how to proceed, see
+https://docs.opendev.org/opendev/infra-manual/latest/developers.html#automated-testing
+
+https://zuul.opendev.org/t/openstack/buildset/7955b4df005c41e8b6c3b3de44fb6475
+
+- grenade-skip-level-always https://zuul.opendev.org/t/openstack/build/4dcc9322ce254bb39d4a0d24d6b41dc7 : SUCCESS in 1h 25m 08s
+- tempest-integrated-compute https://zuul.opendev.org/t/openstack/build/fb787824611a481398075f4217014026 : SUCCESS in 1h 41m 58s
+- openstacksdk-functional-devstack https://zuul.opendev.org/t/openstack/build/73d0d60171e640998caedfce8a4fcb1e : SUCCESS in 1h 00m 17s
+- openstack-tox-pep8 https://zuul.opendev.org/t/openstack/build/3b72024966204933a5e19bbbfc4e623e : SUCCESS in 4m 43s
+- openstack-tox-py311 https://zuul.opendev.org/t/openstack/build/5f6cfb3c38cb4fdfab3789fbaa1a859f : SUCCESS in 17m 44s
+- openstack-tox-py313 https://zuul.opendev.org/t/openstack/build/16f7543005f94eb49f91fedc7ec92698 : SUCCESS in 15m 28s
+- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/c94ac30f8b3944e9933e5f04e273ece8 : SUCCESS in 12m 28s
+- build-openstack-releasenotes https://zuul.opendev.org/t/openstack/build/3f805c8b4e8140a2ab5936e67b8a1e0d : SUCCESS in 6m 34s
+- nova-live-migration https://zuul.opendev.org/t/openstack/build/db1b5a7e2e4945d6b0172443918d734a : SUCCESS in 1h 00m 16s
+- nova-tox-functional-py311 https://zuul.opendev.org/t/openstack/build/27c3ddeddada4effbb46951892bb4085 : SUCCESS in 23m 52s
+- nova-tox-functional-py313 https://zuul.opendev.org/t/openstack/build/f10d61a9e0ef4e1ea9a5fa0d8411fdc5 : SUCCESS in 24m 48s
+- nova-tox-functional-py313-threading https://zuul.opendev.org/t/openstack/build/8fe4abaf105447678ba50a891f9cdec3 : SUCCESS in 31m 35s
+- nova-multi-cell https://zuul.opendev.org/t/openstack/build/35d74ad24e264aceb2fe710380c7fc2e : FAILURE in 2h 00m 18s
+- nova-next https://zuul.opendev.org/t/openstack/build/e266cec799684c3fb088c5eb547ee95b : SUCCESS in 2h 09m 40s
+- nova-tox-validate-backport http [...]",,
+41,https://review.opendev.org/c/zuul/zuul/+/1011454/comment/459b9c20_0258907c/,1011454,inline,tests/remote/test_remote_zuul_stream.py,2026-10-20 15:23:03,Michal Nasiadka,Michal Nasiadka,Michal Nasiadka,"Added an unqualified test, so we'll see if it's only fqcn or both.",,
+42,https://review.opendev.org/c/openstack/cinder/+/971174/comment/7b20bb8d_26335fa4/,971174,patchset_level,/PATCHSET_LEVEL,2026-09-08 06:13:57,Gireesh,Gireesh,Gireesh,"@[email removed], with latest run all the test are passing 
+https://netappopenstacklogserver.s3-us-west-1.amazonaws.com/logs/74/971174/29/upstream-check-cinder-ASAr2/cinder-tempest-plugin-ontap-iscsi-asar2/214eed7/testr_results.html
+
+Could you please vote +1 for this patch.",,
+43,https://review.opendev.org/c/openstack/swift/+/791487/comment/5010bdbb_5373d81e/,791487,patchset_level,/PATCHSET_LEVEL,2026-10-22 00:16:30,Matthew Allen,Alistair Coles,Clay Gerrard,"I confirmed that this related patch resolves the quarantine issue: 1005958: db: Do not quarantine from operator-supplied paths | https://review.opendev.org/c/openstack/swift/+/1005958
+(though it does not fix the same-name db bug).
+
+I also proposed a fix for the bugs @[email removed] identified by making the choice of json vs. db explicit: 1011793: sq: enable analyze command to open a db file with --db | https://review.opendev.org/c/openstack/swift/+/1011793",,
+44,https://review.opendev.org/c/openstack/cinder/+/1011471/comment/e9c65ac2_ced5f38c/,1011471,inline,releasenotes/notes/glance-preferred-stores-0b7d24d1a8c94e6f.yaml,2026-11-06 16:10:42,Brian Rosmaita,Abhishek Kekane,Abhishek Kekane,"I suggest rewriting the note like this:
+
+```
+  - |
+    Adds a new ``glance_preferred_stores`` configuration option. The option
+    is an ordered list of Glance store identifiers that Cinder passes to
+    Glance when downloading an image, allowing deployments with replicated
+    images to prefer a local or co-located store.
+    
+    This feature requires Glance 2026.2 (Hibiscus) or later with multi-store
+    enabled and python-glanceclient 4.12.0 or later. On an older Glance
+    deployment, the ``prefer`` query parameter is silently ignored and the
+    option has no effect.
+
+    Troubleshooting:
+
+    * Glance rejects the request with HTTP 400 if multi-store is not enabled
+      or if a configured store is not in its ``enabled_backends``.  So note
+      that a typo in this list will cause all volume creation from an image
+      requests to fail.
+
+    * Glance does not apply the preference when its image cache middleware
+      serves the download, so if your cloud is so configured, this option
+      will have no effect.
+
+    * Direct file downloads, when the ``allowed_direct_url_schemes`` option
+      has been configured, completely bypass the Glance client, and hence
+      the ``glance_preferred_stores`` option will have no effect on their
+      download source.
+```",,
+45,https://review.opendev.org/c/openstack/swift/+/981400/comment/92ba5a78_29c52bb4/,981400,inline,test/unit/cli/test_dispersion_report.py,2026-08-03 17:23:58,Zuul,Shreeya Deshpande,Shreeya Deshpande,pep8: E127 continuation line over-indented for visual indent,,
+46,https://review.opendev.org/c/openstack/watcher/+/999389/comment/6c9b3ec6_cdee74ad/,999389,inline,watcher/common/ironic_helper.py,2026-07-31 11:00:43,teim-ci,jgilaber,jgilaber,"The method get_ironic_node_by_uuid is annotated with return type -> None, but it returns an IronicNode object (IronicNode.from_ironicclient(node)) on the final line. The annotation should be -> IronicNode to match the actual return value and the pattern used by get_ironic_node_list which is corre...
+
+**Severity**: WARNING | **Confidence**: 0.9
+
+**Impact**: Any static type checker (mypy, pyright) will report errors at call sites that use the return value as an IronicNode. Developers relying on the annotation will be misled into thinking the method returns None.
+
+**Suggestion**:
+Change the return type annotation from -> None to -> IronicNode to match the actual return value.",,
+47,https://review.opendev.org/c/starlingx/app-ptp-metrics-exporter/+/1014899/comment/3228e3e3_1bfae3d7/,1014899,inline,ptp-metrics-exporter-image/docker/ptp-metrics-exporter/ptp_metrics_exporter/clients/synce_socket_client.py,2026-11-16 22:08:01,Chris Friesen,Caio Bruchert,Caio Bruchert,"is it possible to get any other error here, like PermissionError?  If so it would not be re-raised here but would just percolate upwards.
+
+In base.py CollectorThread.run we catch Exception, but that could result in the previous cycle's QL and ext values remaining in the snapshot, giving stale QL rather than NaN.
+
+Maybe this should be something like:
+
+ except OSError as e:
+   raise Synce4lCollectionError(str(e)) from e",,
+48,https://review.opendev.org/c/starlingx/app-ipsec-policy-operator/+/1014547/comment/951d4f89_b1ee863e/,1014547,inline,python3-k8sapp-ipsec-policy-operator/k8sapp_ipsec_policy_operator/k8sapp_ipsec_policy_operator/common/utils.py,2026-11-12 19:07:22,Andy Ning,Manoel Benedito Neto,Manoel Benedito Neto,"nit, please check the import ordering.",,
+49,https://review.opendev.org/c/openstack/ironic-python-agent/+/1014540/comment/fb3288d5_25f817ff/,1014540,inline,releasenotes/notes/bootc-install-from-oci-layout-6b1f0a7c4d2e8395.yaml,2026-11-09 21:13:01,Steve Baker,Aykut Bulgu,Aykut Bulgu,"We maybe cannot address this in the scope of this change, but we're now storing the contents of the image twice before copying it to the disk. This will have memory implications for some images and constrained environments.
+
+We could look into mitigating this by replacing the podman pull/save with a skopeo copy directly from the registry to the oci-dir format.",,
+50,https://review.opendev.org/c/starlingx/test/+/990964/comment/71ce6015_c68c848f/,990964,inline,keywords/k8s/calico/operator/kubectl_get_felixconfiguration_keywords.py,2026-06-08 16:01:05,Christian Roy,Triparna Kar,Triparna Kar,This should be parsed into an Output object.,,
+51,https://review.opendev.org/c/openstack/ironic-specs/+/983469/comment/18f26e54_04cf7b4f/,983469,inline,specs/approved/attestation-interface-v2.rst,2026-07-21 13:32:13,Dmitry Tantsur,Julia Kreger,Julia Kreger,nit: measurements_updated_at (assuming updated_at does not cover it),,
+52,https://review.opendev.org/c/openstack/mistral/+/1013966#message-84cf68bad3ec113055c0e2925080e9a548b4679f,1013966,message,,2026-11-03 19:56:28,Zuul,Arnaud Morin,Arnaud Morin,"Build succeeded (check pipeline).
+https://zuul.opendev.org/t/openstack/buildset/68985244ef2243adb2034c029c064aa0
+
+- openstack-tox-pep8 https://zuul.opendev.org/t/openstack/build/198b9921f1fe451bbf304eac64389780 : SUCCESS in 5m 52s
+- openstack-tox-py311 https://zuul.opendev.org/t/openstack/build/947f700135e54abf9a46d4de757d939e : SUCCESS in 10m 11s
+- openstack-tox-py314 https://zuul.opendev.org/t/openstack/build/378187645c7f47dc89acd631a7cd28c4 : SUCCESS in 13m 59s
+- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/398f806e145846e08d949381d5e40d76 : SUCCESS in 10m 16s
+- build-openstack-releasenotes https://zuul.opendev.org/t/openstack/build/b13ef25940e54ff09a818c4263c3f628 : SUCCESS in 5m 11s
+- openstack-tox-cover https://zuul.opendev.org/t/openstack/build/fa1084a42e184862bf302bcce24a2463 : SUCCESS in 13m 40s (non-voting)
+- mistral-devstack https://zuul.opendev.org/t/openstack/build/7522faa3a1cc4d4684d27b2f41847c24 : SUCCESS in 29m 31s
+- mistral-devstack-tempest-ipv6-only https://zuul.opendev.org/t/openstack/build/0704c61e434b4d1489a8024a07bb0dfd : SUCCESS in 40m 41s",,
+53,https://review.opendev.org/c/openstack/oslo.config/+/1009822/comment/b87005c0_acaf1c81/,1009822,inline,oslo_config/tests/test_validator.py,2026-11-16 16:05:40,Zuul,Clif Houck,Clif Houck,"pep8: error: Returning Any from function declared to return ""str""  [no-any-return]",,
+54,https://review.opendev.org/c/openstack/octavia/+/852269/comment/f8d411d8_fda16443/,852269,patchset_level,/PATCHSET_LEVEL,2026-11-03 14:04:15,Richard Cruise,Bodo Petermann,Gregory Thiemonge,LGTM,,
+55,https://review.opendev.org/c/openstack/ironic/+/970450#message-f9f813698c5cbb507f05e90ffcc8369dabc83467,970450,message,,2026-09-14 14:36:55,Zuul,Dmitry Tantsur,Iury Gregory,"Build succeeded (ARM64 pipeline).
+https://zuul.opendev.org/t/openstack/buildset/1f9a0c6e72704445b9da4285e1767de9
+
+- openstack-tox-py311-arm64 https://zuul.opendev.org/t/openstack/build/011a72c2e6744bcea5e53a150dac1abf : SUCCESS in 7m 46s (non-voting)
+- openstack-tox-py313-arm64 https://zuul.opendev.org/t/openstack/build/c5fe601bf23c4ea2ab3603258e73d80c : SUCCESS in 8m 01s (non-voting)
+- openstack-tox-py314-arm64 https://zuul.opendev.org/t/openstack/build/1a2011f8b66d427ab14beef05c687b42 : SUCCESS in 14m 13s (non-voting)",,
+56,https://review.opendev.org/c/openstack/manila/+/1016625/comment/2d11ed01_555d3cb7/,1016625,patchset_level,/PATCHSET_LEVEL,2026-11-20 19:31:58,Goutham Pacha Ravi,Folasade Falodun,Folasade Falodun,"Preventing an obscure 500 in a place where a HTTP 400 provides a better error is a good fix for this older/stable branch. Thank you for backporting this, @[email removed]",,
+57,https://review.opendev.org/c/openstack/cyborg/+/997055/comment/d91f4a9c_167ec15d/,997055,inline,.zuul.yaml,2026-10-30 15:21:22,teim-ci,jgilaber,jgilaber,"In cyborg-multinode-tempest, PCI_SIM_ENABLE_MDEV: true is set only under group-vars subnode, and that subnode disables tempest and sets PCI_SIM_CREATE_TEST_FLAVORS: false. The controller inherits cyborg-tempest-base vars, where tempest: true, ENABLE_PCI_SIM: true, and PCI_SIM_ENABLE_MDEV is unset (settings defaults it to False). The new devstack code writes the cyborg_mdev tempest.conf section and creates the mdev device profile/flavor only on a node where PCI_SIM_ENABLE_MDEV is True, but cyborg_configure_tempest and create_pci_sim_test_resources execute only on the controller (test-config phase). Consequently, in this job and its children (cyborg-tempest-py3, cyborg-tempest-srbac), no node ever writes the cyborg_mdev tempest group and no node ever creates the mdev device profile or flavor, even though the commit message states the job is updated to enable mdev in CI with those fixtures.
+
+**Severity**: WARNING | **Confidence**: 0.8
+
+**Impact**: The mdev tempest configuration and mdev fixtures added by this change are inert in the CI jobs it targets: the cyborg_mdev tempest group is never written and the mdev device profile/flavor are never created anywhere in the deployment. If cyborg-tempest-plugin gates mdev tests on the cyborg_mdev group (the same contract the established cyborg_pci group follows), mdev coverage stays skipped while the job configuration suggests it is enabled, hiding the coverage gap; if tests read the missing profile, they fail confusingly.
+
+**Suggestion**:
+Set PCI_SIM_ENABLE_MDEV: true in the job-level vars of cyborg-multinode-tempest (next to ENABLE_PCI_SIM: true from the base) so the node running tempest and create_pci_sim_test_resources also enables mdev, rather than only in group-vars.subnode. Keep subnode-only overrides limited to subnode-specific knobs such as PCI_SIM_CREATE_TEST_FLAVORS: false.",,
+58,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1001461/comment/d0a59f58_47b28c8e/,1001461,inline,helm-charts/custom/scst-iscsi-gateway-helm/container-image/entrypoint.sh,2026-08-24 11:23:46,Zuul,SaiSirisha,SaiSirisha,linters: E006 Line too long,,
+59,https://review.opendev.org/c/openstack/openstacksdk/+/784704/comment/fa11db39_3d534ca8/,784704,inline,openstack/block_storage/v3/quotas.py,2021-04-20 17:41:07,stephenfin,Dylan Zapzalka,Dylan Zapzalka,"This is tricky. Unfortunately when you pass the 'usage' querystring parameter, this goes from an int to a dictionary/object [1]. Ditto for the other options below. I suspect we'll need another separate 'Resource' subclass - QuotaSetWithUsage, perhaps - that only supports 'allow_fetch' and passes the 'usage=True' parameter by default. That or we just ignore the 'usage' parameter for now and leave a TODO here
+
+[1] https://docs.openstack.org/api-ref/block-storage/v3/?expanded=show-quota-usage-for-a-project-detail#quota-sets-extension-os-quota-sets",,
+60,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/78e70cfe_955f681a/,975635,inline,specs/2026.2/approved/pci-passthrough-groups.rst,2026-04-17 17:44:02,gibi,sean mooney,sean mooney,"OK. Then I misunderstood the discussion here. So lets support all the spec-dev matching modes for devs in groups as well. Obviously we will have different level of validations at different point in the codebase. We can validate each spec individually. Then we can validate a group based on the specs in it. Then a group_type based on the groups belonging to it. And eventually we will validate things based on the devices matched to the groups. One thing that right now that is impossible to pre-validate on the compute level is that the same group_type means the same number of devices across multiple computes. We need that to live migraton to work, so that will be a pre-live-migration check I guess.",,
+61,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014795/comment/19885fee_4a346dfe/,1014795,inline,/COMMIT_MSG,2026-11-10 17:15:08,Raghu Sarangapani,Sridhar,Sridhar,What happened to the evicted pods in this case? The pods should not be ending up on the surviving controller two per host.,,
+62,https://review.opendev.org/c/openstack/cinder/+/993565#message-1576bdf62b622ccf8dbabc73cbb87faa6ea54662,993565,message,,2026-09-28 07:42:47,YADRO TATLIN CI,Amit Uniyal,Siddharth,"Build succeeded (FC).
+Logs: http://tempest-openstack.spb.yadro.com/openstack-gerrit-trigger-fc/5545/.",,
+63,https://review.opendev.org/c/openstack/cyborg/+/1009076/comment/f9337831_bb8b41d5/,1009076,inline,/COMMIT_MSG,2026-11-24 12:34:48,sean mooney,Thomas Goirand,Thomas Goirand,ack the spdk driver is non fucntional as far as we are aware and we will be removing it most likely this cycel but we cna fix this for now.,,
+64,https://review.opendev.org/c/openstack/watcher-specs/+/1005099/comment/72962c8b_71077be3/,1005099,inline,specs/2027.1/approved/audit-pipeline.rst,2026-10-27 18:31:30,sean mooney,Douglas Viroel,Douglas Viroel,"its more a case of gettign the serisation format for free.
+if we save the full ovo then it handels the versioning for us on load form the db and saving
+
+if we take a subset we need to maintian supprot for constucting and migrating the partail obejcts.
+
+
+the case for this in nova is the flavor wherew we snapshto the flavor object and save the fully ting in a blob
+
+the counter point for thisis the image where we save each image property as its onw keyvalue apir in the isntance_system_metadta table as a triple
+instance_uuid,key,value.
+
+both work and both have there tradeoffs.",,
+65,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/aff78aac_ff68d75b/,1008081,inline,specs/2027.1/approved/cross-cell-live-migration.rst,2026-10-09 08:29:36,Sylvain Bauza,Dan Smith,Dan Smith,+100,,
+66,https://review.opendev.org/c/openstack/openstack-helm/+/1015419/comment/a554af61_277330ee/,1015419,patchset_level,/PATCHSET_LEVEL,2026-11-12 18:28:54,Vladimir Kozhukalov,Takashi Kajinami,Takashi Kajinami,Please add Changlog trailer to the commit message how it is described here https://opendev.org/openstack/openstack-helm#release-notes,,
+67,https://review.opendev.org/c/openstack/kayobe/+/1012531/comment/bc166491_35d671bd/,1012531,inline,/COMMIT_MSG,2026-10-27 18:52:19,Pierre Riteau,Matt Crees,Matt Crees,Can you link to Gerrit instead?,,
+68,https://review.opendev.org/c/starlingx/test/+/1017296/comment/f829918a_2aca42bb/,1017296,inline,keywords/k8s/daemonsets/objects/kubectl_get_daemonsets_object.py,2026-11-25 15:25:47,Sandeep Kapur,Raiane Dos Santos Lima Paulo,Raiane Dos Santos Lima Paulo,"Can the test using it, not implement the check as you are just using the values already set in the object? The object already has the needed information for use.",,
+69,https://review.opendev.org/c/openstack/neutron/+/1016213/comment/9080ff9c_c5ecf59e/,1016213,patchset_level,/PATCHSET_LEVEL,2026-11-19 05:36:49,yatin,yatin,yatin,"unrelated failure test_floatingip_port_details
+check experimental",,
+70,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/94424dc8_355e719e/,1008081,inline,specs/2027.1/approved/cross-cell-live-migration.rst,2026-10-15 19:23:47,Dan Smith,Dan Smith,Dan Smith,Note that I'm not changing this because nobody else chimed in and it matches the code as of now. I'm happy to change it in the code and here if anyone else feels strongly about either of the three options presented here.,,
+71,https://review.opendev.org/c/openstack/cyborg/+/1008481/comment/b81e42f9_d6e85d2e/,1008481,inline,doc/source/contributor/commit-messages.rst,2026-10-12 14:17:04,Chandan Kumar,sean mooney,sean mooney,thanks for documenting that. I was using UpgradeImpact in my nvme series. Need to udpate the nvme series.,,
+72,https://review.opendev.org/c/openstack/horizon/+/992501#message-c7fd6e3613f42ad3de2636193f7d68fe62644811,992501,message,,2026-10-30 21:02:22,Zuul,Ivan Anfimov,Ivan Anfimov,"Build failed (gate pipeline).  For information on how to proceed, see
 https://docs.opendev.org/opendev/infra-manual/latest/developers.html#automated-testing
 
 https://zuul.opendev.org/t/openstack/buildset/94b18b4d2a67499bb270e14f00477c9c
@@ -169,21 +283,48 @@ https://zuul.opendev.org/t/openstack/buildset/94b18b4d2a67499bb270e14f00477c9c
 - horizon-integration-pytest https://zuul.opendev.org/t/openstack/build/49eec0f61bcb47c8be263e4d44a77564 : FAILURE in 40m 03s
 - horizon-ui-pytest https://zuul.opendev.org/t/openstack/build/afb5eb6550e04595ae3f654a8f8731a1 : SUCCESS in 18m 06s
 - horizon-tempest-plugin-ipv6 https://zuul.opendev.org/t/openstack/build/d63766550be94e89bb18cec65820c070 : SUCCESS in 13m 54s",,
-41,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1017807/comment/fc752197_c4ce8082/,1017807,patchset_level,/PATCHSET_LEVEL,2026-11-27 19:36:32,Alex Figueiredo,"Thanks, @[email removed]! With this merge, glance, cinder, nova and neutron reach Keystone and each other directly through their API Services, with no ingress-nginx hop. The charts now build these URLs from endpoints instead of hardcoded literals. This brings stx-openstack one step closer to removing the ingress controller dependency and support a Gateway API deployment in the future.",,
-42,https://review.opendev.org/c/openstack/ironic-specs/+/983469/comment/9d2c8426_2a45acf7/,983469,inline,specs/approved/attestation-interface-v2.rst,2026-07-21 13:32:13,Dmitry Tantsur,"Let's keep the existing owner format, i.e. either None or project ID (user ID?)",,
-43,https://review.opendev.org/c/openstack/manila/+/973567/comment/4da87e39_b9d3826c/,973567,inline,manila/share/drivers/vastdata/driver_util.py,2026-11-12 12:00:51,Volodymyr,Vast indeed supports providing ip ranges so no need to unroll every range. Updated.,,
-44,https://review.opendev.org/c/starlingx/app-ptp-metrics-exporter/+/1014899/comment/8b8a2197_6f39723d/,1014899,inline,.kiro/specs/synce-quality-monitoring/design.md,2026-11-18 19:32:18,Chris Friesen,nit: this looks like a long line.,,
-45,https://review.opendev.org/c/starlingx/test/+/1014794/comment/b8cb88d6_5864c637/,1014794,patchset_level,/PATCHSET_LEVEL,2026-11-12 21:55:42,Vatsal Chavda,Everything looks good to me. Minor comments on docstring and your signed off name.,,
-46,https://review.opendev.org/c/openstack/manila/+/1016626/comment/80f782b7_d96864ac/,1016626,patchset_level,/PATCHSET_LEVEL,2026-11-20 19:33:23,Goutham Pacha Ravi,"LGTM, thank you Folasade. This is a good bug fix to include in this older stable branch.",,
-47,https://review.opendev.org/c/openstack/swift/+/981400/comment/a1e93d46_8d91d01b/,981400,inline,test/unit/cli/test_dispersion_report.py,2026-08-07 15:46:01,Zuul,pep8: W293 blank line contains whitespace,,
-48,https://review.opendev.org/c/openstack/openstack-ansible-os_octavia/+/1005287#message-b971b5fa8ff7d7cc24fc24a4b7582a351783a5eb,1005287,message,,2026-11-25 21:54:55,Zuul,"Build succeeded (promote pipeline).
-https://zuul.opendev.org/t/openstack/buildset/9ac83b32dc844effb44845dc89918b64
+73,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1012867/comment/63d3efd0_f5099173/,1012867,inline,stx-openstack-helm-fluxcd/stx-openstack-helm-fluxcd/manifests/masakari/masakari-static-overrides.yaml,2026-11-03 19:51:48,Amit Mahajan,Sridhar,Sridhar,"I can't find where endpoints.compute is used. Seems no template reads it, and the rendered output is the same without it. Masakari gets the Nova URL from the Keystone catalog (nova_catalog_admin_info), and there the internal compute endpoint is nova-api-proxy. Is this block needed, and does the engine really go directly to nova-api as the comment says?",,
+74,https://review.opendev.org/c/openstack/cyborg/+/997055#message-22240c372d751fc11ae7797693677db49c3f30af,997055,message,,2026-07-29 11:43:41,Zuul,jgilaber,jgilaber,"Build succeeded (check pipeline).
+https://zuul.opendev.org/t/openstack/buildset/dacb26c4d3fb44188f2018285191959b
 
-- promote-openstack-tox-docs https://zuul.opendev.org/t/openstack/build/5721f032d2ac4cd383e600762d0b20b3 : SUCCESS in 40s",,
-49,https://review.opendev.org/c/openstack/openstacksdk/+/784704/comment/fa11db39_3d534ca8/,784704,inline,openstack/block_storage/v3/quotas.py,2021-04-20 17:41:07,stephenfin,"This is tricky. Unfortunately when you pass the 'usage' querystring parameter, this goes from an int to a dictionary/object [1]. Ditto for the other options below. I suspect we'll need another separate 'Resource' subclass - QuotaSetWithUsage, perhaps - that only supports 'allow_fetch' and passes the 'usage=True' parameter by default. That or we just ignore the 'usage' parameter for now and leave a TODO here
+- openstack-tox-cover https://zuul.opendev.org/t/openstack/build/37e06bb21d8541258e9cce3064a27fed : SUCCESS in 5m 08s
+- build-openstack-releasenotes https://zuul.opendev.org/t/openstack/build/7ca0fa1e7d2445078a2810962950a2b9 : SUCCESS in 4m 38s
+- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/e020d33caf4b449f823ef60c5db0d00d : SUCCESS in 10m 08s
+- openstack-tox-pep8 https://zuul.opendev.org/t/openstack/build/4003573a8ed54ea9b7c0eacd867ed73f : SUCCESS in 4m 29s
+- openstack-tox-py311 https://zuul.opendev.org/t/openstack/build/181dac4e50304844be0a333dde4b13d6 : SUCCESS in 4m 16s
+- openstack-tox-py313 https://zuul.opendev.org/t/openstack/build/03b5e99b93cf419c9c1fef998d5b2cc1 : SUCCESS in 4m 24s
+- openstack-tox-py314 https://zuul.opendev.org/t/openstack/build/37f3677c8de248c2a91cac4fae039d4d : SUCCESS in 7m 27s (non-voting)
+- openstack-tox-functional https://zuul.opendev.org/t/openstack/build/8c83018184454797a1cfabac81380a2b : SUCCESS in 5m 29s
+- cyborg-tempest-py3 https://zuul.opendev.org/t/openstack/build/7fd2981be8e74f68b92ad37d0f9682b8 : SUCCESS in 55m 28s
+- cyborg-tempest-ipv6 https://zuul.opendev.org/t/openstack/build/7c1e231c016447f6b3ce2087b705fa31 : SUCCESS in 44m 33s
+- cyborg-grenade https://zuul.opendev.org/t/openstack/build/506239714c144e309f788019a05e9a19 : SUCCESS in 1h 03m 39s
+- cyborg-grenade-skip-level-always https://zuul.opendev.org/t/openstack/build/5ad295355af54ae98d460dac6e9d8b82 : SUCCESS in 1h 04m 02s
+- cyborg-tempest-srbac https://zuul.opendev.org/t/openstack/build/04329d316e4e49779f00508c52dc3b50 : SUCCESS in 52m 45s",,
+75,https://review.opendev.org/c/openstack/manila/+/1001623/comment/9ead071e_6c9affd3/,1001623,inline,manila/share/drivers/netapp/dataontap/client/client_cmode_rest.py,2026-09-09 14:24:19,Anoop Shukla,Medha Choudhary ,Medha Choudhary ,"Do we really need private cli to get the version? Even in case of SVM credentials, the ONTAP cluster API would return the version. IMO we can get rid of the private cli workflow here.",,
+76,https://review.opendev.org/c/openstack/cinder/+/971174/comment/34205268_32765a85/,971174,patchset_level,/PATCHSET_LEVEL,2026-06-09 15:30:11,Manideep,Gireesh,Gireesh,Run-NetApp-ASAr2 CI,,
+77,https://review.opendev.org/c/openstack/kolla-ansible/+/1009450/comment/9e1b7fda_94a6eb83/,1009450,patchset_level,/PATCHSET_LEVEL,2026-10-15 05:38:34,Michal Nasiadka,Matt Crees,Matt Crees,I think Debian/Ubuntu ship with dnssec-validation yes; in  /etc/bind/named.conf.options and that's the problem,,
+78,https://review.opendev.org/c/openstack/ironic/+/1012426/comment/c75db3f6_17df8a15/,1012426,patchset_level,/PATCHSET_LEVEL,2026-11-20 21:40:00,JayF,Jacob Anders,Jacob Anders,that review was assisted by teim-review w/GLM-5.3,,
+79,https://review.opendev.org/c/openstack/kayobe/+/952979/comment/90a7a57b_44ea637c/,952979,inline,ansible/inventory/group_vars/all/baremetal,2026-11-20 17:13:40,Doug Szumski,Hollie Hutchinson,Doug Szumski,Good point - I think we can not set it unless it is needed,,
+80,https://review.opendev.org/c/openstack/aodh/+/1014683/comment/f4a27486_96040613/,1014683,inline,aodh/notifier/rest.py,2026-11-08 05:37:09,Takashi Kajinami,Daniel Gines,Daniel Gines,"I find this problematic because alarms are defined by users. If a user create an alarm which actually requires redirect then it breaks that usage, but they have no way to ""fix"" it unless admin changes this policy. Because users have control about target urls, if they have concern about credential leak about redirects then they can intentionally use the url which may not triggere redirects.",,
+81,https://review.opendev.org/c/starlingx/update/+/1006969/comment/7e800efa_98e00aa5/,1006969,inline,software/upgrade-scripts/205-simplex-etcd-keyspace-migration.py,2026-10-16 18:30:43,Jim Gauld,Abhishek Ahuja,Abhishek Ahuja,"You are explaining what the caller is doing. redundant.
 
-[1] https://docs.openstack.org/api-ref/block-storage/v3/?expanded=show-quota-usage-for-a-project-detail#quota-sets-extension-os-quota-sets",,
-50,https://review.opendev.org/c/openstack/cyborg/+/997054/comment/ffa415e7_5997be8c/,997054,inline,pci-sim/fake_pci_sriov_core.c,2026-07-23 10:26:22,teim-ci,"The error message printed when pf_mode=mdev is requested but the mdev framework is unavailable says 'CONFIG_VFIO_MDEV is not available'. However, the actual compile-time gate in fake_pci_sriov_compat.h checks IS_ENABLED(CONFIG_VFIO), not CONFIG_VFIO_MDEV.
+Suggestion:
+Resume pmon monitoring",,
+82,https://review.opendev.org/c/openstack/charm-guide/+/1016062/comment/50e83a40_37a1721f/,1016062,inline,/COMMIT_MSG,2026-11-18 04:56:08,Munir Siddiqui,Munir Siddiqui,Munir Siddiqui,Fixed,,
+83,https://review.opendev.org/c/starlingx/config/+/1014110/comment/5bb11bd6_2ea8fca7/,1014110,patchset_level,/PATCHSET_LEVEL,2026-11-04 18:46:43,Andre Kantek,Steven Webster,Steven Webster,"LGTM, adding an extra networking team member, if OK I can merge",,
+84,https://review.opendev.org/c/openstack/releases/+/1014204/comment/81f8219d_0a24e491/,1014204,inline,deliverables/hibiscus/ironic-tempest-plugin.yaml,2026-11-23 16:01:42,Elod Illes,Ghanshyam Maan,Ghanshyam Maan,this is also tagged as 2025.1-last as there haven't been merged any patches since. ✅,,
+85,https://review.opendev.org/c/openstack/cinder/+/971174/comment/2e57362a_2b4d3c0b/,971174,inline,cinder/volume/drivers/netapp/dataontap/block_base.py,2026-09-24 04:51:56,Anoop Shukla,Gireesh,Gireesh,Yes — ASAr2 LUNs always have space allocation and it cannot be changed. setting discard=True matches that. We can add a short comment pointing at that platform behavior.,,
+86,https://review.opendev.org/c/openstack/swift/+/1013569/comment/ff21ebf4_d73ec5d3/,1013569,inline,/COMMIT_MSG,2026-11-11 11:16:02,Alistair Coles,Christian Schwede,Christian Schwede,"This paragraph would read better if the last statement was made first e.g.
+
+```
+The related change fixed a bug that allowed a repeated CreateBucket
+with x-amz-acl to erroneously replace existing X-Container-Read
+metadata of a bucket. This patch adds a functional test to cover
+the fix.
+```",,
+87,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1001461/comment/02964a29_f8847363/,1001461,inline,scst-iscsi-gateway/debian/all/docker/entrypoint.sh,2026-09-03 09:16:18,Zuul,SaiSirisha,SaiSirisha,linters: E006 Line too long,,
+88,https://review.opendev.org/c/starlingx/test/+/1015780/comment/ae818ca5_a51dc357/,1015780,inline,keywords/cloud_platform/system/openbao/openbao_keywords.py,2026-11-18 18:41:59,Christian Roy,Sunil Shajan Thomas,Sunil Shajan Thomas,KIRO Comment: We want to avoid hard-coded sleeps and hand-rolled polling loops. Could the test case use `validate_equals_with_retry` with a timeout and polling interval instead of this keyword returning a bool after a custom loop?,,
+89,https://review.opendev.org/c/openstack/cyborg/+/997054/comment/ffa415e7_5997be8c/,997054,inline,pci-sim/fake_pci_sriov_core.c,2026-07-23 10:26:22,teim-ci,jgilaber,jgilaber,"The error message printed when pf_mode=mdev is requested but the mdev framework is unavailable says 'CONFIG_VFIO_MDEV is not available'. However, the actual compile-time gate in fake_pci_sriov_compat.h checks IS_ENABLED(CONFIG_VFIO), not CONFIG_VFIO_MDEV.
 
 **Severity**: SUGGESTION | **Confidence**: 0.9
 
@@ -191,114 +332,55 @@ https://zuul.opendev.org/t/openstack/buildset/9ac83b32dc844effb44845dc89918b64
 
 **Recommendation**:
 Change the error message to: 'fake_pci: pf_mode=mdev but CONFIG_VFIO is not available' to match the actual compile-time gate.",,
-51,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014837/comment/74d8cca3_a68e9cdf/,1014837,inline,stx-openstack-helm-fluxcd/stx-openstack-helm-fluxcd/manifests/masakari/masakari-static-overrides.yaml,2026-11-16 19:25:30,Sridhar,"You're right, and the Test Plan was misleading: that run called send_notification with retries set to 0, so it only showed the 60 s timeout. With the defaults, a hung masakari-api would hold the loop for about 28 minutes (the client retries a timed-out call once, so ~2 min per attempt, 13 attempts).
-
-PS11 sets [host] api_retry_max to 1 and [api] timeout to 30. A host that isn't delivered stays pending and is sent again on the next poll, so long retries inside one send add nothing. Re-ran the frozen masakari-api case with those two values: not delivered after 131 s (two attempts, 10 s apart). Test Plan corrected.
-
-I kept the send in the poll thread, as you guessed. A separate thread would be a much bigger patch to carry.",,
-52,https://review.opendev.org/c/openstack/nova/+/1009084/comment/2ac8f9f3_9cbf0629/,1009084,patchset_level,/PATCHSET_LEVEL,2026-11-10 13:22:56,gibi,Cool. thanks.,,
-53,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1001461/comment/bc8f9242_bb664912/,1001461,inline,helm-charts/custom/scst-iscsi-gateway-helm/container-image/entrypoint.sh,2026-08-20 12:57:06,Zuul,linters: E006 Line too long,,
-54,https://review.opendev.org/c/starlingx/test/+/990964/comment/7beb9d94_84e01c0b/,990964,inline,keywords/k8s/calico/operator/kubectl_get_felixconfiguration_keywords.py,2026-06-08 16:01:05,Christian Roy,We should be able to get the fields directly from the output/object of the main call.,,
-55,https://review.opendev.org/c/openstack/manila/+/983040/comment/aa09aaf4_ff1f2069/,983040,inline,manila/tests/scheduler/test_host_manager.py,2026-07-14 17:25:31,Zuul,pep8: H405: multi line docstring summary not separated with an empty line,,
-56,https://review.opendev.org/c/openstack/ironic-specs/+/1006205/comment/c5f52f24_1f2dfd18/,1006205,inline,specs/approved/bmc-workflows.rst,2026-10-20 18:11:44,Michael Sherman,Are there secrets in here to worry about?,,
-57,https://review.opendev.org/c/openstack/cinder/+/993565#message-1576bdf62b622ccf8dbabc73cbb87faa6ea54662,993565,message,,2026-09-28 07:42:47,YADRO TATLIN CI,"Build succeeded (FC).
-Logs: http://tempest-openstack.spb.yadro.com/openstack-gerrit-trigger-fc/5545/.",,
-58,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014795/comment/ed373fce_4bee0260/,1014795,patchset_level,/PATCHSET_LEVEL,2026-11-11 20:15:31,Sravan Sajeev,+1 LGTM!,,
-59,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/dcc7b216_16147997/,997050,inline,cyborg/accelerator/drivers/mdev/devspec.py,2026-10-20 17:54:45,sean mooney,"its thecnially never a dict
-
-the config option is a multi opt strign of json objects.
-
-to parse it we shoudl be calling jsonutils.loads
-
-ideally this woudl be a dataclass with a class method to consturct it form a string.
-
-i.e. MdevDeviceSpec.form_configvalue)
-
-like https://review.opendev.org/c/openstack/cyborg/+/999937/17/cyborg/accelerator/drivers/nvme/devspec.py#77",,
-60,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/78e70cfe_955f681a/,975635,inline,specs/2026.2/approved/pci-passthrough-groups.rst,2026-04-17 17:44:02,gibi,"OK. Then I misunderstood the discussion here. So lets support all the spec-dev matching modes for devs in groups as well. Obviously we will have different level of validations at different point in the codebase. We can validate each spec individually. Then we can validate a group based on the specs in it. Then a group_type based on the groups belonging to it. And eventually we will validate things based on the devices matched to the groups. One thing that right now that is impossible to pre-validate on the compute level is that the same group_type means the same number of devices across multiple computes. We need that to live migraton to work, so that will be a pre-live-migration check I guess.",,
-61,https://review.opendev.org/c/openstack/cinder/+/1011471/comment/11bbc5e3_ca2793d7/,1011471,patchset_level,/PATCHSET_LEVEL,2026-11-06 17:24:42,Simon Dodsley,"Everything done, so +1 for this - one comment inline though.",,
-62,https://review.opendev.org/c/openstack/cinder/+/971174/comment/7b20bb8d_26335fa4/,971174,patchset_level,/PATCHSET_LEVEL,2026-09-08 06:13:57,Gireesh,"@[email removed], with latest run all the test are passing 
-https://netappopenstacklogserver.s3-us-west-1.amazonaws.com/logs/74/971174/29/upstream-check-cinder-ASAr2/cinder-tempest-plugin-ontap-iscsi-asar2/214eed7/testr_results.html
-
-Could you please vote +1 for this patch.",,
-63,https://review.opendev.org/c/openstack/cinder/+/995001/comment/afa38e6d_caca017e/,995001,inline,cinder/image/image_utils.py,2026-10-19 20:38:44,Adam Harwell,Answered above.,,
-64,https://review.opendev.org/c/openstack/watcher-specs/+/1005099/comment/2e00ac99_8ac170bd/,1005099,inline,specs/2027.1/approved/audit-pipeline.rst,2026-10-27 18:31:30,sean mooney,"thats an interesting edgecase.
-
-i woudl sltill proably set the action plan to cancleed rather then succeded but i would expect all the actions in the plan to reflect there actual outcome.
-
-when we eventually supprot Continuous Pipeliens we want the behvior to work for that too so we woudl not want to trigger it again in the next interval so the pipleine at least i think need to end up in cancled.
-
-the action plan could end up in succeeded or failed (depending on the actions statuss) or canceled (indepenent of the action status) and wither woudl be consitent",,
-65,https://review.opendev.org/c/openstack/keystone/+/937731#message-898d0a220423e08639b7a569362e988acccf1e07,937731,message,,2026-11-10 13:21:52,Arnaud Morin,up?,,
-66,https://review.opendev.org/c/openstack/cyborg/+/1008481/comment/f70ac948_77cb8879/,1008481,inline,doc/source/contributor/maintainers-guide.rst,2026-10-12 14:17:04,Chandan Kumar,"Tempest is branchless, It does not have stable branches. I think we can drop this section.",,
-67,https://review.opendev.org/c/x/tobiko/+/1014753/comment/fb703890_29548277/,1014753,inline,tobiko/tests/scenario/designate/test_unbound_stub_zones.py,2026-11-09 15:46:26,Zuul,linters: E501 line too long (85 > 79 characters),,
-68,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1012867/comment/a36b52f7_f8fe8901/,1012867,inline,upstream/helm-charts/openstack-helm/debian/bullseye/deb_folder/rules,2026-11-03 19:51:48,Amit Mahajan,Why do we need this change in bullseye?,,
-69,https://review.opendev.org/c/openstack/nova/+/1007428#message-a796f732e170674c29865c2d1c683c8cab7083c8,1007428,message,,2026-11-16 21:45:14,Zuul,"Build succeeded (promote pipeline).
-https://zuul.opendev.org/t/openstack/buildset/d07a4fd16f2a4c25a710201e916bd433
-
-- promote-openstack-tox-docs https://zuul.opendev.org/t/openstack/build/5802e72aa7c142f7be2a4f1e7f36126a : SUCCESS in 53s",,
-70,https://review.opendev.org/c/openstack/manila/+/1001623/comment/96e9e0fb_48262b42/,1001623,inline,manila/share/drivers/netapp/dataontap/client/client_cmode_rest.py,2026-09-09 14:24:19,Anoop Shukla,Lets not print the entire response as this can flood the logs and be very verbose.,,
-71,https://review.opendev.org/c/starlingx/test/+/1017690#message-0933da09c5123f336079595d9184f573b485e492,1017690,message,,2026-11-30 19:35:25,Zuul,Starting gate jobs.,,
-72,https://review.opendev.org/c/openstack/kolla-ansible/+/1009450/comment/07599dc6_9fe79bff/,1009450,patchset_level,/PATCHSET_LEVEL,2026-10-27 14:12:48,Michal Nasiadka,I think the only sensible solution (to unify all distress) is to remove the distro stock named.conf.options,,
-73,https://review.opendev.org/c/openstack/ironic/+/1012426/comment/b26a5adf_5068fe3c/,1012426,inline,ironic/drivers/modules/redfish/firmware.py,2026-11-23 18:20:52,cid,nit: s/Checked/Checks/ ??,,
-74,https://review.opendev.org/c/starlingx/metal/+/1011540/comment/86385cfa_6d746fe6/,1011540,inline,bsp-files/upgrades/metadata.xml,2026-11-06 19:52:52,Luis Eduardo Bonatti,"Yes, we are going to support N-2 upgrade for this release too.",,
-75,https://review.opendev.org/c/openstack/aodh/+/1014683/comment/6c643de3_d7857547/,1014683,inline,aodh/tests/unit/test_notifier.py,2026-11-08 05:37:09,Takashi Kajinami,"Lanuching internal http server looks overkill to me. If we want this then it should probably be in e2e test, and added to telemetry-tempest-plugin.",,
-76,https://review.opendev.org/c/openstack/neutron/+/1014023#message-71824489f09db0f55eb7e1198a0cc727ce8fa593,1014023,message,,2026-11-04 05:17:43,Zuul,"Build succeeded (ARM64 pipeline).
+90,https://review.opendev.org/c/openstack/ironic/+/1012427/comment/116beadb_91e3db74/,1012427,patchset_level,/PATCHSET_LEVEL,2026-11-23 10:15:05,Dmitry Tantsur,Jacob Anders,Jacob Anders,"Concern after a detailed review: if a Dell machine's LC controller reports DONE, we're still going to wait 5 minutes if BootProgress is not available. I don't know if there are recent Dell machines without BootProgress. If you're not aware of any, we can probably continue.",,
+91,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1006943/comment/57d70264_21b726cb/,1006943,inline,/COMMIT_MSG,2026-11-12 13:25:32,Bob Church,Lekhasri V,Lekhasri V,"The body has run together: the pre-apply check description is merged into the packaging bullet, ""ceph.userceph.keyringSecret"" is missing a separator, and the last Test Plan bullet is wrapped mid-list. Could you reflow it into one clean paragraph per change and keep lines to 72 columns?",,
+92,https://review.opendev.org/c/openstack/neutron/+/1014023#message-71824489f09db0f55eb7e1198a0cc727ce8fa593,1014023,message,,2026-11-04 05:17:43,Zuul,Adam Harwell,Adam Harwell,"Build succeeded (ARM64 pipeline).
 https://zuul.opendev.org/t/openstack/buildset/c1e4d514b41c458988f99fce2d5fd45d
 
 - openstack-tox-py311-arm64 https://zuul.opendev.org/t/openstack/build/a3d1219972f24ccf94f73c538d22cd37 : SUCCESS in 55m 28s
 - openstack-tox-py314-arm64 https://zuul.opendev.org/t/openstack/build/86e7939f897a40f78a4d465de5e7d537 : SUCCESS in 1h 03m 23s
 - openstack-tox-py313-arm64 https://zuul.opendev.org/t/openstack/build/b40c9d5180fa458295ceb9d2690689e4 : SUCCESS in 34m 02s",,
-77,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1014548/comment/ca6aad75_6e499598/,1014548,inline,/COMMIT_MSG,2026-11-06 16:49:19,Bob Church,"Are these two still PEND? The upgrade / re-apply one is the case that runs on every existing system and fails the whole provisioner job if it goes wrong, so I'd like to see that result (caps updated, key unchanged) before I +2 this. The fresh-install SX and DX runs would be good to have too.",,
-78,https://review.opendev.org/c/openstack/releases/+/1014204/comment/5bbd39fc_819fdd87/,1014204,patchset_level,/PATCHSET_LEVEL,2026-11-25 11:33:18,Elod Illes,"okay, let's not wait more and merge this as 3 weeks have passed already. thanks for the patch, LGTM.",,
-79,https://review.opendev.org/c/openstack/swift/+/1013569/comment/174ba304_17354fe2/,1013569,patchset_level,/PATCHSET_LEVEL,2026-11-11 11:16:02,Alistair Coles,The test is sound but I was very confused by the comments,,
-80,https://review.opendev.org/c/zuul/zuul/+/1011454/comment/8b46bced_c6b80292/,1011454,inline,releasenotes/notes/command-callback-streaming-f104756eaad0c07a.yaml,2026-10-26 15:55:59,Michal Nasiadka,Done,,
-81,https://review.opendev.org/c/starlingx/test/+/1015780/comment/24204b56_54f2eb5b/,1015780,inline,keywords/cloud_platform/system/openbao/openbao_keywords.py,2026-11-18 18:41:59,Christian Roy,"KIRO Comment: When `get_manager_pod_name()` returns an empty string the command becomes `kubectl logs -n <ns>  --tail=...`, the error goes to /dev/null, and the grep finds nothing, so the keyword returns False (no errors) even though no log was read. Please fail or raise when no manager pod is found so the check cannot pass vacuously.",,
-82,https://review.opendev.org/c/starlingx/config/+/1014110/comment/97ae7334_2fadaebf/,1014110,patchset_level,/PATCHSET_LEVEL,2026-11-05 17:06:50,Andre Kantek,"LGTM, reviewed other networking team members, merging",,
-83,https://review.opendev.org/c/starlingx/test/+/1013353/comment/943b43f6_ffda54ab/,1013353,inline,keywords/cloud_platform/upgrade/interface_metrics_compatibility_keywords.py,2026-11-06 20:16:37,Ewerton Luna,Done,,
-84,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1006943/comment/440d5326_6d6a56f1/,1006943,inline,helm-charts/custom/scst-iscsi-gateway-helm/scst-iscsi-gateway-helm/scst-iscsi-gateway/values.yaml,2026-11-12 13:25:32,Bob Church,"question: with the replica-size override removed, a `createPool=true` install always gets size 2, even on AIO-SX, where the platform default replication is 1 (and a backend configured for 3 gets only 2). Is that intended? `cleanup.deletePool` also has no references left, and the message doesn't mention either removal.",,
-85,https://review.opendev.org/c/openstack/keystone/+/1002453/comment/2d41fd47_4fce617c/,1002453,inline,keystone/tests/unit/test_v3_auth.py,2026-11-16 11:10:13,Zuul,pep8: E501 line too long (84 > 79 characters),,
-86,https://review.opendev.org/c/starlingx/test/+/1014956/comment/ef59d49a_bb3abcd2/,1014956,patchset_level,/PATCHSET_LEVEL,2026-11-16 20:21:44,Magdi,"Related cleanup: LabConfig defines get_factory_ip() twice. The first (with the floating_ip fallback) is dead code, since the later one returns None. get_factory_credentials() is also defined twice, and factory_credentials is assigned twice in __init__. Could you remove the first get_factory_ip(), the second get_factory_credentials(), and the first factory_credentials block in __init__? Behavior stays the same.",,
-87,https://review.opendev.org/c/openstack/neutron-lib/+/1009192/comment/84a0c331_02bb321a/,1009192,inline,api-ref/source/v2/parameters.yaml,2026-10-14 14:24:35,Miro Tomaska,"Good point, let's stay consistent",,
-88,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1015321/comment/fbde81d0_2900813a/,1015321,inline,python3-k8sapp-openstack/k8sapp_openstack/k8sapp_openstack/common/constants.py,2026-11-12 19:50:38,João Fonsaka,"A possible future edit of the static YAML would get replaced by this copy and the YAML change would disappear silently.
-Wouldn't it be a good idea to add this check as a unit test?",,
-89,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/a1173b3a_d00ced21/,975635,patchset_level,/PATCHSET_LEVEL,2026-10-08 08:28:11,Bogdan Dobrelya,"I believe that modeling multi-root PCIe complexes alongside ""just"" grouping devices is indivisible part of the feature in HPC use cases",,
-90,https://review.opendev.org/c/starlingx/test/+/1014937/comment/410c5bc4_cfede024/,1014937,inline,keywords/cloud_platform/applications/ipsec_policy_state.py,2026-11-16 21:24:34,Christian Roy,"The traffic keyword reaches into this object's public attributes (`self.state.run_id` is used ~20 times in ipsec_policy_traffic_keywords.py, and tests/callers must use `traffic.state.capture_state(...)`). Per the 'never access object fields directly' rule, please add a `get_run_id()` getter (and consider exposing capture/prepare through the traffic keyword or passing the state in via the constructor instead of building a second one internally).",,
-91,https://review.opendev.org/c/openstack/watcher/+/1014459/comment/afa5afb7_b3644f13/,1014459,inline,watcher/common/base_helper.py,2026-11-12 17:35:58,sean mooney,"we shoudl not be using mudole level caching
-
-we shoudl be creatign the sdk conntion once and passign it down to the fucntions that need it via the context object or as a new parmater.",,
-92,https://review.opendev.org/c/openstack/ironic/+/1013352/comment/224f6835_195e0484/,1013352,patchset_level,/PATCHSET_LEVEL,2026-11-25 10:29:42,Dmitry Tantsur,Thank you!,,
-93,https://review.opendev.org/c/openstack/kayobe/+/952979/comment/90a7a57b_44ea637c/,952979,inline,ansible/inventory/group_vars/all/baremetal,2026-11-20 17:13:40,Doug Szumski,Good point - I think we can not set it unless it is needed,,
-94,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1001461/comment/02964a29_f8847363/,1001461,inline,scst-iscsi-gateway/debian/all/docker/entrypoint.sh,2026-09-03 09:16:18,Zuul,linters: E006 Line too long,,
-95,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/dadb4f67_51fd78cb/,1016341,inline,doc/source/system_configuration/kubernetes/convert-a-ptp-only-configuration-to-hybrid-timing-61441f8cca42.rst,2026-11-26 13:37:19,Elisamara Aoki Gonçalves,Done,,
-96,https://review.opendev.org/c/openstack/rally-openstack/+/1003148/comment/200fe715_4e2b2a3b/,1003148,inline,rally_openstack/common/clients/neutron.py,2026-11-02 08:42:28,Janeesh,Acknowledged,,
-97,https://review.opendev.org/c/starlingx/stx-puppet/+/1016223/comment/9cbcb653_e17f283d/,1016223,inline,puppet-manifests/debian/trixie/src/bin/etcd_cert_sans.py,2026-11-19 22:19:59,Zuul,pep8: H403: multi line docstrings should end on a new line,,
-98,https://review.opendev.org/c/starlingx/integ/+/1017597/comment/28cd6690_aa0c4d1d/,1017597,patchset_level,/PATCHSET_LEVEL,2026-11-27 12:35:32,Andre Kantek,"LGTM, reviewed by StarlingX's networking team members, merging",,
-99,https://review.opendev.org/c/openstack/releases/+/1015796/comment/7d4c0ab3_71a804e8/,1015796,patchset_level,/PATCHSET_LEVEL,2026-11-18 12:34:30,Elod Illes,thanks for the review. let's release this then. \o/,,
-100,https://review.opendev.org/c/openstack/ironic/+/1017061/comment/62eef62b_a3a7255c/,1017061,patchset_level,/PATCHSET_LEVEL,2026-11-25 19:30:26,JayF,"Backport of only tests from a core, landing as a single core.",,
-101,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1001461/comment/cc064ec8_f8400b83/,1001461,inline,stx-rook-ceph-helm/debian/all/docker/stx-scst-iscsi-gateway/healthcheck.sh,2026-10-12 23:13:13,Bob Church,"Addressed later in the series by 1008788, which rewrites readiness to check that every configured LUN is exported rather than breaking on the first. Flagging so this is not read as still open.",,
-102,https://review.opendev.org/c/openstack/cyborg/+/997054/comment/7b6cab87_dcace710/,997054,inline,pci-sim/fake_pci_sriov_core.c,2026-07-22 13:21:37,teim-ci,"The MODULE_PARM_DESC for enable_mdev says 'requires CONFIG_VFIO_MDEV' and the runtime error message says 'CONFIG_VFIO_MDEV is not available', but the actual compile-time gate in fake_pci_sriov_compat.h checks IS_ENABLED(CONFIG_VFIO). CONFIG_VFIO_MDEV was the old separate Kconfig symbol; in modern...
-
-**Severity**: SUGGESTION | **Confidence**: 0.9
-
-**Benefit**: A developer or user who sees the parameter description or error message may waste time looking for CONFIG_VFIO_MDEV in their kernel config, when the actual gate is CONFIG_VFIO. On modern kernels CONFIG_VFIO_MDEV no longer exists as a separate option, making the message actively misleading.
-
-**Recommendation**:
-Update the MODULE_PARM_DESC text and the pr_err message to reference CONFIG_VFIO instead of CONFIG_VFIO_MDEV, matching the actual compile-time gate in fake_pci_sriov_compat.h.",,
-103,https://review.opendev.org/c/starlingx/metapackages/+/1008782/comment/d0715e0c_e079cdbc/,1008782,inline,meta-base/files/support-scripts/deploy-precheck,2026-11-13 18:21:35,Bob Church,"question: if a later patch that carries this meta-base is removed while the gateway patch itself stays installed, this would refuse it, and with `--force` the 205 teardown would still remove the gateway. Is that intended?",,
-104,https://review.opendev.org/c/starlingx/docs/+/1015642/comment/bfa4d1f3_ff0075d4/,1015642,inline,doc/source/releasenotes/openstack/starlingx-openstack-13-0-20d94ffcb9b6.rst,2026-11-13 22:10:12,Parvathi,Since we don't support upgrade from STX12 to 13 this needs to go,,
-105,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1009873/comment/2ae73106_84b87e3e/,1009873,inline,/COMMIT_MSG,2026-10-13 18:34:01,Sridhar,"These ran on my VBox AIO-SX and AIO-DX setups, which use the rook-ceph backend, so the volume was a Ceph RBD.
-
-I don't think NetApp would change the result here, since the fix is entirely on the nova side: with action=log the reaper takes the log branch and never calls volume_api.delete(), so no delete goes to cinder at all. The backend driver (Ceph RBD remove vs NetApp LUN destroy) only comes into play in the reap case, when nova does call delete - which is exactly what this change stops. So ""volume survives"" is backend-independent; NetApp's driver just never receives the delete under log.",,
-106,https://review.opendev.org/c/openstack/watcher/+/999389/comment/6c9b3ec6_cdee74ad/,999389,inline,watcher/common/ironic_helper.py,2026-07-31 11:00:43,teim-ci,"The method get_ironic_node_by_uuid is annotated with return type -> None, but it returns an IronicNode object (IronicNode.from_ironicclient(node)) on the final line. The annotation should be -> IronicNode to match the actual return value and the pattern used by get_ironic_node_list which is corre...
+93,https://review.opendev.org/c/starlingx/test/+/1014956/comment/39dce1eb_b14ce4a7/,1014956,inline,/COMMIT_MSG,2026-11-10 22:28:05,Magdi,Anujeyan Manokeran,Anujeyan Manokeran,Remove from commit,,
+94,https://review.opendev.org/c/openstack/neutron-fwaas/+/1009380/comment/61573b51_e7fc0f0c/,1009380,patchset_level,/PATCHSET_LEVEL,2026-10-14 07:22:43,Slawek Kaplonski,Brian Haley,Brian Haley,recheck - lets see if failure in tempest-multinode job is intermittent or not,,
+95,https://review.opendev.org/c/openstack/neutron-lib/+/1009192/comment/8ca76add_6fd62cc1/,1009192,inline,api-ref/source/v2/parameters.yaml,2026-10-08 19:29:18,Miro Tomaska,Chanyeol,Chanyeol,"I just saw your patch here:
+https://review.opendev.org/c/openstack/tap-as-a-service/+/1009194
+Looks like you are explicitly rejecting remote-ip, good",,
+96,https://review.opendev.org/c/starlingx/kernel/+/1012463/comment/7e31dd4a_66ff3452/,1012463,patchset_level,/PATCHSET_LEVEL,2026-11-19 14:35:09,Catalin Rapiteanu,Catalin Rapiteanu,Catalin Rapiteanu,recheck,,
+97,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/a1173b3a_d00ced21/,975635,patchset_level,/PATCHSET_LEVEL,2026-10-08 08:28:11,Bogdan Dobrelya,sean mooney,sean mooney,"I believe that modeling multi-root PCIe complexes alongside ""just"" grouping devices is indivisible part of the feature in HPC use cases",,
+98,https://review.opendev.org/c/starlingx/test/+/1014937/comment/20302fb6_fcbd7686/,1014937,inline,keywords/cloud_platform/applications/ipsec_policy_state.py,2026-11-16 21:24:34,Christian Roy,Ewerton Luna,Ewerton Luna,"If this is a keyword file, it should have the _keyword suffix in the file name as well as the class name",,
+99,https://review.opendev.org/c/openstack/charm-keystone/+/1014274/comment/e7c4db37_70a71c2f/,1014274,patchset_level,/PATCHSET_LEVEL,2026-11-19 23:30:10,Nicolas Bock,Seyeong Kim,Seyeong Kim,LGTM,,
+100,https://review.opendev.org/c/openstack/ironic/+/1013352/comment/12213dba_22ec3269/,1013352,inline,doc/source/admin/networking.rst,2026-11-12 18:19:54,Julia Kreger,Doug Goldstein,Doug Goldstein,++ JayF,,
+101,https://review.opendev.org/c/openstack/ironic/+/1007649/comment/e903faf8_7af0ec4d/,1007649,inline,ironic/conductor/manager.py,2026-11-09 18:00:14,Iury Gregory,Iury Gregory,Iury Gregory,Acknowledged,,
+102,https://review.opendev.org/c/openstack/cyborg/+/997054/comment/86707282_347cb331/,997054,inline,/COMMIT_MSG,2026-09-01 11:03:56,teim-ci,jgilaber,jgilaber,"The commit message states: 'The store holds host->lock across the transition, which is safe because mdev registration locks do not overlap with pci-sim internal locks.' The implementation does the opposite: mutex_unlock(&host->lock) precedes the mdev parent unregister/register calls and the personality assignment, so the entire transition runs unlocked.
 
 **Severity**: WARNING | **Confidence**: 0.9
 
-**Impact**: Any static type checker (mypy, pyright) will report errors at call sites that use the return value as an IronicNode. Developers relying on the annotation will be misled into thinking the method returns None.
+**Impact**: The permanent change history documents a locking guarantee the code does not provide, misleading future maintainers who rely on it when reasoning about the sriov_configure/vf_personality_store concurrency contract; it also masks the related code defect.
 
 **Suggestion**:
-Change the return type annotation from -> None to -> IronicNode to match the actual return value.",,
-107,https://review.opendev.org/c/openstack/cyborg/+/998603#message-2bf8a92b088c99d765c0fd55e7781536d0536b76,998603,message,,2026-10-20 17:01:49,Zuul,"Build succeeded (check pipeline).
+Preferably fix the code to actually hold host->lock across the transition (matching the message and resolving the related finding); otherwise correct the message wording before merge so it accurately describes the implemented locking.",,
+103,https://review.opendev.org/c/starlingx/app-ptp-metrics-exporter/+/1014899/comment/f255e91b_01a671ff/,1014899,inline,.kiro/specs/synce-quality-monitoring/design.md,2026-11-10 17:02:59,Caio Bruchert,Caio Bruchert,Caio Bruchert,Done,,
+104,https://review.opendev.org/c/starlingx/config/+/1012583/comment/1be70456_a909fafc/,1012583,patchset_level,/PATCHSET_LEVEL,2026-11-06 17:58:53,Rodrigo Tavares,Rodrigo Tavares,Rodrigo Tavares,recheck,,
+105,https://review.opendev.org/c/openstack/manila/+/983040/comment/aa09aaf4_ff1f2069/,983040,inline,manila/tests/scheduler/test_host_manager.py,2026-07-14 17:25:31,Zuul,nathan_akin,nathan_akin,pep8: H405: multi line docstring summary not separated with an empty line,,
+106,https://review.opendev.org/c/starlingx/test/+/1017588/comment/d450f086_afeb94b4/,1017588,inline,keywords/cloud_platform/rest/fm/objects/fm_alarm_output.py,2026-11-26 15:24:10,Anand Soraganvi,Muthu Muthuganesan,Muthu Muthuganesan,"This patchset now has two methods named get_mgmt_affecting_alarm_labels(): one on FmAlarmOutput (fm_alarm_output.py:74) and this one on GetFmKeywords, which only forwards to it. Having the same name and signature on both layers makes it unclear which one callers should use, and every future change has to be made in two places.
+
+Per REUSE_BEFORE_REINVENTION.md we drop one-line wrappers, and keywords should return the Output object rather than a narrowed result (AI_RULES_FOR_KEYWORDS.md). Can we remove this keyword method, plus the Optional/List import if nothing else uses it, and keep only FmAlarmOutput.get_mgmt_affecting_alarm_labels()? Callers would use:
+
+    lambda: GetFmKeywords().get_alarms().get_mgmt_affecting_alarm_labels(extra_ids)
+
+This method's docstring already recommends that call.",,
+107,https://review.opendev.org/c/openstack/kayobe/+/1015155/comment/a7f6504a_3fa778c6/,1015155,patchset_level,/PATCHSET_LEVEL,2026-11-17 08:51:39,Pierre Riteau,Doug Szumski,Doug Szumski,recheck error creating server: bm1,,
+108,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/c653758a_1fa0ac19/,975635,inline,specs/2026.2/approved/pci-passthrough-groups.rst,2026-04-29 20:24:41,sean mooney,sean mooney,gibi,"we dont need to change teh adress to do that as i noted int a previosu version
+
+we can do that fi that is the prefenc ebut we shoudl also supprto the regex and glob state.
+
+honestly it really does nto simpfy thing much to force the singel line constraits
+and it makes it harder in some respeocts but im open to that chagne if we think it will elimante foot guns.
+
+i dotn think it will but we could go either way and still ahve someting logiclly consitent.",,
+109,https://review.opendev.org/c/starlingx/app-kubernetes-power-manager/+/1017060/comment/5741074e_4df03cb1/,1017060,inline,/COMMIT_MSG,2026-11-30 17:30:06,Eric,Caio Rodrigo Chaves dos Santos,Caio Rodrigo Chaves dos Santos,nit: Does this need to be on a newline ?,,
+110,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1001461/comment/855144bc_74dc2f48/,1001461,inline,helm-charts/custom/scst-iscsi-gateway-helm/scst-iscsi-gateway-helm/scst-iscsi-gateway/values.yaml,2026-10-12 23:13:13,Bob Church,SaiSirisha,SaiSirisha,"CHAP is actually consumed later in the series: 1006941 adds the entrypoint logic that injects IncomingUser from the mounted secret. So this resolves once the series lands, not here.",,
+111,https://review.opendev.org/c/openstack/cyborg/+/998603#message-2bf8a92b088c99d765c0fd55e7781536d0536b76,998603,message,,2026-10-20 17:01:49,Zuul,jgilaber,jgilaber,"Build succeeded (check pipeline).
 https://zuul.opendev.org/t/openstack/buildset/80af667adc6748d79f9a748172aaf1e6
 
 - openstack-tox-cover https://zuul.opendev.org/t/openstack/build/14f9762bbbbf4025ad03b63329c5f648 : SUCCESS in 6m 16s
@@ -313,185 +395,11 @@ https://zuul.opendev.org/t/openstack/buildset/80af667adc6748d79f9a748172aaf1e6
 - cyborg-grenade https://zuul.opendev.org/t/openstack/build/1d5a3f3e397f48da86dcde37f6d5d37b : SUCCESS in 1h 01m 53s
 - cyborg-grenade-skip-level-always https://zuul.opendev.org/t/openstack/build/b3e541d656e14dc9a6fae65e16b36f00 : SUCCESS in 47m 31s
 - cyborg-tempest-srbac https://zuul.opendev.org/t/openstack/build/151ca8421a814875bbe0323fb902d62f : SUCCESS in 31m 30s",,
-108,https://review.opendev.org/c/starlingx/app-kubevirt/+/1001164/comment/ddfd0d23_c32d7b88/,1001164,inline,python3-k8sapp-kubevirt/k8sapp_kubevirt/k8sapp_kubevirt/lifecycle/lifecycle_kubevirt.py,2026-08-21 18:04:16,Jim Gauld,"if this code future generic, shouldn't hard-code version",,
-109,https://review.opendev.org/c/openstack/cinder/+/993565/comment/eae02965_89602257/,993565,patchset_level,/PATCHSET_LEVEL,2026-08-19 10:06:54,Dell Openstack CI,run-DellEMC PowerFlex-v5 CI,,
-110,https://review.opendev.org/c/openstack/devstack/+/1011786/comment/5351b223_d94462d8/,1011786,patchset_level,/PATCHSET_LEVEL,2026-11-05 03:12:49,Ghanshyam Maan,checked the complete series and the performance.json looks good with more usable stats now https://4fecfe590255f6d15fe6-fb47fe6a518f2d4b790edab1560c15e4.ssl.cf5.rackcdn.com/openstack/939a01bbf57e48509c302797dfb5cb14/controller/logs/performance.json,,
-111,https://review.opendev.org/c/openstack/watcher-specs/+/1005099/comment/eebbc780_65dd4eaf/,1005099,inline,specs/2027.1/approved/audit-pipeline.rst,2026-10-13 11:26:14,sean mooney,"```suggestion
-* Unlike an Audit, an Audit Pipeline will not accept strategy ``input_parameters``
-```",,
-112,https://review.opendev.org/c/starlingx/docs/+/1012315#message-b2bef1756ad4afed4ce7b869b44d680a5280ba84,1012315,message,,2026-11-16 09:18:15,Zuul,"Build succeeded (check pipeline).
-https://zuul.opendev.org/t/openstack/buildset/cd8d557399814518a66da14822dc84f1
-
-- openstack-tox-linters https://zuul.opendev.org/t/openstack/build/b9f797a997224f8e89fc59bb0da5f1fc : SUCCESS in 1m 49s
-- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/e5e99df21b9142c0b33d69a4a149ee17 : SUCCESS in 8m 15s",,
-113,https://review.opendev.org/c/openstack/ironic/+/1017069/comment/8a9e1b90_a072b389/,1017069,patchset_level,/PATCHSET_LEVEL,2026-11-25 19:58:53,Doug Goldstein,recheck unrelated failure,,
-114,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/1006338c_2b494417/,1008081,inline,specs/2027.1/approved/cross-cell-live-migration.rst,2026-10-15 19:23:47,Dan Smith,Done,,
-115,https://review.opendev.org/c/openstack/neutron/+/1013647#message-704ad8b86244189b4373a807b581f5140c48fe13,1013647,message,,2026-11-03 12:09:47,Thomas Bechtold,recheck tox <4 pin removed by 1013507,,
-116,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/96384ac6_f71b54fd/,1008081,inline,specs/2027.1/approved/cross-cell-live-migration.rst,2026-11-11 14:57:28,sean mooney,"i mena if your running ovn the ovn metadta agent runs on every compute node and needs to at least reach the metadata api.
-
-granted that can be deployed seperatly but i dont think this is really a big shift in terms fo connectivtiy
-
-when cybrog is deploy it also need to call the external events api today i think thiat is currently happenign form the cybrog conductor although it may be form the cybrog compute agent when we are doing async fpga programing in responce to an arqu binding request. if its not in the cyborg agent today ti will be in the future as we move away form having any long runing conductor threads for arq binding.
-
-ceilometer also calls the nova rest api historcally from the compute node
-to look up the instnace falvor info and other data to generate metrics
-we added a local way for it to discover that recently via the domain xml metadta but by default the ceilomenter compute agent has directtly called nova rest api form the compute node for over a decade.
-
-so the network conenctivne would not be a shift,
-the fact that nova call it woudl be new but other service on the compute node already do.",,
-117,https://review.opendev.org/c/starlingx/update/+/1006969/comment/4c5a9d6c_bdb9594d/,1006969,patchset_level,/PATCHSET_LEVEL,2026-10-16 22:21:26,Kaustubh Dhokte,LGTM. Will do +1 after Jim's comments are addressed.,,
-118,https://review.opendev.org/c/openstack/neutron/+/1016683#message-e57d5f1a42e6b6c58fc8382880b31009a4e44013,1016683,message,,2026-11-23 12:01:59,Arista CI,"Arista third party testing PASSED [ https://arista-openstack-ci.arista.com:8000/November-2026/Arista_Tempest_Testrefs/changes/83/1016683/1 ]
-
-For testing details or any questions please check https://wiki.openstack.org/wiki/Arista-third-party-testing",,
-119,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1012998/comment/b8217760_c2c8f9b9/,1012998,inline,playbookconfig/src/playbooks/roles/bootstrap/prepare-env/vars/k8s-v1.36.5,2026-11-04 06:05:36,Ramesh kumar Sivanandam,"We are planning to remove the obsolete Kubernetes versions 1.32 and 1.33, so the 1.32.2 symlinks should be replaced.",,
-120,https://review.opendev.org/c/openstack/kolla-ansible/+/1017105/comment/ba2f91db_7e29c9fe/,1017105,patchset_level,/PATCHSET_LEVEL,2026-11-24 14:15:19,Michal Nasiadka,"Merging given it's trivial and gets us into the goal of healthy CI, BC+1 because there are backports of the need-app change.",,
-121,https://review.opendev.org/c/openstack/ironic/+/970450/comment/73fd79f7_87ed997c/,970450,inline,ironic/tests/unit/common/redfish/test_client.py,2026-09-11 04:45:29,Zuul,pep8: E128 continuation line under-indented for visual indent,,
-122,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1012960/comment/6addeff6_cc937567/,1012960,inline,playbookconfig/src/playbooks/roles/vault-to-openbao-migration/03_copy_vault_pv/tasks/main.yml,2026-11-04 16:20:18,Michel Thebeau,"The previous TASKs get a pvc name from openbao chart, then hard-codes a vault pvc name which is probably easier to find than what the above is doing.
-
-Seems a bit of arbitrary extra work?  Would you clarify what's happening here?",,
-123,https://review.opendev.org/c/starlingx/test/+/1014309/comment/bc9c2c46_d85eab97/,1014309,inline,testcases/cloud_platform/regression/storage/test_platform_integ_apps.py,2026-11-09 14:57:11,Pedro Carvalho,Done,,
-124,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/2a6bd55c_f9d83c6d/,1008081,inline,specs/2027.1/approved/cross-cell-live-migration.rst,2026-10-08 17:23:57,Dan Smith,"In case it wasn't clear, the instance _and_ migration objects get created on the target side in the same way.
-
-I'm marking this resolved as I think there's no option other than pre-creating the instance in the target cell in the same way cross-cell cold migration does today and there has been no further discussion here.",,
-125,https://review.opendev.org/c/openstack/manila/+/1012430/comment/5888caab_4258b083/,1012430,inline,/COMMIT_MSG,2026-10-27 14:54:00,stephenfin,I think this is misleading: these APIs appear to be [admin or member-only by default](https://github.com/openstack/manila/blob/e969e4473db963e80c733e20cbeaf2d5740bbaa0/manila/policies/security_service.py#L109-L121)?,,
-126,https://review.opendev.org/c/openstack/swift/+/1013508/comment/1fafe49b_33e23813/,1013508,inline,.agents/rules/git-commit-messages.md,2026-11-06 19:21:10,Tim Burke,"IME we have more of a preference for single backticks:
-```
-% git log --grep '`' | wc -l
-    2728
-% git log --grep '``' | wc -l
-     189
-```",,
-127,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1006943/comment/09d607d4_9a1f4bb6/,1006943,inline,/COMMIT_MSG,2026-10-14 09:45:46,Lekhasri V,Test plan added,,
-128,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1015422/comment/86d45c25_48816f33/,1015422,inline,upstream/openstack/python-neutron/debian/trixie/patches/0001-Retry-l2-agent-RPC-handshake-on-version-mismatch.patch,2026-11-19 18:38:48,Sravan Sajeev,"Done. The header now links https://review.opendev.org/c/openstack/neutron/+/1005771, says it has not been accepted, and says to keep the patch until an equivalent fix merges upstream and reaches the packaged neutron version.",,
-129,https://review.opendev.org/c/openstack/swift/+/981400/comment/abdf3b7f_3308e05c/,981400,inline,test/unit/cli/test_dispersion_report.py,2026-07-15 16:49:34,Zuul,pep8: W293 blank line contains whitespace,,
-130,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014703/comment/1948b78c_dd9d6dcc/,1014703,inline,upstream/openstack/python-masakari-monitors/debian/trixie/patches/0002-Clear-maintenance-on-a-host-recovered-by-Masakari.patch,2026-11-09 19:00:53,Raghu Sarangapani,"The comment says 409 but we are catching the Exception very broadly, like 404, 403 etc. These return codes should also be tested and handled differently or the Exception be readjusted",,
-131,https://review.opendev.org/c/openstack/openstacksdk/+/922610/comment/cfcc47e7_d51c1a52/,922610,patchset_level,/PATCHSET_LEVEL,2024-07-04 13:23:01,Iury Gregory,pep8 failure is legit,,
-132,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1008789/comment/063eb5d4_aa0ae791/,1008789,inline,stx-rook-ceph-helm/debian/all/docker/stx-scst-iscsi-gateway/entrypoint.sh,2026-11-09 07:36:07,Zuul,linters: E006 Line too long,,
-133,https://review.opendev.org/c/openstack/neutron/+/1013987/comment/26aa958e_5f1b0861/,1013987,inline,releasenotes/notes/bug-2172877-ovn-sync-locked-9285aab03abc707c.yaml,2026-11-05 22:52:39,Brian Haley,s/Neutron OVN,,
-134,https://review.opendev.org/c/x/group-based-policy/+/1012642/comment/8e9111ef_44468c6c/,1012642,patchset_level,/PATCHSET_LEVEL,2026-10-28 15:23:37,Mohd Nisar Khan,recheck,,
-135,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1013040/comment/c7c0b60a_22e37327/,1013040,inline,/COMMIT_MSG,2026-10-30 14:08:54,Gustavo Ornaghi Antunes,"```suggestion
-  resize the target PVCs. If a command returned an
-  empty string, the migration continued and tried to
-  parse it, and it failed. The role now
-```",,
-136,https://review.opendev.org/c/openstack/keystonemiddleware/+/1016292/comment/4edfce38_b7c2288f/,1016292,patchset_level,/PATCHSET_LEVEL,2026-11-20 16:33:26,David Wilde,I like this approach more than https://review.opendev.org/c/openstack/keystonemiddleware/+/1016057 as it seems more robust and also aligns with the documentation we already have in place for access_rules.,,
-137,https://review.opendev.org/c/openstack/keystoneauth/+/1012477/comment/b27d9807_0c47a51d/,1012477,patchset_level,/PATCHSET_LEVEL,2026-11-04 15:13:45,stephenfin,recheck,,
-138,https://review.opendev.org/c/openstack/cinder/+/1010692/comment/868cdf57_3ea29f93/,1010692,patchset_level,/PATCHSET_LEVEL,2026-10-28 13:20:13,Brian Rosmaita,The parent patch makes the job voting; let's hurry and catch an updated pylint so that there's not a bunch of stuff to fix when we upgrade.,,
-139,https://review.opendev.org/c/openstack/ironic-python-agent/+/816685/comment/88dd5d3b_125ed1a2/,816685,inline,ironic_python_agent/hardware.py,2026-11-16 12:43:36,Dmitry Tantsur,I think this justifies a full warning because we've just disabled devices,,
-140,https://review.opendev.org/c/openstack/neutron-vpnaas/+/574679#message-0a6c263f79a996bafb5b466eee6b788ffd1e92c5,574679,message,,2018-06-19 06:21:53,YAMAMOTO Takashi,"the commit message seems confusing.
-i have no opinion for or against having the link here.",,
-141,https://review.opendev.org/c/starlingx/docs/+/1015642/comment/14cd8c87_5edab486/,1015642,inline,doc/source/releasenotes/openstack/starlingx-openstack-13-0-20d94ffcb9b6.rst,2026-11-13 22:10:12,Parvathi,remove this,,
-142,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1011792/comment/112cb3b0_a8993df6/,1011792,inline,/COMMIT_MSG,2026-10-22 15:58:00,Raghu Sarangapani,I talked to @[email removed] as suggested by @[email removed] before making the changes. Greg suggested re-enabling the host's libvirt upon WRO uninstall so the user can use kubvirt on the host.,,
-143,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1012865/comment/aa52de2b_f2bf7b3d/,1012865,inline,python3-k8sapp-openstack/k8sapp_openstack/k8sapp_openstack/helm/masakari.py,2026-11-03 14:17:05,Sravan Sajeev,Could you please resolve this?,,
-144,https://review.opendev.org/c/starlingx/ha/+/1008285/comment/5c245818_53195946/,1008285,inline,/COMMIT_MSG,2026-11-16 16:28:26,Adriano Oliveira,"Have swact been tested, as well lock/unlock? It would be good to mention them explicitly.",,
-145,https://review.opendev.org/c/openstack/neutron-lib/+/1009192/comment/ac290c9f_d78166fa/,1009192,inline,api-ref/source/v2/parameters.yaml,2026-10-08 19:18:28,Miro Tomaska,"nit: Maybe it just my personal preference but why not call it `local`
-the full OSP CLI command would read like this
-`openstack tap mirror create --mirror-type local --local-port <foo> --directions BOTH=123 --name my_local_mirror`",,
-146,https://review.opendev.org/c/openstack/nova/+/928933/comment/53af3566_d12e3a0b/,928933,inline,api-ref/source/os-instance-actions.inc,2025-03-26 17:03:32,Rajesh Tailor,Acknowledged,,
-147,https://review.opendev.org/c/starlingx/app-ptp-metrics-exporter/+/1014899/comment/828e4afc_3ee335fb/,1014899,inline,ptp-metrics-exporter-image/docker/ptp-metrics-exporter/tests/integration/test_synce_e2e.py,2026-11-13 21:26:44,andrebadur,"[NIT] The module is described as the end-to-end test, but it calls collector.collect_into_snapshot() directly. It does not go through CollectorThread (so consecutive_failures/backoff are not exercised), ConfigurationWatcher, or the /metrics HTTP endpoint. That is a reasonable scope for a fast test, but please say so in the docstring (or rename it to something like 'wire-path test') so it is not read as covering the lifecycle. It also covers only MSG_ERR_MSG, socket-absent and stale-socket; truncated/malformed replies are only covered at unit level.",,
-148,https://review.opendev.org/c/openstack/swift/+/791487/comment/e79bd624_9e4e306d/,791487,inline,swift/cli/manage_shard_ranges.py,2026-11-11 10:09:11,Alistair Coles,"how about assuming json and falling back to db:
-
-```
-def analyze_shard_ranges(args):
-    try:
-        shard_data = _load_shard_data(args.path_to_file)
-    except JSONDecodeError:
-        broker = ContainerBroker(...)
-        shard_data = [dict(sr) for sr in broker.get_shard_ranges()]
-    _validate_shard_data(shard_data)
-    ...
-``` 
-
-note refactoring of ``_load_and_validate_shard_data`` into two methods with only ``_validate_shard_data`` calling ``exit``",,
-149,https://review.opendev.org/c/openstack/openstacksdk/+/894203/comment/98382421_1a77c7ca/,894203,inline,openstack/orchestration/v1/_proxy.py,2024-07-30 10:33:08,stephenfin,"nit:
-
-```suggestion
-        :param stack: Can be either the ID of a stack or an instance of
-            :class:`~openstack.orchestration.v1.stack.Stack`.
-```",,
-150,https://review.opendev.org/c/openstack/neutron/+/1011841/comment/3c57196f_6b08f26f/,1011841,inline,neutron/tests/unit/agent/l3/test_agent.py,2026-10-28 09:09:03,Jacquet Axel,Done,,
-151,https://review.opendev.org/c/openstack/mistral/+/1013588#message-0f954a800e1f9f058dde6de8513216d909516805,1013588,message,,2026-11-02 19:04:19,Zuul,Starting gate jobs.,,
-152,https://review.opendev.org/c/openstack/ironic/+/970450/comment/8d6b9924_bd9ec190/,970450,inline,ironic/common/redfish/auth.py,2026-11-06 13:32:06,Iury Gregory,"Hey Jay, right it makes sense. Thanks for raising this, I think it would probably be better to have a separate block for the ConnectionError, instead of having on L325, so we don't fallback to basic auth, but let's see what others have a security concern or not..",,
-153,https://review.opendev.org/c/starlingx/stx-puppet/+/1014598/comment/8802047d_954ff737/,1014598,patchset_level,/PATCHSET_LEVEL,2026-11-12 22:25:01,Tee Ngo,"My understanding of the 1G hugepage allocation sequence is as follows:
-1. Kernel reads cmdline hugepagesz=1G hugepages=10 and allocates 1G pages from contiguous memory. May get only 5 if memory is fragmented.
-2. Unlock puppet manifest — platform::compute::allocate writes echo 10 > /sys/.../hugepages-1048576kB/nr_hugepages for each NUMA node. This triggers the kernel to retry allocation, potentially getting the remaining pages.
-3. sysinv-agent reports memory — reads current hugepage count from sysfs, sends to conductor
-4. Conductor stores values in DB
-5. The deployment manager (if deployed) reads from sysinv API — compares against profile, computes inSync value
-
-Your change removes step 2. If boot allocation at step 1 was partial (5 of 10), there's nothing between boot and the agent report that corrects it.",,
-154,https://review.opendev.org/c/openstack/neutron-fwaas/+/1013072#message-1d5b44a2813a97d8ab7d60cdd462dae5aef86529,1013072,message,,2026-11-25 07:38:44,Zuul,"Build succeeded (gate pipeline).
-https://zuul.opendev.org/t/openstack/buildset/81eabffce6c948e5926b689401307f70
-
-- test-release-openstack https://zuul.opendev.org/t/openstack/build/00f9f3ef09a0401fafe24678cae57a21 : SUCCESS in 5m 33s
-- requirements-check https://zuul.opendev.org/t/openstack/build/8dfee60ed8d34d9ca1d44119c37c2cc7 : SUCCESS in 3m 55s
-- openstack-tox-pep8 https://zuul.opendev.org/t/openstack/build/b379c42968204bca8ba891f0781e49c0 : SUCCESS in 7m 27s
-- openstack-tox-py311 https://zuul.opendev.org/t/openstack/build/7fbb93a5d21e46ac9b0bee6990911f68 : SUCCESS in 3m 17s
-- openstack-tox-py314 https://zuul.opendev.org/t/openstack/build/5085933503dd4045a2ff1d12c95062f1 : SUCCESS in 6m 14s
-- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/0a6abe0bb3c9488ea30f0f5f5e60bc4e : SUCCESS in 8m 22s
-- build-openstack-releasenotes https://zuul.opendev.org/t/openstack/build/068e228b04f14ce2b37e565eb02ed086 : SUCCESS in 7m 07s
-- neutron-fwaas-functional https://zuul.opendev.org/t/openstack/build/1a264cd48a0242bc97dade40f64805b7 : SUCCESS in 30m 09s
-- neutron-tempest-plugin-fwaas-ovn https://zuul.opendev.org/t/openstack/build/83302d663d6e4d1086efea3f5cc7d614 : SUCCESS in 21m 56s
-- neutron-tempest-plugin-fwaas-openvswitch https://zuul.opendev.org/t/openstack/build/7bd0a93db2ce4e0fbc3b5258d87288bd : SUCCESS in 21m 59s",,
-155,https://review.opendev.org/c/openstack/glance-specs/+/1010854/comment/8b35f0a8_f3315ff0/,1010854,patchset_level,/PATCHSET_LEVEL,2026-11-05 07:55:06,flelain,Thank you @[email removed]!,,
-156,https://review.opendev.org/c/openstack/cinder/+/1014704/comment/ce6c86dc_6cc8377f/,1014704,inline,cinder/tests/unit/volume/drivers/test_pure.py,2026-11-11 14:28:15,Simon Dodsley,"Nit, not for this change unless you are touching the area anyway: this `managed_expected_refs[0]['safe_to_manage'] = True` after the call is a leftover from when the volume test shared the fixture and restored it by hand; on a deepcopy it is dead and can go.",,
-157,https://review.opendev.org/c/starlingx/app-lvm-csi/+/1010212/comment/896d4b25_c4272715/,1010212,inline,stx-lvm-csi-helm/debian/all/meta_data.yaml,2026-11-12 04:29:43,Joaci Morais,Done,,
-158,https://review.opendev.org/c/openstack/swift/+/981400/comment/898b31bf_d7f5b42a/,981400,inline,swift/cli/dispersion_report.py,2026-05-27 06:36:17,Clay Gerrard,"I'm not sure I'm convinced that `print` would't do this to the stream/file already most of the time, but if it's the last thing we do before we exit it can't matter.",,
-159,https://review.opendev.org/c/starlingx/app-dell-storage/+/1012035/comment/40a7b80b_45bfcfa4/,1012035,patchset_level,/PATCHSET_LEVEL,2026-11-18 19:22:08,Gabriel Cremel,recheck,,
-160,https://review.opendev.org/c/openstack/ironic/+/1005658/comment/f905e31f_c5830b92/,1005658,inline,ironic/drivers/modules/redfish/firmware.py,2026-11-09 15:22:44,Dmitry Tantsur,"Let's also log what we're going to do about it.
-
-Also it should be a DEBUG or a WARNING depending on severity (INFO is for operator-visible units of work)",,
-161,https://review.opendev.org/c/starlingx/test/+/1011755/comment/b964d2ed_f22b843b/,1011755,inline,framework/scanning/lab_bios_settings_snapshot.py,2026-10-26 13:20:26,Christian Roy,Why use a DeadlineSSHConnection here?,,
-162,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1001461/comment/d0a59f58_47b28c8e/,1001461,inline,helm-charts/custom/scst-iscsi-gateway-helm/container-image/entrypoint.sh,2026-08-24 11:23:46,Zuul,linters: E006 Line too long,,
-163,https://review.opendev.org/c/starlingx/test/+/1014565/comment/679bead0_a01d1140/,1014565,inline,testcases/cloud_platform/regression/networking/calico/test_calico_operator_health.py,2026-11-06 19:27:53,Christian Roy,"Docstring mismatch: it says 'via Gateway IP' but the test uses the Envoy service ClusterIP, and 'tigerastatus healthy throughout' but it is only checked once at the end. The 'Note: External curl replaced...' line describes history rather than behavior; please remove it.",,
-164,https://review.opendev.org/c/openstack/swift/+/981400/comment/e1e94396_2c51c0bc/,981400,inline,swift/cli/dispersion_report.py,2026-08-12 19:47:14,Clay Gerrard,good call including http_status here!,,
-165,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1001461/comment/fc91899c_a9801678/,1001461,inline,scst-iscsi-gateway/debian/all/docker/entrypoint.sh,2026-08-24 11:23:46,Zuul,linters: E006 Line too long,,
-166,https://review.opendev.org/c/starlingx/monitoring/+/1016570/comment/e92619c6_fa5aac1b/,1016570,inline,collectd-extensions/tests/test_ptp_cc6_passthrough.py,2026-11-19 20:43:56,Zuul,linters: H403: multi line docstrings should end on a new line,,
-167,https://review.opendev.org/c/starlingx/metal/+/1005790/comment/11e05d5e_9f693a86/,1005790,inline,mtce-control/src/scripts/mtcAgent.service,2026-10-27 06:00:28,Shatheesh,should we consider adding logging here? In case journal is not going to be implemented by 27.03?,,
-168,https://review.opendev.org/c/openstack/sushy-tools/+/1015601#message-87ae15cbedb95ce98a4c614ef25b04cc24adf4f4,1015601,message,,2026-11-13 17:15:32,Zuul,"Build succeeded (check pipeline).
-https://zuul.opendev.org/t/openstack/buildset/2d2830e833044d929203877275c017f1
-
-- test-release-openstack https://zuul.opendev.org/t/openstack/build/5a3dfe2403014828925ccb05d526739b : SUCCESS in 2m 56s
-- requirements-check https://zuul.opendev.org/t/openstack/build/baff50aa727549ddb695078abe5aa221 : SUCCESS in 1m 50s
-- openstack-tox-pep8 https://zuul.opendev.org/t/openstack/build/fe3ef512c90846e5b54f0c157555d05c : SUCCESS in 3m 18s
-- openstack-tox-py311 https://zuul.opendev.org/t/openstack/build/0dfef576d7c84c2980b6c31280094db2 : SUCCESS in 3m 38s
-- openstack-tox-py314 https://zuul.opendev.org/t/openstack/build/222c3753d8b84f95943c6a18e9b81dba : SUCCESS in 6m 24s
-- openstack-tox-py315 https://zuul.opendev.org/t/openstack/build/79c1613e79664f149df4069e2cbd3900 : SUCCESS in 7m 07s
-- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/21371d86c06d4920bb3baf564534a3ab : SUCCESS in 6m 45s
-- build-openstack-releasenotes https://zuul.opendev.org/t/openstack/build/13c51c83aeb14530a8455684f817c6af : SUCCESS in 3m 33s
-- sushy-tools-tempest-bios-redfish-pxe https://zuul.opendev.org/t/openstack/build/5e623d9d96834a8981f55c20279edcce : SUCCESS in 25m 16s
-- sushy-tools-tempest-uefi-redfish-vmedia https://zuul.opendev.org/t/openstack/build/6ee6b610340b4a25bc4a1f8908d9e66a : SUCCESS in 45m 47s
-- sushy-tools-tox-codespell https://zuul.opendev.org/t/openstack/build/d2febb672b3840a18a547d1652b0f714 : SUCCESS in 3m 15s (non-voting)",,
-169,https://review.opendev.org/c/openstack/neutron-tempest-plugin/+/1000973/comment/981a0ec5_fc75e9e0/,1000973,inline,neutron_tempest_plugin/scenario/test_evpn.py,2026-08-24 20:56:44,Zuul,pep8: F401 'tempest.lib.exceptions as lib_exc' imported but unused,,
-170,https://review.opendev.org/c/zuul/zuul/+/1011454/comment/e795bd87_bf3949a2/,1011454,inline,tests/fixtures/config/remote-zuul-stream/git/org_project/playbooks/command-fqcn.yaml,2026-11-06 17:19:17,Clark Boylan,For anyone else reviewing this code there exists a playbooks/command.yaml that runs all of these tests without fqcn named command/shell tasks. I had initially thought having extra coverage of no_log for non fqcn tasks was a good idea then discovered those already exist and we're adding the fqcn version here (yay!).,,
-171,https://review.opendev.org/c/x/whitebox-neutron-tempest-plugin/+/1009097/comment/c3d911ea_5388c7e1/,1009097,inline,whitebox_neutron_tempest_plugin/tests/scenario/test_evpn.py,2026-10-29 18:09:55,Zuul,pep8: I201 Missing newline between import groups. 'import pprint' is identified as Stdlib and 'import netaddr' is identified as Third Party.,,
-172,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1016350/comment/63aa1328_2c613108/,1016350,inline,playbookconfig/src/playbooks/roles/vault-to-openbao-migration/common/files/wait-bao-state.py,2026-11-23 15:58:43,Tae Park,Added timeout values.,,
-173,https://review.opendev.org/c/openstack/watcher/+/955456/comment/c300813f_c45b7c82/,955456,inline,.zuul.yaml,2025-07-21 09:59:08,Jaromír Wysoglad,"As this is used for tempest testing, this makes sense.",,
-174,https://review.opendev.org/c/starlingx/test/+/1015936/comment/62cf7dca_26127fa9/,1015936,inline,keywords/cloud_platform/security/keycloak/keycloak_cli_keywords.py,2026-11-27 17:58:03,Nilaavan Murugaananthan,"Done. Both helpers are now always built from the ssh_connection, so nothing is set to None. exec_in_container uses the one that matches pod_name or container_name.",,
-175,https://review.opendev.org/c/starlingx/docs/+/1017363/comment/352e4854_57f93bae/,1017363,inline,doc/source/application-ref/application-commands-and-helm-overrides.rst,2026-11-25 14:14:30,Igor Soares,"Better as:
-
-```suggestion
-        ~(keystone_admin)]$ system application-upload [-n | --app-name] [-i | --images] <app_name> [-v | --version] <version> <tar_file> --images
-```",,
-176,https://review.opendev.org/c/openstack/mistral/+/1013966#message-84cf68bad3ec113055c0e2925080e9a548b4679f,1013966,message,,2026-11-03 19:56:28,Zuul,"Build succeeded (check pipeline).
-https://zuul.opendev.org/t/openstack/buildset/68985244ef2243adb2034c029c064aa0
-
-- openstack-tox-pep8 https://zuul.opendev.org/t/openstack/build/198b9921f1fe451bbf304eac64389780 : SUCCESS in 5m 52s
-- openstack-tox-py311 https://zuul.opendev.org/t/openstack/build/947f700135e54abf9a46d4de757d939e : SUCCESS in 10m 11s
-- openstack-tox-py314 https://zuul.opendev.org/t/openstack/build/378187645c7f47dc89acd631a7cd28c4 : SUCCESS in 13m 59s
-- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/398f806e145846e08d949381d5e40d76 : SUCCESS in 10m 16s
-- build-openstack-releasenotes https://zuul.opendev.org/t/openstack/build/b13ef25940e54ff09a818c4263c3f628 : SUCCESS in 5m 11s
-- openstack-tox-cover https://zuul.opendev.org/t/openstack/build/fa1084a42e184862bf302bcce24a2463 : SUCCESS in 13m 40s (non-voting)
-- mistral-devstack https://zuul.opendev.org/t/openstack/build/7522faa3a1cc4d4684d27b2f41847c24 : SUCCESS in 29m 31s
-- mistral-devstack-tempest-ipv6-only https://zuul.opendev.org/t/openstack/build/0704c61e434b4d1489a8024a07bb0dfd : SUCCESS in 40m 41s",,
-177,https://review.opendev.org/c/starlingx/app-ptp-metrics-exporter/+/1014899/comment/4ada3169_571d998e/,1014899,inline,ptp-metrics-exporter-image/docker/ptp-metrics-exporter/ptp_metrics_exporter/collectors/synce4l.py,2026-11-16 18:25:08,Caio Bruchert,"Intended. SyncE follows the phc2sys/ts2phc monitoring-socket collectors, which publish NaN on the first failed read; only ptp4l uses the 3-cycle grace. NaN means ""could not read"", which we prefer to a stale QL. Added a sentence to design §3.2.",,
-178,https://review.opendev.org/c/starlingx/test/+/1013047/comment/07ac67be_c8f514db/,1013047,inline,keywords/cloud_platform/applications/object/exporter_workload_output.py,2026-11-03 15:21:14,Ewerton Luna,"It's not test-case specific. Eligibility comes from the rendered DaemonSet’s node selector and taints/tolerations, including automatic DaemonSet tolerations. It is shared workload scheduling logic",,
-179,https://review.opendev.org/c/x/networking-arista/+/1014719/comment/b2d11c4d_ac27c9f0/,1014719,inline,networking_arista/tests/unit/utils.py,2026-11-09 08:41:56,Zuul,"pep8: H306: imports not in alphabetical order (neutron.db.models_v2, neutron.db.models.plugins.ml2.vlanallocation)",,
-180,https://review.opendev.org/c/starlingx/distcloud/+/1012585/comment/5d766ae6_af3044f6/,1012585,inline,distributedcloud/dcmanager/tests/unit/orchestrator/test_orchestrator_manager.py,2026-11-05 15:37:15,Rodrigo Tavares,"I changed the test to only have a single unsupported subcloud, so the error message is deterministic (would not depend on subcloud names order).",,
-181,https://review.opendev.org/c/starlingx/config/+/1001459/comment/f2c45710_eecbe5a5/,1001459,inline,/COMMIT_MSG,2026-11-06 08:41:05,bdhikale,"Done in patch set 11. The build number is removed, here and in 1001458 and 1006952. The Test Plan is split into one entry per configuration: AIO-SX and AIO-DX bootstrap, backup and restore on each, upgrade and rollback on each for N-1 and N-2, and the shared-model case.",,
-182,https://review.opendev.org/c/openstack/ironic/+/1014028/comment/5c4e9d88_654ac23c/,1014028,patchset_level,/PATCHSET_LEVEL,2026-11-06 19:15:03,Doug Goldstein,Acknowledged,,
-183,https://review.opendev.org/c/openstack/designate/+/947206/comment/5f6176d8_e64c768c/,947206,inline,designate/common/clients.py,2025-09-26 14:38:13,Takashi Kajinami,I don't think this IP is appropriate as the default. Also this is too specific to deployment using tls_proxy.,,
-184,https://review.opendev.org/c/openstack/octavia/+/1011070#message-f74d20ef3fa89e3f38c141f1adf5e22a81f6874d,1011070,message,,2026-10-20 10:14:15,Zuul,"Build succeeded (check pipeline).
+112,https://review.opendev.org/c/starlingx/metapackages/+/1008782/comment/32f8eb9e_f34b4808/,1008782,inline,meta-base/files/metadata.xml,2026-11-12 13:51:53,Bob Church,SaiSirisha,SaiSirisha,"The same script is also added in starlingx/update (https://review.opendev.org/c/starlingx/update/+/1006911). Since USM runs removal activation scripts from this metapackage, can we keep only one copy so they can't drift?",,
+113,https://review.opendev.org/c/starlingx/docs/+/1017004/comment/fd684857_060e7bb3/,1017004,patchset_level,/PATCHSET_LEVEL,2026-11-23 21:03:51,Leonardo Serrano,Ron Stone,Ron Stone,recheck,,
+114,https://review.opendev.org/c/starlingx/docs/+/1015642/comment/5def9967_3bfab6a8/,1015642,inline,doc/source/releasenotes/openstack/starlingx-openstack-13-0-20d94ffcb9b6.rst,2026-11-13 22:10:12,Parvathi,Juanita-Balaraj,Juanita-Balaraj,Reference to upgrade from release 12 to 13 needs to be removed,,
+115,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014158/comment/4d5890a8_2a8d822c/,1014158,inline,upstream/helm-charts/openstack-helm/debian/trixie/deb_folder/patches/0078-Add-host-monitor-Node-read-RBAC-to-the-Masakari-chart.patch,2026-11-16 17:01:40,Ahmed S,Ahmed S,Ahmed S,"Sticking to list, PR message updated",,
+116,https://review.opendev.org/c/openstack/octavia/+/1011070#message-f74d20ef3fa89e3f38c141f1adf5e22a81f6874d,1011070,message,,2026-10-20 10:14:15,Zuul,fivetime,fivetime,"Build succeeded (check pipeline).
 https://zuul.opendev.org/t/openstack/buildset/82e011a8d017421c81f111f71951057d
 
 - openstack-tox-cover https://zuul.opendev.org/t/openstack/build/17e62a8d580e4717bab458906f72fa7c : SUCCESS in 12m 06s
@@ -509,43 +417,30 @@ https://zuul.opendev.org/t/openstack/buildset/82e011a8d017421c81f111f71951057d
 - octavia-v2-dsvm-scenario-non-traffic-ops https://zuul.opendev.org/t/openstack/build/0c8d002f14a34d41bda811cc3c692746 : SUCCESS in 1h 00m 31s
 - octavia-v2-dsvm-scenario-traffic-ops-jobboard https://zuul.opendev.org/t/openstack/build/c1f6e1faced54a608381852d4659eb46 : SUCCESS in 1h 25m 51s
 - octavia-v2-dsvm-scenario-non-traffic-ops-jobboard https://zuul.opendev.org/t/openstack/build/757f93 [...]",,
-185,https://review.opendev.org/c/openstack/kolla-ansible/+/1016268/comment/33022f89_d911f837/,1016268,patchset_level,/PATCHSET_LEVEL,2026-11-20 18:57:02,Jens Harbott (frickler),"recheck most of these were passing yesterday, not sure if the rocky repos are just unstable?",,
-186,https://review.opendev.org/c/openstack/ironic-specs/+/1006205/comment/7f051556_36688826/,1006205,inline,specs/approved/bmc-workflows.rst,2026-10-30 14:25:19,Doug Goldstein,I think this is worth having the RBAC personas conversation and make sure we've got alignment before nailing this down.,,
-187,https://review.opendev.org/c/openstack/ironic/+/1007649/comment/ec5c0983_90f18cbb/,1007649,inline,ironic/drivers/modules/redfish/management.py,2026-11-10 03:25:11,Iury Gregory,"@[email removed]
-if we go down this route, we would re-write the current sync implementation, wdyt?",,
-188,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1012965/comment/a4d904ed_e5adfdb4/,1012965,inline,playbookconfig/src/playbooks/roles/vault-to-openbao-migration/common/files/wait-bao-state.py,2026-11-20 20:00:33,Andy Ning,"run_cmd has no timeout, so one hung kubectl exec (unreachable node, evicted pod) blocks past --timeout, and --probe is no longer a single quick check.
-  Could subprocess.run get a timeout= (for example 15 s, comfortably above a normal bao status), with TimeoutExpired returned as a failed attempt so wait()
-  just polls again?",,
-189,https://review.opendev.org/c/openstack/sushy/+/1013747/comment/ad4fe224_dcea57c8/,1013747,patchset_level,/PATCHSET_LEVEL,2026-11-25 14:15:45,Adam Harwell,"Done in PS3: a `fixes` note says these calls now raise MissingActionError, where they raised KeyError before, and that code catching KeyError for this case needs to catch MissingActionError.",,
-190,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/c653758a_1fa0ac19/,975635,inline,specs/2026.2/approved/pci-passthrough-groups.rst,2026-04-29 20:24:41,sean mooney,"we dont need to change teh adress to do that as i noted int a previosu version
+117,https://review.opendev.org/c/openstack/ironic-python-agent/+/1012990/comment/a71eeabc_259c57f3/,1012990,inline,ironic_python_agent/tests/unit/test_hardware.py,2026-11-04 15:59:31,Dmitry Tantsur,Doug Goldstein,Doug Goldstein,And here mock_path_exists returns false for any `/bonding`,,
+118,https://review.opendev.org/c/openstack/masakari/+/997332/comment/4874975c_28624fcc/,997332,inline,masakari/db/sqlalchemy/api.py,2026-08-02 14:29:05,Takashi Kajinami,gomathi,gomathi,Done,,
+119,https://review.opendev.org/c/openstack/glance_store/+/969482/comment/dde00137_6332a864/,969482,inline,glance_store/tests/unit/test_s3_store_base.py,2026-11-12 09:56:54,Max,Max,Max,Done,,
+120,https://review.opendev.org/c/openstack/devstack/+/1011786/comment/cc2cf7d5_2aa153bc/,1011786,inline,/COMMIT_MSG,2026-10-22 22:21:38,JayF,Michael Still,Michael Still,This is unclear in policy. I'm just resolving this comment as a result.,,
+121,https://review.opendev.org/c/openstack/watcher-specs/+/1005099/comment/ad3df500_d95eede3/,1005099,inline,specs/2027.1/approved/audit-pipeline.rst,2026-10-13 11:26:14,sean mooney,Douglas Viroel,Douglas Viroel,supported or implmenented,,
+122,https://review.opendev.org/c/openstack/cyborg/+/998603/comment/0c43a643_105e81dc/,998603,inline,pci-sim/fake_pci_sriov_cfg.c,2026-08-14 17:07:43,teim-ci,jgilaber,Chandan Kumar,"PFs now start with personality unset and sriov_configure returns -ENODEV for non-uart personalities, but the pre-existing smoke tests that enable VFs never assign a personality, so their VF-enable writes are rejected and their VF-count assertions fail.
 
-we can do that fi that is the prefenc ebut we shoudl also supprto the regex and glob state.
+**Severity**: CRITICAL | **Confidence**: 0.9
 
-honestly it really does nto simpfy thing much to force the singel line constraits
-and it makes it harder in some respeocts but im open to that chagne if we think it will elimante foot guns.
+**Risk**: run_fake_pci_multi_pf_smoke.sh and run_fake_pci_qemu_vfio_smoke.sh fail after this patch lands; developer verification and any CI invoking them reports broken VF creation.
 
-i dotn think it will but we could go either way and still ahve someting logiclly consitent.",,
-191,https://review.opendev.org/c/openstack/manila/+/996212/comment/28aa8efe_eb6d5bb7/,996212,patchset_level,/PATCHSET_LEVEL,2026-08-20 16:02:19,Anoop Shukla,Looks like some issues with zuul run. Please triage - looks to be code issue.,,
-192,https://review.opendev.org/c/starlingx/update/+/1017337#message-860f7fa059650e3ab3ef28186308d8320c08e5d2,1017337,message,,2026-11-25 12:10:42,Zuul,"Build succeeded (check pipeline).
-https://zuul.opendev.org/t/openstack/buildset/c3eba530b29342b3b7a660c8932f8b5e
+**Priority**: Immediate
+**Why This Matters**: run_fake_pci_multi_pf_smoke.sh and run_fake_pci_qemu_vfio_smoke.sh fail after this patch lands; developer verification and any CI invoking them reports broken VF creation.
 
-- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/0531fb5e0c1449cd900ddbdfb590ba32 : SUCCESS in 4m 55s
-- openstack-tox-linters https://zuul.opendev.org/t/openstack/build/02b40bcd882849dab5d6318d58482f25 : SUCCESS in 4m 01s
-- py3-bandit https://zuul.opendev.org/t/openstack/build/94988a197ae44a84837b2cf0a440c30c : SUCCESS in 2m 06s
-- py3-flake8 https://zuul.opendev.org/t/openstack/build/1693cd6bfd54485fa58d168fb7a64fd8 : SUCCESS in 5m 30s
-- software-tox-flake8 https://zuul.opendev.org/t/openstack/build/ca41a8a3b2404cf0981821bbebbf1bcf : SUCCESS in 3m 58s
-- software-tox-pylint https://zuul.opendev.org/t/openstack/build/1e2b929098e640df841c64ffb761783c : SUCCESS in 6m 37s
-- software-tox-py39 https://zuul.opendev.org/t/openstack/build/9904f0b0a06a44c6b6e5b5a40206f6c8 : SUCCESS in 2m 58s
-- software-tox-coverage https://zuul.opendev.org/t/openstack/build/9eb34d90e1a24e7ea2a2f9e0d2d0145d : SUCCESS in 6m 19s (non-voting)
-- py3-bandit-trixie https://zuul.opendev.org/t/openstack/build/4744921d0dff4e86bc505574bb3881c5 : SUCCESS in 2m 57s (non-voting)
-- py3-flake8-trixie https://zuul.opendev.org/t/openstack/build/d1e2a64f35404898b692edc053d62b18 : SUCCESS in 4m 42s (non-voting)
-- software-tox-flake8-trixie https://zuul.opendev.org/t/openstack/build/61e1e1dd9421456bb3a8f65aedcd4401 : SUCCESS in 2m 44s (non-voting)
-- software-tox-pylint-trixie https://zuul.opendev.org/t/openstack/build/c4b29ff524ab4924a17564ab461c81dd : SUCCESS in 8m 25s (non-voting)
-- software-tox-py313-trixie https://zuul.opendev.org/t/openstack/build/f011ba9b9eb4479eb5ab5f08300b868b : SUCCESS in 3m 05s (non-voting)
-- software-tox-coverage-trixie https://zuul.opendev.org/t/openstack/build/3aef08881590480fb20fba15e5ce296d : SUCCESS in 8m 28s (non-voting)",,
-193,https://review.opendev.org/c/starlingx/integ/+/1015131/comment/d6838f91_2b0b4850/,1015131,inline,networking/dpdk/debian/trixie/deb_folder/update-helper-control.py,2026-11-11 12:30:53,Zuul,pep8-trixie: H403: multi line docstrings should end on a new line,,
-194,https://review.opendev.org/c/openstack/networking-generic-switch/+/1016493/comment/15982fa4_8e887628/,1016493,patchset_level,/PATCHSET_LEVEL,2026-11-20 20:24:04,JayF,recheck CI fixes have landed in this branch,,
-195,https://review.opendev.org/c/openstack/watcher-specs/+/1014252/comment/cebb5524_c5c85ee6/,1014252,inline,specs/2027.1/approved/preemptible-instances.rst,2026-11-05 03:44:52,teim-ci,"The new spec renames required template sections and omits one, so tests/test_titles.py::test_template fails. The spec uses ""Problem description"" (line 25) and ""Proposed change"" (line 60) while the 2027.1 template requires ""Problem Description"" and ""Proposed Change""; subsection casing also differs (e.g. ""Data model impact"" at line 295 vs ""Data Model Impact""), and the required ""Upgrade Impact"" subsection (specs/2027.1-template.rst:277) is missing entirely.
+**Recommendation**:
+After module load and before enabling VFs, write 'uart' to each PF's vf_personality sysfs file in run_fake_pci_multi_pf_smoke.sh and run_fake_pci_qemu_vfio_smoke.sh, mirroring pci_sim_configure_personalities in devstack/lib/pci_sim.",,
+123,https://review.opendev.org/c/opendev/base-jobs/+/1014797/comment/5d8521ab_5b80ea95/,1014797,inline,playbooks/base-test/pre.yaml,2026-11-09 19:20:31,Zuul,Clark Boylan,Clark Boylan,linters: syntax-check[specific][/]: 'name' is a required field for include_role.,,
+124,https://review.opendev.org/c/starlingx/config/+/1001459/comment/f2c45710_eecbe5a5/,1001459,inline,/COMMIT_MSG,2026-11-06 08:41:05,bdhikale,bdhikale,bdhikale,"Done in patch set 11. The build number is removed, here and in 1001458 and 1006952. The Test Plan is split into one entry per configuration: AIO-SX and AIO-DX bootstrap, backup and restore on each, upgrade and rollback on each for N-1 and N-2, and the shared-model case.",,
+125,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1012960/comment/c1f183df_a2b0a6a8/,1012960,inline,playbookconfig/src/playbooks/roles/vault-to-openbao-migration/03_copy_vault_pv/tasks/main.yml,2026-11-04 16:20:18,Michel Thebeau,Tae Park,Tae Park,This file is in the next stacked review.,,
+126,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1014333/comment/2e172750_7e8139a1/,1014333,patchset_level,/PATCHSET_LEVEL,2026-11-24 11:16:46,Italo Vieira,Pedro Trevisan,Pedro Trevisan,recheck,,
+127,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/36023b3a_ad5a3614/,1008081,inline,specs/2027.1/approved/cross-cell-live-migration.rst,2026-11-11 00:40:26,melwitt,Dan Smith,Dan Smith,"This sort of network access between nova-api and nova-compute could potentially have security implications for cloud operators as well, so it's something that would be good to discuss more broadly if/when the time comes.",,
+128,https://review.opendev.org/c/openstack/neutron-lib/+/1012152/comment/c5d72429_afcf9e9a/,1012152,patchset_level,/PATCHSET_LEVEL,2026-10-27 20:49:22,Doug Goldstein,Michael Still,Michael Still,So this really doesn't depend on the devstack changes to monitor performance. But this is a good change never the less. So can we remove that depend and land this?,,
+129,https://review.opendev.org/c/starlingx/stx-puppet/+/1016223/comment/9cbcb653_e17f283d/,1016223,inline,puppet-manifests/debian/trixie/src/bin/etcd_cert_sans.py,2026-11-19 22:19:59,Zuul,mnasim,mnasim,pep8: H403: multi line docstrings should end on a new line,,
+130,https://review.opendev.org/c/openstack/watcher-specs/+/1014252/comment/cebb5524_c5c85ee6/,1014252,inline,specs/2027.1/approved/preemptible-instances.rst,2026-11-05 03:44:52,teim-ci,Winicius Allan,Winicius Allan,"The new spec renames required template sections and omits one, so tests/test_titles.py::test_template fails. The spec uses ""Problem description"" (line 25) and ""Proposed change"" (line 60) while the 2027.1 template requires ""Problem Description"" and ""Proposed Change""; subsection casing also differs (e.g. ""Data model impact"" at line 295 vs ""Data Model Impact""), and the required ""Upgrade Impact"" subsection (specs/2027.1-template.rst:277) is missing entirely.
 
 **Severity**: CRITICAL | **Confidence**: 0.98
 
@@ -554,8 +449,168 @@ https://zuul.opendev.org/t/openstack/buildset/c3eba530b29342b3b7a660c8932f8b5e
 **Priority**: Immediate
 **Recommendation**:
 Rename the headings to the template's exact casing (""Problem Description"", ""Proposed Change"", ""Data Model Impact"", ""REST API Impact"", ""Security Impact"", ""Notifications Impact"", ""Other End User Impact"", ""Other Deployer Impact"", ""Developer Impact"") and add an ""Upgrade Impact"" subsection under Proposed Change (write ""None"" or describe migration/Nova-version considerations), then rerun tox -e pep8.",,
-196,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1008788/comment/aa3f35a6_0f3eb2d9/,1008788,inline,helm-charts/custom/scst-iscsi-gateway-helm/scst-iscsi-gateway-helm/scst-iscsi-gateway/templates/configmap.yaml,2026-11-12 13:46:10,Bob Church,A group that lists a `lunId` not in `luns[]` renders `LUN 7 ` with no device and the render succeeds. A `fail` at render time would give a clearer error.,,
-197,https://review.opendev.org/c/starlingx/test/+/1014800/comment/8db38a91_ddc48cee/,1014800,patchset_level,/PATCHSET_LEVEL,2026-11-09 20:49:51,Magdi,Recheck,,
-198,https://review.opendev.org/c/openstack/kayobe/+/1012531/comment/4cf27559_3ff8fc67/,1012531,patchset_level,/PATCHSET_LEVEL,2026-10-28 13:46:03,Pierre Riteau,check experimental,,
-199,https://review.opendev.org/c/openstack/rally-openstack/+/1003244/comment/7142639f_4c7f72e0/,1003244,inline,rally_openstack/task/scenarios/neutron/taas.py,2026-11-05 19:17:29,Andriy Kurilin,same here,,
-200,https://review.opendev.org/c/openstack/releases/+/1014529/comment/f8d70e76_10a077a0/,1014529,inline,deliverables/gazpacho/ironic.yaml,2026-11-12 12:08:14,Elod Illes,"since there is room (1st release of Hibiscus is 36.0.0) and there are some feature-ish change + some code change that could be highlighted, maybe 35.2.0 is also okay here. what do you think?",,
+131,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1015345/comment/d2ce170b_db3c84a4/,1015345,inline,upstream/openstack/python-glance/debian/trixie/stx-glance.stable_docker_image,2026-11-12 22:11:07,Alex Figueiredo,João Fonsaka,João Fonsaka,"Non-blocking, following up on my PIP_PACKAGES question above. Removing these packages from PIP_PACKAGES seems right, but I guess that most of them don't need to be listed again here. The Debian packages already depend on them:
+- python3-os-brick, python3-oslo.rootwrap: Depends of python3-glance-store 5.4.0-4
+- python3-cinderclient, python3-swiftclient: Depends of both python3-glance-store and python3-glance 32.0.0-5
+- python3-psutil: Depends of python3-os-brick 7.0.0-2
+- libpq5: pulled in by python3-psycopg2, which python3-glance depends on
+- python3-glance-store: python3-glance depends on it (>= 4.9.0). Listing it doesn't pin the version, so apt picks the local 5.4.0-4 either way. It's fine to keep as a marker for the patched build.
+- python3-pycryptodome: I couldn't find anything in glance 32.0.0, glance_store 5.4.0, os-brick 7.0.0 or the glance chart that imports Cryptodome. pycryptodomex dates from the 2023 spec skeleton with no recorded reason.
+
+These still need to be listed:
+- glance-common, for glance-manage, the glance user and /etc/glance
+- python3-glance, so it is marked manually installed and survives the `apt-get purge --auto-remove patch` in LOCI's cleanup.sh, which removes glance-common
+- nfs-common, udev and lsscsi. Nothing depends on them, and os-brick calls them at runtime.
+
+Could you try this list?
+```
+DIST_PACKAGES=""\
+  glance-common \
+  python3-glance \
+  python3-glance-store \
+  nfs-common \
+  udev \
+  lsscsi
+""
+```",,
+132,https://review.opendev.org/c/openstack/swift/+/791487/comment/e79bd624_9e4e306d/,791487,inline,swift/cli/manage_shard_ranges.py,2026-11-11 10:09:11,Alistair Coles,Alistair Coles,Matthew Allen,"how about assuming json and falling back to db:
+
+```
+def analyze_shard_ranges(args):
+    try:
+        shard_data = _load_shard_data(args.path_to_file)
+    except JSONDecodeError:
+        broker = ContainerBroker(...)
+        shard_data = [dict(sr) for sr in broker.get_shard_ranges()]
+    _validate_shard_data(shard_data)
+    ...
+``` 
+
+note refactoring of ``_load_and_validate_shard_data`` into two methods with only ``_validate_shard_data`` calling ``exit``",,
+133,https://review.opendev.org/c/openstack/ironic/+/970450/comment/8d6b9924_bd9ec190/,970450,inline,ironic/common/redfish/auth.py,2026-11-06 13:32:06,Iury Gregory,Dmitry Tantsur,Iury Gregory,"Hey Jay, right it makes sense. Thanks for raising this, I think it would probably be better to have a separate block for the ConnectionError, instead of having on L325, so we don't fallback to basic auth, but let's see what others have a security concern or not..",,
+134,https://review.opendev.org/c/openstack/keystone/+/937731#message-898d0a220423e08639b7a569362e988acccf1e07,937731,message,,2026-11-10 13:21:52,Arnaud Morin,Arnaud Morin,Arnaud Morin,up?,,
+135,https://review.opendev.org/c/starlingx/gui/+/1015349#message-c046fc3b0b8c62a8df302cb524bf11356d7e3ad0,1015349,message,,2026-11-13 14:38:10,Zuul,Felipe Vasconcelos,Felipe Vasconcelos,Starting gate jobs.,,
+136,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014703/comment/0570131c_0b917754/,1014703,inline,upstream/openstack/python-masakari-monitors/debian/trixie/patches/0002-Clear-maintenance-on-a-host-recovered-by-Masakari.patch,2026-11-09 19:00:53,Raghu Sarangapani,Sridhar,Sridhar,"If masakari-api and masakari-engine run on different controllers and their clocks differ, an operator flag set just after a recovery could be cleared, or a Masakari flag left set. Is this acceptable?",,
+137,https://review.opendev.org/c/openstack/openstacksdk/+/922610/comment/cfcc47e7_d51c1a52/,922610,patchset_level,/PATCHSET_LEVEL,2024-07-04 13:23:01,Iury Gregory,Rawan,Rawan,pep8 failure is legit,,
+138,https://review.opendev.org/c/starlingx/docs/+/1012315#message-b2bef1756ad4afed4ce7b869b44d680a5280ba84,1012315,message,,2026-11-16 09:18:15,Zuul,Catalin Rapiteanu,Catalin Rapiteanu,"Build succeeded (check pipeline).
+https://zuul.opendev.org/t/openstack/buildset/cd8d557399814518a66da14822dc84f1
+
+- openstack-tox-linters https://zuul.opendev.org/t/openstack/build/b9f797a997224f8e89fc59bb0da5f1fc : SUCCESS in 1m 49s
+- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/e5e99df21b9142c0b33d69a4a149ee17 : SUCCESS in 8m 15s",,
+139,https://review.opendev.org/c/openstack/neutron/+/1013987/comment/b7788d11_3174b959/,1013987,patchset_level,/PATCHSET_LEVEL,2026-11-05 22:52:39,Brian Haley,Terry Wilson,Terry Wilson,Just nits,,
+140,https://review.opendev.org/c/openstack/neutron/+/1009843/comment/0c6d8952_ce7e4ddf/,1009843,patchset_level,/PATCHSET_LEVEL,2026-11-09 20:08:03,Doug Goldstein,Doug Goldstein,Doug Goldstein,recheck tempest release process messed this up,,
+141,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1013040/comment/5d2110d1_edba6c39/,1013040,inline,/COMMIT_MSG,2026-10-30 14:08:54,Gustavo Ornaghi Antunes,Italo Vieira,Italo Vieira,"sizing script? Can be better to use ""command"" and remove ""script""",,
+142,https://review.opendev.org/c/openstack/neutron/+/1016290/comment/deaab92b_0d969ab8/,1016290,patchset_level,/PATCHSET_LEVEL,2026-11-30 16:29:01,Jakub Libosvar,Eduardo Olivares,Eduardo Olivares,The LB Test is passing https://storage.gra.cloud.ovh.net/v1/AUTH_dcaab5e32b234d56b626f72581e3644c/zuul_opendev_logs_2cf/openstack/2cfaba658c04462d9b97bc42d5eaeb80/testr_results.html,,
+143,https://review.opendev.org/c/starlingx/utilities/+/1013602/comment/a274c145_f4bdc6ab/,1013602,inline,/COMMIT_MSG,2026-11-12 16:32:25,Magdi,Magdi,Magdi,Acknowledged,,
+144,https://review.opendev.org/c/starlingx/metal/+/1010675/comment/d4526ddc_fe851860/,1010675,patchset_level,/PATCHSET_LEVEL,2026-10-15 14:34:08,John Kung,Eric,Eric,CR for cherry-pick,,
+145,https://review.opendev.org/c/openstack/ironic-python-agent/+/816685/comment/88dd5d3b_125ed1a2/,816685,inline,ironic_python_agent/hardware.py,2026-11-16 12:43:36,Dmitry Tantsur,Michal Nasiadka,Michal Nasiadka,I think this justifies a full warning because we've just disabled devices,,
+146,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1012867/comment/229d7e58_57b7469f/,1012867,inline,stx-openstack-helm-fluxcd/stx-openstack-helm-fluxcd/manifests/masakari/masakari-static-overrides.yaml,2026-10-30 20:28:15,Alex Figueiredo,Sridhar,Sridhar,Acknowledged,,
+147,https://review.opendev.org/c/starlingx/docs/+/1015642/comment/bfa4d1f3_ff0075d4/,1015642,inline,doc/source/releasenotes/openstack/starlingx-openstack-13-0-20d94ffcb9b6.rst,2026-11-13 22:10:12,Parvathi,Juanita-Balaraj,Juanita-Balaraj,Since we don't support upgrade from STX12 to 13 this needs to go,,
+148,https://review.opendev.org/c/openstack/watcher-specs/+/1014252/comment/1b76eb0a_f80da85e/,1014252,inline,specs/2027.1/approved/preemptible-instances.rst,2026-11-16 20:33:28,teim-ci,Winicius Allan,Winicius Allan,"Lines 113-117 promise the optimization frees 'exactly enough allocated resources to satisfy the incoming on-demand instance request while minimizing the number of preemptible instances terminated', and the preempted_instances_count rationale says the solution releases resources 'with the fewest instances as possible'. The only selection mechanism the spec defines is a fixed-order greedy pass: 'The strategy iterates over the sorted candidate list, accumulating freed resources, and stops as soon as the on-demand request can be satisfied' (lines 215-216). A greedy prefix of an operator-chosen ordering cannot generally free 'exactly enough' (accumulation overshoots the request) and cannot guarantee the fewest terminations; with the default ('age','dec') ordering, a request needing 4 vCPUs against running instances of 1+1+1+4 vCPUs would terminate all four instances where terminating the single 4-vCPU instance would suffice.
+
+**Severity**: WARNING | **Confidence**: 0.8
+
+**Impact**: The spec commits the strategy to an optimization outcome its defined algorithm cannot deliver. An implementer following the mechanism literally will ship behavior that contradicts the stated objective and the efficacy indicator rationale; alternatively the implementer must invent a search algorithm the spec never authorizes, defeating the purpose of spec review.
+
+**Suggestion**:
+State the selection as a heuristic, for example 'terminates as few instances as the configured ordering permits', or specify the exact selection problem (choose the subset of filtered candidates whose freed resources cover the requirement while minimizing the terminated count) if that guarantee is intended. Align the preempted_instances_count wording with whichever choice is made.",,
+149,https://review.opendev.org/c/starlingx/docs/+/1013144/comment/7567b4fd_26925d51/,1013144,inline,doc/source/node_management/kubernetes/openvswitch-operator-application-overview-db76edcae51b.rst,2026-11-03 20:21:44,Ferdinando Terada,Ferdinando Terada,Ferdinando Terada,Done,,
+150,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1012865/comment/5c40d2a9_eb99916d/,1012865,inline,python3-k8sapp-openstack/k8sapp_openstack/k8sapp_openstack/helm/masakari.py,2026-10-30 22:19:32,Amit Mahajan,Sridhar,Sridhar,"cafile points at openstack-helm.crt, which nothing mounts into a masakari pod — the other charts get it from helm-toolkit's tls_volume_mount, and masakari chart has no tls_volume. As I understand, internal identity traffic stays http, nothing reads it either way, so this seems to be a dead config, do we need it?",,
+151,https://review.opendev.org/c/openstack/ossa/+/1016212/comment/f8b37c39_260c01b0/,1016212,patchset_level,/PATCHSET_LEVEL,2026-11-18 16:06:36,Brian Rosmaita,fungi,fungi,LGTM,,
+152,https://review.opendev.org/c/openstack/neutron-lib/+/1009192/comment/8b7f5422_20f9dcc7/,1009192,inline,api-ref/source/v2/parameters.yaml,2026-10-08 19:18:28,Miro Tomaska,Chanyeol,Chanyeol,"nit: Wouldn't it be better to say ""local_port"" when it comes to user visible strings?",,
+153,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1017022#message-20b37da9c096043e21b110b5f90b977e48434dd0,1017022,message,,2026-11-24 00:55:06,Vinicius Lobo,Vinicius Lobo,Vinicius Lobo,recheck,,
+154,https://review.opendev.org/c/starlingx/app-ptp-metrics-exporter/+/1014899/comment/93eb3814_44f61f2d/,1014899,inline,ptp-metrics-exporter-image/docker/ptp-metrics-exporter/ptp_metrics_exporter/watcher.py,2026-11-13 21:26:44,andrebadur,Caio Bruchert,Caio Bruchert,"[NIT] `device_name=instance_name` relies on the platform convention that the synce4l device section is named after the instance. That holds for platform-generated configs (the puppet template ptpinstance.conf.erb emits `[<name>]` with the instance name, and ptpinstance.pp builds the file as synce4l-<name>.conf), and the design (section 11a) documents it, so I do not see a functional problem. A one-line comment pointing at ptpinstance.conf.erb would make the invariant discoverable from the code; optionally log a warning if the parsed config has no `<instance>` section, which would turn a silent ""Device not found"" server error into a clear message.",,
+155,https://review.opendev.org/c/openstack/openstack-ansible/+/1010181/comment/3e0aa4fc_3707105e/,1010181,patchset_level,/PATCHSET_LEVEL,2026-11-26 08:12:06,Dmitriy Rabotyagov,Dmitriy Rabotyagov,Dmitriy Rabotyagov,recheck,,
+156,https://review.opendev.org/c/openstack/openstacksdk/+/894203/comment/98382421_1a77c7ca/,894203,inline,openstack/orchestration/v1/_proxy.py,2024-07-30 10:33:08,stephenfin,ssheon0812,Becker,"nit:
+
+```suggestion
+        :param stack: Can be either the ID of a stack or an instance of
+            :class:`~openstack.orchestration.v1.stack.Stack`.
+```",,
+157,https://review.opendev.org/c/starlingx/kernel/+/1012463/comment/95463876_7e322484/,1012463,patchset_level,/PATCHSET_LEVEL,2026-11-19 16:58:46,Ionut Nechita,Catalin Rapiteanu,Catalin Rapiteanu,LGTM,,
+158,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1008788/comment/701e6696_658d2193/,1008788,inline,helm-charts/custom/scst-iscsi-gateway-helm/scst-iscsi-gateway-helm/scst-iscsi-gateway/templates/cleanup-job.yaml,2026-11-12 13:46:10,Bob Church,SaiSirisha,SaiSirisha,`ceph.pool.name` goes into the script (and the scst.conf `filename` line) without the pattern check `rbdImage` now has. A value like `x'; touch /x; echo '` renders into the shell. Please apply the same check at render time.,,
+159,https://review.opendev.org/c/openstack/mistral/+/1013588#message-0f954a800e1f9f058dde6de8513216d909516805,1013588,message,,2026-11-02 19:04:19,Zuul,Arnaud Morin,Arnaud Morin,Starting gate jobs.,,
+160,https://review.opendev.org/c/openstack/cyborg/+/997364/comment/63a8d2e0_8c7634f6/,997364,patchset_level,/PATCHSET_LEVEL,2026-07-17 17:27:43,jgilaber,jgilaber,jgilaber,recheck depends-on changed,,
+161,https://review.opendev.org/c/starlingx/stx-puppet/+/1014598/comment/c44f6619_6daf31bd/,1014598,inline,puppet-manifests/debian/trixie/src/modules/platform/manifests/compute.pp,2026-11-10 22:11:59,Tee Ngo,Eliud,Eliud,"You have another fix: https://review.opendev.org/c/starlingx/config/+/1014392. It appears that you need both commits for the solution to work? If so, please link them.",,
+162,https://review.opendev.org/c/openstack/cinder-tempest-plugin/+/1011526#message-8d13eb28bfe8e801e163cc8e1700d05e1dfc2e22,1011526,message,,2026-11-07 01:54:36,Zuul,Takashi Kajinami,Brian Rosmaita,"Build succeeded (check pipeline).
+https://zuul.opendev.org/t/openstack/buildset/9128bd92bcbe4d1384254a61f013226a
+
+- openstack-tox-pep8 https://zuul.opendev.org/t/openstack/build/4e8693f23a554ebab730f8dbe8481978 : SUCCESS in 2m 20s
+- cinder-tempest-plugin-multi-ceph-replication https://zuul.opendev.org/t/openstack/build/bdfe66038a3c4e809fbc6cb03e3fb9af : FAILURE in 36m 09s (non-voting)
+- cinder-tempest-plugin-lvm-multiattach https://zuul.opendev.org/t/openstack/build/e04efaded50b4808b3b5fb7aace836f2 : SUCCESS in 1h 35m 32s
+- cinder-tempest-plugin-lvm-concurrency-tests https://zuul.opendev.org/t/openstack/build/e53d995b9d314a1996b6f87e738bef8a : FAILURE in 37m 54s (non-voting)
+- cinder-tempest-plugin-lvm-lio-barbican https://zuul.opendev.org/t/openstack/build/a0feb045a56c4efbba0e2f9e16d50683 : SUCCESS in 1h 34m 54s
+- cinder-tempest-plugin-lvm-lio-barbican-centos-9-stream-py311 https://zuul.opendev.org/t/openstack/build/3500fcbd75ef413a8d5d266a5084c934 : SUCCESS in 1h 34m 07s (non-voting)
+- cinder-tempest-plugin-lvm-tgt-barbican https://zuul.opendev.org/t/openstack/build/beb3cea535a841768950ca1359b1b699 : FAILURE in 2h 16m 28s (non-voting)
+- cinder-tempest-plugin-lvm-lio-barbican-fips-py311 https://zuul.opendev.org/t/openstack/build/a1d7014b57cd4fdaa1e0a93b584694b8 : SUCCESS in 1h 38m 23s (non-voting)
+- cinder-tempest-plugin-lvm-nvmet-barbican https://zuul.opendev.org/t/openstack/build/ddf0f224f9494f2e96bda9c72880eb93 : SUCCESS in 1h 55m 27s
+- nova-ceph-multistore https://zuul.opendev.org/t/openstack/build/b9c61886a3e147af9982624b2fdf87ef : SUCCESS in 54m 04s (non-voting)
+- cinder-tempest-plugin-cbak-ceph https://zuul.opendev.org/t/openstack/build/7bb48607e0284723a9844c3a7fab4063 : SUCCESS in 1h 30m 35s
+- cinder-tempest-plugin-cbak-s3 https://zuul.opendev.org/t/openstack/build/78ae16f95a2e4e73a8100d78494701b3 : SUCCESS in 40m 05s
+- cinder-tempest-plugin-basic-2026-1 https://zuul.opendev.org/t/openstack/build/011cb195e86a446486902a6e52c01404 : SUCCESS in 25m 01s
+- cinde [...]",,
+163,https://review.opendev.org/c/openstack/glance-specs/+/1010854/comment/451b5937_67cbcaf4/,1010854,patchset_level,/PATCHSET_LEVEL,2026-11-03 18:09:33,Cyril Roelandt,Abhishek Kekane,Abhishek Kekane,"Looks good to me, but I'm not merging yet so you have time to review comments from other reviewers.",,
+164,https://review.opendev.org/c/openstack/cinder/+/1014704/comment/2ed4b2bb_89f8e6f8/,1014704,patchset_level,/PATCHSET_LEVEL,2026-11-11 14:28:15,Simon Dodsley,Thomas Goirand,Thomas Goirand,"Reproduced on master: with `..._already_managed` run before `test_get_manageable_snapshots` in the same process, the second fails with `MPS_REFS.items[0]` carrying `safe_to_manage: False` and a `cinder_id`; default alphabetical order hides it. With this patch both orders pass and the whole class passes. `DotNotation` already has `__deepcopy__`, so the fix is complete. Thanks.",,
+165,https://review.opendev.org/c/starlingx/test/+/1014956/comment/9e7bf26c_64a5c9b6/,1014956,inline,keywords/cloud_platform/ssh/lab_connection_keywords.py,2026-11-16 20:43:10,Anujeyan Manokeran,Anujeyan Manokeran,Anujeyan Manokeran,Done,,
+166,https://review.opendev.org/c/openstack/octavia/+/1017163/comment/0b181c64_657aae03/,1017163,patchset_level,/PATCHSET_LEVEL,2026-11-25 07:33:40,Lilach Avraham,Gregory Thiemonge,Gregory Thiemonge,LGTM,,
+167,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/d34f1db1_ab9d9e0f/,1008081,inline,specs/2027.1/approved/cross-cell-live-migration.rst,2026-10-08 17:23:57,Dan Smith,Dan Smith,Dan Smith,No more discussion here and it's just an alternative so I'll mark this as resolved.,,
+168,https://review.opendev.org/c/openstack/ironic/+/1005658/comment/2f0202b9_c760b0b1/,1005658,inline,ironic/drivers/modules/redfish/firmware.py,2026-11-09 15:22:44,Dmitry Tantsur,Jacob Anders,Jacob Anders,"""Will check again on the next poll"" doesn't seem to be true: you continue to `read_task`",,
+169,https://review.opendev.org/c/openstack/openstacksdk/+/1014532/comment/7c75a45e_7c2ea0d7/,1014532,patchset_level,/PATCHSET_LEVEL,2026-11-14 23:17:52,Doug Goldstein,stephenfin,stephenfin,recheck retry_limit,,
+170,https://review.opendev.org/c/openstack/swift/+/981400#message-0f0e6336e98ef8308cbae24d011450f6b7d74ee3,981400,message,,2026-08-12 21:46:38,Zuul,Shreeya Deshpande,Shreeya Deshpande,"Build succeeded (ARM64 pipeline).
+https://zuul.opendev.org/t/openstack/buildset/dc4aaaebef1148bf9974bc5f1fb32a81
+
+- swift-tox-py312-arm64 https://zuul.opendev.org/t/openstack/build/c66fc625d4944a449a55d65c28e0b275 : SUCCESS in 1h 03m 17s",,
+171,https://review.opendev.org/c/starlingx/test/+/1014565/comment/287e63ce_a1c68a85/,1014565,inline,testcases/cloud_platform/regression/networking/calico/test_calico_operator_health.py,2026-11-06 19:27:53,Christian Roy,Kushal Gowda A,Kushal Gowda A,"`installation.get_image_pull_secret() or None` is a workaround to make `validate_not_none` fail on an empty value. Could the Output object return `None` when nothing is configured, or use `validate_not_equals(..., """", ...)`/`validate_list_not_empty`? As is it's hard to read.",,
+172,https://review.opendev.org/c/openstack/swift/+/981400/comment/e1e94396_2c51c0bc/,981400,inline,swift/cli/dispersion_report.py,2026-08-12 19:47:14,Clay Gerrard,Shreeya Deshpande,Shreeya Deshpande,good call including http_status here!,,
+173,https://review.opendev.org/c/openstack/swift/+/981400/comment/abdf3b7f_3308e05c/,981400,inline,test/unit/cli/test_dispersion_report.py,2026-07-15 16:49:34,Zuul,Shreeya Deshpande,Shreeya Deshpande,pep8: W293 blank line contains whitespace,,
+174,https://review.opendev.org/c/openstack/cinder/+/993565/comment/eae02965_89602257/,993565,patchset_level,/PATCHSET_LEVEL,2026-08-19 10:06:54,Dell Openstack CI,Amit Uniyal,Siddharth,run-DellEMC PowerFlex-v5 CI,,
+175,https://review.opendev.org/c/openstack/watcher-specs/+/1005750/comment/422a6ddd_5df2a046/,1005750,patchset_level,/PATCHSET_LEVEL,2026-11-09 19:11:23,Douglas Viroel,jgilaber,jgilaber,"W+1: in case of any other reviewer change request, we can upload a nee change
+thanks Joan",,
+176,https://review.opendev.org/c/openstack/kolla-ansible/+/988735#message-7f58609873bddea635e3bc4d8dddc75cb4fd4ea8,988735,message,,2026-11-13 05:30:34,Zuul,Michal Nasiadka,Michal Nasiadka,Starting gate jobs.,,
+177,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1001461/comment/bc8f9242_bb664912/,1001461,inline,helm-charts/custom/scst-iscsi-gateway-helm/container-image/entrypoint.sh,2026-08-20 12:57:06,Zuul,SaiSirisha,SaiSirisha,linters: E006 Line too long,,
+178,https://review.opendev.org/c/zuul/zuul/+/1011454/comment/64a7cc71_7de1d75c/,1011454,inline,releasenotes/notes/command-callback-streaming-f104756eaad0c07a.yaml,2026-10-26 15:54:30,James E. Blair,Michal Nasiadka,Michal Nasiadka,-1 Remove this release note -- users don't need to know this.,,
+179,https://review.opendev.org/c/openstack/ironic/+/970450/comment/73fd79f7_87ed997c/,970450,inline,ironic/tests/unit/common/redfish/test_client.py,2026-09-11 04:45:29,Zuul,Dmitry Tantsur,Iury Gregory,pep8: E128 continuation line under-indented for visual indent,,
+180,https://review.opendev.org/c/openstack/glance/+/1013751/comment/a4e958b4_f71ae6c8/,1013751,inline,tools/test_format_inspector.py,2026-11-03 19:15:44,Abhishek Kekane,Abhishek Kekane,Abhishek Kekane,Acknowledged,,
+181,https://review.opendev.org/c/openstack/charm-magnum/+/1009461/comment/b36cbd27_cabb55d4/,1009461,patchset_level,/PATCHSET_LEVEL,2026-11-06 15:10:40,Nicolas Bock,quanchobi,quanchobi,LGTM,,
+182,https://review.opendev.org/c/openstack/nova/+/1014138/comment/31e39fb7_fb90676a/,1014138,patchset_level,/PATCHSET_LEVEL,2026-11-19 15:22:39,Nicolas Bock,Alex Ramírez,Alex Ramírez,LGTM,,
+183,https://review.opendev.org/c/openstack/releases/+/1017351/comment/4ff6544a_7a5dddf8/,1017351,patchset_level,/PATCHSET_LEVEL,2026-11-26 11:51:25,Thierry Carrez,stephenfin,stephenfin,Minor bump LGTM,,
+184,https://review.opendev.org/c/x/tobiko/+/1014753/comment/66cdddc2_c567b608/,1014753,inline,tobiko/tests/scenario/designate/test_unbound_stub_zones.py,2026-11-09 15:46:26,Zuul,Arkady Shtempler,Arkady Shtempler,linters: E501 line too long (92 > 79 characters),,
+185,https://review.opendev.org/c/openstack/manila/+/1009153/comment/9702dbdb_8e74ae7b/,1009153,patchset_level,/PATCHSET_LEVEL,2026-11-08 09:10:38,happystacker,Siddharth,Siddharth,run-DellEMC PowerScale CI,,
+186,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1012283/comment/0e503775_5ecaf9b3/,1012283,inline,upstream/openstack/python-masakari/debian/trixie/stx-masakari.stable_docker_image,2026-10-30 20:31:03,Alex Figueiredo,Sridhar,Sridhar,Acknowledged,,
+187,https://review.opendev.org/c/x/tobiko/+/1014753/comment/fb703890_29548277/,1014753,inline,tobiko/tests/scenario/designate/test_unbound_stub_zones.py,2026-11-09 15:46:26,Zuul,Arkady Shtempler,Arkady Shtempler,linters: E501 line too long (85 > 79 characters),,
+188,https://review.opendev.org/c/starlingx/stx-puppet/+/1016223/comment/0801b760_5b7e8ae5/,1016223,inline,/COMMIT_MSG,2026-11-23 12:30:16,mnasim,mnasim,mnasim,"Thanks Andre, good catch. Created https://storyboard.openstack.org/#!/story/2010302 task 56415 under starlingx/stx-puppet and moved this change to it. I fixed the other two in the chain the same way while at it: https://review.opendev.org/c/starlingx/config/+/1016485 is now task 56416 and https://review.opendev.org/c/starlingx/config/+/1011620 is task 56417, both under starlingx/config.",,
+189,https://review.opendev.org/c/starlingx/app-rook-ceph/+/1006943#message-d97d74ae12474a783610c2682124c1c61cb8b331,1006943,message,,2026-09-24 09:14:57,Lekhasri V,Lekhasri V,Lekhasri V,recheck,,
+190,https://review.opendev.org/c/openstack/nova/+/928933/comment/53af3566_d12e3a0b/,928933,inline,api-ref/source/os-instance-actions.inc,2025-03-26 17:03:32,Rajesh Tailor,Rajesh Tailor,Rajesh Tailor,Acknowledged,,
+191,https://review.opendev.org/c/openstack/designate/+/947206/comment/5f6176d8_e64c768c/,947206,inline,designate/common/clients.py,2025-09-26 14:38:13,Takashi Kajinami,Omer Schwartz,Omer Schwartz,I don't think this IP is appropriate as the default. Also this is too specific to deployment using tls_proxy.,,
+192,https://review.opendev.org/c/openstack/nova/+/1013899#message-47c8f2b3651cd3fcd653b8f75b6e35009d928aa1,1013899,message,,2026-11-15 01:33:56,Zuul,Mike Lowe,Mike Lowe,"Build failed (check pipeline).  For information on how to proceed, see
+https://docs.opendev.org/opendev/infra-manual/latest/developers.html#automated-testing
+and https://docs.openstack.org/project-team-guide/testing.html#how-to-handle-test-failures
+
+https://zuul.opendev.org/t/openstack/buildset/0cda1f37c0fa4d3eb1304746f5ccb30b
+
+- grenade-skip-level-always https://zuul.opendev.org/t/openstack/build/d6e14686d9894943a43f6288dc8bb467 : SUCCESS in 35m 43s
+- tempest-integrated-compute https://zuul.opendev.org/t/openstack/build/f86fba635eac47a58bcfe913ba409200 : SUCCESS in 1h 38m 55s
+- openstacksdk-functional-devstack https://zuul.opendev.org/t/openstack/build/6649161ee0e243ac8f42d1d199d4376d : SUCCESS in 57m 24s
+- openstack-tox-cover https://zuul.opendev.org/t/openstack/build/60386b00e6644da187ef1088e09c2e55 : SUCCESS in 1h 16m 11s
+- openstack-tox-pep8 https://zuul.opendev.org/t/openstack/build/c3d78a7b24a948f7acdaa68916042b3a : SUCCESS in 4m 51s
+- openstack-tox-py311 https://zuul.opendev.org/t/openstack/build/b043dd043bc0450a86ae91e89af58d2d : SUCCESS in 10m 55s
+- openstack-tox-py313 https://zuul.opendev.org/t/openstack/build/b85e955a1d0443c8b1bca71307cd5bf4 : SUCCESS in 15m 33s
+- openstack-tox-py314 https://zuul.opendev.org/t/openstack/build/6f0b8d938e914b51a363289753629b06 : SUCCESS in 24m 39s (non-voting)
+- openstack-tox-docs https://zuul.opendev.org/t/openstack/build/15a282023b524760a95f0d18929ee6e6 : SUCCESS in 14m 14s
+- build-openstack-releasenotes https://zuul.opendev.org/t/openstack/build/4e23fa901bc046ff97a001e53b7d32b2 : SUCCESS in 4m 36s
+- ironic-tempest-bios-ipmi-autodetect https://zuul.opendev.org/t/openstack/build/8998944be2a74957b6cb4282c8669848 : SUCCESS in 1h 10m 22s (non-voting)
+- nova-ceph-multistore https://zuul.opendev.org/t/openstack/build/5d3cbdb7b16a4a37b476cfea1de1e11e : SUCCESS in 48m 51s
+- nova-live-migration https://zuul.opendev.org/t/openstack/build/fa0eed5c9fb64fd7be68c7ed66ded817 : SUCCESS in 28m 48s
+- nova-graceful-shutdown https://zuul.op [...]",,
+193,https://review.opendev.org/c/starlingx/config/+/1016568/comment/d999a3fe_afab370a/,1016568,inline,/COMMIT_MSG,2026-11-24 16:37:15,Italo Vieira,Italo Vieira,Italo Vieira,Done,,
+194,https://review.opendev.org/c/openstack/ironic-specs/+/1006205/comment/10963196_990d8198/,1006205,inline,specs/approved/bmc-workflows.rst,2026-10-30 14:25:19,Doug Goldstein,Dmitry Tantsur,Dmitry Tantsur,"I don't love the name because it's not obvious to me that its going to save the current configured state.
+
+I'm also concerned about ""new_redfish_address"". What happens when the new address is outside of the current netblock? How do we make sure the current gateway is reachable (if there's a gateway set)",,
+195,https://review.opendev.org/c/openstack/neutron/+/818850/comment/467053fb_48c9fa56/,818850,inline,neutron/tests/functional/plugins/ml2/drivers/ovn/mech_driver/ovsdb/test_ovsdb_monitor.py,2026-11-07 21:19:25,Terry Wilson,Terry Wilson,Terry Wilson,Done,,
+196,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1012965/comment/c6e2c436_c761bba8/,1012965,inline,playbookconfig/src/playbooks/roles/vault-to-openbao-migration/04_deploy_openbao/files/repoint-audit-devices.py,2026-11-20 20:00:33,Andy Ning,Tae Park,Tae Park,"Same issue here, with a worse failure mode. A hang between disable and enable in repoint_one leaves the audit device removed, and the docstring says a hard
+  kill there loses it. Please add a timeout= to subprocess.run and turn TimeoutExpired into a StepError(EXIT_REPOINT, ...). That way the except BaseException in repoint_one calls restore() and main returns an exit code instead of a traceback. Today main catches only StepError.",,
+197,https://review.opendev.org/c/openstack/cinder/+/954077#message-c57a2b208c1f29874417307c943872a56525d31f,954077,message,,2025-07-31 13:16:12,YADRO TATLIN CI,Raghavendra Tilay,Raghavendra Tilay,"Build succeeded (FC).
+Logs: http://tempest-openstack.spb.yadro.com/openstack-gerrit-trigger-fc/1338/.",,
+198,https://review.opendev.org/c/openstack/watcher/+/1015384/comment/f51e16b0_5a1718e7/,1015384,inline,watcher/decision_engine/sync.py,2026-11-20 08:11:37,Alfredo Moralejo,Alfredo Moralejo,Alfredo Moralejo,"Yes, that's correct but I still think cancelling the terminated Audits is the worst solution for this. The new upgrade behavior will fix this.",,
+199,https://review.opendev.org/c/openstack/manila/+/973567/comment/4da87e39_b9d3826c/,973567,inline,manila/share/drivers/vastdata/driver_util.py,2026-11-12 12:00:51,Volodymyr,Volodymyr,Volodymyr,Vast indeed supports providing ip ranges so no need to unroll every range. Updated.,,
+200,https://review.opendev.org/c/openstack/manila/+/996212/comment/9c2afbb9_3975e91c/,996212,inline,manila/share/drivers/netapp/dataontap/ems.py,2026-08-18 10:01:53,Anoop Shukla,Sailaja Mada,Sailaja Mada,We have hardcoded the version to 1.0.,,

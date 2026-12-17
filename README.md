@@ -40,13 +40,32 @@ python3 scripts/download_revisions.py
 2. The second saves every patch set of those changes, with its files and commit message,
    to `data/raw/november/revisions/`.
 3. The third draws `figures/comment_distribution.png` for the changes in the primary
-   analysis. Add `--all` to draw `figures/comment_distribution_all.png` for every change. It needs the packages in
-   `requirements.txt`, installed in a local environment:
+   analysis. Add `--all` to draw `figures/comment_distribution_all.png` for every change,
+   or `--total` to draw `figures/comment_distribution_total.png` for the unfiltered total
+   comment counts across all 4,202 reports without separating human, author, or bot
+   comments. It needs the packages in `requirements.txt`, installed in a local environment:
 
    ```bash
    python3 -m venv .venv
    .venv/bin/pip install -r requirements.txt
    ```
 
-`changes.csv` gives each count twice: all comments, and human comments, which leave out
-bots and the change's own author. Inline and change-level comments are separate columns.
+`changes.csv` gives counts for all comments, raw human comments (leaving out bots and
+the change's own author), and primary human review comments (also leaving out change-level
+CI commands such as "recheck" and one-word acknowledgements). Inline and change-level
+comments are separate columns.
+
+## File rules and blind comment audit
+
+```bash
+python3 scripts/file_rules.py
+python3 scripts/make_audit.py
+python3 scripts/make_audit_page.py
+```
+
+1. `file_rules.py` reports which files match the generated/vendored, test-file, and
+   no-code rules for H1 and H3a without reading comment counts.
+2. `make_audit.py` draws a blind stratified sample of 200 comments into
+   `data/november/audit_200.csv` (saving the key outside Git in
+   `data/raw/november/audit_key.csv`), and `make_audit_page.py` builds the offline
+   labelling page `data/november/audit_200.html`.

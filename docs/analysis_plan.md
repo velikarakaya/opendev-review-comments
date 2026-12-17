@@ -65,19 +65,33 @@ H8: First human review = first human comment or vote (Code-Review +/-1,
     comment or vote are excluded and the number reported.
 ```
 
-### H5: definition of "ambiguous" (to be written by Veli before reading any case)
+### H5: definition of "ambiguous" (decided by Veli, 2026-12-18, before reading any case)
 
-Write the definition below and commit it before the 20 cases are drawn. The cases are
-drawn with a fixed seed only after that commit, so the definition cannot be shaped by
-them. Questions the definition may need to answer:
+Recorded before drawing the 20 cases so the definition cannot be shaped by them.
 
-- What makes a bot comment ambiguous: unclear what is wrong, unclear what to do, unclear
-  whether it applies to this change, or something else?
-- Is it judged from the bot comment alone, or with the code it points to?
-- What counts as a human "follow-up question": any human reply in the same thread, or
-  only one that asks something?
-
-> _placeholder: Veli's definition_
+1. **Context used to judge ambiguity:** Judge each bot comment together with the code/diff
+   line (or job name/log summary) it is attached to, **before reading any human replies**,
+   so the outcome does not bias the label.
+2. **When a bot comment is "ambiguous":** A bot comment is **ambiguous** if a developer
+   reading it with its diff/job context cannot readily tell at least one of:
+   - **What is wrong:** flags a failure or issue without identifying the concrete problem
+     (e.g., a generic failure notice with no failing test/error summary, or vague criticism
+     without stating where/how it fails).
+   - **Whether it applies to this change:** unclear whether the issue was caused by this
+     patch, is a false positive, or is an unrelated CI/infrastructure flake.
+   - **What action is needed:** raises a concern or warning without a clear, actionable fix
+     or decision criterion.
+   A bot comment is **clear (not ambiguous)** if all three are reasonably clear from the
+   comment and its diff/job context. Routine status/informational posts (e.g., "Build
+   succeeded", "Starting check jobs") are marked separately as **status/informational**
+   rather than ambiguous.
+3. **What counts as a human "follow-up question":**
+   - **Primary (strict):** A human reply in the same thread (or directly referencing that
+     bot comment) that asks for clarification, challenges whether the bot is right, or asks
+     another human what the bot's message means (excluding pure acknowledgements or CI
+     commands such as "Done", "Fixed", or "recheck").
+   - **Secondary (broad):** Any human reply in the same thread, recorded alongside the
+     strict count so overall engagement can be compared with clarification questions.
 
 Cases to draw afterwards: 20 bot comments, seed fixed in advance, spread across Archon
 [review agent], teim-ci and Zuul, with or without a human reply.
@@ -215,6 +229,18 @@ Q14: Yes. Install pandas, statsmodels and scipy in a local .venv, pin
 Correction (Veli, 2026-12-18): Q1 was first answered "b", but its text excludes every
 "recheck", which is option a. Veli confirmed that "a" is correct, and the label above
 was changed from "b" to "a".
+
+Clarifications before testing (Veli, 2026-12-18):
+
+- **Q10 (Holm family):** 9 tests — include H3a and H3b on both `human_comments` and
+  `bot_comments` (H1 lines, H1 files, H3a human, H3a bot, H3b human, H3b bot, H4, H6, H7).
+- **Q12 (H8 first review round):** Human comments attached to the patch set that received
+  the first human review (rather than strictly the first non-WIP patch set).
+- **Q8 (H1 + H2 in the main model):** Keep H1 (`log1p(lines)` and `log1p(files)`) in the
+  main regression model; evaluate H2 separately via its size-bin/quantile comparisons.
+- **H3b (commit-message word count):** Strip git trailers (`Change-Id:`, `Signed-off-by:`,
+  `Co-Authored-By:`, `Closes-Bug:`, `Related-Bug:`, `Story:`, `Task:`, `Depends-On:`,
+  `Cherry-picked from`, etc.) before counting words, and count subject + body words.
 
 ## Data we already have
 
@@ -502,4 +528,4 @@ cause.
 6. H5 case studies, and cases that contradict any result.
 7. Short report.
 
-Not decided in this plan: report format and length (DECISIONS.md, point 8).
+Not decided in this plan: report format and length (DECISIONS.md, "Still to decide").
