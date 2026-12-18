@@ -7,7 +7,7 @@ import csv
 import random
 from pathlib import Path
 
-from label_sample import BASE
+from comment_rules import BASE
 
 SEED = 20261220
 SOURCE = Path("data/november/variables.csv")

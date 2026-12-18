@@ -11,7 +11,7 @@ import urllib.parse
 from pathlib import Path
 
 from download_all import RAW, load, save
-from download_sample import get_json
+from gerrit import get_json
 
 OUT = RAW / "revisions"
 BATCH = 20  # changes per request

@@ -12,7 +12,7 @@ import gzip
 import json
 
 from download_all import OUT, RAW, load, read_records
-from label_sample import comment_rows, summarise
+from comment_rules import comment_rows, summarise
 
 
 def main():

@@ -9,24 +9,12 @@ review comments? This repository studies Gerrit changes closed in November 2026.
 - [docs/analysis_plan.md](docs/analysis_plan.md): how each hypothesis is tested
 - [ai_sessions/](ai_sessions/): AI assistant prompts and trajectories
 
-## Running the sample
-
-Uses only the Python standard library (tested with Python 3.9). Run from the repository root:
-
-```bash
-python3 scripts/download_sample.py
-python3 scripts/label_sample.py
-python3 -m unittest discover tests
-```
-
-1. The first command finds all changes closed in November 2026 and saves 50 of them to
-   `data/raw/sample/`. The seed is fixed, but if a change is reopened or closed again
-   later, the list and therefore the sample can differ.
-2. The second writes `data/sample/changes.csv` (one row per change, with counts) and
-   `data/sample/comments.csv` (one row per comment, with its Gerrit ID and link).
-3. The third tests the rules for closing time, bots, authors, message text and emails.
-
 ## The whole month
+
+The scripts use only the Python standard library (tested with Python 3.9), except the
+plots. Run them from the repository root. `scripts/gerrit.py` (Gerrit API and the closing
+window) and `scripts/comment_rules.py` (how each comment is labelled and counted) are
+imported by the others and are not run on their own.
 
 ```bash
 python3 scripts/download_all.py
@@ -56,17 +44,16 @@ python3 scripts/export_discussions.py
    .venv/bin/pip install -r requirements.txt
    ```
 
-`changes.csv` gives counts for all comments, raw human comments (leaving out bots and
-the change's own author), and primary human review comments (also leaving out change-level
-CI commands such as "recheck" and exact double posts). Inline and change-level
-comments are separate columns.
+`changes.csv` gives, per change, all comments and each of the four kinds (human review,
+automated review, CI status, author replies). `human_comments` leaves out bots and the
+change's own author; `review_comments` is human plus automated review. Inline and
+change-level comments are separate columns. `comments_tab` must equal Gerrit's own
+comment count; `download_all.py` prints the changes where it does not (none).
 
 ## File rules and checks of the labels
 
 ```bash
 python3 scripts/file_rules.py
-python3 scripts/make_audit.py
-python3 scripts/make_audit_page.py
 python3 scripts/make_bot_accounts.py
 python3 scripts/make_h3b_sample.py
 python3 scripts/download_history.py
@@ -75,22 +62,19 @@ python3 scripts/clone_repos.py
 python3 scripts/build_core_files.py
 python3 scripts/make_variables_check.py
 python3 scripts/label_server.py
+python3 scripts/check_hand_labels.py
+python3 -m unittest discover tests
 ```
 
 1. `file_rules.py` reports which files match the generated/vendored, test-file, and
    no-code rules for H1 and H3a without reading comment counts.
-2. `make_audit.py` draws a blind stratified sample of 200 comments into
-   `data/november/audit_200.csv` (saving the key outside Git in
-   `data/raw/november/audit_key.csv`), and `make_audit_page.py` builds the offline
-   labelling page `data/november/audit_200.html`. The audit was later dropped (see
-   DECISIONS.md, "Hand checks"); the files are kept for the record.
-3. `make_bot_accounts.py` lists every account with a comment labelled bot in
+2. `make_bot_accounts.py` lists every account with a comment labelled bot in
    `data/november/bot_accounts.csv`, with the reason, a link to its public Gerrit
    account record and one example comment. The 10 accounts whose name does not look
    automated are also written to `bot_accounts_check.csv`, for checking by hand.
-4. `make_h3b_sample.py` draws 50 random first-patch-set commit messages (fixed seed) into
+3. `make_h3b_sample.py` draws 50 random first-patch-set commit messages (fixed seed) into
    `data/november/h3b_sample_50.csv`, for checking the H3b rule by hand.
-5. `build_variables.py` writes `data/november/variables.csv`: one row per change with the
+4. `build_variables.py` writes `data/november/variables.csv`: one row per change with the
    variables for H1, H2, H3, H7 and H8 (size, test files, commit message, Zuul results,
    time to first human review) and the controls (project, branch, status, days open).
    `make_variables_check.py` draws 5 of them (fixed seed) for checking by hand.
@@ -100,7 +84,11 @@ python3 scripts/label_server.py
    (about 0.5 GB in `data/raw/repos/`, not in Git), and `build_core_files.py` writes the
    H4 core-file measures to `data/november/core_files.csv`, with 5 changes to check by
    hand in `h4_check_5.csv`.
-6. `label_server.py` serves one page with a tab for each hand check (bot accounts,
+5. `label_server.py` serves one page with a tab for each hand check (bot accounts,
    variables, H3b messages, H4 core files) at http://127.0.0.1:8770, on this computer
    only. Every label and note is saved at once to `data/november/hand_checks.json`.
    Stop it with Ctrl+C.
+6. `check_hand_labels.py` compares the labels in `hand_checks.json` with the rules and
+   prints the agreement (with Cohen's kappa for H3b).
+7. The tests check the rules for closing time, bots, authors, message text, emails and
+   file types.

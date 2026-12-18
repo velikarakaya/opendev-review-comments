@@ -9,7 +9,7 @@ import csv
 from collections import Counter, defaultdict
 
 from download_all import OUT, RAW, load, read_records
-from label_sample import BASE, BOT_NAME, CI_RESULT, comment_rows, redact
+from comment_rules import BASE, BOT_NAME, CI_RESULT, comment_rows, redact
 
 
 def reasons(author, tags_seen, texts):

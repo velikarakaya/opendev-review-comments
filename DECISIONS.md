@@ -360,3 +360,17 @@ Veli's words: "keep quartile as primary, add subject-only as second".
   (pinned in requirements.txt)
 - Cases to study, including ones that contradict the hypotheses
 - Report format and length
+
+## Repository cleanup (2026-12-18)
+
+Veli's words: "remove audit and sample, rename scripts, drop duplicate columns, keep total figure".
+
+- Removed: the dropped 200-comment audit (`make_audit.py`, `make_audit_page.py`,
+  `audit_200.csv`, `audit_200.html`) and the first 50-change trial (`data/sample/`).
+  Both stay in the Git history.
+- Renamed: `download_sample.py` to `gerrit.py` and `label_sample.py` to
+  `comment_rules.py`, without their sample-only code. The rules did not change.
+- Dropped from `changes.csv`: `human_comments_raw`, `inline_human_raw` and
+  `change_level_human_raw` (equal to the columns without `_raw` since R1) and
+  `gerrit_total` (equal to `comments_tab` in all 4,202 changes; the check is still
+  printed when the table is built). No other cell changed.

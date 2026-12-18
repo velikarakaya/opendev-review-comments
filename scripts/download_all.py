@@ -14,9 +14,9 @@ import json
 import sys
 from pathlib import Path
 
-from download_sample import (
+from gerrit import (
     END, START, closed_at, find_closed_changes, get_json, search, without_emails)
-from label_sample import write_tables
+from comment_rules import write_tables
 
 RAW = Path("data/raw/november")
 OUT = Path("data/november")

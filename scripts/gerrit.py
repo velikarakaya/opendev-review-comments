@@ -1,19 +1,13 @@
-#!/usr/bin/env python3
-"""Download a random sample of OpenDev changes closed in November 2026.
+"""Helpers for the OpenDev Gerrit REST API, and the November 2026 closing window.
 
-Saves one JSON file per change, holding its details, messages and inline comments.
-Uses only the Python standard library.
+Imported by the download scripts. Uses only the Python standard library.
 """
-import argparse
 import http.client
 import json
-import random
-import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from pathlib import Path
 
 BASE = "https://review.opendev.org"
 START, END = "2026-11-01 00:00:00", "2026-12-01 00:00:00"  # UTC, END excluded
@@ -93,44 +87,3 @@ def without_emails(value):
         return [without_emails(v) for v in value]
     return value
 
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--size", type=int, default=50)
-    parser.add_argument("--seed", type=int, default=2026)
-    parser.add_argument("--out", type=Path, default=Path("data/raw/sample"))
-    args = parser.parse_args()
-
-    closed = find_closed_changes()
-    print(f"{len(closed)} changes closed in the window")
-    chosen = random.Random(args.seed).sample(sorted(closed), args.size)
-
-    args.out.mkdir(parents=True, exist_ok=True)
-    # A different size, seed or list of changes must not be mixed into this sample.
-    other = {int(p.stem) for p in args.out.glob("*.json")} - set(chosen)
-    if other:
-        sys.exit(f"{args.out} holds a different sample. Empty it or use another --out.")
-    for number in chosen:
-        path = args.out / f"{number}.json"
-        if path.exists():
-            continue
-        detail = get_json(f"/changes/{number}/detail")
-        closed_time = closed_at(detail)
-        if not in_window(closed_time):
-            print(f"{number} changed state during the download, skipped", file=sys.stderr)
-            continue
-        record = {
-            "downloaded_at": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime()),
-            "closed_at": closed_time,
-            "change": detail,
-            "inline_comments": get_json(f"/changes/{number}/comments"),
-        }
-        # Write then rename, so an interrupted run leaves no partial file.
-        partial = path.with_suffix(".tmp")
-        partial.write_text(json.dumps(without_emails(record), indent=1))
-        partial.rename(path)
-    print(f"{len(list(args.out.glob('*.json')))} changes saved in {args.out}")
-
-
-if __name__ == "__main__":
-    main()

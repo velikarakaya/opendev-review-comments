@@ -26,7 +26,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from file_rules import NOT_CODE, TEST_FILE, files_of, generated_kind
-from label_sample import BASE
+from comment_rules import BASE
 
 CHANGES = Path("data/november/changes.csv")
 RAW_CHANGES = Path("data/raw/november/changes.json")

@@ -9,7 +9,7 @@ import json
 import random
 from pathlib import Path
 
-from label_sample import BASE, redact
+from comment_rules import BASE, redact
 
 SEED = 20261219
 CHANGES = Path("data/november/changes.csv")

@@ -4,9 +4,9 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from download_sample import closed_at, in_window, without_emails
+from gerrit import closed_at, in_window, without_emails
 from file_rules import TEST_FILE, generated_kind, touches_no_code
-from label_sample import (
+from comment_rules import (
     CI_RESULT, comment_rows, excluded_because, is_bot, not_review_content, redact, written_text)
 
 

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Turn downloaded changes into two tables: one row per change, one row per comment.
 
 Three kinds of written comment are kept apart:
@@ -10,17 +9,13 @@ The last two together are the change-level comments.
 Each is counted twice: all of them, and only the human ones, which leaves out bots and
 everything written by the change's own author.
 
-Run directly, it processes the sample of 50 changes and writes to data/sample/.
+Imported by download_all.py, which writes data/november/changes.csv and comments.csv.
 """
 import csv
-import json
 import re
 from collections import Counter
-from pathlib import Path
 
 BASE = "https://review.opendev.org"
-RAW = Path("data/raw/sample")
-OUT = Path("data/sample")
 
 # Not review content (DECISIONS.md, point 6). Kept in the raw count.
 CI_COMMAND = re.compile(r"recheck\b|run-\S[^\n]*$", re.I)
@@ -193,7 +188,6 @@ def excluded_because(change):
 def summarise(record, rows):
     change = record["change"]
     every = Counter(r["kind"] == "inline" for r in rows)
-    raw = Counter(r["kind"] == "inline" for r in rows if is_human(r))
     human = Counter(r["kind"] == "inline" for r in rows if is_human_review(r))
     return {
         "change": change["_number"],
@@ -205,7 +199,6 @@ def summarise(record, rows):
         "all_comments": len(rows),
         "bot_comments": sum(r["is_bot"] for r in rows),
         "human_comments": sum(human.values()),
-        "human_comments_raw": sum(raw.values()),
         # R1 and R3: review_comments = human review + automated review.
         "review_comments": sum(r["comment_kind"] in ("human_review", "automated_review")
                                for r in rows),
@@ -215,13 +208,10 @@ def summarise(record, rows):
         "ai_marked": sum(r["ai_marked"] and r["comment_kind"] == "human_review" for r in rows),
         "inline_all": every[True],
         "inline_human": human[True],
-        "inline_human_raw": raw[True],
         "change_level_all": every[False],
         "change_level_human": human[False],
-        "change_level_human_raw": raw[False],
-        # These two must be equal, or comments are missing.
+        # Must equal Gerrit's total_comment_count, or comments are missing.
         "comments_tab": sum(r["kind"] != "message" for r in rows),
-        "gerrit_total": change["total_comment_count"],
         "subject": change["subject"],
     }
 
@@ -235,10 +225,12 @@ def write_csv(path, rows):
 
 def write_tables(records, out):
     """Write changes.csv and comments.csv, and print a check against Gerrit."""
-    changes, comments = [], []
+    changes, comments, wrong = [], [], []
     for record in records:
         rows = comment_rows(record)
         changes.append(summarise(record, rows))
+        if changes[-1]["comments_tab"] != record["change"]["total_comment_count"]:
+            wrong.append(changes[-1]["change"])
         # Bot messages are long CI logs: counted above, but not worth listing.
         comments += [r for r in rows if not (r["is_bot"] and r["kind"] == "message")]
     changes.sort(key=lambda c: -c["human_comments"])
@@ -247,19 +239,8 @@ def write_tables(records, out):
     write_csv(out / "comments.csv", comments)
 
     print(f"{len(changes)} changes saved in {out}")
-    for name in ("all_comments", "bot_comments", "human_comments", "human_comments_raw",
+    for name in ("all_comments", "bot_comments", "human_comments",
                  "inline_human", "change_level_human"):
         print(f"  {name:19}{sum(c[name] for c in changes):7,}")
-    wrong = [c["change"] for c in changes if c["comments_tab"] != c["gerrit_total"]]
     print("Comments tab differs from Gerrit:", wrong or "none")
 
-
-def main():
-    files = sorted(RAW.glob("*.json"))
-    if not files:
-        raise SystemExit("No sample found. Run scripts/download_sample.py first.")
-    write_tables([json.loads(p.read_text(encoding="utf-8")) for p in files], OUT)
-
-
-if __name__ == "__main__":
-    main()

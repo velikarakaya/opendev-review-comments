@@ -17,7 +17,7 @@ import urllib.parse
 from pathlib import Path
 
 from download_all import RAW, load, save
-from download_sample import get_json
+from gerrit import get_json
 
 CAP = 3
 PER_REQUEST = 2  # Gerrit allows 10 queries per request; each change needs 4

@@ -14,7 +14,7 @@ from pathlib import Path
 
 from download_all import OUT, RAW, load, read_records
 from file_rules import TEST_FILE, files_of, generated_kind, lines, touches_no_code
-from label_sample import comment_rows, is_bot, is_human_review
+from comment_rules import comment_rows, is_bot, is_human_review
 
 ZUUL = 22348  # H7: Zuul only; third-party CI is left out.
 VERIFIED = re.compile(r"^Patch Set (\d+):[^\n]*?\bVerified([+-]\d)", re.M)
