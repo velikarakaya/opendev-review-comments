@@ -40,6 +40,12 @@ def hours(start, end):
     return round((end - start).total_seconds() / 3600, 2)
 
 
+def has_body(message):
+    """True if, after removing trailers, a paragraph follows the subject line (H3b, second)."""
+    text = TRAILER.sub("", CONFLICTS.sub("", message)).strip()
+    return len([p for p in re.split(r"\n\s*\n", text) if p.strip()]) > 1
+
+
 def message_words(message):
     body = TRAILER.sub("", CONFLICTS.sub("", message))
     return len(re.findall(r"\w+", body))
@@ -171,6 +177,8 @@ def main():
             # H3b: "short" is set below, from the quartile of the primary changes.
             "message_words": message_words(message),
             "bug_link": bool(BUG_LINK.search(message)),
+            # Second definition: subject line only (no body) and no linked bug.
+            "subject_only_no_link": not has_body(message) and not BUG_LINK.search(message),
             # H7: Zuul Verified -1 or -2 at least once (primary), or its last vote on the
             # final patch set (sensitivity).
             "zuul_failed_any": any(v < 0 for _, v, _ in votes),

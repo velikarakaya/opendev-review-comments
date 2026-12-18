@@ -311,6 +311,18 @@ Veli's words: "keep h3b, variables check, h4 check and 10 bot accounts".
   158 human review comments. AI text without a marker cannot be found; the report says
   so as a limitation.
 
+## H3b definitions (decided by Veli, 2026-12-18, before comparing any hand label)
+
+Veli's words: "keep quartile as primary, add subject-only as second".
+
+- **Primary (as pre-registered):** short = at most 26 words after removing git trailers
+  (the lowest quartile of the primary changes), and no linked bug or story: 822 changes.
+- **Second definition:** the commit message has only a subject line, no body paragraph,
+  and no linked bug or story: 420 changes. Reason: OpenStack's commit message convention
+  puts the "why" in the body. Both definitions are checked against the 50 hand labels
+  and both are reported.
+- Not yet decided: what level of agreement with the hand labels is enough.
+
 ## Still to decide
 
 - Language and tools: Python, with pandas, statsmodels and scipy for the models
