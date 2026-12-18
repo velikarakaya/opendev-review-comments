@@ -89,6 +89,23 @@ TASKS = [
             ["?", "Can't tell"],
         ],
     },
+    {
+        "csv": "h4_check_5.csv",
+        "page": "h4_check_5.html",
+        "export": "h4_check_5_labels.csv",
+        "title": "H4 core files",
+        "question": "Open a file's history link and count its commits in the 12-month window. "
+                    "Do the counts match? Write any mismatch in the note.",
+        "id": "change",
+        "show": ["project", "branch", "core_share"],
+        "text": "details",
+        "links": ["url"],
+        "labels": [
+            ["C", "Correct: the counts I checked match"],
+            ["W", "Wrong: a count does not match (say which in the note)"],
+            ["?", "Can't tell"],
+        ],
+    },
 ]
 
 TEMPLATE = r"""<!DOCTYPE html>
