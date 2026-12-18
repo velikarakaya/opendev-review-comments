@@ -1,0 +1,129 @@
+variant,decision,kind,test,outcome,changes,estimate,p,primary_estimate,same_direction,significant,primary_significant
+primary,,spearman,H1 lines,review_comments,3413,0.249,3.0701883060194095e-49,0.249,True,True,True
+primary,,spearman,H1 files,review_comments,3413,0.147,5.429301770969385e-18,0.147,True,True,True
+primary,,spearman,H3a human,human_comments,2491,-0.1,6.116469733588822e-07,-0.1,True,True,True
+primary,,spearman,H3a bot,automated_per_ps,2491,-0.052,0.009980402119375387,-0.052,True,True,True
+primary,,spearman,H4,human_comments,1478,-0.053,0.041361245363843065,-0.053,True,True,True
+primary,,spearman,H6,human_comments,3413,0.196,8.54864068656762e-31,0.196,True,True,True
+primary,,spearman,H7,review_comments,3413,0.252,9.841432436497413e-51,0.252,True,True,True
+merged only,S2,spearman,H1 lines,review_comments,2866,0.269,7.522409160440002e-49,0.249,True,True,True
+merged only,S2,spearman,H1 files,review_comments,2866,0.163,1.5602859533728805e-18,0.147,True,True,True
+merged only,S2,spearman,H3a human,human_comments,2086,-0.127,5.107243466962637e-09,-0.1,True,True,True
+merged only,S2,spearman,H3a bot,automated_per_ps,2086,-0.042,0.05721254092053536,-0.052,True,False,True
+merged only,S2,spearman,H4,human_comments,1226,-0.061,0.033807954354481855,-0.053,True,True,True
+merged only,S2,spearman,H6,human_comments,2866,0.222,3.13875634332246e-33,0.196,True,True,True
+merged only,S2,spearman,H7,review_comments,2866,0.256,5.458923735412361e-44,0.252,True,True,True
+abandoned only,S2,spearman,H1 lines,review_comments,547,0.147,0.0005540976810322309,0.249,True,True,True
+abandoned only,S2,spearman,H1 files,review_comments,547,0.044,0.3012568519853437,0.147,True,False,True
+abandoned only,S2,spearman,H3a human,human_comments,405,0.06,0.2257128938841493,-0.1,False,False,True
+abandoned only,S2,spearman,H3a bot,automated_per_ps,405,-0.103,0.03838311009257332,-0.052,True,True,True
+abandoned only,S2,spearman,H4,human_comments,252,-0.028,0.6580859260757965,-0.053,True,False,True
+abandoned only,S2,spearman,H6,human_comments,547,0.122,0.004430066848323987,0.196,True,True,True
+abandoned only,S2,spearman,H7,review_comments,547,0.245,6.269833398219986e-09,0.252,True,True,True
+open <=30 days,S1,spearman,H1 lines,review_comments,2759,0.209,1.3900772802811052e-28,0.249,True,True,True
+open <=30 days,S1,spearman,H1 files,review_comments,2759,0.121,2.0863210628978864e-10,0.147,True,True,True
+open <=30 days,S1,spearman,H3a human,human_comments,1979,-0.113,5.188122461395169e-07,-0.1,True,True,True
+open <=30 days,S1,spearman,H3a bot,automated_per_ps,1979,-0.037,0.0971296647917357,-0.052,True,False,True
+open <=30 days,S1,spearman,H4,human_comments,1194,-0.059,0.04105740240092572,-0.053,True,True,True
+open <=30 days,S1,spearman,H6,human_comments,2759,0.173,4.81473962146522e-20,0.196,True,True,True
+open <=30 days,S1,spearman,H7,review_comments,2759,0.205,1.2982121142892389e-27,0.252,True,True,True
+open 31-365 days,S1,spearman,H1 lines,review_comments,514,0.443,4.114154185661044e-26,0.249,True,True,True
+open 31-365 days,S1,spearman,H1 files,review_comments,514,0.31,6.986967399765901e-13,0.147,True,True,True
+open 31-365 days,S1,spearman,H3a human,human_comments,395,-0.193,0.00011171548268327349,-0.1,True,True,True
+open 31-365 days,S1,spearman,H3a bot,automated_per_ps,395,-0.178,0.0003928881099680917,-0.052,True,True,True
+open 31-365 days,S1,spearman,H4,human_comments,208,0.067,0.33929650301692105,-0.053,False,False,True
+open 31-365 days,S1,spearman,H6,human_comments,514,0.197,6.580303422940518e-06,0.196,True,True,True
+open 31-365 days,S1,spearman,H7,review_comments,514,0.265,9.900961445266997e-10,0.252,True,True,True
+open >365 days,S1,spearman,H1 lines,review_comments,140,0.229,0.0065503720493848006,0.249,True,True,True
+open >365 days,S1,spearman,H1 files,review_comments,140,0.237,0.004782978834952805,0.147,True,True,True
+open >365 days,S1,spearman,H3a human,human_comments,117,-0.036,0.7006918131840224,-0.1,True,False,True
+open >365 days,S1,spearman,H3a bot,automated_per_ps,117,0.139,0.13520625164022987,-0.052,False,False,True
+open >365 days,S1,spearman,H4,human_comments,76,-0.004,0.9749772735362223,-0.053,True,False,True
+open >365 days,S1,spearman,H6,human_comments,140,0.185,0.028680395333048517,0.196,True,True,True
+open >365 days,S1,spearman,H7,review_comments,140,0.208,0.013596982810394892,0.252,True,True,True
+"all 4,202 changes",G5,spearman,H1 lines,review_comments,4202,0.324,1.6050703115809078e-103,0.249,True,True,True
+"all 4,202 changes",G5,spearman,H1 files,review_comments,4202,0.228,7.115004600190642e-51,0.147,True,True,True
+"all 4,202 changes",G5,spearman,H3a human,human_comments,3041,-0.071,8.321796155848907e-05,-0.1,True,True,True
+"all 4,202 changes",G5,spearman,H3a bot,automated_per_ps,3041,-0.212,3.896291058637146e-32,-0.052,True,True,True
+"all 4,202 changes",G5,spearman,H4,human_comments,1741,-0.026,0.2761571182794965,-0.053,True,False,True
+"all 4,202 changes",G5,spearman,H6,human_comments,4202,0.211,2.2313853850093014e-43,0.196,True,True,True
+"all 4,202 changes",G5,spearman,H7,review_comments,4202,0.273,1.0953462043692454e-72,0.252,True,True,True
+final patch set,"H1, Q6",spearman,H1 lines,review_comments,3413,0.294,5.655282523706224e-69,0.249,True,True,True
+final patch set,"H1, Q6",spearman,H1 files,review_comments,3413,0.21,2.7674532409165553e-35,0.147,True,True,True
+final patch set,"H1, Q6",spearman,H3a human,human_comments,2491,-0.137,7.060630082287421e-12,-0.1,True,True,True
+final patch set,"H1, Q6",spearman,H3a bot,automated_per_ps,2491,-0.092,4.349175705684686e-06,-0.052,True,True,True
+final patch set,"H1, Q6",spearman,H4,human_comments,1478,-0.053,0.041361245363843065,-0.053,True,True,True
+final patch set,"H1, Q6",spearman,H6,human_comments,3413,0.196,8.54864068656762e-31,0.196,True,True,True
+final patch set,"H1, Q6",spearman,H7,review_comments,3413,0.252,9.841432436497413e-51,0.252,True,True,True
+inline only,G2,spearman,H1 lines,review_comments,3413,0.312,6.024698691283447e-78,0.249,True,True,True
+inline only,G2,spearman,H1 files,review_comments,3413,0.181,1.6316545037580873e-26,0.147,True,True,True
+inline only,G2,spearman,H3a human,human_comments,2491,-0.063,0.0017197177514131756,-0.1,True,True,True
+inline only,G2,spearman,H3a bot,automated_per_ps,2491,-0.052,0.009685612514492997,-0.052,True,True,True
+inline only,G2,spearman,H4,human_comments,1478,-0.047,0.07385165353384963,-0.053,True,False,True
+inline only,G2,spearman,H6,human_comments,3413,0.15,9.903206540628044e-19,0.196,True,True,True
+inline only,G2,spearman,H7,review_comments,3413,0.192,9.486886534821457e-30,0.252,True,True,True
+without CI commands,"G1, R1",spearman,H1 lines,review_comments,3413,0.258,5.249108513644562e-53,0.249,True,True,True
+without CI commands,"G1, R1",spearman,H1 files,review_comments,3413,0.15,1.4947230520099804e-18,0.147,True,True,True
+without CI commands,"G1, R1",spearman,H3a human,human_comments,2491,-0.1,5.300615540970409e-07,-0.1,True,True,True
+without CI commands,"G1, R1",spearman,H3a bot,automated_per_ps,2491,-0.052,0.009980402119375387,-0.052,True,True,True
+without CI commands,"G1, R1",spearman,H4,human_comments,1478,-0.044,0.09270193960379466,-0.053,True,False,True
+without CI commands,"G1, R1",spearman,H6,human_comments,3413,0.2,5.2977908661468e-32,0.196,True,True,True
+without CI commands,"G1, R1",spearman,H7,review_comments,3413,0.161,3.1886796026170486e-21,0.252,True,True,True
+YAML as code,section 7,spearman,H3a human,human_comments,3148,-0.088,7.466326226246889e-07,-0.1,True,True,True
+YAML as code,section 7,spearman,H3a bot,automated_per_ps,3148,-0.056,0.0018132793487235172,-0.052,True,True,True
+master/main only,Q11,spearman,H1 lines,review_comments,2758,0.243,2.979581112302578e-38,0.249,True,True,True
+master/main only,Q11,spearman,H1 files,review_comments,2758,0.158,7.604183229935194e-17,0.147,True,True,True
+master/main only,Q11,spearman,H3a human,human_comments,2042,-0.134,1.3590476075749365e-09,-0.1,True,True,True
+master/main only,Q11,spearman,H3a bot,automated_per_ps,2042,-0.063,0.004197588052271995,-0.052,True,True,True
+master/main only,Q11,spearman,H4,human_comments,1191,-0.048,0.09896458841477017,-0.053,True,False,True
+master/main only,Q11,spearman,H6,human_comments,2758,0.23,1.9198372624393763e-34,0.196,True,True,True
+master/main only,Q11,spearman,H7,review_comments,2758,0.238,6.636368872076474e-37,0.252,True,True,True
+H4 any file,K3,spearman,H4,human_comments,2162,-0.076,0.00038768702856093747,-0.053,True,True,True
+plain negative binomial,Q9,model,log_lines (count (plain NB)),review_comments,3413,1.544,5.360123842897686e-23,1.681,True,True,True
+plain negative binomial,Q9,model,log_files (count (plain NB)),review_comments,3413,0.807,0.033867076934388896,0.855,True,True,False
+plain negative binomial,Q9,model,has_test_first (count (plain NB)),review_comments,3413,0.837,0.18972319553579398,0.718,True,False,True
+plain negative binomial,Q9,model,no_code_first (count (plain NB)),review_comments,3413,1.147,0.23833772099203365,0.992,False,False,False
+plain negative binomial,Q9,model,short_no_rationale (count (plain NB)),review_comments,3413,0.867,0.34174796108625105,1.136,False,False,False
+plain negative binomial,Q9,model,newcomer_project (count (plain NB)),review_comments,3413,1.896,2.810049857493264e-09,1.509,True,True,True
+plain negative binomial,Q9,model,zuul_failed_any (count (plain NB)),review_comments,3413,2.468,4.321389678450933e-21,2.243,True,True,True
+plain negative binomial,Q9,model,branch_main (count (plain NB)),review_comments,3413,2.772,9.642453883182843e-15,3.795,True,True,True
+"project fixed effects, 41 of 46 projects",Q7,model,log_lines (any comment (logit)),review_comments,2115,1.154,0.004996257146510026,1.241,True,True,True
+"project fixed effects, 41 of 46 projects",Q7,model,log_files (any comment (logit)),review_comments,2115,1.002,0.9872020965935722,0.764,False,False,True
+"project fixed effects, 41 of 46 projects",Q7,model,has_test_first (any comment (logit)),review_comments,2115,1.527,0.006215297730694292,0.979,False,True,False
+"project fixed effects, 41 of 46 projects",Q7,model,no_code_first (any comment (logit)),review_comments,2115,1.023,0.9047023822465825,1.063,True,False,False
+"project fixed effects, 41 of 46 projects",Q7,model,short_no_rationale (any comment (logit)),review_comments,2115,0.967,0.8208464220579567,0.629,True,False,True
+"project fixed effects, 41 of 46 projects",Q7,model,newcomer_project (any comment (logit)),review_comments,2115,2.745,6.5675124056877325e-09,2.537,True,True,True
+"project fixed effects, 41 of 46 projects",Q7,model,zuul_failed_any (any comment (logit)),review_comments,2115,3.348,2.1148779848290602e-23,2.485,True,True,True
+"project fixed effects, 41 of 46 projects",Q7,model,branch_main (any comment (logit)),review_comments,2115,2.175,6.086029441086579e-07,1.835,True,True,True
+"project fixed effects, 41 of 46 projects",Q7,model,log_lines (how many (truncated NB)),review_comments,1169,1.45,1.0673027468614947e-17,1.681,True,True,True
+"project fixed effects, 41 of 46 projects",Q7,model,log_files (how many (truncated NB)),review_comments,1169,1.038,0.7030269154730069,0.855,False,False,False
+"project fixed effects, 41 of 46 projects",Q7,model,has_test_first (how many (truncated NB)),review_comments,1169,0.886,0.3621894136694799,0.718,True,False,True
+"project fixed effects, 41 of 46 projects",Q7,model,no_code_first (how many (truncated NB)),review_comments,1169,1.101,0.5707459127289872,0.992,False,False,False
+"project fixed effects, 41 of 46 projects",Q7,model,short_no_rationale (how many (truncated NB)),review_comments,1169,1.018,0.8872329228101463,1.136,True,False,False
+"project fixed effects, 41 of 46 projects",Q7,model,newcomer_project (how many (truncated NB)),review_comments,1169,1.619,4.977067173455759e-05,1.509,True,True,True
+"project fixed effects, 41 of 46 projects",Q7,model,zuul_failed_any (how many (truncated NB)),review_comments,1169,1.983,2.9383586959497146e-12,2.243,True,True,True
+"project fixed effects, 41 of 46 projects",Q7,model,branch_main (how many (truncated NB)),review_comments,1169,3.486,6.763458217955349e-17,3.795,True,True,True
+plain negative binomial,Q9,model,log_lines (count (plain NB)),human_comments,3413,1.521,5.585469727960526e-19,1.647,True,True,True
+plain negative binomial,Q9,model,log_files (count (plain NB)),human_comments,3413,0.808,0.04743160147499722,0.865,True,True,False
+plain negative binomial,Q9,model,has_test_first (count (plain NB)),human_comments,3413,0.857,0.24357262131115953,0.744,True,False,False
+plain negative binomial,Q9,model,no_code_first (count (plain NB)),human_comments,3413,1.166,0.20124218932330595,1.043,True,False,False
+plain negative binomial,Q9,model,short_no_rationale (count (plain NB)),human_comments,3413,0.855,0.3128207801166175,1.138,False,False,False
+plain negative binomial,Q9,model,newcomer_project (count (plain NB)),human_comments,3413,1.952,3.943450024979199e-10,1.544,True,True,True
+plain negative binomial,Q9,model,zuul_failed_any (count (plain NB)),human_comments,3413,2.242,5.577264269220249e-16,2.031,True,True,True
+plain negative binomial,Q9,model,branch_main (count (plain NB)),human_comments,3413,2.779,2.888459584044462e-14,3.733,True,True,True
+"project fixed effects, 40 of 46 projects",Q7,model,log_lines (any comment (logit)),human_comments,2100,1.16,0.0034642845740551604,1.228,True,True,True
+"project fixed effects, 40 of 46 projects",Q7,model,log_files (any comment (logit)),human_comments,2100,0.939,0.5977803050228981,0.77,True,False,True
+"project fixed effects, 40 of 46 projects",Q7,model,has_test_first (any comment (logit)),human_comments,2100,1.514,0.007071836044798087,0.973,False,True,False
+"project fixed effects, 40 of 46 projects",Q7,model,no_code_first (any comment (logit)),human_comments,2100,0.953,0.7928732401549689,1.025,False,False,False
+"project fixed effects, 40 of 46 projects",Q7,model,short_no_rationale (any comment (logit)),human_comments,2100,1.004,0.9799066080477844,0.615,False,False,True
+"project fixed effects, 40 of 46 projects",Q7,model,newcomer_project (any comment (logit)),human_comments,2100,2.79,2.8005174673447704e-09,2.625,True,True,True
+"project fixed effects, 40 of 46 projects",Q7,model,zuul_failed_any (any comment (logit)),human_comments,2100,2.909,3.609189198667321e-19,2.28,True,True,True
+"project fixed effects, 40 of 46 projects",Q7,model,branch_main (any comment (logit)),human_comments,2100,2.27,1.0621936921983055e-07,1.854,True,True,True
+"project fixed effects, 40 of 46 projects",Q7,model,log_lines (how many (truncated NB)),human_comments,1145,1.447,9.434069224252201e-17,1.647,True,True,True
+"project fixed effects, 40 of 46 projects",Q7,model,log_files (how many (truncated NB)),human_comments,1145,1.058,0.5815030907943726,0.865,False,False,False
+"project fixed effects, 40 of 46 projects",Q7,model,has_test_first (how many (truncated NB)),human_comments,1145,0.878,0.33466009915612305,0.744,True,False,False
+"project fixed effects, 40 of 46 projects",Q7,model,no_code_first (how many (truncated NB)),human_comments,1145,1.118,0.5174194971336303,1.043,True,False,False
+"project fixed effects, 40 of 46 projects",Q7,model,short_no_rationale (how many (truncated NB)),human_comments,1145,0.992,0.9476584053441511,1.138,False,False,False
+"project fixed effects, 40 of 46 projects",Q7,model,newcomer_project (how many (truncated NB)),human_comments,1145,1.638,3.8414575602466287e-05,1.544,True,True,True
+"project fixed effects, 40 of 46 projects",Q7,model,zuul_failed_any (how many (truncated NB)),human_comments,1145,1.922,6.988454666608824e-11,2.031,True,True,True
+"project fixed effects, 40 of 46 projects",Q7,model,branch_main (how many (truncated NB)),human_comments,1145,3.574,6.582444093170352e-17,3.733,True,True,True

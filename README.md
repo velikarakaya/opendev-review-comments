@@ -106,3 +106,14 @@ descriptive), `model_review_comments.csv` and `model_human_comments.csv` (the hu
 model: a logit for any comment, then a zero-truncated negative binomial for how many,
 standard errors clustered by project), `model_h8.csv` and `h2.csv`.
 
+```bash
+PYTHONPATH=scripts .venv/bin/python scripts/sensitivity.py
+```
+
+Repeats the 7 confirmatory tests under every sensitivity analysis in DECISIONS.md (merged
+and abandoned separately, days open, all 4,202 changes, final patch set, inline only,
+without CI commands, YAML as code, master/main only, H4 with any file) and the main model
+as a plain negative binomial and with project fixed effects. Writes
+`results/sensitivity.csv`: each estimate next to the primary one, with whether the
+direction is the same and whether p < 0.05.
+

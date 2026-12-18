@@ -23,11 +23,11 @@ OUT = Path("results")
 THRESHOLDS = [2, 3, 4, 5, 6]
 
 
-def load():
+def load(primary_only=True):
     changes = pd.read_csv(DATA / "changes.csv")
     variables = pd.read_csv(DATA / "variables.csv")
     core = pd.read_csv(DATA / "core_files.csv")
-    comments = pd.read_csv(DATA / "comments.csv", usecols=["change", "comment_kind", "not_review"])
+    comments = pd.read_csv(DATA / "comments.csv", usecols=["change", "kind", "comment_kind", "not_review"])
     counts = ["review_comments", "human_comments", "automated_review"]
     d = variables.merge(changes[["change"] + counts], on="change").merge(core, on=["change", "project"], how="left")
     # H7 without CI commands (Veli: "yes report h7 without recheck").
@@ -38,7 +38,15 @@ def load():
     # Predictors in the direction each hypothesis expects to raise the count.
     d["no_test_first"] = ~d.has_test_first
     d["automated_per_ps"] = d.automated_review / d.patch_sets  # H3 decision: per patch set
-    return d[d.excluded.isna()].copy()
+    # Inline comments only (G2 sensitivity).
+    inline = comments[comments.kind == "inline"]
+    for name, kinds in (("inline_review", ["human_review", "automated_review"]),
+                        ("inline_human", ["human_review"]), ("inline_automated", ["automated_review"])):
+        counts = inline[inline.comment_kind.isin(kinds)].change.value_counts()
+        d[name] = d.change.map(counts).fillna(0).astype(int)
+    d["log_lines"] = np.log1p(d.lines_first)
+    d["log_files"] = np.log1p(d.files_first)
+    return d[d.excluded.isna()].copy() if primary_only else d
 
 
 # Each test: name, hypothesis, predictor, outcome, which changes, family.
@@ -75,9 +83,9 @@ def subset(d, where):
     return d if where is None else d.query(where)
 
 
-def spearman_tests(d):
+def spearman_tests(d, tests=TESTS):
     rows = []
-    for name, hyp, x, y, where, family in TESTS:
+    for name, hyp, x, y, where, family in tests:
         s = subset(d, where)
         rho, p = spearmanr(s[x].astype(float), s[y])
         row = {"test": name, "hypothesis": hyp, "predictor": x, "outcome": y,
@@ -124,18 +132,19 @@ MODEL = ["log_lines", "log_files", "has_test_first", "no_code_first", "short_no_
          "newcomer_project", "zuul_failed_any", "branch_main"]
 
 
-def hurdle(d, outcome, predictors):
+def hurdle(d, outcome, predictors, cluster=True):
     """Logit for any comment, then zero-truncated NB for how many; SEs clustered by project."""
     X = sm.add_constant(d[predictors].astype(float))
     y = d[outcome].to_numpy()
     groups = pd.factorize(d.project)[0]
-    logit = sm.Logit((y > 0).astype(int), X).fit(
-        disp=0, cov_type="cluster", cov_kwds={"groups": groups})
     pos = y > 0
+    cov = lambda g: {"cov_type": "cluster", "cov_kwds": {"groups": g}} if cluster else {}
+    logit = sm.Logit((y > 0).astype(int), X).fit(disp=0, **cov(groups))
     count = TruncatedLFNegativeBinomialP(y[pos], X[pos], truncation=0).fit(
-        disp=0, maxiter=1000, cov_type="cluster", cov_kwds={"groups": groups[pos]})
-    if not count.mle_retvals.get("converged", True):
-        raise SystemExit(f"Count part did not converge for {outcome}")
+        disp=0, maxiter=1000, **cov(groups[pos]))
+    for part, fit in (("logit", logit), ("count", count)):
+        if not fit.mle_retvals["converged"]:
+            raise SystemExit(f"The {part} part did not converge for {outcome}")
     rows = []
     for part, fit in (("any comment (logit)", logit), ("how many (truncated NB)", count)):
         ci = fit.conf_int()
@@ -173,8 +182,6 @@ def h2(d):
 
 def main():
     d = load()
-    d["log_lines"] = np.log1p(d.lines_first)
-    d["log_files"] = np.log1p(d.files_first)
     OUT.mkdir(exist_ok=True)
 
     tests = spearman_tests(d)
