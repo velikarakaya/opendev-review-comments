@@ -72,6 +72,56 @@ LEFT_OUT = [
 ]
 
 
+# The decisions on how things are measured (DECISIONS.md and docs/analysis_plan.md).
+DECISIONS = [
+    ("Which reports", "Closed (merged or abandoned) from 2026-11-01 to 2026-12-01 UTC. The closing time "
+     "is checked for each report: the submit time, or the last “Abandoned” message.", "Scope"),
+    ("What is counted", "Every comment except CI build results: by reviewers, review bots and the "
+     "report's author. Decided after the first results (the first count was people only).",
+     "One count for all hypotheses"),
+    ("“Several”", "Not defined by the task, so 2, 3, 4, 5 and 6 or more are all looked at.", "4"),
+    ("When the hypotheses were written", "Before any test. The decisions were pushed to GitHub before the "
+     "first test ran, so the order can be checked.", "5"),
+    ("Main tests", "H1, H3a, H4, H6 and H7, corrected for running six tests. H2, H3b and H8 are "
+     "exploratory; H5 is read by hand.", "G4, M3"),
+    ("Size (H1, H2)", "Lines and files of the first patch set, before any review could change it. "
+     "Translation, lock, generated and vendor files are not counted.", "H1, section 7"),
+    ("Test files (H3a)", "A folder named test or tests, or a file name starting with test_ or ending "
+     "with _test. Only reports that change code are compared.", "Section 7"),
+    ("Short message (H3b)", "26 words or fewer (the shortest quarter) and no bug link. Checked by hand on "
+     "50 messages: the rule agreed too weakly (kappa 0.55, below the 0.6 set before), so H3b is "
+     "exploratory.", "H3b definitions"),
+    ("Core files (H4)", "The 10% of files changed most often in the project in the 12 months before the "
+     "report, counting code files only; files tied at the cut-off are included. Only the 46 projects with "
+     "20 or more reports.", "H4, K1-K3, T1"),
+    ("Newcomer (H6)", "Fewer than 3 earlier merged or abandoned changes in the same project.", "H6"),
+    ("CI failure (H7)", "Zuul voted Verified -1 or -2 at least once. Other CI systems are not used.", "H7"),
+    ("Waiting time (H8)", "Hours from ready for review to the first comment or vote by a person.",
+     "H8, Q13, V1"),
+    ("How it is tested", "Rank correlation (Spearman) for each hypothesis, and one model with all "
+     "predictors together (hurdle model, errors grouped by project).", "G3, Q9"),
+]
+
+# Each sensitivity run: the assumption it checks and the alternative.
+ASSUMPTIONS = {
+    "all 4,202 changes": ("Reports by bots, the AI agent and DNM are left out", "Keep all 4,202 reports"),
+    "final patch set": ("Size and test files are measured on the first patch set", "Use the final patch set"),
+    "inline comments only": ("All review comments count", "Only comments on lines of code"),
+    "without CI commands": ("“recheck” typed by people counts as a comment", "Leave out “recheck” and other CI commands"),
+    "master/main only": ("Reports on every branch", "Only reports on the main branch"),
+    "YAML as code": ("YAML files are not code (H3a)", "YAML files count as code"),
+    "H4 any file": ("Core files are ranked among code files (H4)", "Rank all files"),
+    "H4 touches any core file": ("H4 uses the share of core files", "Touches at least one core file"),
+    "H6 OpenDev-wide": ("Newcomer = new to the project (H6)", "New to OpenDev as a whole"),
+    "H7 failed on final patch set": ("CI failed at least once (H7)", "CI failed on the final patch set"),
+    "merged": ("Merged and abandoned reports together", "Merged only"),
+    "abandoned": ("Merged and abandoned reports together", "Abandoned only"),
+    "open <=30 days": ("Reports of any age together", "Open 30 days or less"),
+    "open 31-365 days": ("Reports of any age together", "Open 31 to 365 days"),
+    "open >365 days": ("Reports of any age together", "Open more than a year"),
+}
+
+
 def several(s):
     """Share of reports with 2 or more comments ("several")."""
     return f"<b>{(s[COUNT] >= 2).mean():.0%}</b>"
@@ -157,6 +207,34 @@ def main():
                f"comments "
                f"(<b>{h2.loc['comments'].mean_small:.1f}</b> vs <b>{h2.loc['comments'].mean_medium:.1f}</b> on average).")
 
+    decision_rows = [(f"<b>{esc(a)}</b>", esc(b), f"<small>{esc(c)}</small>") for a, b, c in DECISIONS]
+
+    # Checks: each run, how many of the main tests keep their direction and p < 0.05.
+    all_tests = pd.read_csv(RESULTS / "tests.csv")
+    base = tests.set_index("test")
+    runs = []
+    for name, part in sens.groupby("variant", sort=False):
+        runs.append((name, part.test, part.same_direction & part.significant, part.changes.max()))
+    for group, part in all_tests[(all_tests.family == "holm") & (all_tests.group != "primary")].groupby("group", sort=False):
+        same = (part.rho * base.loc[part.test, "rho"].to_numpy() > 0) & (part.p < 0.05)
+        runs.append((group, part.test, same, part.changes.max()))
+    check_rows = []
+    for name, names, held, reports in runs:
+        if name not in ASSUMPTIONS:
+            continue
+        assumption, alternative = ASSUMPTIONS[name]
+        changed = ", ".join(n for n, h in zip(names, held) if not h)
+        result = '<span class="yes">no change</span>' if not changed else f"changes for: {esc(changed)}"
+        check_rows.append((esc(assumption), esc(alternative), f"{reports:,}",
+                           f"{int(held.sum())} of {len(held)}", result))
+    models_sens = pd.read_csv(RESULTS / "sensitivity.csv").query("kind == 'model'")
+    model_rows = []
+    for name, part in models_sens.groupby("variant", sort=False):
+        kept = (part.same_direction & (part.significant == part.primary_significant)).sum()
+        label = ("One count model instead of the two-part model" if name.startswith("plain") else
+                 "Reports compared only within their own project (" + name.split(", ", 1)[1] + ")")
+        model_rows.append((esc(label), f"{kept} of {len(part)}"))
+
     sections = [
         ("data", "1. Data", f"""
 <p>Every report (Gerrit change) closed on <a href="https://review.opendev.org">review.opendev.org</a>
@@ -184,19 +262,29 @@ any test, by account or title, never by the number of comments. That leaves
 <p class="note">Every hypothesis is tested on the review comments of section 1; the result on
 human comments only is shown next to it. H7 was changed before testing to "get more code review
 comments". H5 is checked by reading bot comments (section 5).</p>"""),
-        ("results", "4. Results", f"""
+        ("decisions", "4. Decisions", f"""
+<p>How each thing is measured. The ID in the last column finds the decision, with the exact words and
+the reason, in <code>DECISIONS.md</code>.</p>
+{table(["", "Decision", "ID"], decision_rows)}"""),
+        ("results", "5. Results", f"""
 {table(["", "What we compared", "Result", "Human comments only", "Holds in other checks", ""], rows)}
 <p class="note"><b>Supported</b>: the difference goes the way the hypothesis says and is unlikely to be
 chance (p &lt; 0.05; for the six main tests, corrected for testing six at once).
-<b>Opposite</b>: it goes the other way. <b>Holds in other checks</b>: the same result when the
-test is repeated a different way, for example with all {len(changes):,} reports, merged only,
-or inline comments only.</p>
+<b>Opposite</b>: it goes the other way. <b>Holds in other checks</b>: how often the same result
+comes out when an assumption is made differently (section 6).</p>
 <p>{h7_note}</p>
 <p><b>H2</b> (exploratory): {h2_text}</p>
 <p class="note">Detailed tables: <code>results/tests.csv</code>, <code>thresholds.csv</code>,
 <code>models.csv</code>, <code>sensitivity.csv</code>, <code>h2.csv</code>.</p>"""),
-        ("cases", "5. Cases", '<p class="pending">Not done yet.</p>'),
-        ("report", "6. Report", '<p class="pending">Not written yet.</p>'),
+        ("checks", "6. Checks of the assumptions", f"""
+<p>Each assumption above could be made differently. Each main test is repeated with the other choice;
+the table shows how many of the main tests give the same result (same direction, p &lt; 0.05).</p>
+{table(["Assumption", "Tested instead", "Reports", "Main tests unchanged", "Result"], check_rows)}
+<p>The model with all predictors together, fitted two other ways (terms with the same direction and
+significance):</p>
+{table(["Fitted instead", "Terms unchanged"], model_rows)}"""),
+        ("cases", "7. Cases", '<p class="pending">Not done yet.</p>'),
+        ("report", "8. Report", '<p class="pending">Not written yet.</p>'),
     ]
     nav = "".join(f'<a href="#{i}">{esc(t)}</a>' for i, t, _ in sections)
     body = "".join(f'<section id="{i}"><h2>{esc(t)}</h2>{content}</section>' for i, t, content in sections)
