@@ -327,6 +327,11 @@ Veli's words: "keep h3b, variables check, h4 check and 10 bot accounts".
   self-declared AI (M3). So the AI group (D2) is the fixed markers M1 and M2 only:
   158 human review comments. AI text without a marker cannot be found; the report says
   so as a limitation.
+- **Results (2026-12-18, `scripts/check_hand_labels.py`, labels in
+  `data/november/hand_checks.json`):** bot accounts 10 of 10 agree with the rules (8 bot,
+  2 people who also post CI results, whose CI messages alone are labelled bot); variables
+  5 of 5 correct; H4 commit counts 5 of 5 correct; H3b below kappa 0.6 (see "H3b
+  definitions").
 
 ## H3b definitions (decided by Veli, 2026-12-18, before comparing any hand label)
 
