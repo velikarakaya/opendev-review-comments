@@ -90,6 +90,57 @@ TASKS = [
             ["?", "Can't tell"],
         ],
     },
+    {
+        "key": "cases",
+        "csv": "cases.csv",
+        "title": "5. Cases",
+        "question": "Open the report and read its comments. Does the hypothesis explain how many "
+                    "comments it got? Write in the note what the comments are about.",
+        "id": "case",
+        "show": ["case", "rule", "drawn_from", "change", "project"],
+        "text": "details",
+        "links": ["url"],
+        "labels": [
+            ["Y", "Yes: the hypothesis explains this report's comments"],
+            ["N", "No: something else explains them (say what in the note)"],
+            ["?", "Can't tell"],
+        ],
+    },
+    {
+        "key": "h5_judge",
+        "csv": "h5_bot_comments.csv",
+        "title": "6. H5 step 1: bot comment",
+        "question": "Open the link and read the bot comment with the code or job it is about. "
+                    "Do not read the replies yet. Can a developer tell what is wrong, whether it "
+                    "applies to this change, and what to do?",
+        "id": "comment",
+        "show": ["account", "change", "report_left_out", "where"],
+        "text": "bot_comment",
+        "links": ["url"],
+        "labels": [
+            ["C", "Clear: what is wrong, whether it applies and what to do are all clear"],
+            ["A", "Ambiguous: at least one of the three is unclear (say which in the note)"],
+            ["S", "Status or information only"],
+            ["?", "Can't tell"],
+        ],
+    },
+    {
+        "key": "h5_replies",
+        "csv": "h5_bot_comments.csv",
+        "title": "7. H5 step 2: replies",
+        "question": "Only after step 1: did a person reply in the thread, and was it a follow-up "
+                    "question?",
+        "id": "comment",
+        "show": ["account", "change", "replies_by_people"],
+        "text": "human_replies",
+        "links": ["url"],
+        "labels": [
+            ["Q", "Follow-up question: asks what it means, whether it is right, or asks another person"],
+            ["R", "Other reply by a person (fix, thanks, \"Done\", recheck)"],
+            ["N", "No reply from a person"],
+            ["?", "Can't tell"],
+        ],
+    },
 ]
 
 

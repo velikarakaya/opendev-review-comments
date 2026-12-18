@@ -28,7 +28,10 @@ def main():
             row["line"] = item.get("line")
             row["in_reply_to"] = item.get("in_reply_to")
             row["unresolved"] = item.get("unresolved")
-        changes.append({**summarise(record, rows), "comments": rows})
+        summary = summarise(record, rows)
+        # "comments" holds the list below, so the count of changes.csv is "comment_count" here.
+        summary["comment_count"] = summary.pop("comments")
+        changes.append({**summary, "comments": rows})
     changes.sort(key=lambda c: c["change"])
 
     path = OUT / "discussions.json.gz"

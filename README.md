@@ -29,7 +29,8 @@ python3 scripts/export_discussions.py
 2. The second saves every patch set of those changes, with its files and commit message,
    to `data/raw/november/revisions/`.
 3. The third writes `data/november/discussions.json.gz`: the discussion of every change
-   (report), with its counts and every comment and message, oldest first, including CI
+   (report), with its counts (`comment_count` is the review comment count, `comments` in
+   `changes.csv`) and every comment and message in `comments`, oldest first, including CI
    results from bots. Each comment has its link, author, labels (`is_bot`, `by_author`,
    `not_review`), file, line, patch set and the comment it replies to. Emails are removed.
    Read it with `json.load(gzip.open("data/november/discussions.json.gz", "rt"))`.
@@ -63,6 +64,7 @@ python3 scripts/build_variables.py
 python3 scripts/clone_repos.py
 python3 scripts/build_core_files.py
 python3 scripts/make_variables_check.py
+.venv/bin/python scripts/draw_cases.py
 python3 scripts/label_server.py
 python3 scripts/check_hand_labels.py
 python3 -m unittest discover tests
@@ -129,4 +131,14 @@ direction is the same and whether p < 0.05.
 Builds `results/overview.html`, one simple offline page: the data, the distribution of
 review comments per report, the hypotheses and the result of each in words, read from
 `data/november/`, `results/` and DECISIONS.md. Run it after the two scripts above.
+
+## Case studies
+
+`scripts/draw_cases.py` draws the cases by fixed rules and a fixed seed, so none is chosen
+by hand: `data/november/cases.csv` (for H1, H6 and H7 a typical report with several
+comments and a counterexample with none; for H3a and H4 one report each way) and
+`data/november/h5_bot_comments.csv` (20 bot review comments for H5, 7 Archon, 7 teim-ci and
+6 Zuul, with the replies by people in each thread). They are read in tabs 5 to 7 of
+`label_server.py`; tab 6 hides the replies, so each bot comment is judged before its
+replies are read.
 
