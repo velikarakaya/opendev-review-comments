@@ -120,3 +120,11 @@ as a plain negative binomial and with project fixed effects. Writes
 `results/sensitivity.csv`: each estimate next to the primary one, with whether the
 direction is the same and whether p < 0.05.
 
+```bash
+.venv/bin/python scripts/make_results_page.py
+```
+
+Builds `results/overview.html`, one offline page with the study from download to results
+(data, cleaning, distribution, hypotheses, tests, models and sensitivity), read from
+`data/november/`, `results/` and DECISIONS.md. Run it after the two scripts above.
+
