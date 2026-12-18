@@ -2,8 +2,9 @@
 """Draw the case studies by fixed rules, so no case is chosen by hand.
 
 Writes, for the hand-check page (scripts/label_server.py):
-  data/november/cases.csv    10 reports: for H1, H6 and H7 a typical case and a
-                             counterexample; for H3a and H4 one case each way
+  data/november/cases.csv    16 reports, 2 per hypothesis: one that fits it (the
+                             situation it describes, several comments) and one that goes
+                             against it (the same situation, no comments)
   data/november/h5_bot_comments.csv   20 bot review comments for H5 (7 Archon, 7 teim-ci,
                              6 Zuul) from all reports, each with the replies by people in its thread
 
@@ -20,30 +21,25 @@ from analyse import COUNT, DATA, load, several_cutoffs
 
 SEED = 20261223  # fixed before drawing
 
-# (case id, hypothesis, role, rule in words, rule as a query). "large" = lines in the top
-# quarter; {several} and {large} are filled in below.
-CASES = [
-    ("H1-typical", "H1", "typical", "Large report (lines in the top quarter) with several comments",
-     "lines_first >= {large} and comments >= {several}"),
-    ("H1-counter", "H1", "counterexample", "Large report with no comments",
-     "lines_first >= {large} and comments == 0"),
-    ("H6-typical", "H6", "typical", "Newcomer's report with several comments",
-     "newcomer_project and comments >= {several}"),
-    ("H6-counter", "H6", "counterexample", "Newcomer's report with no comments",
-     "newcomer_project and comments == 0"),
-    ("H7-typical", "H7", "typical", "CI failed, several comments",
-     "zuul_failed_any and comments >= {several}"),
-    ("H7-counter", "H7", "counterexample", "CI failed, no comments",
-     "zuul_failed_any and comments == 0"),
-    ("H3a-hypothesis", "H3a", "as the hypothesis says", "Code change without a test file, several comments",
-     "~no_code_first and ~has_test_first and comments >= {several}"),
-    ("H3a-observed", "H3a", "as the data shows", "Code change with a test file, several comments",
-     "~no_code_first and has_test_first and comments >= {several}"),
-    ("H4-hypothesis", "H4", "as the hypothesis says", "All code files are core files, several comments",
-     "core_share == 1 and comments >= {several}"),
-    ("H4-observed", "H4", "as the data shows", "No code file is a core file, several comments",
-     "files > 0 and core_share == 0 and comments >= {several}"),
+# Two reports per hypothesis: one that fits it (the situation it describes, with several
+# comments) and one that goes against it (the same situation, no comments).
+# (case id, hypothesis, situation in words, situation as a query, which reports).
+# {large}, {small} and {long} are the top quarter of lines, the lowest quarter of lines and
+# the top quarter of waiting time.
+SITUATIONS = [
+    ("H1", "Large report (lines in the top quarter)", "lines_first >= {large}", "primary"),
+    ("H2", "Very small report (lines in the lowest quarter)", "lines_first > 0 and lines_first <= {small}", "primary"),
+    ("H3", "No test file in a code change, or a short commit message without a bug link",
+     "(~no_code_first and ~has_test_first) or short_no_rationale", "primary"),
+    ("H4", "All of the report's code files are core files", "core_share == 1", "primary"),
+    ("H5", "Review bots (Archon, teim-ci, Zuul) commented on lines; fits: a person replied to one",
+     "bot_line_comments > 0", "all"),
+    ("H6", "Author has fewer than 3 earlier changes in the project", "newcomer_project", "primary"),
+    ("H7", "Zuul CI failed at least once", "zuul_failed_any", "primary"),
+    ("H8", "Waited longest for the first human review (top quarter)", "hours_to_first_review >= {long}", "primary"),
 ]
+ROLES = [("fits", "and comments >= {several}", "with several comments"),
+         ("goes against", "and comments == 0", "with no comments")]
 H5_ACCOUNTS = [("Archon [review agent]", 7), ("teim-ci", 7), ("Zuul", 6)]
 
 
@@ -64,20 +60,44 @@ def details(r):
         f"Author is a newcomer to the project: {yes(r.newcomer_project)}",
         f"Zuul CI failed at least once: {yes(r.zuul_failed_any)}",
         f"Core files: {core}",
+        f"Short commit message without a bug link: {yes(r.short_no_rationale)}",
+        "Hours from ready for review to the first human review: "
+        + ("never reviewed by a person" if pd.isna(r.hours_to_first_review) else f"{r.hours_to_first_review:.1f}"),
+        f"Review-bot line comments (Archon, teim-ci, Zuul): {r.bot_line_comments}, "
+        f"with a reply by a person: {r.bot_line_replies}",
     ])
 
 
-def draw_cases(d, rng):
+def draw_cases(d, everything, rng):
     several = dict(several_cutoffs(d[COUNT]))["top quarter"]
-    large = d.lines_first.quantile(0.75)
+    values = {"several": several, "large": d.lines_first.quantile(0.75),
+              "small": d[d.lines_first > 0].lines_first.quantile(0.25),
+              "long": d.hours_to_first_review.quantile(0.75)}
     rows = []
-    for case, hyp, role, rule, query in CASES:
-        pool = d.query(query.format(several=several, large=large)).sort_values("change")
-        r = pool.iloc[rng.randrange(len(pool))]
-        rows.append({"case": case, "hypothesis": hyp, "role": role, "rule": rule,
-                     "drawn_from": f"{len(pool):,} reports", "change": r.change, "project": r.project,
-                     "url": r.url, "details": details(r)})
-    return pd.DataFrame(rows), several, large
+    for hyp, situation, query, which in SITUATIONS:
+        for role, extra, words in ROLES:
+            if hyp == "H5":  # fits: a person replied to a bot comment; against: nobody did
+                extra = "and bot_line_replies > 0" if role == "fits" else "and bot_line_replies == 0"
+                words = "a person replied" if role == "fits" else "no person replied"
+            data = d if which == "primary" else everything
+            pool = data.query(f"({query}) {extra}".format(**values)).sort_values("change")
+            r = pool.iloc[rng.randrange(len(pool))]
+            rows.append({"case": f"{hyp}-{'fits' if role == 'fits' else 'against'}", "hypothesis": hyp,
+                         "role": role, "rule": f"{situation.split(';')[0]}, {words}",
+                         "drawn_from": f"{len(pool):,} reports", "change": r.change, "project": r.project,
+                         "url": r.url, "details": details(r)})
+    return pd.DataFrame(rows), values
+
+
+def bot_line_flags(discussions):
+    """Per report: line comments by the H5 review bots, and how many got a reply by a person."""
+    accounts = {a for a, _ in H5_ACCOUNTS}
+    rows = []
+    for c in discussions:
+        bots = [x for x in c["comments"] if x["author"] in accounts and x["kind"] != "message"]
+        replied = sum(any(not y["is_bot"] for y in thread_replies(x["id"], c["comments"])) for x in bots)
+        rows.append({"change": c["change"], "bot_line_comments": len(bots), "bot_line_replies": replied})
+    return pd.DataFrame(rows)
 
 
 def thread_replies(comment_id, comments):
@@ -90,10 +110,9 @@ def thread_replies(comment_id, comments):
     return sorted(below, key=lambda c: c["date"])
 
 
-def draw_h5(rng):
+def draw_h5(discussions, rng):
     """From all 4,202 reports: the H5 plan does not limit it to the primary reports, and
     Archon's line comments are almost all on the AI agent's reports (359 of 364)."""
-    discussions = json.load(gzip.open(DATA / "discussions.json.gz", "rt", encoding="utf-8"))
     by_change = {c["change"]: c["comments"] for c in discussions}
     rows = []
     for account, n in H5_ACCOUNTS:
@@ -113,17 +132,18 @@ def draw_h5(rng):
 
 
 def main():
-    d = load()
+    discussions = json.load(gzip.open(DATA / "discussions.json.gz", "rt", encoding="utf-8"))
     changes = pd.read_csv(DATA / "changes.csv", usecols=["change", "url", "subject", "status"])
-    d = d.drop(columns=["status"]).merge(changes, on="change")
+    everything = (load(primary_only=False).drop(columns=["status"]).merge(changes, on="change")
+                  .merge(bot_line_flags(discussions), on="change"))
+    d = everything[everything.excluded.isna()].copy()
     rng = random.Random(SEED)
-    cases, several, large = draw_cases(d, rng)
+    cases, values = draw_cases(d, everything, rng)
     cases.to_csv(DATA / "cases.csv", index=False)
-    h5 = draw_h5(rng)
+    h5 = draw_h5(discussions, random.Random(SEED))  # its own draw, independent of the cases
     h5.to_csv(DATA / "h5_bot_comments.csv", index=False)
-    print(f"Several = {several}+ comments, large = {large:g}+ lines")
+    print({k: round(v, 1) for k, v in values.items()})
     print(cases[["case", "change", "drawn_from"]].to_string(index=False))
-    print(h5.groupby("account").replies_by_people.agg(["size", lambda s: (s > 0).sum()]))
 
 
 if __name__ == "__main__":

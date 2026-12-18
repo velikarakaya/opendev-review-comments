@@ -107,8 +107,8 @@ Runs the tests fixed in DECISIONS.md and writes `results/`. Every table is made 
 3,413 primary changes and again for merged, abandoned, and open <=30, 31-365 and >365
 days (the `group` column):
 `tests.csv` (one Spearman test per hypothesis on `comments`, with human comments only as
-a second column, Holm over the 6 confirmatory tests), `thresholds.csv` (each predictor at 2, 3, 4, 5 and 6+ comments,
-descriptive), `models.csv` (hurdle models: a logit for any comment, then a zero-truncated
+a second column, Holm over the 6 confirmatory tests), `thresholds.csv` (each predictor at the "several" cut-offs taken from
+the data: above the median, top quarter, top tenth and top 5%; descriptive), `models.csv` (hurdle models: a logit for any comment, then a zero-truncated
 negative binomial for how many, standard errors clustered by project; the main model, H4 and
 H8), `h2.csv` and `comment_groups.csv` (the counted comments by kind).
 
@@ -125,8 +125,13 @@ as a plain negative binomial and with project fixed effects. Writes
 direction is the same and whether p < 0.05.
 
 ```bash
+PYTHONPATH=scripts .venv/bin/python scripts/plot_hypotheses.py
 .venv/bin/python scripts/make_results_page.py
 ```
+
+`plot_hypotheses.py` draws one figure per hypothesis (`figures/h1.png` to `h8.png`, none
+for H5, which is a case study): each bar is the share of reports with 2 or more review
+comments in one group.
 
 Builds `results/overview.html`, one simple offline page: the data, the distribution of
 review comments per report, the hypotheses and the result of each in words, read from
@@ -135,10 +140,12 @@ review comments per report, the hypotheses and the result of each in words, read
 ## Case studies
 
 `scripts/draw_cases.py` draws the cases by fixed rules and a fixed seed, so none is chosen
-by hand: `data/november/cases.csv` (for H1, H6 and H7 a typical report with several
-comments and a counterexample with none; for H3a and H4 one report each way) and
-`data/november/h5_bot_comments.csv` (20 bot review comments for H5, 7 Archon, 7 teim-ci and
-6 Zuul, with the replies by people in each thread). They are read in tabs 5 to 7 of
-`label_server.py`; tab 6 hides the replies, so each bot comment is judged before its
-replies are read.
+by hand. `data/november/cases.csv` holds 2 reports per hypothesis, H1 to H8 (16 in all):
+one that fits (the situation the hypothesis describes, with 5 or more review comments)
+and one that goes against it (the same situation, with none). For H5 the situation is a
+review-bot line comment: it fits when a person replied to one, and goes against when no
+one did. `data/november/h5_bot_comments.csv` holds 20 bot review comments for H5 (7 Archon,
+7 teim-ci and 6 Zuul) with the replies by people in each thread. They are read in tabs 5
+to 7 of `label_server.py`; tab 6 hides the replies, so each bot comment is judged before
+its replies are read. The cases are also listed in section 7 of `results/overview.html`.
 

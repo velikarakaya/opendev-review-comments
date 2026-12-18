@@ -1,81 +1,177 @@
 case,hypothesis,role,rule,drawn_from,change,project,url,details
-H1-typical,H1,typical,Large report (lines in the top quarter) with several comments,344 reports,1017385,openstack/kolla-ansible,https://review.opendev.org/c/openstack/kolla-ansible/+/1017385?tab=comments,"CI: Move scenario specific globals into separate files
+H1-fits,H1,fits,"Large report (lines in the top quarter), with several comments",344 reports,1017385,openstack/kolla-ansible,https://review.opendev.org/c/openstack/kolla-ansible/+/1017385?tab=comments,"CI: Move scenario specific globals into separate files
 
 Review comments: 9  (people 5, review bots 0, author 4)
 Status: MERGED, open 2 days, 2 patch sets
 First patch set: 351 lines, 38 files, test file: yes
 Author is a newcomer to the project: no
 Zuul CI failed at least once: yes
-Core files: not measured (project not among the 46 with 20+ reports, or no code files)"
-H1-counter,H1,counterexample,Large report with no comments,234 reports,1015591,starlingx/kernel,https://review.opendev.org/c/starlingx/kernel/+/1015591?tab=comments,"intel-ice: remove the old ice driver patch
+Core files: not measured (project not among the 46 with 20+ reports, or no code files)
+Short commit message without a bug link: no
+Hours from ready for review to the first human review: 5.8
+Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
+H1-against,H1,goes against,"Large report (lines in the top quarter), with no comments",234 reports,1015591,starlingx/kernel,https://review.opendev.org/c/starlingx/kernel/+/1015591?tab=comments,"intel-ice: remove the old ice driver patch
 
 Review comments: 0  (people 0, review bots 0, author 0)
 Status: MERGED, open 10 days, 2 patch sets
 First patch set: 1020 lines, 2 files, test file: no
 Author is a newcomer to the project: yes
 Zuul CI failed at least once: no
-Core files: not measured (project not among the 46 with 20+ reports, or no code files)"
-H6-typical,H6,typical,Newcomer's report with several comments,224 reports,1012320,openstack/nova,https://review.opendev.org/c/openstack/nova/+/1012320?tab=comments,"Remove the compute RPC 5.x server endpoint
+Core files: not measured (project not among the 46 with 20+ reports, or no code files)
+Short commit message without a bug link: no
+Hours from ready for review to the first human review: 94.3
+Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
+H2-fits,H2,fits,"Very small report (lines in the lowest quarter), with several comments",93 reports,1014333,starlingx/ansible-playbooks,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1014333?tab=comments,"Use stx-storage-utils image for LVM storage
 
-Review comments: 14  (people 7, review bots 0, author 7)
-Status: MERGED, open 10 days, 2 patch sets
-First patch set: 302 lines, 3 files, test file: yes
+Review comments: 14  (people 8, review bots 0, author 6)
+Status: MERGED, open 25 days, 11 patch sets
+First patch set: 2 lines, 1 files, test file: no
 Author is a newcomer to the project: yes
 Zuul CI failed at least once: yes
-Core files: 100% of its 1 code files"
-H6-counter,H6,counterexample,Newcomer's report with no comments,134 reports,1007439,openstack/kolla-ansible,https://review.opendev.org/c/openstack/kolla-ansible/+/1007439?tab=comments,"Drop unset values from kolla_toolbox module_args
+Core files: not measured (project not among the 46 with 20+ reports, or no code files)
+Short commit message without a bug link: no
+Hours from ready for review to the first human review: 0.0
+Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
+H2-against,H2,goes against,"Very small report (lines in the lowest quarter), with no comments",376 reports,1017283,openstack/openstacksdk,https://review.opendev.org/c/openstack/openstacksdk/+/1017283?tab=comments,"Add evpn_vni attribute to Network resource
 
 Review comments: 0  (people 0, review bots 0, author 0)
-Status: MERGED, open 48 days, 1 patch sets
-First patch set: 70 lines, 3 files, test file: yes
+Status: MERGED, open 3 days, 1 patch sets
+First patch set: 3 lines, 1 files, test file: no
 Author is a newcomer to the project: yes
 Zuul CI failed at least once: no
-Core files: 100% of its 1 code files"
-H7-typical,H7,typical,"CI failed, several comments",500 reports,1012811,openstack/neutron,https://review.opendev.org/c/openstack/neutron/+/1012811?tab=comments,"[OVN] Do not create a duplicated Logical_Switch
-
-Review comments: 8  (people 2, review bots 0, author 6)
-Status: MERGED, open 12 days, 1 patch sets
-First patch set: 165 lines, 5 files, test file: yes
-Author is a newcomer to the project: no
-Zuul CI failed at least once: yes
-Core files: 100% of its 2 code files"
-H7-counter,H7,counterexample,"CI failed, no comments",180 reports,998416,starlingx/update,https://review.opendev.org/c/starlingx/update/+/998416?tab=comments,"Preserve etcd version during upgrade to enable safe rollback
-
-Review comments: 0  (people 0, review bots 0, author 0)
-Status: ABANDONED, open 104 days, 2 patch sets
-First patch set: 168 lines, 2 files, test file: no
-Author is a newcomer to the project: yes
-Zuul CI failed at least once: yes
-Core files: 50% of its 2 code files"
-H3a-hypothesis,H3a,as the hypothesis says,"Code change without a test file, several comments",246 reports,969284,openstack/horizon,https://review.opendev.org/c/openstack/horizon/+/969284?tab=comments,"Optimize listing of floating IPs
+Core files: 0% of its 1 code files
+Short commit message without a bug link: no
+Hours from ready for review to the first human review: 12.9
+Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
+H3-fits,H3,fits,"No test file in a code change, or a short commit message without a bug link, with several comments",350 reports,969284,openstack/horizon,https://review.opendev.org/c/openstack/horizon/+/969284?tab=comments,"Optimize listing of floating IPs
 
 Review comments: 13  (people 8, review bots 0, author 5)
 Status: MERGED, open 336 days, 8 patch sets
 First patch set: 50 lines, 1 files, test file: no
 Author is a newcomer to the project: no
 Zuul CI failed at least once: yes
-Core files: 100% of its 1 code files"
-H3a-observed,H3a,as the data shows,"Code change with a test file, several comments",397 reports,999591,openstack/neutron,https://review.opendev.org/c/openstack/neutron/+/999591?tab=comments,"Sync the metadata port MTU in the OVN DB sync util
+Core files: 100% of its 1 code files
+Short commit message without a bug link: no
+Hours from ready for review to the first human review: 2582.6
+Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
+H3-against,H3,goes against,"No test file in a code change, or a short commit message without a bug link, with no comments",612 reports,1017437,openstack/cursive,https://review.opendev.org/c/openstack/cursive/+/1017437?tab=comments,"pre-commit: Bump versions
 
-Review comments: 10  (people 5, review bots 0, author 5)
-Status: MERGED, open 93 days, 3 patch sets
-First patch set: 101 lines, 3 files, test file: yes
+Review comments: 0  (people 0, review bots 0, author 0)
+Status: MERGED, open 2 days, 1 patch sets
+First patch set: 2 lines, 1 files, test file: no
+Author is a newcomer to the project: yes
+Zuul CI failed at least once: no
+Core files: not measured (project not among the 46 with 20+ reports, or no code files)
+Short commit message without a bug link: yes
+Hours from ready for review to the first human review: 45.2
+Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
+H4-fits,H4,fits,"All of the report's code files are core files, with several comments",137 reports,1008155,openstack/neutron-vpnaas,https://review.opendev.org/c/openstack/neutron-vpnaas/+/1008155?tab=comments,"Validate IPsec Jinja2 templates
+
+Review comments: 8  (people 1, review bots 0, author 7)
+Status: MERGED, open 36 days, 4 patch sets
+First patch set: 80 lines, 3 files, test file: yes
+Author is a newcomer to the project: no
+Zuul CI failed at least once: yes
+Core files: 100% of its 1 code files
+Short commit message without a bug link: no
+Hours from ready for review to the first human review: 33.8
+Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
+H4-against,H4,goes against,"All of the report's code files are core files, with no comments",194 reports,1013004,openstack/glance,https://review.opendev.org/c/openstack/glance/+/1013004?tab=comments,"Return 503 for unavailable store backend
+
+Review comments: 0  (people 0, review bots 0, author 0)
+Status: MERGED, open 4 days, 1 patch sets
+First patch set: 29 lines, 3 files, test file: yes
 Author is a newcomer to the project: no
 Zuul CI failed at least once: no
-Core files: 100% of its 1 code files"
-H4-hypothesis,H4,as the hypothesis says,"All code files are core files, several comments",137 reports,1010015,openstack/neutron-tempest-plugin,https://review.opendev.org/c/openstack/neutron-tempest-plugin/+/1010015?tab=comments,"Create port with device_owner as admin
+Core files: 100% of its 1 code files
+Short commit message without a bug link: no
+Hours from ready for review to the first human review: 75.3
+Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
+H5-fits,H5,fits,"Review bots (Archon, teim-ci, Zuul) commented on lines, a person replied",17 reports,997050,openstack/cyborg,https://review.opendev.org/c/openstack/cyborg/+/997050?tab=comments,"Add generic mdev driver, config section and docs
 
-Review comments: 7  (people 4, review bots 0, author 3)
-Status: MERGED, open 31 days, 3 patch sets
-First patch set: 15 lines, 2 files, test file: yes
-Author is a newcomer to the project: yes
-Zuul CI failed at least once: yes
-Core files: 100% of its 1 code files"
-H4-observed,H4,as the data shows,"No code file is a core file, several comments",152 reports,1016204,openstack/neutron-vpnaas,https://review.opendev.org/c/openstack/neutron-vpnaas/+/1016204?tab=comments,"Fix neutron-vpnaas CI
-
-Review comments: 12  (people 2, review bots 0, author 10)
-Status: MERGED, open 2 days, 5 patch sets
-First patch set: 1 lines, 1 files, test file: no
+Review comments: 99  (people 46, review bots 18, author 35)
+Status: MERGED, open 134 days, 26 patch sets
+First patch set: 1365 lines, 9 files, test file: yes
 Author is a newcomer to the project: no
 Zuul CI failed at least once: yes
-Core files: 0% of its 1 code files"
+Core files: not measured (project not among the 46 with 20+ reports, or no code files)
+Short commit message without a bug link: no
+Hours from ready for review to the first human review: 533.7
+Review-bot line comments (Archon, teim-ci, Zuul): 18, with a reply by a person: 2"
+H5-against,H5,goes against,"Review bots (Archon, teim-ci, Zuul) commented on lines, no person replied",293 reports,1013366,inaugust/gerrit-change-network,https://review.opendev.org/c/inaugust/gerrit-change-network/+/1013366?tab=comments,"Add a separate plugin for remote Gerrit tracking and reviews
+
+Review comments: 14  (people 0, review bots 14, author 0)
+Status: MERGED, open 6 days, 8 patch sets
+First patch set: 7987 lines, 57 files, test file: yes
+Author is a newcomer to the project: yes
+Zuul CI failed at least once: yes
+Core files: not measured (project not among the 46 with 20+ reports, or no code files)
+Short commit message without a bug link: no
+Hours from ready for review to the first human review: 142.4
+Review-bot line comments (Archon, teim-ci, Zuul): 4, with a reply by a person: 0"
+H6-fits,H6,fits,"Author has fewer than 3 earlier changes in the project, with several comments",224 reports,1012941,openstack/neutron,https://review.opendev.org/c/openstack/neutron/+/1012941?tab=comments,"[OVN] Store the network MTU on the existing localports
+
+Review comments: 11  (people 3, review bots 0, author 8)
+Status: MERGED, open 5 days, 3 patch sets
+First patch set: 67 lines, 3 files, test file: yes
+Author is a newcomer to the project: yes
+Zuul CI failed at least once: yes
+Core files: 0% of its 1 code files
+Short commit message without a bug link: no
+Hours from ready for review to the first human review: 0.3
+Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
+H6-against,H6,goes against,"Author has fewer than 3 earlier changes in the project, with no comments",134 reports,1013977,starlingx/gui,https://review.opendev.org/c/starlingx/gui/+/1013977?tab=comments,"Add key type selection to kube-rootca-update strategy form
+
+Review comments: 0  (people 0, review bots 0, author 0)
+Status: MERGED, open 10 days, 2 patch sets
+First patch set: 35 lines, 2 files, test file: no
+Author is a newcomer to the project: yes
+Zuul CI failed at least once: yes
+Core files: not measured (project not among the 46 with 20+ reports, or no code files)
+Short commit message without a bug link: no
+Hours from ready for review to the first human review: 46.8
+Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
+H7-fits,H7,fits,"Zuul CI failed at least once, with several comments",500 reports,1012531,openstack/kayobe,https://review.opendev.org/c/openstack/kayobe/+/1012531?tab=comments,"Fix Dell SONiC switch config template
+
+Review comments: 10  (people 5, review bots 0, author 5)
+Status: MERGED, open 14 days, 3 patch sets
+First patch set: 26 lines, 2 files, test file: no
+Author is a newcomer to the project: no
+Zuul CI failed at least once: yes
+Core files: 0% of its 1 code files
+Short commit message without a bug link: no
+Hours from ready for review to the first human review: 3.5
+Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
+H7-against,H7,goes against,"Zuul CI failed at least once, with no comments",180 reports,928871,openstack/python-openstackclient,https://review.opendev.org/c/openstack/python-openstackclient/+/928871?tab=comments,"Add volume backup summary command
+
+Review comments: 0  (people 0, review bots 0, author 0)
+Status: ABANDONED, open 801 days, 1 patch sets
+First patch set: 107 lines, 3 files, test file: yes
+Author is a newcomer to the project: yes
+Zuul CI failed at least once: yes
+Core files: 0% of its 1 code files
+Short commit message without a bug link: yes
+Hours from ready for review to the first human review: never reviewed by a person
+Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
+H8-fits,H8,fits,"Waited longest for the first human review (top quarter), with several comments",243 reports,1011951,starlingx/utilities,https://review.opendev.org/c/starlingx/utilities/+/1011951?tab=comments,"Factory-install: dont persist install_bootnum in boot.env
+
+Review comments: 9  (people 9, review bots 0, author 0)
+Status: MERGED, open 28 days, 4 patch sets
+First patch set: 20 lines, 1 files, test file: no
+Author is a newcomer to the project: no
+Zuul CI failed at least once: no
+Core files: not measured (project not among the 46 with 20+ reports, or no code files)
+Short commit message without a bug link: no
+Hours from ready for review to the first human review: 257.6
+Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
+H8-against,H8,goes against,"Waited longest for the first human review (top quarter), with no comments",120 reports,1009576,starlingx/nfv,https://review.opendev.org/c/starlingx/nfv/+/1009576?tab=comments,"Update .gitreview for r/stx.13.0
+
+Review comments: 0  (people 0, review bots 0, author 0)
+Status: MERGED, open 27 days, 1 patch sets
+First patch set: 1 lines, 1 files, test file: no
+Author is a newcomer to the project: no
+Zuul CI failed at least once: no
+Core files: not measured (project not among the 46 with 20+ reports, or no code files)
+Short commit message without a bug link: yes
+Hours from ready for review to the first human review: 648.1
+Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"

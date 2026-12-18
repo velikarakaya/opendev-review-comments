@@ -472,6 +472,19 @@ Veli's words: "yes draw the cases and give me the page", approving the proposed 
   primary ones. The plan did not limit it, and 359 of Archon's 364 line comments are on
   the AI agent's reports, which the primary analysis leaves out.
 
+### Change: 2 reports per hypothesis (2026-12-18)
+
+Veli's words: "for my each hypothesis we will select 2 reports and I will check them and
+discuss them wrt to my hypothesis". This replaces the 10 cases above.
+
+- 16 reports, 2 per hypothesis H1 to H8, same seed (20261223), `scripts/draw_cases.py`.
+  For each hypothesis, the situation it describes (H1 large, H2 very small, H3 no test
+  file or short message, H4 only core files, H6 newcomer, H7 CI failed, H8 long wait):
+  one report that **fits** (5+ comments) and one that **goes against** it (0 comments).
+- H5: fits = a person replied to a review-bot line comment; goes against = a bot line
+  comment no one replied to. Drawn from all reports, as above.
+- The 20 H5 bot comments stay, drawn separately with the same seed.
+
 ## Still to decide
 
 - Language and tools: Python, with pandas, statsmodels and scipy for the models

@@ -45,6 +45,11 @@ def table(header, rows):
     return f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
 
 
+def image(path, alt):
+    data = base64.b64encode(Path(path).read_bytes()).decode()
+    return f'<img src="data:image/png;base64,{data}" alt="{esc(alt)}">'
+
+
 def hypotheses():
     text = Path("DECISIONS.md").read_text(encoding="utf-8")
     block = text.split("## 5. Hypotheses", 1)[1].split("```text", 1)[1].split("```", 1)[0]
@@ -210,6 +215,16 @@ def main():
                f"comments "
                f"(<b>{h2.loc['comments'].mean_small:.1f}</b> vs <b>{h2.loc['comments'].mean_medium:.1f}</b> on average).")
 
+    names = {h: f"{h} ({name})" for h, name, _ in hypotheses()}
+    figures = "".join(
+        f'<h3>{esc(names[h])}</h3><figure>{image(f"figures/{h.lower()}.png", names[h])}</figure>'
+        for h in ("H1", "H2", "H3", "H4", "H6", "H7", "H8"))
+    cases = pd.read_csv(DATA / "cases.csv")
+    case_rows = [(f"<b>{esc(c.hypothesis)}</b>", esc(c.role), esc(c.rule),
+                  f'<a href="{esc(c.url)}">{c.change}</a><br><small>{esc(c.details.splitlines()[0])}</small>',
+                  esc(c.details.splitlines()[2].split("  ")[0].replace("Review comments: ", "")))
+                 for c in cases.itertuples()]
+
     decision_rows = [(f"<b>{esc(a)}</b>", esc(b), f"<small>{esc(c)}</small>") for a, b, c in DECISIONS]
 
     # Checks: each run, how many of the main tests keep their direction and p < 0.05.
@@ -278,6 +293,10 @@ chance (p &lt; 0.05; for the six main tests, corrected for testing six at once).
 comes out when an assumption is made differently (section 6).</p>
 <p>{h7_note}</p>
 <p><b>H2</b> (exploratory): {h2_text}</p>
+<h3 style="margin-top:28px">The same results as figures</h3>
+<p>Each bar is the share of reports with 2 or more review comments in one group; the number of
+reports is under the share.</p>
+{figures}
 <p class="note">Detailed tables: <code>results/tests.csv</code>, <code>thresholds.csv</code>,
 <code>models.csv</code>, <code>sensitivity.csv</code>, <code>h2.csv</code>.</p>"""),
         ("checks", "6. Checks of the assumptions", f"""
@@ -287,7 +306,13 @@ the table shows how many of the main tests give the same result (same direction,
 <p>The model with all predictors together, fitted two other ways (terms with the same direction and
 significance):</p>
 {table(["Fitted instead", "Terms unchanged"], model_rows)}"""),
-        ("cases", "7. Cases", '<p class="pending">Not done yet.</p>'),
+        ("cases", "7. Cases", f"""
+<p>Two reports for each hypothesis, drawn at random by a fixed rule (<code>scripts/draw_cases.py</code>):
+one that <b>fits</b> it (the situation the hypothesis describes, with several comments: 5 or more,
+the top quarter) and one that <b>goes against</b> it (the same situation, no comments). Each is read
+by hand and discussed against the hypothesis.</p>
+{table(["", "", "Situation", "Report", "Review comments"], case_rows)}
+<p class="pending">Reading and discussion: not done yet.</p>"""),
         ("report", "8. Report", '<p class="pending">Not written yet.</p>'),
     ]
     nav = "".join(f'<a href="#{i}">{esc(t)}</a>' for i, t, _ in sections)
