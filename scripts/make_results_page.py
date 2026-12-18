@@ -58,6 +58,20 @@ def verdict(rho, p):
     return '<span class="yes">Supported</span>' if rho > 0 else '<span class="no">Opposite</span>'
 
 
+# Why each group is left out, as decided before any test (docs/analysis_plan.md, G5 and
+# Q3-Q5), and one example report of each group.
+LEFT_OUT = [
+    ("OpenStack Release Bot", "Q3: “They are not human-authored, same logic as the AI agent.” "
+     "Identified by account.", 1017650),
+    ("OpenStack Proposal Bot", "Q3: as above.", 1016293),
+    ("AI agent (Sword Nimi)", "G5: “changes authored by AI agents (identified by account, not by comment "
+     "outcome)”. Q4: all of them, in every project.", 1016517),
+    ("DNM in title", "G5: “excludes changes with ‘DNM’/‘do not merge’ in the title”, chosen from the "
+     "option “which are test patches”. Q5: “Apply the rule mechanically: any title containing ‘DNM’ is "
+     "excluded”.", 1016118),
+]
+
+
 def several(s):
     """Share of reports with 2 or more comments ("several")."""
     return f"<b>{(s[COUNT] >= 2).mean():.0%}</b>"
@@ -100,7 +114,15 @@ def main():
              ("Replies by the report's author", primary.author_replies.sum(), "counted"),
              ("CI build results (bots reporting test runs)", primary.ci_status.sum(), "not counted")]
     kind_rows = [(esc(k), f"{n:,}", esc(c)) for k, n, c in kinds]
-    left_text = ", ".join(f"{esc(r)} ({n:,})" for r, n in left_out.items())
+    left_rows = []
+    for group, reason, number in LEFT_OUT:
+        ex = changes.set_index("change").loc[number]
+        plural = lambda n, word: f"{n} {word}" + ("" if n == 1 else "s")
+        example = (f'<a href="{esc(ex.url)}">{number}</a> “{esc(ex.subject)}”: '
+                   f"{plural(ex.comments, 'review comment')} ({ex.human_comments} by people, "
+                   f"{ex.automated_review} by review bots, {ex.author_replies} by the author), "
+                   f"{plural(ex.ci_status, 'CI result')}")
+        left_rows.append((esc(group), f"{left_out[group]:,}", esc(reason), example))
 
     # 2. Distribution
     counts = primary[COUNT]
@@ -142,8 +164,12 @@ in November 2026, merged or abandoned. Downloaded with <code>scripts/download_al
 <div class="tiles"><div><span>{len(changes):,}</span>reports closed</div>
 <div><span>{merged:,}</span>merged</div><div><span>{len(changes) - merged:,}</span>abandoned</div>
 <div><span>{changes.project.nunique():,}</span>projects</div></div>
-<p>Left out, because they are not written by people or not meant to be merged: {left_text}.
-That leaves <b>{len(primary):,} reports</b>.</p>
+<h3>Reports left out</h3>
+<p>Reports opened by bots or an AI agent are left out because no person wrote them, and
+“DNM” reports because they are test patches not meant to be merged. This was decided before
+any test, by account or title, never by the number of comments. That leaves
+<b>{len(primary):,} reports</b>. All {len(changes):,} are tested again as a check.</p>
+{table(["Left out", "Reports", "Reason (quoted from the decisions)", "Example"], left_rows)}
 <h3>What counts as a review comment</h3>
 {table(["Comments on the {:,} reports".format(len(primary)), "Number", ""], kind_rows)}
 <p>All comments of every report, including CI results, are in
