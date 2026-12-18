@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw 5 random primary changes from variables.csv for checking by hand against Gerrit.
 
-Writes data/november/variables_check_5.csv; make_label_pages.py builds its page.
+Writes data/november/variables_check_5.csv; label_server.py shows it.
 """
 import csv
 import random

@@ -74,7 +74,7 @@ python3 scripts/build_variables.py
 python3 scripts/clone_repos.py
 python3 scripts/build_core_files.py
 python3 scripts/make_variables_check.py
-python3 scripts/make_label_pages.py
+python3 scripts/label_server.py
 ```
 
 1. `file_rules.py` reports which files match the generated/vendored, test-file, and
@@ -100,7 +100,7 @@ python3 scripts/make_label_pages.py
    (about 0.5 GB in `data/raw/repos/`, not in Git), and `build_core_files.py` writes the
    H4 core-file measures to `data/november/core_files.csv`, with 5 changes to check by
    hand in `h4_check_5.csv`.
-6. `make_label_pages.py` builds an offline labelling page next to each of these CSV
-   files (`bot_accounts_check.html`, `variables_check_5.html`, `h3b_sample_50.html`,
-   `h4_check_5.html`). Answers are saved in
-   the browser; "Export CSV" downloads them to put back in `data/november/`.
+6. `label_server.py` serves one page with a tab for each hand check (bot accounts,
+   variables, H3b messages, H4 core files) at http://127.0.0.1:8770, on this computer
+   only. Every label and note is saved at once to `data/november/hand_checks.json`.
+   Stop it with Ctrl+C.
