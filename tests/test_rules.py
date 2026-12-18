@@ -151,6 +151,16 @@ class Rows(unittest.TestCase):
         self.assertEqual({r["id"]: r["by_author"] for r in rows},
                          {"a": True, "b": True, "c": False, "d": False})
 
+    def test_only_exact_double_posts_are_marked(self):
+        def at(id, line, patch_set=1):
+            return dict(self.comment(id, self.REVIEWER, "remove this", patch_set), line=line)
+        rows = comment_rows(self.record({"a.py": [
+            at("first", 10), at("copy", 10), at("other_line", 20), at("next_patch_set", 10, 2),
+        ]}))
+        self.assertEqual({r["id"]: r["not_review"] for r in rows},
+                         {"first": "", "copy": "double_post", "other_line": "",
+                          "next_patch_set": ""})
+
     def test_kinds_and_messages_without_text(self):
         rows = comment_rows(self.record(
             {"/COMMIT_MSG": [self.comment("a", self.REVIEWER, "typo")],

@@ -91,11 +91,16 @@ def comment_rows(record):
     page = f"{BASE}/c/{change['project']}/+/{change['_number']}"
     uploaders = find_uploaders(change["messages"])
     rows = []
+    seen = set()
 
     def add(kind, item, date, patch_set, url, file, text, bot):
         author = item["author"]
         # Someone else can take over a change, so its uploaders are authors too.
         authors = (change["owner"]["_account_id"], uploaders.get(patch_set))
+        # Same person, text, file, line and patch set: a double post (decision C11 b).
+        place = (author["_account_id"], text.strip(), file, item.get("line"), patch_set)
+        double_post = place in seen
+        seen.add(place)
         rows.append({
             "id": item["id"],
             "url": url,
@@ -106,7 +111,7 @@ def comment_rows(record):
             "author": redact(author.get("display_name") or author.get("name", "")),
             "is_bot": bot,
             "by_author": author["_account_id"] in authors,
-            "not_review": not_review_content(text, kind),
+            "not_review": not_review_content(text, kind) or ("double_post" if double_post else ""),
             "text": redact(text),
         })
 
@@ -138,7 +143,9 @@ def is_human(row):
 
 
 def not_review_content(text, kind="patchset_level"):
-    """Return "ci_command", "acknowledgement" or "" for a comment's text."""
+    """Return "ci_command", "acknowledgement" or "" for a comment's text.
+
+    comment_rows marks a repeated copy of one comment as "double_post"."""
     text = text.strip()
     # Zuul and third-party CI only trigger from change-level comments, not inline ones.
     if kind != "inline" and CI_COMMAND.match(text):
