@@ -215,6 +215,18 @@ files hold logic in this ecosystem: 265 changes. Changes with only `.ini`, `.j2`
 **Acknowledgements (point 6)** are matched ignoring case and a final "." or "!", so
 "lgtm", "LGTM." and "Thanks!" are removed; "Done, and added a test." stays.
 
+## Checking the labels, and the discussion file (decided by Veli, 2026-12-18)
+
+Veli's words: "check 80 bot accounts, label first 50, one json.gz with CI logs".
+
+- **Bot accounts:** the bot label comes from the account for 31,590 of the 31,630 bot
+  comments, so the accounts are checked instead of single bot comments. All 81 accounts
+  with a bot comment are in `data/november/bot_accounts.csv` (81, not 80: two accounts
+  share one name), each checked by hand against its Gerrit account record.
+- **Human comments:** the first 50 rows of the shuffled 200-comment audit are labelled.
+- **Discussion per report:** `data/november/discussions.json.gz`, one entry per change
+  with all comments and messages, CI results from bots included, emails removed.
+
 ## Still to decide
 
 - Language and tools: Python, with pandas, statsmodels and scipy for the models

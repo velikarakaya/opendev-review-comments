@@ -31,6 +31,7 @@ python3 -m unittest discover tests
 ```bash
 python3 scripts/download_all.py
 python3 scripts/download_revisions.py
+python3 scripts/export_discussions.py
 .venv/bin/python scripts/plot_distribution.py
 ```
 
@@ -39,7 +40,12 @@ python3 scripts/download_revisions.py
    `comments.csv` to `data/november/`. If it is interrupted, run it again to continue.
 2. The second saves every patch set of those changes, with its files and commit message,
    to `data/raw/november/revisions/`.
-3. The third draws `figures/comment_distribution.png` for the changes in the primary
+3. The third writes `data/november/discussions.json.gz`: the discussion of every change
+   (report), with its counts and every comment and message, oldest first, including CI
+   results from bots. Each comment has its link, author, labels (`is_bot`, `by_author`,
+   `not_review`), file, line, patch set and the comment it replies to. Emails are removed.
+   Read it with `json.load(gzip.open("data/november/discussions.json.gz", "rt"))`.
+4. The fourth draws `figures/comment_distribution.png` for the changes in the primary
    analysis. Add `--all` to draw `figures/comment_distribution_all.png` for every change,
    or `--total` to draw `figures/comment_distribution_total.png` for the unfiltered total
    comment counts across all 4,202 reports without separating human, author, or bot
@@ -52,15 +58,16 @@ python3 scripts/download_revisions.py
 
 `changes.csv` gives counts for all comments, raw human comments (leaving out bots and
 the change's own author), and primary human review comments (also leaving out change-level
-CI commands such as "recheck" and one-word acknowledgements). Inline and change-level
+CI commands such as "recheck", one-word acknowledgements and exact double posts). Inline and change-level
 comments are separate columns.
 
-## File rules and blind comment audit
+## File rules and checks of the labels
 
 ```bash
 python3 scripts/file_rules.py
 python3 scripts/make_audit.py
 python3 scripts/make_audit_page.py
+python3 scripts/make_bot_accounts.py
 ```
 
 1. `file_rules.py` reports which files match the generated/vendored, test-file, and
@@ -68,4 +75,8 @@ python3 scripts/make_audit_page.py
 2. `make_audit.py` draws a blind stratified sample of 200 comments into
    `data/november/audit_200.csv` (saving the key outside Git in
    `data/raw/november/audit_key.csv`), and `make_audit_page.py` builds the offline
-   labelling page `data/november/audit_200.html`.
+   labelling page `data/november/audit_200.html`. The rows are shuffled; the first 50
+   are labelled by hand.
+3. `make_bot_accounts.py` lists every account with a comment labelled bot in
+   `data/november/bot_accounts.csv`, with the reason, a link to its public Gerrit
+   account record and one example comment, for checking each account by hand.
