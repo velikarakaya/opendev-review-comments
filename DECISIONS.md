@@ -301,6 +301,12 @@ Veli's words: "for f2 count them as automated review, for r3 i pick a" (R2 and R
 - **Commit counting for H4 (Claude's call, open to change):** every non-merge commit on
   the main branch counts, including a second copy of the same patch that came in through
   a merged branch (opendev.org's file history page hides such copies).
+- **T1 (decided 2026-12-18, before testing):** Veli: "include tied files and report core
+  share per project". Files tied at the cut-off are core, so the core set can exceed 10%;
+  `data/november/core_share_per_project.csv` gives each project's median share of core
+  files. Median over the 46 projects: 12.3% (code files), 12.1% (any file). Highest:
+  zuul/zuul-jobs 100% of code files (its few code files changed once each, so all tie),
+  starlingx/update 44% (any file).
 - **H7 amended (2026-12-18, before testing).** Veli: "for h7 ci failure prs gets more code
   review comments my expecetation is this", confirmed as "Yes, record it". H7 now reads:
   "changes with a failing Verified/Zuul result get more code review comments", with

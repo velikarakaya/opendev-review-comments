@@ -11,7 +11,8 @@ For each change in the 46 cloned projects (clone_repos.py):
 - files of the change: its first patch set (K2), without Gerrit's own entries.
 
 Writes data/november/core_files.csv (change, files, core_files, core_share, touches_core)
-and data/november/h4_check_5.csv, 5 random changes with each file's count, to check by
+data/november/core_share_per_project.csv (T1: how far each project's core set is from
+10%, since tied files are included), and data/november/h4_check_5.csv, 5 random changes with each file's count, to check by
 hand against the file history on opendev.org.
 """
 import bisect
@@ -32,6 +33,7 @@ RAW_CHANGES = Path("data/raw/november/changes.json")
 REPOS = Path("data/raw/repos")
 OUT = Path("data/november/core_files.csv")
 CHECK = Path("data/november/h4_check_5.csv")
+PROJECTS = Path("data/november/core_share_per_project.csv")
 SEED = 20261221
 YEAR = timedelta(days=365)
 
@@ -87,6 +89,9 @@ def measures(files, frequency, core, suffix):
         f"core_share{suffix}": round(len(touched) / len(files), 4) if files else "",
         f"touches_core{suffix}": bool(touched) if files else "",
         f"core_cutoff{suffix}": min((frequency[f] for f in core), default=""),
+        # T1: ties at the cut-off are core, so the core set can exceed 10% of the files.
+        f"window_files{suffix}": len(frequency),
+        f"window_core{suffix}": len(core),
     }
 
 
@@ -164,6 +169,28 @@ def main():
         writer.writeheader()
         writer.writerows(check)
     print(f"{len(rows)} changes in {len(by_project)} projects: {OUT}; check sample: {CHECK}")
+    write_project_report(rows)
+
+
+def write_project_report(rows):
+    """T1: per project, the median share of window files that are core (target 10%)."""
+    by_project = defaultdict(list)
+    for r in rows:
+        by_project[r["project"]].append(r)
+    out = []
+    for project, members in sorted(by_project.items()):
+        line = {"project": project, "changes": len(members)}
+        for suffix in ("", "_any"):
+            shares = sorted(r[f"window_core{suffix}"] / r[f"window_files{suffix}"]
+                            for r in members if r[f"window_files{suffix}"])
+            line[f"core_percent_median{suffix}"] = (
+                round(100 * shares[len(shares) // 2], 1) if shares else "")
+        out.append(line)
+    with PROJECTS.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(out[0]))
+        writer.writeheader()
+        writer.writerows(out)
+    print(f"Core share per project: {PROJECTS}")
 
 if __name__ == "__main__":
     main()
