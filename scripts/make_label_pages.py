@@ -80,7 +80,7 @@ TASKS = [
                  "has_test_first", "no_code_first", "message_words", "bug_link",
                  "short_no_rationale", "zuul_failed_any", "zuul_failed_final", "ready_at",
                  "first_human_review_at", "hours_to_first_review", "first_review_patch_set",
-                 "first_round_human_comments"],
+                 "first_round_human_comments", "newcomer_project", "newcomer_opendev"],
         "text": None,
         "links": ["url"],
         "labels": [

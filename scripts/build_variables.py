@@ -3,7 +3,8 @@
 
 Output: data/november/variables.csv. Definitions are in docs/analysis_plan.md. This script
 reads comments only to find the first human review (H8); it compares no variable with a
-comment count. H4 and H6 need further downloads and are added later.
+comment count. H6 reads data/raw/november/history/ (download_history.py); H4 is added
+later.
 """
 import csv
 import json
@@ -107,6 +108,20 @@ def with_patch_sets(record):
     return rows
 
 
+def history(number):
+    return load(RAW / "history" / f"{number}.json")
+
+
+def project_prior(number):
+    h = history(number)
+    return h["project_merged"] + h["project_abandoned"]
+
+
+def opendev_prior(number):
+    h = history(number)
+    return h["all_merged"] + h["all_abandoned"]
+
+
 def main():
     revisions = RAW / "revisions"
     out = []
@@ -161,6 +176,10 @@ def main():
             "zuul_failed_any": any(v < 0 for _, v, _ in votes),
             "zuul_failed_final": bool(on_final) and on_final[-1] < 0,
             "zuul_voted": bool(votes),
+            # H6: fewer than 3 earlier merged or abandoned changes by the owner (counts stop
+            # at 3), in the project (primary) and on all of OpenDev (secondary).
+            "newcomer_project": project_prior(number) < 3,
+            "newcomer_opendev": opendev_prior(number) < 3,
             # H8
             "ready_at": ready[:19] if ready else "",
             "first_human_review_at": review_at or "",
