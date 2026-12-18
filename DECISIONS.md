@@ -456,6 +456,22 @@ The cut-offs are computed in `several_cutoffs()` in `scripts/analyse.py` (one mo
 percentile) and used, unchanged, for every group, the threshold table, the figure's groups
 and picking cases. The tests use the full count, so no test result depends on them.
 
+## Case studies (decided by Veli, 2026-12-18)
+
+Veli's words: "yes draw the cases and give me the page", approving the proposed rule.
+
+- 10 reports from the primary changes, drawn at random with seed 20261223 by
+  `scripts/draw_cases.py`. "Several" = top quarter (5+ comments); "large" = lines in the
+  top quarter (119+). H1, H6, H7: a typical report with several comments, and a
+  counterexample with none. H3a, H4: one report with several comments that fits the
+  hypothesis, and one that fits the data's opposite result.
+- H5: 20 bot line comments (7 Archon, 7 teim-ci, 6 Zuul), same seed, judged by the
+  definition written before (docs/analysis_plan.md) in two steps: the comment first,
+  the replies after.
+- **Claude's call, open to change:** H5 is drawn from all 4,202 reports, not only the
+  primary ones. The plan did not limit it, and 359 of Archon's 364 line comments are on
+  the AI agent's reports, which the primary analysis leaves out.
+
 ## Still to decide
 
 - Language and tools: Python, with pandas, statsmodels and scipy for the models
