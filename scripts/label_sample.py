@@ -48,10 +48,11 @@ HEADER = re.compile(r"^(?:Uploaded patch set \d+\.?|Patch Set \d+:)\s*")
 VOTES = re.compile(rf"^{VOTE}(?:\s+{VOTE})*\s*(?:\n|$)")
 NOTICE = re.compile(r"^\(\d+ comments?\)\s*")
 # Gerrit's own texts. Recent ones carry a tag, but old ones can only be told by wording.
+# "Uploaded patch set 8: Patch Set 7 was rebased." leaves a ":" after the header.
 EVENT = re.compile(
-    r":? ?Commit message was updated|Patch Set \d+ was rebased|Published edit on patch set"
+    r":? ?(?:Commit message was updated|Patch Set \d+ was rebased|Published edit on patch set"
     r"|Copied votes on follow-up|Removed reviewer |Topic (?:set|changed|removed)\b"
-    r"|This change is ready for review\.$")
+    r"|This change is ready for review\.$)")
 
 
 def redact(text):
@@ -99,7 +100,7 @@ def comment_rows(record):
         authors = (change["owner"]["_account_id"], uploaders.get(patch_set))
         # Same person, text, file, line and patch set: a double post (decision C11 b).
         place = (author["_account_id"], text.strip(), file, item.get("line"), patch_set)
-        double_post = place in seen
+        double_post = place in seen and not bot  # the rule is for human comments
         seen.add(place)
         rows.append({
             "id": item["id"],

@@ -106,6 +106,7 @@ class WrittenText(unittest.TestCase):
             ("Patch Set 2:\n\n(1 comment)", ""),
             ("Uploaded patch set 1.", ""),
             ("Patch Set 4: Patch Set 3 was rebased", ""),
+            ("Uploaded patch set 8: Patch Set 7 was rebased.", ""),
             ("Patch Set 4: Published edit on patch set 3.", ""),
             ("Topic set to ovs-dpdk", ""),
             ("Patch Set 3:\n\nThis change is ready for review.", ""),
@@ -160,6 +161,13 @@ class Rows(unittest.TestCase):
         self.assertEqual({r["id"]: r["not_review"] for r in rows},
                          {"first": "", "copy": "double_post", "other_line": "",
                           "next_patch_set": ""})
+
+    def test_bot_copies_are_not_double_posts(self):
+        bot = {"_account_id": 9, "name": "Intel NFV CI"}
+        message = self.message("m1", bot, "Patch Set 4:\n\nBuild succeeded.", 4)
+        copy = dict(message, id="m2")
+        rows = comment_rows(self.record({}, [message, copy]))
+        self.assertEqual([r["not_review"] for r in rows if r["is_bot"]], ["", ""])
 
     def test_kinds_and_messages_without_text(self):
         rows = comment_rows(self.record(
