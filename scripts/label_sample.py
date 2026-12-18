@@ -32,6 +32,8 @@ AUTOMATED_OWNERS = {
 }
 DNM = re.compile(r"DNM|do not merge", re.I)
 
+# Automated accounts whose change messages are review text, not CI status (R1).
+REVIEW_AGENTS = {38903: "Archon [review agent]"}
 # Comments that start with an AI tool's fixed marker (M1 KIRO, M2 "Automated review (").
 AI_MARKER = re.compile(r"KIRO[\w-]*(?: Comment)?:|KIRO-holistic|Automated review \(")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
@@ -116,6 +118,8 @@ def comment_rows(record):
             "not_review": not_review_content(text, kind) or ("double_post" if double_post else ""),
             "text": redact(text),
         })
+        rows[-1]["comment_kind"] = comment_kind(rows[-1], author["_account_id"])
+        rows[-1]["ai_marked"] = bool(AI_MARKER.match(text.strip()))
 
     for file, comments in record["inline_comments"].items():
         kind = "patchset_level" if file == "/PATCHSET_LEVEL" else "inline"
@@ -158,8 +162,22 @@ def not_review_content(text, kind="patchset_level"):
 
 
 def is_human_review(row):
-    """Primary human count: also leaves out CI commands and double posts."""
-    return is_human(row) and not row["not_review"]
+    """Primary human count. Since R1, CI commands and double posts count as human review
+    too; not_review still marks them, so they can be left out in a sensitivity analysis."""
+    return is_human(row)
+
+
+def comment_kind(row, account):
+    """One of four kinds (R1): human_review, automated_review, ci_status, author_reply."""
+    if row["by_author"]:
+        return "author_reply"
+    if not row["is_bot"]:
+        return "human_review"
+    # Automated line or change-level comments are review (R2: linter findings too), except
+    # "run-..." triggers. Change messages are CI status, except from review agents.
+    if row["kind"] == "message":
+        return "automated_review" if account in REVIEW_AGENTS else "ci_status"
+    return "ci_status" if row["not_review"] == "ci_command" else "automated_review"
 
 
 def excluded_because(change):
@@ -188,6 +206,13 @@ def summarise(record, rows):
         "bot_comments": sum(r["is_bot"] for r in rows),
         "human_comments": sum(human.values()),
         "human_comments_raw": sum(raw.values()),
+        # R1 and R3: review_comments = human review + automated review.
+        "review_comments": sum(r["comment_kind"] in ("human_review", "automated_review")
+                               for r in rows),
+        "automated_review": sum(r["comment_kind"] == "automated_review" for r in rows),
+        "ci_status": sum(r["comment_kind"] == "ci_status" for r in rows),
+        "author_replies": sum(r["comment_kind"] == "author_reply" for r in rows),
+        "ai_marked": sum(r["ai_marked"] and r["comment_kind"] == "human_review" for r in rows),
         "inline_all": every[True],
         "inline_human": human[True],
         "inline_human_raw": raw[True],

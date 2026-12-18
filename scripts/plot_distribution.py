@@ -150,13 +150,14 @@ def main():
     left.set_xlim(0, max(group(everything) + group(human)) * 1.25)
     left.invert_yaxis()
     left.set_ylabel("Comments on a change", color=MUTED, fontsize=11, labelpad=14)
-    figure.suptitle("Nearly every change has comments, but more than half have none from a human reviewer",
+    none = sum(h == 0 for h in human) / len(human)
+    figure.suptitle(f"Nearly every change has comments, but {none:.0%} have none from a human reviewer",
                     x=0.02, ha="left", fontsize=16, color=INK)
     figure.text(0.02, 0.02, color=MUTED, fontsize=10, s=(
         f"Bars: number of changes, out of {len(rows):,} closed on OpenDev in November 2026 (UTC)"
         + (", all changes. " if args.all else ", without DNM changes and changes by bots or AI agents. ")
-        + "Most comments\nare CI results from bots. Human comments leave out bots, the change's own author, "
-        "CI commands such as \u201crecheck\u201d, and Done, Acknowledged, LGTM and Thanks."))
+        + "Most comments\nare CI results from bots. Human comments leave out bots and the change's "
+        "own author."))
     figure.tight_layout(rect=(0.01, 0.09, 1, 0.97), w_pad=3)
     out.parent.mkdir(exist_ok=True)
     figure.savefig(out, dpi=160, facecolor="white")
