@@ -40,10 +40,11 @@ def history(project, since):
     """Commits on the main branch since `since`, as (commit time, files), oldest first."""
     log = subprocess.run(
         ["git", "-C", str(REPOS / f"{project}.git"), "log", "HEAD", "--no-merges",
-         "--no-renames", f"--since={since.isoformat()}", "--format=@%ct", "--name-only"],
+         "--no-renames", f"--since={since.isoformat()}", "--format=%x1e%ct", "--name-only"],
         capture_output=True, text=True, check=True).stdout
     commits = []
-    for block in log.split("@")[1:]:
+    # Each commit starts with a record separator (0x1e), which no file name contains.
+    for block in log.split("\x1e")[1:]:
         lines = [line for line in block.splitlines() if line.strip()]
         commits.append((int(lines[0]), lines[1:]))
     return sorted(commits)

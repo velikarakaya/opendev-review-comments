@@ -1,0 +1,89 @@
+change,url,project,branch,core_share,details
+1010627,https://review.opendev.org/c/openstack/mistral/+/1010627,openstack/mistral,master,0.5,"Window: 12 months before 2026-10-15 09:41 UTC. 260 files changed in it; core = changed in at least 2 commits.
+
+CORE    2 commits  mistral/tests/unit/api/v2/test_members.py
+      https://opendev.org/openstack/mistral/commits/branch/master/mistral/tests/unit/api/v2/test_members.py
+        0 commits  mistral/tests/unit/engine/test_cron_trigger.py
+      https://opendev.org/openstack/mistral/commits/branch/master/mistral/tests/unit/engine/test_cron_trigger.py"
+1011978,https://review.opendev.org/c/openstack/openstack-helm/+/1011978,openstack/openstack-helm,master,0.5,"Window: 12 months before 2026-10-23 04:36 UTC. 3246 files changed in it; core = changed in at least 4 commits.
+
+        0 commits  neutron/templates/bin/_neutron-ovn-init.sh.tpl
+      https://opendev.org/openstack/openstack-helm/commits/branch/master/neutron/templates/bin/_neutron-ovn-init.sh.tpl
+CORE   55 commits  neutron/values.yaml
+      https://opendev.org/openstack/openstack-helm/commits/branch/master/neutron/values.yaml"
+1017349,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1017349,starlingx/ansible-playbooks,master,0.375,"Window: 12 months before 2026-11-25 13:15 UTC. 3124 files changed in it; core = changed in at least 4 commits.
+
+        1 commits  .coveragerc
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/.coveragerc
+CORE   19 commits  playbookconfig/src/playbooks/roles/backup/backup-system/tasks/main.yml
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/backup/backup-system/tasks/main.yml
+CORE    5 commits  playbookconfig/src/playbooks/roles/backup/prepare-env/tasks/main.yml
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/backup/prepare-env/tasks/main.yml
+        2 commits  playbookconfig/src/playbooks/roles/backup/prepare-env/vars/main.yml
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/backup/prepare-env/vars/main.yml
+CORE   12 commits  playbookconfig/src/playbooks/roles/optimized-restore/complete-restore/tasks/main.yml
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/optimized-restore/complete-restore/tasks/main.yml
+CORE   14 commits  playbookconfig/src/playbooks/roles/optimized-restore/prepare-env/tasks/main.yml
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/optimized-restore/prepare-env/tasks/main.yml
+CORE    7 commits  playbookconfig/src/playbooks/roles/optimized-restore/restore-data/tasks/restore-ceph-data.yml
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/optimized-restore/restore-data/tasks/restore-ceph-data.yml
+CORE   20 commits  playbookconfig/src/playbooks/roles/optimized-restore/restore-data/tasks/restore-postgres-and-sysinv.yml
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/optimized-restore/restore-data/tasks/restore-postgres-and-sysinv.yml
+        2 commits  playbookconfig/src/playbooks/roles/recover-ceph-data/files/prepare_ceph_partitions.py
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/recover-ceph-data/files/prepare_ceph_partitions.py
+        2 commits  playbookconfig/src/playbooks/roles/recover-ceph-data/files/recover_ceph_data.py
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/recover-ceph-data/files/recover_ceph_data.py
+        3 commits  playbookconfig/src/playbooks/roles/recover-ceph-data/files/recover_cephfs.sh
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/recover-ceph-data/files/recover_cephfs.sh
+CORE    5 commits  playbookconfig/src/playbooks/roles/recover-ceph-data/tasks/main.yml
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/recover-ceph-data/tasks/main.yml
+        2 commits  playbookconfig/src/playbooks/roles/recover-ceph-data/vars/main.yml
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/recover-ceph-data/vars/main.yml
+        2 commits  playbookconfig/src/playbooks/roles/restore-openstack/prepare-env/tasks/main.yml
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/restore-openstack/prepare-env/tasks/main.yml
+CORE   18 commits  playbookconfig/src/playbooks/roles/restore-platform/restore-more-data/tasks/main.yml
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/restore-platform/restore-more-data/tasks/main.yml
+CORE    4 commits  playbookconfig/src/playbooks/roles/restore-platform/restore-more-data/vars/main.yml
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/restore-platform/restore-more-data/vars/main.yml
+        2 commits  playbookconfig/src/playbooks/test/tc_recover_ceph_data.yml
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/test/tc_recover_ceph_data.yml
+        1 commits  tests/unit/test_ansible_playbooks_remaining.py
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_ansible_playbooks_remaining.py
+        2 commits  tests/unit/test_keystone_endpoints.py
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_keystone_endpoints.py
+        1 commits  tests/unit/test_mocked_large_modules.py
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_mocked_large_modules.py
+        2 commits  tests/unit/test_roles_storage.py
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_roles_storage.py
+        2 commits  tests/unit/test_roles_utilities.py
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_roles_utilities.py
+        2 commits  tests/unit/test_roles_utilities_deep.py
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_roles_utilities_deep.py
+        2 commits  tests/unit/test_rook_ceph_download.py
+      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_rook_ceph_download.py"
+1011782,https://review.opendev.org/c/openstack/neutron-lib/+/1011782,openstack/neutron-lib,master,1.0,"Window: 12 months before 2026-10-21 20:43 UTC. 439 files changed in it; core = changed in at least 4 commits.
+
+CORE    4 commits  neutron_lib/api/definitions/multiprovidernet.py
+      https://opendev.org/openstack/neutron-lib/commits/branch/master/neutron_lib/api/definitions/multiprovidernet.py
+CORE    4 commits  neutron_lib/api/definitions/vlantransparent.py
+      https://opendev.org/openstack/neutron-lib/commits/branch/master/neutron_lib/api/definitions/vlantransparent.py
+CORE   13 commits  pyproject.toml
+      https://opendev.org/openstack/neutron-lib/commits/branch/master/pyproject.toml"
+1014526,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014526,starlingx/openstack-armada-app,master,0.0,"Window: 12 months before 2026-11-06 13:58 UTC. 969 files changed in it; core = changed in at least 5 commits.
+
+        2 commits  upstream/openstack/python-cinderclient/debian/bullseye/patches/0001-Add-location-parameter-for-volume-backup-creation.patch
+      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-cinderclient/debian/bullseye/patches/0001-Add-location-parameter-for-volume-backup-creation.patch
+        2 commits  upstream/openstack/python-cinderclient/debian/bullseye/patches/series
+      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-cinderclient/debian/bullseye/patches/series
+        2 commits  upstream/openstack/python-cinderclient/debian/trixie/patches/0001-Add-location-parameter-for-volume-backup-creation.patch
+      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-cinderclient/debian/trixie/patches/0001-Add-location-parameter-for-volume-backup-creation.patch
+        2 commits  upstream/openstack/python-cinderclient/debian/trixie/patches/series
+      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-cinderclient/debian/trixie/patches/series
+        2 commits  upstream/openstack/python-openstackclient/debian/bullseye/patches/0002-Volume-backup-location-metadata-with-default-ceph-v3.patch
+      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-openstackclient/debian/bullseye/patches/0002-Volume-backup-location-metadata-with-default-ceph-v3.patch
+        2 commits  upstream/openstack/python-openstackclient/debian/bullseye/patches/series
+      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-openstackclient/debian/bullseye/patches/series
+        1 commits  upstream/openstack/python-openstackclient/debian/trixie/patches/0002-Volume-backup-location-metadata-no-default-v3.patch
+      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-openstackclient/debian/trixie/patches/0002-Volume-backup-location-metadata-no-default-v3.patch
+        4 commits  upstream/openstack/python-openstackclient/debian/trixie/patches/series
+      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-openstackclient/debian/trixie/patches/series"
