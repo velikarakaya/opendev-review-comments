@@ -295,8 +295,9 @@ Veli's words: "for f2 count them as automated review, for r3 i pick a" (R2 and R
   "changes with a failing Verified/Zuul result get more code review comments", with
   `review_comments` as outcome (R3). The original text, kept in point 5, said "a different
   number of human_comments (direction to be determined)". Note: since R1, "recheck"
-  counts as human review, and a failure is often followed by "recheck". Proposed by
-  Claude, not yet decided: also report H7 without CI commands.
+  counts as human review, and a failure is often followed by "recheck". Veli: "yes
+  report h7 without recheck": H7 is also reported with CI commands left out of the
+  human review count (the `not_review` column of `comments.csv`).
 
 ## Still to decide
 
