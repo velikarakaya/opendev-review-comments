@@ -14,7 +14,7 @@ import statsmodels.api as sm
 
 from analyse import MODEL, OUT, TESTS, hurdle, load, spearman_tests
 
-# The 7 confirmatory tests, plus H7 without CI commands (Veli: "report h7 without recheck").
+# The 7 confirmatory tests (M3). S1 and S2 groups are in analyse.py, for every table.
 CONFIRMATORY = [t for t in TESTS if t[5] == "holm"]
 
 
@@ -65,12 +65,15 @@ def plain_nb(d, outcome, predictors):
     if not fit.mle_retvals["converged"]:
         raise SystemExit(f"Plain NB did not converge for {outcome}")
     ci = fit.conf_int()
-    return pd.DataFrame([{"outcome": outcome, "part": "count (plain NB)", "term": term,
-                          "ratio": round(np.exp(fit.params[term]), 3),
-                          "low": round(np.exp(ci.loc[term, 0]), 3),
-                          "high": round(np.exp(ci.loc[term, 1]), 3),
-                          "p": fit.pvalues[term], "changes": int(fit.nobs)}
-                         for term in fit.params.index])
+    rows = []
+    for term in fit.params.index:
+        scale = (lambda v: v) if term == "alpha" else np.exp  # alpha is not on a log scale
+        rows.append({"outcome": outcome, "part": "count (plain NB)", "term": term,
+                     "measure": "alpha" if term == "alpha" else "rate ratio",
+                     "estimate": round(scale(fit.params[term]), 3),
+                     "low": round(scale(ci.loc[term, 0]), 3), "high": round(scale(ci.loc[term, 1]), 3),
+                     "p": fit.pvalues[term], "changes": int(fit.nobs)})
+    return pd.DataFrame(rows)
 
 
 def model_rows(d):
@@ -92,22 +95,21 @@ def model_rows(d):
                  hurdle(fixed, outcome, MODEL + list(dummies.columns), cluster=False))]
         for name, decision, result in runs:
             for _, r in result[result.term.isin(MODEL)].iterrows():
-                # The plain NB has one count part; compare it with the hurdle's count part.
+                # The plain NB has one count part; it is set next to the hurdle's count part,
+                # which is a different quantity: compare the direction, not the size.
                 part = "how many (truncated NB)" if r.part == "count (plain NB)" else r.part
                 base = primary[(primary.term == r.term) & (primary.part == part)].iloc[0]
                 rows.append({"variant": name, "decision": decision, "kind": "model",
                              "test": f"{r.term} ({r.part})", "outcome": outcome,
-                             "changes": r.changes, "estimate": r.ratio, "p": r.p,
-                             "primary_estimate": base.ratio,
-                             "same_direction": np.sign(np.log(r.ratio)) == np.sign(np.log(base.ratio)),
+                             "changes": r.changes, "estimate": r.estimate, "p": r.p,
+                             "primary_estimate": base.estimate,
+                             "same_direction": np.sign(np.log(r.estimate)) == np.sign(np.log(base.estimate)),
                              "significant": r.p < 0.05, "primary_significant": base.p < 0.05})
     return rows
 
 
 def main():
     everything = load(primary_only=False)
-    everything["inline_automated_per_ps"] = everything.inline_automated / everything.patch_sets
-    everything["no_test_final"] = ~everything.has_test_final
     d = everything[everything.excluded.isna()].copy()
 
     primary = spearman_tests(d, CONFIRMATORY).set_index("test")

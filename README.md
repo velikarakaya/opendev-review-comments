@@ -99,19 +99,22 @@ python3 -m unittest discover tests
 .venv/bin/python scripts/analyse.py
 ```
 
-Runs the tests fixed in DECISIONS.md on the 3,413 primary changes and writes `results/`:
+Runs the tests fixed in DECISIONS.md and writes `results/`. Every table is made for the
+3,413 primary changes and again for merged, abandoned, and open <=30, 31-365 and >365
+days (the `group` column):
 `tests.csv` (one Spearman test per hypothesis, Holm over the 7 confirmatory tests, group
 medians and means), `thresholds.csv` (each predictor at 2, 3, 4, 5 and 6+ comments,
-descriptive), `model_review_comments.csv` and `model_human_comments.csv` (the hurdle
-model: a logit for any comment, then a zero-truncated negative binomial for how many,
-standard errors clustered by project), `model_h8.csv` and `h2.csv`.
+descriptive), `models.csv` (hurdle models: a logit for any comment, then a zero-truncated
+negative binomial for how many, standard errors clustered by project; the main model on
+both outcomes, H4 and H8), `h2.csv` and `comment_groups.csv` (bot, human and AI-marked
+comments).
 
 ```bash
 PYTHONPATH=scripts .venv/bin/python scripts/sensitivity.py
 ```
 
-Repeats the 7 confirmatory tests under every sensitivity analysis in DECISIONS.md (merged
-and abandoned separately, days open, all 4,202 changes, final patch set, inline only,
+Repeats the 7 confirmatory tests under every other sensitivity analysis in DECISIONS.md
+(merged and abandoned separately, days open, all 4,202 changes, final patch set, inline only,
 without CI commands, YAML as code, master/main only, H4 with any file) and the main model
 as a plain negative binomial and with project fixed effects. Writes
 `results/sensitivity.csv`: each estimate next to the primary one, with whether the

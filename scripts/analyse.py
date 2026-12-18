@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Test the hypotheses on the primary changes, as fixed in DECISIONS.md.
+"""Test the hypotheses, as fixed in DECISIONS.md.
 
-Reads data/november/{changes,variables,core_files,comments}.csv and writes to results/:
-  tests.csv       one Spearman test per line of TESTS, with Holm for the confirmatory family
-  thresholds.csv  the same predictors at 2, 3, 4, 5 and 6+ comments (descriptive)
-  model_*.csv     the hurdle model (logit for any comment, zero-truncated NB for how many)
-  h2.csv          comment density of very small against medium changes (exploratory)
+Every table is made for the primary changes and again for each group of S1 and S2
+(merged, abandoned, open <=30, 31-365 and >365 days), in a `group` column. Writes:
+  results/tests.csv           one Spearman test per line of TESTS; Holm over the 7
+                              confirmatory tests, for the primary group only
+  results/thresholds.csv      each predictor at 2, 3, 4, 5 and 6+ comments (descriptive)
+  results/models.csv          hurdle models: logit for any comment, then zero-truncated
+                              negative binomial for how many, SEs clustered by project
+  results/h2.csv              comment density of very small against medium changes
+  results/comment_groups.csv  comments by bot accounts, humans, and AI-marked text (D2)
 
 Run from the repository root: .venv/bin/python scripts/analyse.py
 """
@@ -22,13 +26,23 @@ DATA = Path("data/november")
 OUT = Path("results")
 THRESHOLDS = [2, 3, 4, 5, 6]
 
+# S1 and S2: every table for all primary changes, then for each group.
+GROUPS = [
+    ("primary", None),
+    ("merged", "status == 'MERGED'"),
+    ("abandoned", "status == 'ABANDONED'"),
+    ("open <=30 days", "age_group == '<=30'"),
+    ("open 31-365 days", "age_group == '31-365'"),
+    ("open >365 days", "age_group == '>365'"),
+]
+
 
 def load(primary_only=True):
     changes = pd.read_csv(DATA / "changes.csv")
     variables = pd.read_csv(DATA / "variables.csv")
     core = pd.read_csv(DATA / "core_files.csv")
     comments = pd.read_csv(DATA / "comments.csv", usecols=["change", "kind", "comment_kind", "not_review"])
-    counts = ["review_comments", "human_comments", "automated_review"]
+    counts = ["review_comments", "human_comments", "automated_review", "ci_status", "ai_marked"]
     d = variables.merge(changes[["change"] + counts], on="change").merge(core, on=["change", "project"], how="left")
     # H7 without CI commands (Veli: "yes report h7 without recheck").
     ci = comments[(comments.comment_kind == "human_review") & (comments.not_review == "ci_command")]
@@ -37,21 +51,26 @@ def load(primary_only=True):
     d["human_no_ci"] = d.human_comments - d.ci_commands
     # Predictors in the direction each hypothesis expects to raise the count.
     d["no_test_first"] = ~d.has_test_first
-    d["automated_per_ps"] = d.automated_review / d.patch_sets  # H3 decision: per patch set
+    d["no_test_final"] = ~d.has_test_final
+    # H3 bot comments = automated review (M2), per patch set (primary) and per change.
+    d["automated_per_ps"] = d.automated_review / d.patch_sets
     # Inline comments only (G2 sensitivity).
     inline = comments[comments.kind == "inline"]
     for name, kinds in (("inline_review", ["human_review", "automated_review"]),
                         ("inline_human", ["human_review"]), ("inline_automated", ["automated_review"])):
         counts = inline[inline.comment_kind.isin(kinds)].change.value_counts()
         d[name] = d.change.map(counts).fillna(0).astype(int)
+    d["inline_automated_per_ps"] = d.inline_automated / d.patch_sets
     d["log_lines"] = np.log1p(d.lines_first)
     d["log_files"] = np.log1p(d.files_first)
+    d["log_hours"] = np.log1p(d.hours_to_first_review)
     return d[d.excluded.isna()].copy() if primary_only else d
 
 
 # Each test: name, hypothesis, predictor, outcome, which changes, family.
 # "holm" = confirmatory family M3 (7 tests); "exploratory" = uncorrected.
 CODE = "~no_code_first"
+REVIEWED = "hours_to_first_review.notna()"
 TESTS = [
     ("H1 lines", "H1", "lines_first", "review_comments", None, "holm"),
     ("H1 files", "H1", "files_first", "review_comments", None, "holm"),
@@ -60,22 +79,38 @@ TESTS = [
     ("H4", "H4", "core_share", "human_comments", "files > 0", "holm"),
     ("H6", "H6", "newcomer_project", "human_comments", None, "holm"),
     ("H7", "H7", "zuul_failed_any", "review_comments", None, "holm"),
-    # Reported alongside (R3): the human count for H1 and H7.
+    # Reported alongside: the human count for H1 and H7 (R3), and the secondary measures.
     ("H1 lines, human", "H1", "lines_first", "human_comments", None, "alongside"),
     ("H1 files, human", "H1", "files_first", "human_comments", None, "alongside"),
+    ("H3a bot per change", "H3a", "no_test_first", "automated_review", CODE, "alongside"),
+    ("H4 touches any core", "H4", "touches_core", "human_comments", "files > 0", "alongside"),
+    ("H6 OpenDev-wide", "H6", "newcomer_opendev", "human_comments", None, "alongside"),
     ("H7, human", "H7", "zuul_failed_any", "human_comments", None, "alongside"),
+    ("H7 failed on final patch set", "H7", "zuul_failed_final", "review_comments", None, "alongside"),
     ("H7 without CI commands", "H7", "zuul_failed_any", "review_no_ci", None, "alongside"),
     ("H7 without CI commands, human", "H7", "zuul_failed_any", "human_no_ci", None, "alongside"),
-    ("H6 OpenDev-wide", "H6", "newcomer_opendev", "human_comments", None, "alongside"),
-    ("H4 touches any core", "H4", "touches_core", "human_comments", "files > 0", "alongside"),
     # Exploratory, uncorrected (G4, M3).
     ("H3b human", "H3b", "short_no_rationale", "human_comments", None, "exploratory"),
     ("H3b bot", "H3b", "short_no_rationale", "automated_per_ps", None, "exploratory"),
+    ("H3b bot per change", "H3b", "short_no_rationale", "automated_review", None, "exploratory"),
     ("H3b subject-only, human", "H3b", "subject_only_no_link", "human_comments", None, "exploratory"),
     ("H3b subject-only, bot", "H3b", "subject_only_no_link", "automated_per_ps", None, "exploratory"),
-    ("H8", "H8", "hours_to_first_review", "human_comments", "hours_to_first_review.notna()", "exploratory"),
-    ("H8 first round", "H8", "hours_to_first_review", "first_round_human_comments",
-     "hours_to_first_review.notna()", "exploratory"),
+    ("H3b subject-only, bot per change", "H3b", "subject_only_no_link", "automated_review", None, "exploratory"),
+    ("H8", "H8", "hours_to_first_review", "human_comments", REVIEWED, "exploratory"),
+    ("H8 first round", "H8", "hours_to_first_review", "first_round_human_comments", REVIEWED, "exploratory"),
+]
+
+MODEL = ["log_lines", "log_files", "has_test_first", "no_code_first", "short_no_rationale",
+         "newcomer_project", "zuul_failed_any", "branch_main"]
+H8_MODEL = ["log_hours", "log_lines", "log_files", "branch_main"]
+# Q8 and M1: the main model once per outcome, H4 on the 46 projects, H8 on reviewed changes.
+MODELS = [
+    ("main", "review_comments", MODEL, None),
+    ("main", "human_comments", MODEL, None),
+    # H4 changes all have code files, so no_code_first is constant there and left out.
+    ("H4", "human_comments", [m for m in MODEL if m != "no_code_first"] + ["core_share"], "files > 0"),
+    ("H8", "human_comments", H8_MODEL, REVIEWED),
+    ("H8 first round", "first_round_human_comments", H8_MODEL, REVIEWED),
 ]
 
 
@@ -87,7 +122,7 @@ def spearman_tests(d, tests=TESTS):
     rows = []
     for name, hyp, x, y, where, family in tests:
         s = subset(d, where)
-        rho, p = spearmanr(s[x].astype(float), s[y])
+        rho, p = spearmanr(s[x].astype(float), s[y]) if len(s) > 2 else (np.nan, np.nan)
         row = {"test": name, "hypothesis": hyp, "predictor": x, "outcome": y,
                "changes": len(s), "rho": round(rho, 3), "p": p, "family": family}
         if s[x].dtype == bool:  # medians and means of the outcome in both groups
@@ -96,14 +131,19 @@ def spearman_tests(d, tests=TESTS):
                 row[f"median_{label}"] = part[y].median()
                 row[f"mean_{label}"] = round(part[y].mean(), 2)
         rows.append(row)
-    t = pd.DataFrame(rows)
-    holm = t.family == "holm"
-    t.loc[holm, "p_holm"] = multipletests(t.loc[holm, "p"], method="holm")[1]
+    return pd.DataFrame(rows)
+
+
+def holm(t):
+    family = t.family == "holm"
+    t.loc[family, "p_holm"] = multipletests(t.loc[family, "p"], method="holm")[1]
     return t
 
 
 def rank_biserial(a, b):
     """Positive when values in a tend to be larger than in b."""
+    if len(a) == 0 or len(b) == 0:
+        return np.nan
     u = mannwhitneyu(a, b).statistic
     return 2 * u / (len(a) * len(b)) - 1
 
@@ -112,7 +152,7 @@ def threshold_tables(d):
     rows = []
     for name, hyp, x, y, where, family in TESTS:
         s = subset(d, where)
-        if y == "automated_per_ps":
+        if y.endswith("_per_ps"):
             continue  # a rate per patch set: thresholds 2-6 are for comment counts
         for k in THRESHOLDS:
             hi, lo = s[s[y] >= k], s[s[y] < k]
@@ -128,12 +168,12 @@ def threshold_tables(d):
     return pd.DataFrame(rows)
 
 
-MODEL = ["log_lines", "log_files", "has_test_first", "no_code_first", "short_no_rationale",
-         "newcomer_project", "zuul_failed_any", "branch_main"]
-
-
 def hurdle(d, outcome, predictors, cluster=True):
-    """Logit for any comment, then zero-truncated NB for how many; SEs clustered by project."""
+    """Logit for any comment, then zero-truncated NB for how many; SEs clustered by project.
+
+    Coefficients are given as odds ratios (logit) and rate ratios (count part). alpha, the
+    dispersion of the count part, is given as estimated: it is not on a log scale.
+    """
     X = sm.add_constant(d[predictors].astype(float))
     y = d[outcome].to_numpy()
     groups = pd.factorize(d.project)[0]
@@ -144,63 +184,99 @@ def hurdle(d, outcome, predictors, cluster=True):
         disp=0, maxiter=1000, **cov(groups[pos]))
     for part, fit in (("logit", logit), ("count", count)):
         if not fit.mle_retvals["converged"]:
-            raise SystemExit(f"The {part} part did not converge for {outcome}")
+            raise ValueError(f"the {part} part did not converge")
     rows = []
-    for part, fit in (("any comment (logit)", logit), ("how many (truncated NB)", count)):
+    for part, fit, measure in (("any comment (logit)", logit, "odds ratio"),
+                               ("how many (truncated NB)", count, "rate ratio")):
         ci = fit.conf_int()
         for term in fit.params.index:
+            scale = (lambda v: v) if term == "alpha" else np.exp
             rows.append({"outcome": outcome, "part": part, "term": term,
-                         "ratio": round(np.exp(fit.params[term]), 3),
-                         "low": round(np.exp(ci.loc[term, 0]), 3),
-                         "high": round(np.exp(ci.loc[term, 1]), 3),
+                         "measure": "alpha" if term == "alpha" else measure,
+                         "estimate": round(scale(fit.params[term]), 3),
+                         "low": round(scale(ci.loc[term, 0]), 3),
+                         "high": round(scale(ci.loc[term, 1]), 3),
                          "p": fit.pvalues[term], "changes": int(fit.nobs)})
     return pd.DataFrame(rows)
 
 
+def models(d, strict):
+    """Every model of MODELS. In a group, a model that cannot be fitted is listed with the reason."""
+    tables = []
+    for name, outcome, predictors, where in MODELS:
+        s = subset(d, where)
+        try:
+            t = hurdle(s, outcome, predictors)
+        except (ValueError, np.linalg.LinAlgError) as error:
+            if strict:
+                raise SystemExit(f"Model {name} on {outcome}: {error}")
+            t = pd.DataFrame([{"outcome": outcome, "note": f"not fitted: {error}", "changes": len(s)}])
+        t.insert(0, "model", name)
+        tables.append(t)
+    return pd.concat(tables, ignore_index=True)
+
+
 def h2(d):
-    """Very small (lowest 25% of lines) against medium (middle 50%); 0-line changes left out."""
+    """Very small (lowest 25% of lines) against medium (middle 50%); 0-line changes left out.
+
+    The quartiles are taken within the changes analysed (the group, for S1 and S2).
+    """
     s = d[d.lines_first > 0].copy()
     q1, q3 = s.lines_first.quantile([0.25, 0.75])
-    s["size"] = np.where(s.lines_first <= q1, "very small",
-                         np.where(s.lines_first <= q3, "medium", "large"))
     s["density"] = s.human_comments / s.lines_first
-    small, medium = s[s["size"] == "very small"], s[s["size"] == "medium"]
+    small = s[s.lines_first <= q1]
+    medium = s[(s.lines_first > q1) & (s.lines_first <= q3)]
     rows = []
     for measure in ("density", "human_comments"):
+        p = mannwhitneyu(small[measure], medium[measure]).pvalue if len(small) and len(medium) else np.nan
         rows.append({"measure": measure, "very_small_lines": f"1-{q1:g}",
-                     "medium_lines": f"{q1:g}-{q3:g}",
+                     "medium_lines": f"{q1:g}-{q3:g}", "zero_line_changes_left_out": len(d) - len(s),
                      "n_small": len(small), "n_medium": len(medium),
                      "median_small": small[measure].median(), "median_medium": medium[measure].median(),
                      "mean_small": round(small[measure].mean(), 4), "mean_medium": round(medium[measure].mean(), 4),
-                     "rank_biserial": round(rank_biserial(small[measure], medium[measure]), 3),
-                     "p": mannwhitneyu(small[measure], medium[measure]).pvalue})
+                     "rank_biserial": round(rank_biserial(small[measure], medium[measure]), 3), "p": p})
     rows.append({"measure": "share with >= 1 human comment", "n_small": len(small), "n_medium": len(medium),
                  "mean_small": round((small.human_comments > 0).mean(), 3),
                  "mean_medium": round((medium.human_comments > 0).mean(), 3)})
-    return pd.DataFrame(rows), len(d) - len(s)
+    return pd.DataFrame(rows)
+
+
+def comment_groups(d):
+    """D2: comments in three groups. AI-marked comments are also inside the human count."""
+    groups = [("bot accounts", d.automated_review + d.ci_status),
+              ("  of which automated review", d.automated_review),
+              ("  of which CI status", d.ci_status),
+              ("human review", d.human_comments),
+              ("  of which AI-marked (KIRO, 'Automated review (')", d.ai_marked)]
+    return pd.DataFrame([{"comments": name, "total": int(c.sum()), "changes_with_any": int((c > 0).sum()),
+                          "changes": len(d)} for name, c in groups])
 
 
 def main():
-    d = load()
+    data = load()
     OUT.mkdir(exist_ok=True)
-
-    tests = spearman_tests(d)
-    tests.to_csv(OUT / "tests.csv", index=False)
-    threshold_tables(d).to_csv(OUT / "thresholds.csv", index=False)
-    # M1: the main model twice, once per outcome.
-    for outcome in ("review_comments", "human_comments"):
-        hurdle(d, outcome, MODEL).to_csv(OUT / f"model_{outcome}.csv", index=False)
-    # H8: time to first review with size as control, on changes with a first review.
-    r = d[d.hours_to_first_review.notna()].copy()
-    r["log_hours"] = np.log1p(r.hours_to_first_review)
-    hurdle(r, "human_comments", ["log_hours", "log_lines", "log_files", "branch_main"]).to_csv(
-        OUT / "model_h8.csv", index=False)
-    h2_table, zero_lines = h2(d)
-    h2_table.to_csv(OUT / "h2.csv", index=False)
+    tables = {"tests": [], "thresholds": [], "models": [], "h2": [], "comment_groups": []}
+    for group, where in GROUPS:
+        d = subset(data, where)
+        tests = spearman_tests(d)
+        made = {"tests": holm(tests) if group == "primary" else tests,
+                "thresholds": threshold_tables(d),
+                "models": models(d, strict=group == "primary"),
+                "h2": h2(d), "comment_groups": comment_groups(d)}
+        for name, table in made.items():
+            table.insert(0, "group", group)
+            tables[name].append(table)
+    for name, parts in tables.items():
+        pd.concat(parts, ignore_index=True).to_csv(OUT / f"{name}.csv", index=False)
 
     pd.set_option("display.width", 200)
-    print(f"{len(d)} primary changes; H8 uses {len(r)}, H2 leaves out {zero_lines} with 0 lines")
-    print(tests[["test", "changes", "rho", "p", "p_holm", "family"]].to_string(index=False))
+    t = pd.concat(tables["tests"])
+    print(f"{len(data)} primary changes; tables written to {OUT}/")
+    print(t[t.group == "primary"][["test", "changes", "rho", "p", "p_holm", "family"]].to_string(index=False))
+    m = pd.concat(tables["models"])
+    if "note" in m:
+        print("Models not fitted:")
+        print(m[m.note.notna()][["group", "model", "outcome", "changes", "note"]].to_string(index=False))
 
 
 if __name__ == "__main__":

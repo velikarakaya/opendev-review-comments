@@ -380,6 +380,44 @@ Claude's calls, open to change:
 - The main model has only the hypothesis predictors and branch type (Q7). Status and days
   open are not added; they are handled by the separate tables (S1, S2).
 
+## Code review of the analysis (2026-12-18)
+
+Veli's words: "fix the alpha bug, why not every table if we can we must do it, record your
+calls".
+
+Fixed and added:
+
+- **Alpha bug:** the dispersion (alpha) of the negative binomial was shown after `exp()`,
+  like the coefficients, so it read about 60 instead of about 4. Coefficients were not
+  affected. Now alpha is given as estimated.
+- **Every table per group (S1, S2):** `scripts/analyse.py` makes every table (tests,
+  thresholds, models, H2, comment groups) for the primary changes and again for merged,
+  abandoned, and open <=30, 31-365 and >365 days.
+- Added from the plan, missing before: the separate H4 model on the 46 projects (Q8), H3
+  bot comments per change (H3 decision), the H8 model on comments in the first review
+  round (H8), the three comment groups (D2), and H7 with a failure on the final patch
+  set (H7 sensitivity, missed in the first run and in the code review).
+
+Claude's calls, open to change:
+
+1. **H7:** the 72 primary changes that Zuul never voted on count as "not failed".
+2. **H2:** many changes have exactly 8 lines, the lowest quartile, so "very small" holds
+   27% of changes and "medium" 48%. Only the two groups of H2 are compared. In each S1/S2
+   group the quartiles are taken within that group.
+3. **Project fixed effects (Q7):** no clustering. Projects whose changes all have 0, or
+   all have 1 or more, comments are left out, because their term cannot be estimated
+   (5 or 6 of the 46).
+4. **Plain negative binomial (Q9):** its count is set next to the hurdle's count part,
+   which is a different quantity; only the direction is compared.
+5. **H4 model:** the main predictors plus `core_share`, on the changes with code files.
+   `no_code_first` is left out because it is false for all of them.
+6. **Models in S1/S2 groups** that do not converge are listed as "not fitted" with the
+   reason, not dropped silently: H4 in merged, and both H8 models in >365 days.
+7. **Holm** is computed for the primary group only; the groups are descriptive.
+8. **Without CI commands** leaves out "recheck" and "run-..." only, not the 3 double posts.
+9. Ranges for alpha are Wald ranges and can go below 0, which alpha cannot; they are
+   reported as given.
+
 ## Still to decide
 
 - Language and tools: Python, with pandas, statsmodels and scipy for the models

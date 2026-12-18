@@ -1,4 +1,19 @@
-measure,very_small_lines,medium_lines,n_small,n_medium,median_small,median_medium,mean_small,mean_medium,rank_biserial,p
-density,1-8,8-120.75,915,1621,0.0,0.014492753623188406,0.3339,0.0589,0.057,0.010931058621813834
-human_comments,1-8,8-120.75,915,1621,0.0,1.0,0.9224,1.8735,-0.176,1.436543578974517e-15
-share with >= 1 human comment,,,915,1621,,,0.404,0.539,,
+group,measure,very_small_lines,medium_lines,zero_line_changes_left_out,n_small,n_medium,median_small,median_medium,mean_small,mean_medium,rank_biserial,p
+primary,density,1-8,8-120.75,31.0,915,1621,0.0,0.014492753623188406,0.3339,0.0589,0.057,0.010931058621813834
+primary,human_comments,1-8,8-120.75,31.0,915,1621,0.0,1.0,0.9224,1.8735,-0.176,1.436543578974517e-15
+primary,share with >= 1 human comment,,,,915,1621,,,0.404,0.539,,
+merged,density,1-8,8-117,28.0,759,1374,0.0,0.017857142857142856,0.3269,0.0614,0.047,0.05544325103148406
+merged,human_comments,1-8,8-117,28.0,759,1374,0.0,1.0,0.9249,1.9469,-0.197,5.866101285839692e-16
+merged,share with >= 1 human comment,,,,759,1374,,,0.407,0.558,,
+abandoned,density,1-7,7-142.75,3.0,147,261,0.0,0.0,0.3859,0.0448,0.137,0.010097132345377322
+abandoned,human_comments,1-7,7-142.75,3.0,147,261,0.0,0.0,0.932,1.4138,-0.039,0.45860515493697895
+abandoned,share with >= 1 human comment,,,,147,261,,,0.401,0.414,,
+open <=30 days,density,1-7,7-113,13.0,701,1362,0.0,0.0,0.2944,0.0503,0.058,0.01818952954426066
+open <=30 days,human_comments,1-7,7-113,13.0,701,1362,0.0,0.0,0.7532,1.3642,-0.144,3.3653603270824844e-09
+open <=30 days,share with >= 1 human comment,,,,701,1362,,,0.381,0.488,,
+open 31-365 days,density,1-10,10-178,17.0,126,247,0.11805555555555555,0.05555555555555555,0.5407,0.1048,0.119,0.05645979300581512
+open 31-365 days,human_comments,1-10,10-178,17.0,126,247,1.0,2.0,1.4048,4.8704,-0.343,2.9141539959562726e-08
+open 31-365 days,share with >= 1 human comment,,,,126,247,,,0.54,0.749,,
+open >365 days,density,1-12,12-151,1.0,37,67,0.25,0.03278688524590164,0.7331,0.0978,0.313,0.007167985403733431
+open >365 days,human_comments,1-12,12-151,1.0,37,67,1.0,2.0,3.1351,4.0448,-0.023,0.8423032500463722
+open >365 days,share with >= 1 human comment,,,,37,67,,,0.622,0.657,,
