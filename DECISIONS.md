@@ -256,6 +256,15 @@ Veli's words: "three groups for AI, we will keep full plan".
 - **D3 (a):** the full plan in `docs/analysis_plan.md` is kept: Spearman tests, the hurdle
   model, the Holm family of 9 tests and the git history for H4.
 
+## H8 details (decided by Veli, 2026-12-18)
+
+Veli's words: "for v1 i would pick a, v2 it is ok".
+
+- **V1 (a):** 15 primary changes got their first human review before they were marked
+  ready for review; their time to first review is 0 hours.
+- **V2:** 46 abandoned primary changes were never marked ready; they are left out of H8
+  and the number is reported.
+
 ## Still to decide
 
 - Language and tools: Python, with pandas, statsmodels and scipy for the models

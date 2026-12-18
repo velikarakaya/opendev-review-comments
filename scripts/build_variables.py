@@ -164,7 +164,8 @@ def main():
             # H8
             "ready_at": ready[:19] if ready else "",
             "first_human_review_at": review_at or "",
-            "hours_to_first_review": hours(when(ready), when(review_at))
+            # V1 (a): a review before the change was ready counts as 0 hours.
+            "hours_to_first_review": max(0.0, hours(when(ready), when(review_at)))
             if ready and review_at else "",
             "first_review_patch_set": review_patch_set or "",
             "first_round_human_comments": sum(
