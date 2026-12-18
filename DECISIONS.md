@@ -299,6 +299,18 @@ Veli's words: "for f2 count them as automated review, for r3 i pick a" (R2 and R
   report h7 without recheck": H7 is also reported with CI commands left out of the
   human review count (the `not_review` column of `comments.csv`).
 
+## Hand checks (decided by Veli, 2026-12-18)
+
+Veli's words: "keep h3b, variables check, h4 check and 10 bot accounts".
+
+- Kept: the 50 commit messages for H3b, 5 changes checked against the variable table,
+  5 changes checked against the H4 core-file counts, and the 10 bot accounts whose name
+  does not look automated (the other 71 have "CI" or "agent" in their name).
+- Dropped: the 200-comment audit (rows 1-50) and the reading of 119 comments for
+  self-declared AI (M3). So the AI group (D2) is the fixed markers M1 and M2 only:
+  158 human review comments. AI text without a marker cannot be found; the report says
+  so as a limitation.
+
 ## Still to decide
 
 - Language and tools: Python, with pandas, statsmodels and scipy for the models

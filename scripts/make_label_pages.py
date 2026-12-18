@@ -16,26 +16,9 @@ DATA = Path("data/november")
 # One entry per task. "show" lists the columns printed above the text.
 TASKS = [
     {
-        "csv": "ai_m3_candidates.csv",
-        "page": "ai_m3.html",
-        "export": "ai_m3_labels.csv",
-        "title": "AI self-declared comments (M3)",
-        "question": "Does the comment say that it was written by an AI tool?",
-        "id": "id",
-        "show": ["author", "kind", "file", "date"],
-        "text": "text",
-        "links": ["url"],
-        "labels": [
-            ["Y", "Yes: says this comment was written by an AI tool"],
-            ["U", "Used AI for help (testing, checking), but the person wrote the comment"],
-            ["N", "No: AI is mentioned for another reason (asking, policy, joke)"],
-            ["?", "Can't tell"],
-        ],
-    },
-    {
-        "csv": "bot_accounts.csv",
-        "page": "bot_accounts.html",
-        "export": "bot_accounts_labels.csv",
+        "csv": "bot_accounts_check.csv",
+        "page": "bot_accounts_check.html",
+        "export": "bot_accounts_check_labels.csv",
         "title": "Bot accounts",
         "question": "Is every comment we labelled bot from this account really automated?",
         "id": "account_id",

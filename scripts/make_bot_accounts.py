@@ -73,6 +73,15 @@ def main():
         writer.writerows(rows)
     print(f"{len(rows)} accounts, {sum(r['bot_comments'] for r in rows):,} bot comments: {path}")
 
+    # Only accounts without an automated-looking name are checked by hand (decided by Veli).
+    check = [r for r in rows if "name" not in r["labelled_bot_because"].split(", ")]
+    path = OUT / "bot_accounts_check.csv"
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(check[0]))
+        writer.writeheader()
+        writer.writerows(check)
+    print(f"{len(check)} accounts to check by hand: {path}")
+
 
 if __name__ == "__main__":
     main()
