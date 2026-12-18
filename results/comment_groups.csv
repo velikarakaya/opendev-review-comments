@@ -1,31 +1,31 @@
 group,comments,total,changes_with_any,changes
-primary,bot accounts,26043,3352,3413
-primary,  of which automated review,926,152,3413
-primary,  of which CI status,25117,3351,3413
-primary,human review,8831,1766,3413
-primary,"  of which AI-marked (KIRO, 'Automated review (')",158,43,3413
-merged,bot accounts,23245,2866,2866
-merged,  of which automated review,842,128,2866
-merged,  of which CI status,22403,2866,2866
-merged,human review,7811,1532,2866
-merged,"  of which AI-marked (KIRO, 'Automated review (')",124,37,2866
-abandoned,bot accounts,2798,486,547
-abandoned,  of which automated review,84,24,547
-abandoned,  of which CI status,2714,485,547
-abandoned,human review,1020,234,547
-abandoned,"  of which AI-marked (KIRO, 'Automated review (')",34,6,547
-open <=30 days,bot accounts,16323,2699,2759
-open <=30 days,  of which automated review,304,78,2759
-open <=30 days,  of which CI status,16019,2698,2759
-open <=30 days,human review,4690,1301,2759
-open <=30 days,"  of which AI-marked (KIRO, 'Automated review (')",126,33,2759
-open 31-365 days,bot accounts,7581,513,514
-open 31-365 days,  of which automated review,578,67,514
-open 31-365 days,  of which CI status,7003,513,514
-open 31-365 days,human review,3465,368,514
-open 31-365 days,"  of which AI-marked (KIRO, 'Automated review (')",32,10,514
-open >365 days,bot accounts,2139,140,140
-open >365 days,  of which automated review,44,7,140
-open >365 days,  of which CI status,2095,140,140
-open >365 days,human review,676,97,140
-open >365 days,"  of which AI-marked (KIRO, 'Automated review (')",0,0,140
+primary,all counted comments,16979,2247,3413
+primary,  human review,8831,1766,3413
+primary,"    of which AI-marked (KIRO, 'Automated review (')",158,43,3413
+primary,  automated review (review bots),926,152,3413
+primary,  author replies,7222,1616,3413
+merged,all counted comments,15053,1947,2866
+merged,  human review,7811,1532,2866
+merged,"    of which AI-marked (KIRO, 'Automated review (')",124,37,2866
+merged,  automated review (review bots),842,128,2866
+merged,  author replies,6400,1414,2866
+abandoned,all counted comments,1926,300,547
+abandoned,  human review,1020,234,547
+abandoned,"    of which AI-marked (KIRO, 'Automated review (')",34,6,547
+abandoned,  automated review (review bots),84,24,547
+abandoned,  author replies,822,202,547
+open <=30 days,all counted comments,8816,1721,2759
+open <=30 days,  human review,4690,1301,2759
+open <=30 days,"    of which AI-marked (KIRO, 'Automated review (')",126,33,2759
+open <=30 days,  automated review (review bots),304,78,2759
+open <=30 days,  author replies,3822,1209,2759
+open 31-365 days,all counted comments,6922,412,514
+open 31-365 days,  human review,3465,368,514
+open 31-365 days,"    of which AI-marked (KIRO, 'Automated review (')",32,10,514
+open 31-365 days,  automated review (review bots),578,67,514
+open 31-365 days,  author replies,2879,318,514
+open >365 days,all counted comments,1241,114,140
+open >365 days,  human review,676,97,140
+open >365 days,"    of which AI-marked (KIRO, 'Automated review (')",0,0,140
+open >365 days,  automated review (review bots),44,7,140
+open >365 days,  author replies,521,89,140

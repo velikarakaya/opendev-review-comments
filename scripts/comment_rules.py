@@ -199,6 +199,9 @@ def summarise(record, rows):
         "all_comments": len(rows),
         "bot_comments": sum(r["is_bot"] for r in rows),
         "human_comments": sum(human.values()),
+        # The main count (decided 2026-12-18): every comment except CI status, that is
+        # human review + automated review + the author's replies.
+        "comments": sum(r["comment_kind"] != "ci_status" for r in rows),
         # R1 and R3: review_comments = human review + automated review.
         "review_comments": sum(r["comment_kind"] in ("human_review", "automated_review")
                                for r in rows),
@@ -239,7 +242,7 @@ def write_tables(records, out):
     write_csv(out / "comments.csv", comments)
 
     print(f"{len(changes)} changes saved in {out}")
-    for name in ("all_comments", "bot_comments", "human_comments",
+    for name in ("all_comments", "comments", "bot_comments", "human_comments",
                  "inline_human", "change_level_human"):
         print(f"  {name:19}{sum(c[name] for c in changes):7,}")
     print("Comments tab differs from Gerrit:", wrong or "none")

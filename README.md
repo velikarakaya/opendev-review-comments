@@ -33,8 +33,8 @@ python3 scripts/export_discussions.py
    results from bots. Each comment has its link, author, labels (`is_bot`, `by_author`,
    `not_review`), file, line, patch set and the comment it replies to. Emails are removed.
    Read it with `json.load(gzip.open("data/november/discussions.json.gz", "rt"))`.
-4. The fourth draws `figures/comment_distribution.png` for the changes in the primary
-   analysis. Add `--all` to draw `figures/comment_distribution_all.png` for every change,
+4. The fourth draws `figures/comment_distribution.png`: the review comments per report
+   (the `comments` column) for the changes in the primary analysis. Add `--all` to draw `figures/comment_distribution_all.png` for every change,
    or `--total` to draw `figures/comment_distribution_total.png` for the unfiltered total
    comment counts across all 4,202 reports without separating human, author, or bot
    comments. It needs the packages in `requirements.txt`, installed in a local environment:
@@ -45,8 +45,10 @@ python3 scripts/export_discussions.py
    ```
 
 `changes.csv` gives, per change, all comments and each of the four kinds (human review,
-automated review, CI status, author replies). `human_comments` leaves out bots and the
-change's own author; `review_comments` is human plus automated review. Inline and
+automated review, CI status, author replies). **`comments` is the count used in the figure
+and every test: every comment except CI status** (human review + automated review + the
+author's replies). `human_comments` leaves out bots and the change's own author;
+`review_comments` is human plus automated review. Inline and
 change-level comments are separate columns. `comments_tab` must equal Gerrit's own
 comment count; `download_all.py` prints the changes where it does not (none).
 
@@ -102,20 +104,20 @@ python3 -m unittest discover tests
 Runs the tests fixed in DECISIONS.md and writes `results/`. Every table is made for the
 3,413 primary changes and again for merged, abandoned, and open <=30, 31-365 and >365
 days (the `group` column):
-`tests.csv` (one Spearman test per hypothesis, Holm over the 7 confirmatory tests, group
-medians and means), `thresholds.csv` (each predictor at 2, 3, 4, 5 and 6+ comments,
+`tests.csv` (one Spearman test per hypothesis on `comments`, with human comments only as
+a second column, Holm over the 6 confirmatory tests), `thresholds.csv` (each predictor at 2, 3, 4, 5 and 6+ comments,
 descriptive), `models.csv` (hurdle models: a logit for any comment, then a zero-truncated
-negative binomial for how many, standard errors clustered by project; the main model on
-both outcomes, H4 and H8), `h2.csv` and `comment_groups.csv` (bot, human and AI-marked
-comments).
+negative binomial for how many, standard errors clustered by project; the main model, H4 and
+H8), `h2.csv` and `comment_groups.csv` (the counted comments by kind).
 
 ```bash
 PYTHONPATH=scripts .venv/bin/python scripts/sensitivity.py
 ```
 
-Repeats the 7 confirmatory tests under every other sensitivity analysis in DECISIONS.md
-(merged and abandoned separately, days open, all 4,202 changes, final patch set, inline only,
-without CI commands, YAML as code, master/main only, H4 with any file) and the main model
+Repeats the 6 confirmatory tests under every other sensitivity analysis in DECISIONS.md
+(all 4,202 changes, final patch set, inline only, without CI commands, master/main only,
+YAML as code, H4 with any file or "touches any core file", H6 OpenDev-wide, H7 failed on
+the final patch set) and the main model
 as a plain negative binomial and with project fixed effects. Writes
 `results/sensitivity.csv`: each estimate next to the primary one, with whether the
 direction is the same and whether p < 0.05.
@@ -124,7 +126,7 @@ direction is the same and whether p < 0.05.
 .venv/bin/python scripts/make_results_page.py
 ```
 
-Builds `results/overview.html`, one offline page with the study from download to results
-(data, cleaning, distribution, hypotheses, tests, models and sensitivity), read from
+Builds `results/overview.html`, one simple offline page: the data, the distribution of
+review comments per report, the hypotheses and the result of each in words, read from
 `data/november/`, `results/` and DECISIONS.md. Run it after the two scripts above.
 

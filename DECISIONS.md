@@ -418,6 +418,32 @@ Claude's calls, open to change:
 9. Ranges for alpha are Wald ranges and can go below 0, which alpha cannot; they are
    reported as given.
 
+## One count for all hypotheses (decided by Veli, 2026-12-18, after the first results)
+
+Veli's words: "the task itself does not separate human review or others we need to report
+as review comments total count and we need to make it visualize and also show distribution
+of comment counts for each report. do not overengineer things. we need to keep it simple,
+basic and understandable", then the options "B: A + author replies", "Yes, one count for
+all" and "One page, few parts".
+
+This was decided after the first test results (commits 13e4263 to d33f668) had been seen.
+It replaces the outcomes of point 6, R3 and M1-M3 for every hypothesis:
+
+- **The count:** `comments` in `changes.csv` = every comment on a report except CI status:
+  human review + automated review + the author's replies (19,028 in all changes, 16,979 in
+  the primary changes). The figure and every test use it. The result on human comments
+  only is given as a second column.
+- **Tests:** one Spearman test per hypothesis on `comments`. H3's separate bot-comment
+  tests are dropped, as there is one count. Holm family: H1 lines, H1 files, H3a, H4, H6,
+  H7 (6 tests). H3b, H8 and H2 stay exploratory, H5 a case study.
+- **Secondary measures** decided earlier (H4 "touches any core file", H6 OpenDev-wide, H7
+  failure on the final patch set) are now rows in `results/sensitivity.csv`.
+- **Without CI commands** now also leaves out "recheck" typed by authors, because author
+  replies are counted (2,090 comments in the primary changes).
+- **The results page** shows the data, one distribution figure, one table of the
+  hypotheses with the result in words, the cases and the report. The detailed tables stay
+  in `results/`.
+
 ## Still to decide
 
 - Language and tools: Python, with pandas, statsmodels and scipy for the models
