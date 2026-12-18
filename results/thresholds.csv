@@ -1,271 +1,217 @@
-group,test,at_least,n_at_least,n_below,median_at_least,median_below,rank_biserial,share_at_least,share_below
-primary,H1 lines,2,1549,1864,55.0,20.5,0.249,,
-primary,H1 lines,3,1188,2225,63.0,22.0,0.286,,
-primary,H1 lines,4,959,2454,78.0,23.0,0.337,,
-primary,H1 lines,5,790,2623,95.5,24.0,0.377,,
-primary,H1 lines,6,682,2731,104.0,24.0,0.394,,
-primary,H1 files,2,1549,1864,3.0,2.0,0.153,,
-primary,H1 files,3,1188,2225,3.0,2.0,0.173,,
-primary,H1 files,4,959,2454,3.0,2.0,0.204,,
-primary,H1 files,5,790,2623,3.0,2.0,0.247,,
-primary,H1 files,6,682,2731,3.0,2.0,0.25,,
-primary,H3a no test file,2,1205,1286,,,-0.086,0.404,0.49
-primary,H3a no test file,3,954,1537,,,-0.088,0.394,0.482
-primary,H3a no test file,4,777,1714,,,-0.087,0.389,0.475
-primary,H3a no test file,5,643,1848,,,-0.089,0.383,0.471
-primary,H3a no test file,6,550,1941,,,-0.081,0.385,0.466
-primary,H4 core files,2,736,742,0.5,0.5,-0.045,,
-primary,H4 core files,3,591,887,0.5,0.5,-0.032,,
-primary,H4 core files,4,483,995,0.5,0.5,-0.025,,
-primary,H4 core files,5,406,1072,0.5,0.5,-0.04,,
-primary,H4 core files,6,351,1127,0.5,0.5,-0.038,,
-primary,H6 newcomer,2,1549,1864,,,0.11,0.243,0.134
-primary,H6 newcomer,3,1188,2225,,,0.116,0.259,0.143
-primary,H6 newcomer,4,959,2454,,,0.128,0.275,0.148
-primary,H6 newcomer,5,790,2623,,,0.13,0.284,0.153
-primary,H6 newcomer,6,682,2731,,,0.134,0.29,0.157
-primary,H7 CI failure,2,1549,1864,,,0.332,0.585,0.253
-primary,H7 CI failure,3,1188,2225,,,0.316,0.609,0.293
-primary,H7 CI failure,4,959,2454,,,0.302,0.62,0.319
-primary,H7 CI failure,5,790,2623,,,0.299,0.633,0.334
-primary,H7 CI failure,6,682,2731,,,0.3,0.644,0.343
-primary,H3b short message,2,1549,1864,,,-0.102,0.185,0.287
-primary,H3b short message,3,1188,2225,,,-0.092,0.181,0.273
-primary,H3b short message,4,959,2454,,,-0.091,0.175,0.267
-primary,H3b short message,5,790,2623,,,-0.076,0.182,0.258
-primary,H3b short message,6,682,2731,,,-0.065,0.189,0.254
-primary,H3b subject only,2,1549,1864,,,-0.035,0.104,0.139
-primary,H3b subject only,3,1188,2225,,,-0.03,0.104,0.133
-primary,H3b subject only,4,959,2454,,,-0.022,0.107,0.129
-primary,H3b subject only,5,790,2623,,,-0.02,0.108,0.128
-primary,H3b subject only,6,682,2731,,,-0.005,0.119,0.124
-primary,H8 wait for review,2,1473,1256,33.38,16.560000000000002,0.162,,
-primary,H8 wait for review,3,1151,1578,32.99,19.71,0.128,,
-primary,H8 wait for review,4,935,1794,34.09,20.425,0.134,,
-primary,H8 wait for review,5,772,1957,40.815,20.53,0.147,,
-primary,H8 wait for review,6,668,2061,38.945,21.44,0.137,,
-merged,H1 lines,2,1326,1540,55.0,19.0,0.274,,
-merged,H1 lines,3,1024,1842,63.0,21.0,0.309,,
-merged,H1 lines,4,827,2039,76.0,23.0,0.355,,
-merged,H1 lines,5,685,2181,94.0,23.0,0.396,,
-merged,H1 lines,6,596,2270,103.5,24.0,0.414,,
-merged,H1 files,2,1326,1540,3.0,2.0,0.171,,
-merged,H1 files,3,1024,1842,3.0,2.0,0.184,,
-merged,H1 files,4,827,2039,3.0,2.0,0.21,,
-merged,H1 files,5,685,2181,3.0,2.0,0.257,,
-merged,H1 files,6,596,2270,3.0,2.0,0.255,,
-merged,H3a no test file,2,1031,1055,,,-0.107,0.39,0.497
-merged,H3a no test file,3,820,1266,,,-0.105,0.38,0.485
-merged,H3a no test file,4,669,1417,,,-0.101,0.375,0.476
-merged,H3a no test file,5,556,1530,,,-0.103,0.369,0.471
-merged,H3a no test file,6,481,1605,,,-0.091,0.374,0.465
-merged,H4 core files,2,628,598,0.5,0.5,-0.041,,
-merged,H4 core files,3,507,719,0.5,0.5,-0.036,,
-merged,H4 core files,4,414,812,0.5,0.5,-0.033,,
-merged,H4 core files,5,349,877,0.5,0.5,-0.039,,
-merged,H4 core files,6,305,921,0.5,0.5,-0.035,,
-merged,H6 newcomer,2,1326,1540,,,0.128,0.238,0.109
-merged,H6 newcomer,3,1024,1842,,,0.131,0.253,0.122
-merged,H6 newcomer,4,827,2039,,,0.14,0.268,0.128
-merged,H6 newcomer,5,685,2181,,,0.141,0.276,0.135
-merged,H6 newcomer,6,596,2270,,,0.143,0.282,0.139
-merged,H7 CI failure,2,1326,1540,,,0.342,0.585,0.243
-merged,H7 CI failure,3,1024,1842,,,0.322,0.608,0.286
-merged,H7 CI failure,4,827,2039,,,0.298,0.613,0.315
-merged,H7 CI failure,5,685,2181,,,0.298,0.628,0.33
-merged,H7 CI failure,6,596,2270,,,0.296,0.636,0.34
-merged,H3b short message,2,1326,1540,,,-0.127,0.171,0.298
-merged,H3b short message,3,1024,1842,,,-0.11,0.169,0.279
-merged,H3b short message,4,827,2039,,,-0.105,0.164,0.27
-merged,H3b short message,5,685,2181,,,-0.086,0.174,0.26
-merged,H3b short message,6,596,2270,,,-0.08,0.176,0.256
-merged,H3b subject only,2,1326,1540,,,-0.046,0.089,0.135
-merged,H3b subject only,3,1024,1842,,,-0.039,0.089,0.128
-merged,H3b subject only,4,827,2039,,,-0.031,0.092,0.123
-merged,H3b subject only,5,685,2181,,,-0.027,0.093,0.12
-merged,H3b subject only,6,596,2270,,,-0.017,0.101,0.117
-merged,H8 wait for review,2,1286,1194,32.89,16.560000000000002,0.159,,
-merged,H8 wait for review,3,1009,1471,32.99,18.89,0.133,,
-merged,H8 wait for review,4,822,1658,33.83,20.064999999999998,0.135,,
-merged,H8 wait for review,5,683,1797,38.1,20.37,0.143,,
-merged,H8 wait for review,6,595,1885,39.79,20.74,0.142,,
-abandoned,H1 lines,2,223,324,50.0,26.5,0.124,,
-abandoned,H1 lines,3,164,383,67.5,27.0,0.167,,
-abandoned,H1 lines,4,132,415,90.5,26.0,0.245,,
-abandoned,H1 lines,5,105,442,103.0,26.5,0.273,,
-abandoned,H1 lines,6,86,461,104.5,27.0,0.276,,
-abandoned,H1 files,2,223,324,2.0,2.0,0.046,,
-abandoned,H1 files,3,164,383,2.0,2.0,0.095,,
-abandoned,H1 files,4,132,415,3.0,2.0,0.161,,
-abandoned,H1 files,5,105,442,3.0,2.0,0.177,,
-abandoned,H1 files,6,86,461,3.0,2.0,0.201,,
-abandoned,H3a no test file,2,174,231,,,0.03,0.489,0.459
-abandoned,H3a no test file,3,134,271,,,0.009,0.478,0.469
-abandoned,H3a no test file,4,108,297,,,0.001,0.472,0.471
-abandoned,H3a no test file,5,87,318,,,-0.0,0.471,0.472
-abandoned,H3a no test file,6,69,336,,,-0.009,0.464,0.473
-abandoned,H4 core files,2,108,144,0.5,0.5,-0.073,,
-abandoned,H4 core files,3,84,168,0.5,0.5,-0.022,,
-abandoned,H4 core files,4,69,183,0.5,0.5,0.014,,
-abandoned,H4 core files,5,57,195,0.5,0.5,-0.059,,
-abandoned,H4 core files,6,46,206,0.45,0.5,-0.072,,
-abandoned,H6 newcomer,2,223,324,,,0.028,0.278,0.25
-abandoned,H6 newcomer,3,164,383,,,0.053,0.299,0.245
-abandoned,H6 newcomer,4,132,415,,,0.075,0.318,0.243
-abandoned,H6 newcomer,5,105,442,,,0.089,0.333,0.244
-abandoned,H6 newcomer,6,86,461,,,0.104,0.349,0.245
-abandoned,H7 CI failure,2,223,324,,,0.284,0.583,0.299
-abandoned,H7 CI failure,3,164,383,,,0.287,0.616,0.329
-abandoned,H7 CI failure,4,132,415,,,0.332,0.667,0.335
-abandoned,H7 CI failure,5,105,442,,,0.311,0.667,0.355
-abandoned,H7 CI failure,6,86,461,,,0.335,0.698,0.362
-abandoned,H3b short message,2,223,324,,,0.034,0.269,0.235
-abandoned,H3b short message,3,164,383,,,0.011,0.256,0.245
-abandoned,H3b short message,4,132,415,,,-0.008,0.242,0.251
-abandoned,H3b short message,5,105,442,,,-0.013,0.238,0.251
-abandoned,H3b short message,6,86,461,,,0.036,0.279,0.243
-abandoned,H3b subject only,2,223,324,,,0.035,0.193,0.157
-abandoned,H3b subject only,3,164,383,,,0.033,0.195,0.162
-abandoned,H3b subject only,4,132,415,,,0.043,0.205,0.161
-abandoned,H3b subject only,5,105,442,,,0.035,0.2,0.165
-abandoned,H3b subject only,6,86,461,,,0.086,0.244,0.158
-abandoned,H8 wait for review,2,187,62,43.58,16.83,0.091,,
-abandoned,H8 wait for review,3,142,107,31.935,32.86,0.005,,
-abandoned,H8 wait for review,4,113,136,35.82,31.555,0.054,,
-abandoned,H8 wait for review,5,89,160,78.26,28.43,0.132,,
-abandoned,H8 wait for review,6,73,176,35.82,31.555,0.044,,
-open <=30 days,H1 lines,2,1097,1662,53.0,21.5,0.231,,
-open <=30 days,H1 lines,3,810,1949,61.0,23.0,0.276,,
-open <=30 days,H1 lines,4,633,2126,73.0,23.0,0.32,,
-open <=30 days,H1 lines,5,511,2248,90.0,24.0,0.365,,
-open <=30 days,H1 lines,6,431,2328,101.0,24.0,0.387,,
-open <=30 days,H1 files,2,1097,1662,3.0,2.0,0.149,,
-open <=30 days,H1 files,3,810,1949,3.0,2.0,0.167,,
-open <=30 days,H1 files,4,633,2126,3.0,2.0,0.19,,
-open <=30 days,H1 files,5,511,2248,3.0,2.0,0.249,,
-open <=30 days,H1 files,6,431,2328,3.0,2.0,0.249,,
-open <=30 days,H3a no test file,2,840,1139,,,-0.095,0.375,0.47
-open <=30 days,H3a no test file,3,644,1335,,,-0.089,0.37,0.458
-open <=30 days,H3a no test file,4,507,1472,,,-0.087,0.365,0.452
-open <=30 days,H3a no test file,5,412,1567,,,-0.089,0.359,0.448
-open <=30 days,H3a no test file,6,345,1634,,,-0.085,0.359,0.444
-open <=30 days,H4 core files,2,531,663,0.5,0.5,-0.045,,
-open <=30 days,H4 core files,3,413,781,0.5,0.5,-0.039,,
-open <=30 days,H4 core files,4,329,865,0.5,0.5,-0.036,,
-open <=30 days,H4 core files,5,275,919,0.5,0.5,-0.046,,
-open <=30 days,H4 core files,6,234,960,0.5,0.5,-0.046,,
-open <=30 days,H6 newcomer,2,1097,1662,,,0.093,0.218,0.125
-open <=30 days,H6 newcomer,3,810,1949,,,0.096,0.23,0.134
-open <=30 days,H6 newcomer,4,633,2126,,,0.11,0.246,0.137
-open <=30 days,H6 newcomer,5,511,2248,,,0.109,0.25,0.142
-open <=30 days,H6 newcomer,6,431,2328,,,0.11,0.255,0.145
-open <=30 days,H7 CI failure,2,1097,1662,,,0.305,0.541,0.235
-open <=30 days,H7 CI failure,3,810,1949,,,0.289,0.56,0.272
-open <=30 days,H7 CI failure,4,633,2126,,,0.265,0.561,0.296
-open <=30 days,H7 CI failure,5,511,2248,,,0.266,0.573,0.307
-open <=30 days,H7 CI failure,6,431,2328,,,0.259,0.575,0.316
-open <=30 days,H3b short message,2,1097,1662,,,-0.113,0.16,0.273
-open <=30 days,H3b short message,3,810,1949,,,-0.096,0.16,0.257
-open <=30 days,H3b short message,4,633,2126,,,-0.102,0.15,0.252
-open <=30 days,H3b short message,5,511,2248,,,-0.081,0.162,0.243
-open <=30 days,H3b short message,6,431,2328,,,-0.078,0.162,0.241
-open <=30 days,H3b subject only,2,1097,1662,,,-0.048,0.086,0.134
-open <=30 days,H3b subject only,3,810,1949,,,-0.04,0.086,0.126
-open <=30 days,H3b subject only,4,633,2126,,,-0.036,0.087,0.123
-open <=30 days,H3b subject only,5,511,2248,,,-0.03,0.09,0.12
-open <=30 days,H3b subject only,6,431,2328,,,-0.02,0.097,0.118
-open <=30 days,H8 wait for review,2,1042,1135,21.91,13.73,0.086,,
-open <=30 days,H8 wait for review,3,784,1393,21.685000000000002,15.65,0.05,,
-open <=30 days,H8 wait for review,4,617,1560,21.24,15.905000000000001,0.047,,
-open <=30 days,H8 wait for review,5,500,1677,22.765,15.73,0.063,,
-open <=30 days,H8 wait for review,6,421,1756,21.15,16.36,0.042,,
-open 31-365 days,H1 lines,2,356,158,61.0,14.0,0.341,,
-open 31-365 days,H1 lines,3,300,214,71.0,15.0,0.351,,
-open 31-365 days,H1 lines,4,260,254,94.5,15.0,0.417,,
-open 31-365 days,H1 lines,5,226,288,106.0,16.5,0.443,,
-open 31-365 days,H1 lines,6,204,310,111.0,18.0,0.447,,
-open 31-365 days,H1 files,2,356,158,2.0,2.0,0.235,,
-open 31-365 days,H1 files,3,300,214,3.0,2.0,0.256,,
-open 31-365 days,H1 files,4,260,254,3.0,2.0,0.301,,
-open 31-365 days,H1 files,5,226,288,3.0,2.0,0.295,,
-open 31-365 days,H1 files,6,204,310,3.0,2.0,0.303,,
-open 31-365 days,H3a no test file,2,281,114,,,-0.208,0.441,0.649
-open 31-365 days,H3a no test file,3,241,154,,,-0.243,0.407,0.649
-open 31-365 days,H3a no test file,4,213,182,,,-0.201,0.408,0.61
-open 31-365 days,H3a no test file,5,185,210,,,-0.19,0.4,0.59
-open 31-365 days,H3a no test file,6,165,230,,,-0.184,0.394,0.578
-open 31-365 days,H4 core files,2,150,58,0.45,0.125,0.092,,
-open 31-365 days,H4 core files,3,132,76,0.45,0.1875,0.086,,
-open 31-365 days,H4 core files,4,119,89,0.5,0.125,0.082,,
-open 31-365 days,H4 core files,5,103,105,0.4,0.25,0.064,,
-open 31-365 days,H4 core files,6,92,116,0.45,0.25,0.059,,
-open 31-365 days,H6 newcomer,2,356,158,,,0.116,0.281,0.165
-open 31-365 days,H6 newcomer,3,300,214,,,0.124,0.297,0.173
-open 31-365 days,H6 newcomer,4,260,254,,,0.119,0.304,0.185
-open 31-365 days,H6 newcomer,5,226,288,,,0.115,0.31,0.194
-open 31-365 days,H6 newcomer,6,204,310,,,0.122,0.319,0.197
-open 31-365 days,H7 CI failure,2,356,158,,,0.321,0.663,0.342
-open 31-365 days,H7 CI failure,3,300,214,,,0.294,0.687,0.393
-open 31-365 days,H7 CI failure,4,260,254,,,0.29,0.708,0.417
-open 31-365 days,H7 CI failure,5,226,288,,,0.264,0.712,0.448
-open 31-365 days,H7 CI failure,6,204,310,,,0.292,0.74,0.448
-open 31-365 days,H3b short message,2,356,158,,,-0.104,0.225,0.329
-open 31-365 days,H3b short message,3,300,214,,,-0.136,0.2,0.336
-open 31-365 days,H3b short message,4,260,254,,,-0.123,0.196,0.319
-open 31-365 days,H3b short message,5,226,288,,,-0.103,0.199,0.302
-open 31-365 days,H3b short message,6,204,310,,,-0.06,0.221,0.281
-open 31-365 days,H3b subject only,2,356,158,,,0.007,0.146,0.139
-open 31-365 days,H3b subject only,3,300,214,,,-0.018,0.137,0.154
-open 31-365 days,H3b subject only,4,260,254,,,-0.011,0.138,0.15
-open 31-365 days,H3b subject only,5,226,288,,,-0.004,0.142,0.146
-open 31-365 days,H3b subject only,6,204,310,,,0.021,0.157,0.135
-open 31-365 days,H8 wait for review,2,341,106,237.86,498.95,-0.106,,
-open 31-365 days,H8 wait for review,3,290,157,210.505,416.15,-0.121,,
-open 31-365 days,H8 wait for review,4,253,194,218.89,340.83000000000004,-0.087,,
-open 31-365 days,H8 wait for review,5,219,228,218.89,333.82500000000005,-0.086,,
-open 31-365 days,H8 wait for review,6,200,247,220.72,296.63,-0.075,,
-open >365 days,H1 lines,2,96,44,59.5,24.5,0.313,,
-open >365 days,H1 lines,3,78,62,70.0,26.5,0.283,,
-open >365 days,H1 lines,4,66,74,91.5,25.5,0.343,,
-open >365 days,H1 lines,5,53,87,105.0,27.0,0.333,,
-open >365 days,H1 lines,6,47,93,107.0,27.0,0.315,,
-open >365 days,H1 files,2,96,44,2.5,1.0,0.301,,
-open >365 days,H1 files,3,78,62,3.0,2.0,0.286,,
-open >365 days,H1 files,4,66,74,3.0,1.5,0.351,,
-open >365 days,H1 files,5,53,87,3.0,2.0,0.355,,
-open >365 days,H1 files,6,47,93,3.0,2.0,0.345,,
-open >365 days,H3a no test file,2,84,33,,,-0.065,0.571,0.636
-open >365 days,H3a no test file,3,69,48,,,-0.024,0.58,0.604
-open >365 days,H3a no test file,4,57,60,,,-0.124,0.526,0.65
-open >365 days,H3a no test file,5,46,71,,,-0.112,0.522,0.634
-open >365 days,H3a no test file,6,40,77,,,-0.022,0.575,0.597
-open >365 days,H4 core files,2,55,21,0.2857,0.5,-0.091,,
-open >365 days,H4 core files,3,46,30,0.41664999999999996,0.0857,0.042,,
-open >365 days,H4 core files,4,35,41,0.5,0.0,0.076,,
-open >365 days,H4 core files,5,28,48,0.3095,0.25234999999999996,-0.065,,
-open >365 days,H4 core files,6,25,51,0.3333,0.1714,-0.019,,
-open >365 days,H6 newcomer,2,96,44,,,0.055,0.396,0.341
-open >365 days,H6 newcomer,3,78,62,,,0.1,0.423,0.323
-open >365 days,H6 newcomer,4,66,74,,,0.115,0.439,0.324
-open >365 days,H6 newcomer,5,53,87,,,0.18,0.491,0.31
-open >365 days,H6 newcomer,6,47,93,,,0.167,0.489,0.323
-open >365 days,H7 CI failure,2,96,44,,,0.211,0.802,0.591
-open >365 days,H7 CI failure,3,78,62,,,0.191,0.821,0.629
-open >365 days,H7 CI failure,4,66,74,,,0.213,0.848,0.635
-open >365 days,H7 CI failure,5,53,87,,,0.213,0.868,0.655
-open >365 days,H7 CI failure,6,47,93,,,0.174,0.851,0.677
-open >365 days,H3b short message,2,96,44,,,-0.336,0.323,0.659
-open >365 days,H3b short message,3,78,62,,,-0.244,0.321,0.565
-open >365 days,H3b short message,4,66,74,,,-0.18,0.333,0.514
-open >365 days,H3b short message,5,53,87,,,-0.204,0.302,0.506
-open >365 days,H3b short message,6,47,93,,,-0.197,0.298,0.495
-open >365 days,H3b subject only,2,96,44,,,-0.185,0.156,0.341
-open >365 days,H3b subject only,3,78,62,,,-0.136,0.154,0.29
-open >365 days,H3b subject only,4,66,74,,,-0.061,0.182,0.243
-open >365 days,H3b subject only,5,53,87,,,-0.132,0.132,0.264
-open >365 days,H3b subject only,6,47,93,,,-0.098,0.149,0.247
-open >365 days,H8 wait for review,2,90,15,247.89,4008.51,-0.35,,
-open >365 days,H8 wait for review,3,77,28,280.65,1330.605,-0.242,,
-open >365 days,H8 wait for review,4,65,40,280.65,1328.5549999999998,-0.229,,
-open >365 days,H8 wait for review,5,53,52,302.07,404.055,-0.084,,
-open >365 days,H8 wait for review,6,47,58,280.65,823.125,-0.158,,
+group,test,several,at_least,n_at_least,n_below,median_at_least,median_below,rank_biserial,share_at_least,share_below
+primary,H1 lines,above the median,2,1549,1864,55.0,20.5,0.249,,
+primary,H1 lines,top quarter,5,790,2623,95.5,24.0,0.377,,
+primary,H1 lines,top tenth,12,337,3076,165.0,27.0,0.522,,
+primary,H1 lines,top 5%,22,169,3244,247.0,29.0,0.612,,
+primary,H1 files,above the median,2,1549,1864,3.0,2.0,0.153,,
+primary,H1 files,top quarter,5,790,2623,3.0,2.0,0.247,,
+primary,H1 files,top tenth,12,337,3076,4.0,2.0,0.343,,
+primary,H1 files,top 5%,22,169,3244,4.0,2.0,0.392,,
+primary,H3a no test file,above the median,2,1205,1286,,,-0.086,0.404,0.49
+primary,H3a no test file,top quarter,5,643,1848,,,-0.089,0.383,0.471
+primary,H3a no test file,top tenth,12,276,2215,,,-0.113,0.348,0.461
+primary,H3a no test file,top 5%,22,137,2354,,,-0.111,0.343,0.455
+primary,H4 core files,above the median,2,736,742,0.5,0.5,-0.045,,
+primary,H4 core files,top quarter,5,406,1072,0.5,0.5,-0.04,,
+primary,H4 core files,top tenth,12,173,1305,0.3333,0.5,-0.082,,
+primary,H4 core files,top 5%,22,81,1397,0.3333,0.5,-0.083,,
+primary,H6 newcomer,above the median,2,1549,1864,,,0.11,0.243,0.134
+primary,H6 newcomer,top quarter,5,790,2623,,,0.13,0.284,0.153
+primary,H6 newcomer,top tenth,12,337,3076,,,0.162,0.329,0.167
+primary,H6 newcomer,top 5%,22,169,3244,,,0.174,0.349,0.175
+primary,H7 CI failure,above the median,2,1549,1864,,,0.332,0.585,0.253
+primary,H7 CI failure,top quarter,5,790,2623,,,0.299,0.633,0.334
+primary,H7 CI failure,top tenth,12,337,3076,,,0.3,0.674,0.374
+primary,H7 CI failure,top 5%,22,169,3244,,,0.341,0.728,0.387
+primary,H3b short message,above the median,2,1549,1864,,,-0.102,0.185,0.287
+primary,H3b short message,top quarter,5,790,2623,,,-0.076,0.182,0.258
+primary,H3b short message,top tenth,12,337,3076,,,-0.043,0.202,0.245
+primary,H3b short message,top 5%,22,169,3244,,,-0.042,0.201,0.243
+primary,H3b subject only,above the median,2,1549,1864,,,-0.035,0.104,0.139
+primary,H3b subject only,top quarter,5,790,2623,,,-0.02,0.108,0.128
+primary,H3b subject only,top tenth,12,337,3076,,,0.012,0.134,0.122
+primary,H3b subject only,top 5%,22,169,3244,,,0.007,0.13,0.123
+primary,H8 wait for review,above the median,2,1473,1256,33.38,16.560000000000002,0.162,,
+primary,H8 wait for review,top quarter,5,772,1957,40.815,20.53,0.147,,
+primary,H8 wait for review,top tenth,12,333,2396,60.52,22.020000000000003,0.223,,
+primary,H8 wait for review,top 5%,22,168,2561,92.365,22.85,0.263,,
+merged,H1 lines,above the median,2,1326,1540,55.0,19.0,0.274,,
+merged,H1 lines,top quarter,5,685,2181,94.0,23.0,0.396,,
+merged,H1 lines,top tenth,12,293,2573,166.0,27.0,0.534,,
+merged,H1 lines,top 5%,22,148,2718,268.0,29.0,0.63,,
+merged,H1 files,above the median,2,1326,1540,3.0,2.0,0.171,,
+merged,H1 files,top quarter,5,685,2181,3.0,2.0,0.257,,
+merged,H1 files,top tenth,12,293,2573,4.0,2.0,0.349,,
+merged,H1 files,top 5%,22,148,2718,4.5,2.0,0.407,,
+merged,H3a no test file,above the median,2,1031,1055,,,-0.107,0.39,0.497
+merged,H3a no test file,top quarter,5,556,1530,,,-0.103,0.369,0.471
+merged,H3a no test file,top tenth,12,242,1844,,,-0.119,0.339,0.458
+merged,H3a no test file,top 5%,22,122,1964,,,-0.106,0.344,0.45
+merged,H4 core files,above the median,2,628,598,0.5,0.5,-0.041,,
+merged,H4 core files,top quarter,5,349,877,0.5,0.5,-0.039,,
+merged,H4 core files,top tenth,12,151,1075,0.3333,0.5,-0.077,,
+merged,H4 core files,top 5%,22,71,1155,0.3333,0.5,-0.075,,
+merged,H6 newcomer,above the median,2,1326,1540,,,0.128,0.238,0.109
+merged,H6 newcomer,top quarter,5,685,2181,,,0.141,0.276,0.135
+merged,H6 newcomer,top tenth,12,293,2573,,,0.166,0.317,0.152
+merged,H6 newcomer,top 5%,22,148,2718,,,0.179,0.338,0.159
+merged,H7 CI failure,above the median,2,1326,1540,,,0.342,0.585,0.243
+merged,H7 CI failure,top quarter,5,685,2181,,,0.298,0.628,0.33
+merged,H7 CI failure,top tenth,12,293,2573,,,0.298,0.669,0.371
+merged,H7 CI failure,top 5%,22,148,2718,,,0.361,0.743,0.383
+merged,H3b short message,above the median,2,1326,1540,,,-0.127,0.171,0.298
+merged,H3b short message,top quarter,5,685,2181,,,-0.086,0.174,0.26
+merged,H3b short message,top tenth,12,293,2573,,,-0.046,0.198,0.244
+merged,H3b short message,top 5%,22,148,2718,,,-0.039,0.203,0.241
+merged,H3b subject only,above the median,2,1326,1540,,,-0.046,0.089,0.135
+merged,H3b subject only,top quarter,5,685,2181,,,-0.027,0.093,0.12
+merged,H3b subject only,top tenth,12,293,2573,,,0.014,0.126,0.112
+merged,H3b subject only,top 5%,22,148,2718,,,0.015,0.128,0.113
+merged,H8 wait for review,above the median,2,1286,1194,32.89,16.560000000000002,0.159,,
+merged,H8 wait for review,top quarter,5,683,1797,38.1,20.37,0.143,,
+merged,H8 wait for review,top tenth,12,293,2187,60.24,21.44,0.225,,
+merged,H8 wait for review,top 5%,22,148,2332,98.41999999999999,22.41,0.276,,
+abandoned,H1 lines,above the median,2,223,324,50.0,26.5,0.124,,
+abandoned,H1 lines,top quarter,5,105,442,103.0,26.5,0.273,,
+abandoned,H1 lines,top tenth,12,44,503,155.5,29.0,0.454,,
+abandoned,H1 lines,top 5%,22,21,526,197.0,30.0,0.497,,
+abandoned,H1 files,above the median,2,223,324,2.0,2.0,0.046,,
+abandoned,H1 files,top quarter,5,105,442,3.0,2.0,0.177,,
+abandoned,H1 files,top tenth,12,44,503,3.0,2.0,0.296,,
+abandoned,H1 files,top 5%,22,21,526,3.0,2.0,0.289,,
+abandoned,H3a no test file,above the median,2,174,231,,,0.03,0.489,0.459
+abandoned,H3a no test file,top quarter,5,87,318,,,-0.0,0.471,0.472
+abandoned,H3a no test file,top tenth,12,34,371,,,-0.065,0.412,0.477
+abandoned,H3a no test file,top 5%,22,15,390,,,-0.144,0.333,0.477
+abandoned,H4 core files,above the median,2,108,144,0.5,0.5,-0.073,,
+abandoned,H4 core files,top quarter,5,57,195,0.5,0.5,-0.059,,
+abandoned,H4 core files,top tenth,12,22,230,0.2051,0.5,-0.131,,
+abandoned,H4 core files,top 5%,22,10,242,0.28845,0.5,-0.15,,
+abandoned,H6 newcomer,above the median,2,223,324,,,0.028,0.278,0.25
+abandoned,H6 newcomer,top quarter,5,105,442,,,0.089,0.333,0.244
+abandoned,H6 newcomer,top tenth,12,44,503,,,0.161,0.409,0.249
+abandoned,H6 newcomer,top 5%,22,21,526,,,0.174,0.429,0.255
+abandoned,H7 CI failure,above the median,2,223,324,,,0.284,0.583,0.299
+abandoned,H7 CI failure,top quarter,5,105,442,,,0.311,0.667,0.355
+abandoned,H7 CI failure,top tenth,12,44,503,,,0.315,0.705,0.39
+abandoned,H7 CI failure,top 5%,22,21,526,,,0.212,0.619,0.407
+abandoned,H3b short message,above the median,2,223,324,,,0.034,0.269,0.235
+abandoned,H3b short message,top quarter,5,105,442,,,-0.013,0.238,0.251
+abandoned,H3b short message,top tenth,12,44,503,,,-0.023,0.227,0.25
+abandoned,H3b short message,top 5%,22,21,526,,,-0.06,0.19,0.251
+abandoned,H3b subject only,above the median,2,223,324,,,0.035,0.193,0.157
+abandoned,H3b subject only,top quarter,5,105,442,,,0.035,0.2,0.165
+abandoned,H3b subject only,top tenth,12,44,503,,,0.011,0.182,0.171
+abandoned,H3b subject only,top 5%,22,21,526,,,-0.03,0.143,0.173
+abandoned,H8 wait for review,above the median,2,187,62,43.58,16.83,0.091,,
+abandoned,H8 wait for review,top quarter,5,89,160,78.26,28.43,0.132,,
+abandoned,H8 wait for review,top tenth,12,40,209,77.565,29.72,0.153,,
+abandoned,H8 wait for review,top 5%,22,20,229,56.205,31.62,0.11,,
+open <=30 days,H1 lines,above the median,2,1097,1662,53.0,21.5,0.231,,
+open <=30 days,H1 lines,top quarter,5,511,2248,90.0,24.0,0.365,,
+open <=30 days,H1 lines,top tenth,12,167,2592,183.0,27.5,0.555,,
+open <=30 days,H1 lines,top 5%,22,71,2688,378.0,29.0,0.705,,
+open <=30 days,H1 files,above the median,2,1097,1662,3.0,2.0,0.149,,
+open <=30 days,H1 files,top quarter,5,511,2248,3.0,2.0,0.249,,
+open <=30 days,H1 files,top tenth,12,167,2592,4.0,2.0,0.384,,
+open <=30 days,H1 files,top 5%,22,71,2688,5.0,2.0,0.51,,
+open <=30 days,H3a no test file,above the median,2,840,1139,,,-0.095,0.375,0.47
+open <=30 days,H3a no test file,top quarter,5,412,1567,,,-0.089,0.359,0.448
+open <=30 days,H3a no test file,top tenth,12,140,1839,,,-0.155,0.286,0.44
+open <=30 days,H3a no test file,top 5%,22,59,1920,,,-0.233,0.203,0.436
+open <=30 days,H4 core files,above the median,2,531,663,0.5,0.5,-0.045,,
+open <=30 days,H4 core files,top quarter,5,275,919,0.5,0.5,-0.046,,
+open <=30 days,H4 core files,top tenth,12,101,1093,0.2857,0.5,-0.115,,
+open <=30 days,H4 core files,top 5%,22,38,1156,0.25,0.5,-0.164,,
+open <=30 days,H6 newcomer,above the median,2,1097,1662,,,0.093,0.218,0.125
+open <=30 days,H6 newcomer,top quarter,5,511,2248,,,0.109,0.25,0.142
+open <=30 days,H6 newcomer,top tenth,12,167,2592,,,0.121,0.275,0.155
+open <=30 days,H6 newcomer,top 5%,22,71,2688,,,0.123,0.282,0.159
+open <=30 days,H7 CI failure,above the median,2,1097,1662,,,0.305,0.541,0.235
+open <=30 days,H7 CI failure,top quarter,5,511,2248,,,0.266,0.573,0.307
+open <=30 days,H7 CI failure,top tenth,12,167,2592,,,0.232,0.575,0.343
+open <=30 days,H7 CI failure,top 5%,22,71,2688,,,0.284,0.634,0.349
+open <=30 days,H3b short message,above the median,2,1097,1662,,,-0.113,0.16,0.273
+open <=30 days,H3b short message,top quarter,5,511,2248,,,-0.081,0.162,0.243
+open <=30 days,H3b short message,top tenth,12,167,2592,,,-0.077,0.156,0.233
+open <=30 days,H3b short message,top 5%,22,71,2688,,,-0.119,0.113,0.231
+open <=30 days,H3b subject only,above the median,2,1097,1662,,,-0.048,0.086,0.134
+open <=30 days,H3b subject only,top quarter,5,511,2248,,,-0.03,0.09,0.12
+open <=30 days,H3b subject only,top tenth,12,167,2592,,,-0.014,0.102,0.115
+open <=30 days,H3b subject only,top 5%,22,71,2688,,,-0.031,0.085,0.115
+open <=30 days,H8 wait for review,above the median,2,1042,1135,21.91,13.73,0.086,,
+open <=30 days,H8 wait for review,top quarter,5,500,1677,22.765,15.73,0.063,,
+open <=30 days,H8 wait for review,top tenth,12,164,2013,25.305,16.66,0.103,,
+open <=30 days,H8 wait for review,top 5%,22,70,2107,25.625,17.13,0.128,,
+open 31-365 days,H1 lines,above the median,2,356,158,61.0,14.0,0.341,,
+open 31-365 days,H1 lines,top quarter,5,226,288,106.0,16.5,0.443,,
+open 31-365 days,H1 lines,top tenth,12,135,379,161.0,25.0,0.534,,
+open 31-365 days,H1 lines,top 5%,22,79,435,205.0,31.0,0.575,,
+open 31-365 days,H1 files,above the median,2,356,158,2.0,2.0,0.235,,
+open 31-365 days,H1 files,top quarter,5,226,288,3.0,2.0,0.295,,
+open 31-365 days,H1 files,top tenth,12,135,379,3.0,2.0,0.352,,
+open 31-365 days,H1 files,top 5%,22,79,435,3.0,2.0,0.328,,
+open 31-365 days,H3a no test file,above the median,2,281,114,,,-0.208,0.441,0.649
+open 31-365 days,H3a no test file,top quarter,5,185,210,,,-0.19,0.4,0.59
+open 31-365 days,H3a no test file,top tenth,12,107,288,,,-0.175,0.374,0.549
+open 31-365 days,H3a no test file,top 5%,22,63,332,,,-0.086,0.429,0.515
+open 31-365 days,H4 core files,above the median,2,150,58,0.45,0.125,0.092,,
+open 31-365 days,H4 core files,top quarter,5,103,105,0.4,0.25,0.064,,
+open 31-365 days,H4 core files,top tenth,12,54,154,0.5,0.3333,0.017,,
+open 31-365 days,H4 core files,top 5%,22,32,176,0.5,0.3333,0.012,,
+open 31-365 days,H6 newcomer,above the median,2,356,158,,,0.116,0.281,0.165
+open 31-365 days,H6 newcomer,top quarter,5,226,288,,,0.115,0.31,0.194
+open 31-365 days,H6 newcomer,top tenth,12,135,379,,,0.16,0.363,0.203
+open 31-365 days,H6 newcomer,top 5%,22,79,435,,,0.144,0.367,0.223
+open 31-365 days,H7 CI failure,above the median,2,356,158,,,0.321,0.663,0.342
+open 31-365 days,H7 CI failure,top quarter,5,226,288,,,0.264,0.712,0.448
+open 31-365 days,H7 CI failure,top tenth,12,135,379,,,0.249,0.748,0.499
+open 31-365 days,H7 CI failure,top 5%,22,79,435,,,0.261,0.785,0.524
+open 31-365 days,H3b short message,above the median,2,356,158,,,-0.104,0.225,0.329
+open 31-365 days,H3b short message,top quarter,5,226,288,,,-0.103,0.199,0.302
+open 31-365 days,H3b short message,top tenth,12,135,379,,,-0.047,0.222,0.269
+open 31-365 days,H3b short message,top 5%,22,79,435,,,-0.019,0.241,0.26
+open 31-365 days,H3b subject only,above the median,2,356,158,,,0.007,0.146,0.139
+open 31-365 days,H3b subject only,top quarter,5,226,288,,,-0.004,0.142,0.146
+open 31-365 days,H3b subject only,top tenth,12,135,379,,,0.026,0.163,0.137
+open 31-365 days,H3b subject only,top 5%,22,79,435,,,0.024,0.165,0.14
+open 31-365 days,H8 wait for review,above the median,2,341,106,237.86,498.95,-0.106,,
+open 31-365 days,H8 wait for review,top quarter,5,219,228,218.89,333.82500000000005,-0.086,,
+open 31-365 days,H8 wait for review,top tenth,12,134,313,185.825,287.64,-0.103,,
+open 31-365 days,H8 wait for review,top 5%,22,79,368,190.96,270.1,-0.078,,
+open >365 days,H1 lines,above the median,2,96,44,59.5,24.5,0.313,,
+open >365 days,H1 lines,top quarter,5,53,87,105.0,27.0,0.333,,
+open >365 days,H1 lines,top tenth,12,35,105,108.0,28.0,0.38,,
+open >365 days,H1 lines,top 5%,22,19,121,112.0,30.0,0.353,,
+open >365 days,H1 files,above the median,2,96,44,2.5,1.0,0.301,,
+open >365 days,H1 files,top quarter,5,53,87,3.0,2.0,0.355,,
+open >365 days,H1 files,top tenth,12,35,105,4.0,2.0,0.391,,
+open >365 days,H1 files,top 5%,22,19,121,4.0,2.0,0.419,,
+open >365 days,H3a no test file,above the median,2,84,33,,,-0.065,0.571,0.636
+open >365 days,H3a no test file,top quarter,5,46,71,,,-0.112,0.522,0.634
+open >365 days,H3a no test file,top tenth,12,29,88,,,-0.051,0.552,0.602
+open >365 days,H3a no test file,top 5%,22,15,102,,,-0.065,0.533,0.598
+open >365 days,H4 core files,above the median,2,55,21,0.2857,0.5,-0.091,,
+open >365 days,H4 core files,top quarter,5,28,48,0.3095,0.25234999999999996,-0.065,,
+open >365 days,H4 core files,top tenth,12,18,58,0.41664999999999996,0.0857,0.068,,
+open >365 days,H4 core files,top 5%,22,11,65,0.5,0.0,0.22,,
+open >365 days,H6 newcomer,above the median,2,96,44,,,0.055,0.396,0.341
+open >365 days,H6 newcomer,top quarter,5,53,87,,,0.18,0.491,0.31
+open >365 days,H6 newcomer,top tenth,12,35,105,,,0.105,0.457,0.352
+open >365 days,H6 newcomer,top 5%,22,19,121,,,0.171,0.526,0.355
+open >365 days,H7 CI failure,above the median,2,96,44,,,0.211,0.802,0.591
+open >365 days,H7 CI failure,top quarter,5,53,87,,,0.213,0.868,0.655
+open >365 days,H7 CI failure,top tenth,12,35,105,,,0.162,0.857,0.695
+open >365 days,H7 CI failure,top 5%,22,19,121,,,0.123,0.842,0.719
+open >365 days,H3b short message,above the median,2,96,44,,,-0.336,0.323,0.659
+open >365 days,H3b short message,top quarter,5,53,87,,,-0.204,0.302,0.506
+open >365 days,H3b short message,top tenth,12,35,105,,,-0.114,0.343,0.457
+open >365 days,H3b short message,top 5%,22,19,121,,,-0.07,0.368,0.438
+open >365 days,H3b subject only,above the median,2,96,44,,,-0.185,0.156,0.341
+open >365 days,H3b subject only,top quarter,5,53,87,,,-0.132,0.132,0.264
+open >365 days,H3b subject only,top tenth,12,35,105,,,-0.057,0.171,0.229
+open >365 days,H3b subject only,top 5%,22,19,121,,,-0.065,0.158,0.223
+open >365 days,H8 wait for review,above the median,2,90,15,247.89,4008.51,-0.35,,
+open >365 days,H8 wait for review,top quarter,5,53,52,302.07,404.055,-0.084,,
+open >365 days,H8 wait for review,top tenth,12,35,70,288.94,458.69,-0.047,,
+open >365 days,H8 wait for review,top 5%,22,19,86,374.42,328.31,-0.044,,

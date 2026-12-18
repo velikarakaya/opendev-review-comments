@@ -11,12 +11,11 @@ from pathlib import Path
 from statistics import mean, median
 
 import matplotlib
+from analyse import several_cutoffs
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-BINS = [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 10), (11, 20), (21, None)]
 TOTAL_BINS = [(0, 0), (1, 2), (3, 5), (6, 10), (11, 20), (21, 50), (51, 100), (101, None)]
-THRESHOLDS = [2, 3, 4, 5, 6]  # readings of "several", see DECISIONS.md
 BLUE, GRAY, INK, MUTED = "#257de0", "#8c8c8c", "#191919", "#666666"
 
 
@@ -26,7 +25,7 @@ def bin_name(low, high):
     return str(low) if low == high else f"{low}–{high}"
 
 
-def group(counts, bins=BINS):
+def group(counts, bins):
     """Return the number of changes in each range."""
     return [sum(c >= low and (high is None or c <= high) for c in counts)
             for low, high in bins]
@@ -127,8 +126,14 @@ def main():
     with args.input.open(newline="", encoding="utf-8") as handle:
         rows = [r for r in csv.DictReader(handle) if args.all or not r["excluded"]]
     counts = [int(r["comments"]) for r in rows]
-    names = [bin_name(low, high) for low, high in BINS]
-    values = group(counts)
+    # Groups: 0, 1, then split at the cut-offs of "several", taken from the primary reports.
+    with args.input.open(newline="", encoding="utf-8") as handle:
+        primary = [int(r["comments"]) for r in csv.DictReader(handle) if not r["excluded"]]
+    cutoffs = several_cutoffs(primary)
+    edges = [0, 1] + [k for _, k in cutoffs]
+    bins = [(low, high - 1) for low, high in zip(edges, edges[1:])] + [(edges[-1], None)]
+    names = [bin_name(low, high) for low, high in bins]
+    values = group(counts, bins)
 
     figure, axis = plt.subplots(figsize=(10, 5.6))
     bars = axis.barh(names, values, height=0.64, color=BLUE)
@@ -147,15 +152,16 @@ def main():
     figure.text(0.02, 0.02, color=MUTED, fontsize=10, s=(
         f"Reports closed on OpenDev in November 2026. {sum(counts):,} comments; median "
         f"{median(counts):g}, mean {mean(counts):.1f}, maximum {max(counts)}.\n"
-        "Counted: comments by reviewers, review bots and the author. Not counted: CI build results."))
-    figure.tight_layout(rect=(0.01, 0.08, 1, 1))
+        "Counted: comments by reviewers, review bots and the author. Not counted: CI build results.\n"
+        "Groups from 2 on start above the median, the top quarter, the top tenth and the top 5% of reports."))
+    figure.tight_layout(rect=(0.01, 0.11, 1, 1))
     out.parent.mkdir(exist_ok=True)
     figure.savefig(out, dpi=160, facecolor="white")
 
     for name, value in zip(names, values):
         print(f"{name:>6} {value:6,} ({value / len(counts):5.1%})")
-    for t in THRESHOLDS:
-        print(f"at least {t}: {sum(c >= t for c in counts):,} reports")
+    for label, k in cutoffs:
+        print(f"{label}: {k}+ comments, {sum(c >= k for c in counts):,} reports")
     print(f"Saved {out}")
 
 

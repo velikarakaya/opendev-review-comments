@@ -444,6 +444,18 @@ It replaces the outcomes of point 6, R3 and M1-M3 for every hypothesis:
   hypotheses with the result in words, the cases and the report. The detailed tables stay
   in `results/`.
 
+## "Several" from the data (decided by Veli, 2026-12-18, after the first results)
+
+Veli's words: "cant we decide distribution from data ... we need defendable separation for
+this", then the option "Percentiles".
+
+"Several" no longer means 2, 3, 4, 5 and 6+ (point 4). A report has several comments if it has
+more than the median report, the top quarter, the top tenth or the top 5% of the 3,413
+primary reports: 2+ (1,549 reports, 45%), 5+ (790, 23%), 12+ (337, 10%) and 22+ (169, 5%).
+The cut-offs are computed in `several_cutoffs()` in `scripts/analyse.py` (one more than the
+percentile) and used, unchanged, for every group, the threshold table, the figure's groups
+and picking cases. The tests use the full count, so no test result depends on them.
+
 ## Still to decide
 
 - Language and tools: Python, with pandas, statsmodels and scipy for the models

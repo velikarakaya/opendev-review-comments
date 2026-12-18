@@ -9,7 +9,7 @@ Every table is made for the primary changes and again for each group of S1 and S
 (merged, abandoned, open <=30, 31-365 and >365 days), in a `group` column. Writes:
   results/tests.csv           one Spearman test per hypothesis; Holm over the 6
                               confirmatory tests, for the primary group only
-  results/thresholds.csv      each predictor at 2, 3, 4, 5 and 6+ comments (descriptive)
+  results/thresholds.csv      each predictor at each cut-off of "several" (descriptive)
   results/models.csv          hurdle models: logit for any comment, then zero-truncated
                               negative binomial for how many, SEs clustered by project
   results/h2.csv              comment density of very small against medium changes
@@ -28,7 +28,9 @@ from statsmodels.stats.multitest import multipletests
 
 DATA = Path("data/november")
 OUT = Path("results")
-THRESHOLDS = [2, 3, 4, 5, 6]
+# "Several" (decided 2026-12-18): more comments than the median report, the top quarter,
+# the top tenth and the top 5% of the primary reports. See several_cutoffs().
+PERCENTILES = [("above the median", 50), ("top quarter", 75), ("top tenth", 90), ("top 5%", 95)]
 COUNT, HUMAN = "comments", "human_comments"
 COUNTED = ["human_review", "automated_review", "author_reply"]  # every kind but CI status
 
@@ -96,6 +98,12 @@ MODELS = [
 ]
 
 
+def several_cutoffs(counts):
+    """[(name, k)]: a report has several comments if it has k or more, where k is one more
+    than the given percentile of the primary reports' counts."""
+    return [(name, int(np.floor(np.percentile(counts, p))) + 1) for name, p in PERCENTILES]
+
+
 def subset(d, where):
     return d if where is None else d.query(where)
 
@@ -134,13 +142,13 @@ def rank_biserial(a, b):
     return 2 * mannwhitneyu(a, b).statistic / (len(a) * len(b)) - 1
 
 
-def threshold_tables(d):
+def threshold_tables(d, cutoffs):
     rows = []
     for name, hyp, x, where, family in TESTS:
         s = subset(d, where)
-        for k in THRESHOLDS:
+        for label, k in cutoffs:
             hi, lo = s[s[COUNT] >= k], s[s[COUNT] < k]
-            row = {"test": name, "at_least": k, "n_at_least": len(hi), "n_below": len(lo)}
+            row = {"test": name, "several": label, "at_least": k, "n_at_least": len(hi), "n_below": len(lo)}
             if s[x].dtype == bool:
                 row["share_at_least"] = round(hi[x].mean(), 3)
                 row["share_below"] = round(lo[x].mean(), 3)
@@ -239,13 +247,14 @@ def comment_groups(d):
 
 def main():
     data = load()
+    cutoffs = several_cutoffs(data[COUNT])  # from the primary reports, used for every group
     OUT.mkdir(exist_ok=True)
     tables = {"tests": [], "thresholds": [], "models": [], "h2": [], "comment_groups": []}
     for group, where in GROUPS:
         d = subset(data, where)
         tests = spearman_tests(d)
         made = {"tests": holm(tests) if group == "primary" else tests,
-                "thresholds": threshold_tables(d),
+                "thresholds": threshold_tables(d, cutoffs),
                 "models": models(d, strict=group == "primary"),
                 "h2": h2(d), "comment_groups": comment_groups(d)}
         for name, table in made.items():

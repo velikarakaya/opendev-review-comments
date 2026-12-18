@@ -15,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from analyse import COUNT, load  # noqa: E402
+from analyse import COUNT, load, several_cutoffs  # noqa: E402
 
 DATA = Path("data/november")
 RESULTS = Path("results")
@@ -79,7 +79,9 @@ DECISIONS = [
     ("What is counted", "Every comment except CI build results: by reviewers, review bots and the "
      "report's author. Decided after the first results (the first count was people only).",
      "One count for all hypotheses"),
-    ("“Several”", "Not defined by the task, so 2, 3, 4, 5 and 6 or more are all looked at.", "4"),
+    ("“Several”", "Not defined by the task, so taken from the data: more comments than the median report "
+     "(2 or more), the top quarter (5+), the top tenth (12+) and the top 5% (22+). Decided after the first "
+     "results; the tests use the full count, so they do not depend on it.", "“Several” from the data"),
     ("When the hypotheses were written", "Before any test. The decisions were pushed to GitHub before the "
      "first test ran, so the order can be checked.", "5"),
     ("Main tests", "H1, H3a, H4, H6 and H7, corrected for running six tests. H2, H3b and H8 are "
@@ -176,7 +178,8 @@ def main():
 
     # 2. Distribution
     counts = primary[COUNT]
-    at_least = [(f"{k} or more", f"{(counts >= k).sum():,}", f"{(counts >= k).mean():.0%}") for k in (2, 3, 4, 5, 6)]
+    at_least = [(esc(name), f"{k} or more", f"{(counts >= k).sum():,}", f"{(counts >= k).mean():.0%}")
+                for name, k in several_cutoffs(counts)]
     figure = base64.b64encode(Path("figures/comment_distribution.png").read_bytes()).decode()
 
     # 3. Hypotheses, word for word
@@ -254,8 +257,9 @@ any test, by account or title, never by the number of comments. That leaves
 <code>data/november/discussions.json.gz</code>.</p>"""),
         ("distribution", "2. Comments per report", f"""
 <figure><img src="data:image/png;base64,{figure}" alt="Review comments per report"></figure>
-<p>The task does not say what "several" means, so the results were checked at each of these:</p>
-{table(["Comments", "Reports", "Share"], at_least)}"""),
+<p>The task does not say what "several" means, so it is taken from the data: more comments than most
+reports get. The groups in the figure start at these cut-offs.</p>
+{table(["Several means", "Comments", "Reports", "Share"], at_least)}"""),
         ("hypotheses", "3. Hypotheses", f"""
 <p>Why do some reports get several comments? Written before any test (copied from DECISIONS.md).</p>
 {table(["", "", "Hypothesis"], hyp_rows)}
