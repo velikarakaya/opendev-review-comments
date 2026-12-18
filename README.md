@@ -70,6 +70,8 @@ python3 scripts/make_audit_page.py
 python3 scripts/make_bot_accounts.py
 python3 scripts/make_ai_candidates.py
 python3 scripts/make_h3b_sample.py
+python3 scripts/build_variables.py
+python3 scripts/make_variables_check.py
 python3 scripts/make_label_pages.py
 ```
 
@@ -88,6 +90,10 @@ python3 scripts/make_label_pages.py
    wrote them.
 5. `make_h3b_sample.py` draws 50 random first-patch-set commit messages (fixed seed) into
    `data/november/h3b_sample_50.csv`, for checking the H3b rule by hand.
-6. `make_label_pages.py` builds an offline labelling page next to each of these CSV
-   files (`bot_accounts.html`, `ai_m3.html`, `h3b_sample_50.html`). Answers are saved in
+6. `build_variables.py` writes `data/november/variables.csv`: one row per change with the
+   variables for H1, H2, H3, H7 and H8 (size, test files, commit message, Zuul results,
+   time to first human review) and the controls (project, branch, status, days open).
+   `make_variables_check.py` draws 5 of them (fixed seed) for checking by hand.
+7. `make_label_pages.py` builds an offline labelling page next to each of these CSV
+   files (`bot_accounts.html`, `ai_m3.html`, `h3b_sample_50.html`, `variables_check_5.html`). Answers are saved in
    the browser; "Export CSV" downloads them to put back in `data/november/`.

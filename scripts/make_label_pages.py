@@ -67,6 +67,28 @@ TASKS = [
             ["?", "Can't tell"],
         ],
     },
+    {
+        "csv": "variables_check_5.csv",
+        "page": "variables_check_5.html",
+        "export": "variables_check_5_labels.csv",
+        "title": "Variables per change",
+        "question": "Open the change. Do these values match what Gerrit shows? "
+                    "Write any value that is wrong in the note.",
+        "id": "change",
+        "show": ["project", "status", "branch", "created", "closed_at", "days_open",
+                 "patch_sets", "lines_first", "files_first", "lines_final", "files_final",
+                 "has_test_first", "no_code_first", "message_words", "bug_link",
+                 "short_no_rationale", "zuul_failed_any", "zuul_failed_final", "ready_at",
+                 "first_human_review_at", "hours_to_first_review", "first_review_patch_set",
+                 "first_round_human_comments"],
+        "text": None,
+        "links": ["url"],
+        "labels": [
+            ["C", "Correct: every value matches"],
+            ["W", "Wrong: at least one value is wrong (say which in the note)"],
+            ["?", "Can't tell"],
+        ],
+    },
 ]
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -263,7 +285,10 @@ document.addEventListener("keydown", (e) => {
 });
 
 function csvCell(value) {
-  const text = String(value == null ? "" : value);
+  let text = String(value == null ? "" : value);
+  // A spreadsheet would run a cell starting with these as a formula. Only the id and
+  // label columns are read back, so the quote changes nothing in the analysis.
+  if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
   return /[",\n\r]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
 }
 $("export").addEventListener("click", () => {
