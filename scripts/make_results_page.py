@@ -188,7 +188,13 @@ def main():
     figure = base64.b64encode(Path("figures/comment_distribution.png").read_bytes()).decode()
 
     # 3. Hypotheses, word for word
-    hyp_rows = [(f"<b>{h}</b>", esc(name), esc(text)) for h, name, text in hypotheses()]
+    # H7 as amended before testing (DECISIONS.md, "H7 amended"); the original stays in point 5.
+    amended = {"H7": ("changes with a failing Verified/Zuul result get more code review comments.",
+                      "a different number of human_comments (direction to be determined)")}
+    hyp_rows = [(f"<b>{h}</b>", esc(name),
+                 esc(amended[h][0]) + f'<br><span class="note">Amended before testing; first written as '
+                 f'"{esc(amended[h][1])}".</span>' if h in amended else esc(text))
+                for h, name, text in hypotheses()]
 
     # 4. Results
     subsets = {"H3a no test file": "~no_code_first", "H4 core files": "files > 0",
@@ -279,8 +285,7 @@ reports get. The groups in the figure start at these cut-offs.</p>
 <p>Why do some reports get several comments? Written before any test (copied from DECISIONS.md).</p>
 {table(["", "", "Hypothesis"], hyp_rows)}
 <p class="note">Every hypothesis is tested on the review comments of section 1; the result on
-human comments only is shown next to it. H7 was changed before testing to "get more code review
-comments". H5 is checked by reading bot comments (section 5).</p>"""),
+human comments only is shown next to it. H5 is checked by reading bot comments (section 5).</p>"""),
         ("decisions", "4. Decisions", f"""
 <p>How each thing is measured. The ID in the last column finds the decision, with the exact words and
 the reason, in <code>DECISIONS.md</code>.</p>
