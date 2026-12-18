@@ -68,6 +68,9 @@ python3 scripts/file_rules.py
 python3 scripts/make_audit.py
 python3 scripts/make_audit_page.py
 python3 scripts/make_bot_accounts.py
+python3 scripts/make_ai_candidates.py
+python3 scripts/make_h3b_sample.py
+python3 scripts/make_label_pages.py
 ```
 
 1. `file_rules.py` reports which files match the generated/vendored, test-file, and
@@ -80,3 +83,11 @@ python3 scripts/make_bot_accounts.py
 3. `make_bot_accounts.py` lists every account with a comment labelled bot in
    `data/november/bot_accounts.csv`, with the reason, a link to its public Gerrit
    account record and one example comment, for checking each account by hand.
+4. `make_ai_candidates.py` lists reviewer comments that mention AI without a fixed AI
+   marker, in `data/november/ai_m3_candidates.csv`, to find comments that say an AI tool
+   wrote them.
+5. `make_h3b_sample.py` draws 50 random first-patch-set commit messages (fixed seed) into
+   `data/november/h3b_sample_50.csv`, for checking the H3b rule by hand.
+6. `make_label_pages.py` builds an offline labelling page next to each of these CSV
+   files (`bot_accounts.html`, `ai_m3.html`, `h3b_sample_50.html`). Answers are saved in
+   the browser; "Export CSV" downloads them to put back in `data/november/`.

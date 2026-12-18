@@ -33,6 +33,8 @@ AUTOMATED_OWNERS = {
 }
 DNM = re.compile(r"DNM|do not merge", re.I)
 
+# Comments that start with an AI tool's fixed marker (M1 KIRO, M2 "Automated review (").
+AI_MARKER = re.compile(r"KIRO[\w-]*(?: Comment)?:|KIRO-holistic|Automated review \(")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 # Accounts that say they are automated. Whole words only: "bot" is part of real surnames.

@@ -246,6 +246,16 @@ Fixed on the same day, after checking change 658785 by hand: the old Gerrit text
 only such message; 48,086 to 48,085 comments, human counts unchanged), and the double-post
 label is no longer put on bot comments (it never changed a count).
 
+## AI group and test plan (decided by Veli, 2026-12-18)
+
+Veli's words: "three groups for AI, we will keep full plan".
+
+- **D2 (a):** comments are reported in three groups: bot accounts, human, and AI-marked
+  text posted from human accounts. AI-marked comments stay in the human count (point 6,
+  C10); the group is reported separately. The marker list is approved before use.
+- **D3 (a):** the full plan in `docs/analysis_plan.md` is kept: Spearman tests, the hurdle
+  model, the Holm family of 9 tests and the git history for H4.
+
 ## Still to decide
 
 - Language and tools: Python, with pandas, statsmodels and scipy for the models

@@ -1,0 +1,777 @@
+change,url,project,message
+1015492,https://review.opendev.org/c/openstack/ironic/+/1015492/1//COMMIT_MSG,openstack/ironic,"Add skip_periodics support to the conductor
+
+Add BaseInterface.skip_periodics, defaulting to False. When an interface
+sets it to exactly True, the conductor does not register that
+interface's periodic tasks, and skips the node in power state sync,
+power failure recovery and sensor data collection.
+
+Only the exact value True is honored so that mocked drivers, whose
+attributes are truthy, are not silently skipped.
+
+Assisted-by: Claude Sonnet 5.5
+Change-Id: I991d7cd75c8ec49a076fd691aaaf6241bbbc166f
+Signed-off-by: Doug Goldstein <[email removed]>"
+1013703,https://review.opendev.org/c/openstack/charm-neutron-api-plugin-ironic/+/1013703/1//COMMIT_MSG,openstack/charm-neutron-api-plugin-ironic,"Use vault 1.8/stable channel
+
+latest/edge only carries charm-vault master builds for Ubuntu 24.04 [1],
+so the jammy bundles can no longer deploy vault.
+
+Switch to the channel that the Launchpad recipe for charm-vault
+stable/1.8 publishes to [1]:
+
+  stable/1.8: channels [1.8/stable], bases [22.04, 24.04]
+
+[1] https://github.com/openstack-charmers/charmed-openstack-info/blob/577123b4d8f0/charmed_openstack_info/data/lp-builder-config/misc.yaml#L216-L260
+
+Change-Id: I9d9854073a23a14fd22864a22307a20be766a965
+Signed-off-by: Seyeong Kim <[email removed]>"
+1015543,https://review.opendev.org/c/openstack/oslo.cache/+/1015543/1//COMMIT_MSG,openstack/oslo.cache,"Honor socket_timeout and dead_retry in the bmemcached pool
+
+When TLS or SASL is enabled, the oslo_cache.memcache_pool backend uses
+the python-binary-memcached (bmemcached) client through
+BMemcacheClientPool. That pool built its own client arguments dict and
+dropped socket_timeout and dead_retry, so a blocked or unreachable
+memcached server stalled every operation far longer than configured:
+
+* socket_timeout was ignored, so bmemcached fell back to its own 3
+  second default instead of [cache] memcache_socket_timeout.
+* dead_retry was ignored, so bmemcached kept retrying a dead server
+  every 5 seconds (its built-in default) rather than honoring
+  [cache] memcache_dead_retry.
+* A dead server discovered by one pooled connection was not propagated
+  to the other connections in the pool. The propagation logic in
+  MemcacheClientPool was written for python-memcached's _Host interface
+  (deaduntil / mark_dead), which bmemcached's Protocol objects do not
+  implement, so it was silently a no-op.
+
+Pass socket_timeout through to the client, apply dead_retry via
+bmemcached's per-server retry delay, and refactor the pool's dead-server
+propagation to go through overridable hooks so the bmemcached pool can
+translate between the pool's epoch timestamps and bmemcached's
+reconnects_deferred_until. This brings the TLS/SASL (bmemcached) path in
+line with the python-memcached and pymemcache backends.
+
+Change-Id: I1372d5a07276afed44245429d61fbe48ac0cfac1
+
+Change-Id: Id88b781fa012998bc9eaf2c2e69cf9e6b18a0571
+Signed-off-by: Luca Miccini <[email removed]>"
+1016562,https://review.opendev.org/c/openstack/service-types-authority/+/1016562/1//COMMIT_MSG,openstack/service-types-authority,"Bump ruff target-version to py311
+
+Python 3.10 was dropped from the testing runtime
+starting with the 2026.2 cycle (EOL October 2026);
+the 2027.1 (Indri) testing runtime defines Python
+3.11 as the minimum supported version. This also
+resolves the mismatch with datetime.UTC usage in
+transform.py, which requires Python 3.11+.
+
+Change-Id: Ic5e03be8f3226d0500aa5fd513b1f985fcdcd530
+Signed-off-by: Goutham Pacha Ravi <[email removed]>"
+1014909,https://review.opendev.org/c/openstack/keystone/+/1014909/1//COMMIT_MSG,openstack/keystone,"Invalidate computed assignments on project update
+
+list_projects_for_user and list_domains_for_user are memoized in
+COMPUTED_ASSIGNMENTS_REGION and return whole project and domain refs.
+update_project only invalidated the region when domain_id changed,
+which _require_matching_domain_id has rejected since domain IDs became
+immutable, so a rename or a new description never refreshed it.
+GET /v3/users/{user_id}/projects, GET /v3/auth/projects and
+GET /v3/auth/domains kept returning the old values until the entry
+expired.
+
+Invalidate the region after every update, once the driver write has
+succeeded. This also covers the disable case, so drop the separate
+invalidation there. Invalidating is a single key rotation, and the
+region is already dropped on project create and delete and on every
+role grant.
+
+Closes-Bug: #2173898
+Change-Id: I7567bd445e93d505f725e63526e088a85e4b8618
+Signed-off-by: Noppakorn Kaewsalabnil <[email removed]>"
+1014815,https://review.opendev.org/c/starlingx/update/+/1014815/1//COMMIT_MSG,starlingx/update,"Add rollback activate w/ lvm-snapshot restored
+
+This commit adds new activate rollback path to support k8s application
+rollback after lvm-snapshot is successfully restored.
+
+Some K8S apps may need to execute addition lifecycle plugin in order to
+fully rollback to pre-upgrade state. The activate-rollback go through:
+1. restore lvm-snapshot
+2. if lvm-snapshot is successfully restored, execute selected upgrade
+   plugins for activate-rollback and require to run after lvm-snapshot
+   restored.
+
+if lvm-snapshot restore fails, or there is no lvm-snapshot taken for
+upgrade rollback, all activate-rollback will be executed.
+
+Each activate-rollback plugin can access the lvm-snapshot restored by
+property of its interface: snapshot_restored
+
+TCs:
+   passed: verify a fake activate-rollback plugin is invoked at
+           activate-rollback after lvm-snapshot restored successfully
+           in N-1/N-2 upgrade. and snapshot_restored is true.
+   pending: verify a fake activate-rollback plugin is invoked at
+           activate-rollback w/o lvm-snapshot restored successfully, and
+           snapshoot_restored property returns false (n-1/n-2)
+   pending: verify no other activate-rollback plugin is invoked at
+           activate-rollback when lvm-snapshot is not restored (n-1,
+           n-2)
+
+Change-Id: I2b568bfeb6ee7a71e5716a62613be59c83ffb056
+Signed-off-by: Bin Qian <[email removed]>
+Assisted-by: Kiro"
+1013524,https://review.opendev.org/c/x/networking-mlnx/+/1013524/1//COMMIT_MSG,x/networking-mlnx,"Lock the binding while releasing a port
+
+The journal checked that a finished POST row still matched the port's
+binding, then removed the port's provisioning block in a later
+statement. A rebind that committed between the two left the check
+stale, so the result of the job for the old binding could release the
+new binding before the controller had added it to the partition key.
+
+Lock the port's active binding, which ML2 changes to unbind, rebind or
+move the port, before the checks, and hold the lock until the block is
+removed. Run the checks before setting the port to ERROR under the same
+lock. The status is still set after the lock is released, because
+update_port_status() runs its own transaction and postcommit, so a
+rebind in that window can still be set to ERROR, which only fails its
+boot.
+
+Assisted-By: Claude Opus 5.5
+Change-Id: I99352adf6c72062aff6ed2d55804b213a37b08e3
+Signed-off-by: Will Szumski <[email removed]>"
+1014991,https://review.opendev.org/c/opendev/git-review/+/1014991/1//COMMIT_MSG,opendev/git-review,"Stop waiting on H2 to sync on shutdown
+
+Gerrit shutdown blocks on H2 syncing which hangs because there
+are some handles that don't get closed cleanly.
+
+We aren't using reviewed flags anyway, and these are test fixtures
+so even if we were using them, we still don't care about their
+data anyway.
+
+So, you know, stop caring.
+
+Change-Id: I2197807a8ec4c3db156983630a91cdc4225247bb"
+1009865,https://review.opendev.org/c/openstack/charm-neutron-dynamic-routing/+/1009865/1//COMMIT_MSG,openstack/charm-neutron-dynamic-routing,"Allow setting bgp_router_id per unit
+
+By default the charm uses the provider_ip as the bgp_router_id. However,
+this is only valid if the provider_ip is a valid IPv4 address. For all
+IPv6 networks, this will cause dragent to error. RFC6286 explicitly
+allows using any 4-octet, unsigned, non-zero integer that is unique
+within the Autonomous-System.
+
+The added bgp-router-id-mappings config option allows the operator to set
+a bgp_router_id per unit, keyed by unit number, for example
+""0:10.0.0.1 1:10.0.0.2"". Units with no router id configured fall back to
+the ip of the unit on the provider network.
+
+Related-Bug: #2168699
+Change-Id: Ia22816211e87afb976d2299b47345c2c540b86c3
+Assisted-By: opencode (deepseek/deepseek-v4.1-flash; openrouter)
+Signed-off-by: Zachary Raines <[email removed]>"
+1016287,https://review.opendev.org/c/openstack/ironic/+/1016287/1//COMMIT_MSG,openstack/ironic,"Security: Harden OCI client redirect and pagination host trust
+
+The OCI client's redirect trust check matched configured
+[oci]secure_cdn_registries entries against the redirect netloc by
+substring, so a look-alike domain such as docker.io.bad.example.com
+was treated as a trusted docker.io endpoint and the Authorization
+header was re-attached for the redirected request. Tag list
+pagination additionally followed absolute and protocol-relative
+""next"" links off of the registry being queried, issuing the request
+on the authenticated session.
+
+Match secure CDN entries by exact hostname or a proper subdomain of
+a configured entry, and refuse to follow a tag pagination link which
+points anywhere other than the registry being queried unless the
+destination host is trusted by the same check.
+
+Conflicts:
+	ironic/tests/unit/common/test_oci_registry.py
+
+NOTE: The conflict was limited to unit tests. Neighbouring tests for
+pre-shared basic auth handling [1] exist only on master and were not
+carried over; this fix's own tests are unchanged.
+
+[1] https://review.opendev.org/c/openstack/ironic/+/1007765
+
+Closes-Bug: #2170228
+Assisted-By: GLM 5.3
+Change-Id: I82afe1a3e1a84314754e040ae782cdd5a750423c
+Signed-off-by: Julia Kreger <[email removed]>
+(cherry picked from commit 0d43200440285b1fa0b305c912fdcf0499ca8837)"
+1015780,https://review.opendev.org/c/starlingx/test/+/1015780/1//COMMIT_MSG,starlingx/test,"Add OpenBao pod-recovery robustness tests
+
+Add two robustness/HA recovery scenarios reusing the existing manager
+and server keywords:
+  - deleting a server pod: the manager detects the replacement and
+    re-unseals it with no ERROR/FATAL in the manager log
+  - deleting the manager pod: a new manager comes up, resumes the
+    perpetual seal-status watch with no errors, and the running server
+    stays unsealed across the restart
+
+New keywords: get_manager_pod_name, wait_for_manager_log_contains and
+manager_log_has_major_errors.
+
+Note: app HA failover (standby-leader, no-election) needs a >=3-node
+Standard/DX+ lab and the PVC-to-secret conversion needs a pre-feature
+tarball; both are deferred to a suitable lab/build.
+
+Change-Id: I1ae406c40e989393001ea60f64b63c4fe61cc27c
+Signed-off-by: Thomas Sunil <[email removed]>"
+1010868,https://review.opendev.org/c/starlingx/tools/+/1010868/1//COMMIT_MSG,starlingx/tools,"Remove wireshark components
+
+wireshark binary is not installed into the image,
+but some components are still downloaded.
+
+Remove the following components:
+libwireshark-dev  4.4.18-0+deb13u1
+libwiretap-dev  4.4.18-0+deb13u1
+
+TestPlan:
+Pass: downloader
+Pass: build-pkgs --clean --all
+Pass: build-image
+Pass: boot image
+
+Story: 2011773
+Task: 55798
+
+Change-Id: I5f47d816c88b45c8a5b412a23d8c336f1eeb7fcf
+Signed-off-by: Catalin Rapiteanu <[email removed]>"
+1011782,https://review.opendev.org/c/openstack/neutron-lib/+/1011782/1//COMMIT_MSG,openstack/neutron-lib,"api: Annotate the remaining definition helpers
+
+check_duplicate_segments() and get_vlan_transparent() were the only
+functions in neutron_lib.api.definitions without annotations. Add them
+and add the whole package to the disallow_untyped_defs override so new
+definitions must be annotated.
+
+Assisted-By: Claude Sonnet 5.5
+Change-Id: I3efb16260bf0f1d780109c223227d2078a5ecb33
+Signed-off-by: Doug Goldstein <[email removed]>"
+1013950,https://review.opendev.org/c/openstack/openstack-helm/+/1013950/1//COMMIT_MSG,openstack/openstack-helm,"fix(mariadb): Keep the current primary while it is ready
+
+mariadb-controller points the master service at the first ready server
+pod by name, on every check. When mariadb-server-0 restarts the service
+moves to mariadb-server-1, and as soon as mariadb-server-0 is ready
+again it moves back, so clients lose their connections twice for one
+failure, the second time to a node that has only just rejoined the
+cluster. The same happens in every rolling restart of the statefulset,
+which restarts mariadb-server-0 last.
+
+Keep the pod the service already points at while it is ready, and pick
+the first ready pod by name only when it is not.
+
+Changelog: fixed: mariadb-controller no longer moves the master service
+  back to mariadb-server-0 when it recovers, so a failover drops client
+  connections once
+Change-Id: If5e64f39343d5301da876ab06affd68e6b0808c5
+Signed-off-by: Sergiy Markin <[email removed]>
+Co-Authored-By: Claude Opus 5.5 <[email removed]>"
+1014579,https://review.opendev.org/c/openstack/openstack-helm/+/1014579/1//COMMIT_MSG,openstack/openstack-helm,"feat: Make the MariaDB resource cleanup policy explicit and configurable
+
+The charts rendered the Database, User and Grant custom resources
+without spec.cleanupPolicy, so whether deleting a resource also dropped
+the database or account depended on the default of whichever controller
+reconciled it. The chart's own db controller defaults to Skip, but the
+upstream mariadb-operator ran its cleanup finalizer when the field was
+unset, so removing the Database resource dropped the schema and its
+data.
+
+Add mariadb_db.cleanup_policy to every chart that renders these
+resources, defaulting to Skip, and render it into the Database, User and
+Grant specs. Data is no longer dropped implicitly, for example when a
+GitOps tool prunes the resources or a release is uninstalled. Set it to
+Delete to have the resources remove what they created.
+
+Connection has no cleanup policy and is unchanged.
+
+Assisted-By: Claude Sonnet 5.5
+Change-Id: Iea2ff4ba853ecb9535445df6a604d4c95addb502
+Signed-off-by: Doug Goldstein <[email removed]>"
+1014477,https://review.opendev.org/c/openstack/openstacksdk/+/1014477/1//COMMIT_MSG,openstack/openstacksdk,"exceptions: Decode placement errors
+
+placement returns errors as an array of objects with a detail key.
+Handle this in our generic _extract_message utility.
+
+Change-Id: Ide6939153850fdd1b53e19d2fdb2fac12ab78c8f
+Signed-off-by: Stephen Finucane <[email removed]>"
+1014755,https://review.opendev.org/c/starlingx/test/+/1014755/1//COMMIT_MSG,starlingx/test,"Fix inverted docstring in rehome_operation_cleanup
+
+rehome_operation_cleanup describes its two SSH parameters
+backwards. remove_subcloud_ssh is documented as the system
+controller that keeps the subcloud, and keep_subcloud_ssh as
+the one needing it removed, which is the opposite of what the
+body does.
+
+There is no behavioural bug. The body manages and validates
+the subcloud on keep_subcloud_ssh and then deletes its record
+from remove_subcloud_ssh, and all three call sites pass the
+arguments correctly, including the failure path that passes
+the destination first because a failed rehome leaves the
+subcloud on the origin. But anyone trusting the docstring over
+the code would wire it the wrong way round and delete the
+subcloud from the controller meant to keep it.
+
+Correct both descriptions, and record why callers legitimately
+use both argument orders, so the next reader does not mistake
+one of them for a bug.
+
+Also fix the adjacent log line, which interpolated the
+SSHConnection object and so emitted the connection label from
+__str__ rather than an address. Log the subcloud name and the
+controller host instead.
+
+Assisted-by: Kiro (auto model selection)
+Change-Id: I9ae67c0047e260d7c62777297457000630188c15
+Signed-off-by: Reginaldo Souza <[email removed]>"
+1015231,https://review.opendev.org/c/openstack/horizon/+/1015231/1//COMMIT_MSG,openstack/horizon,"Check policy files for changes once per second
+
+oslo.policy's Enforcer.enforce() calls load_rules() on every check,
+and load_rules() stats the policy file and the policy.d directories
+each time, even if nothing changed. Horizon runs a policy check for
+every row action, so a long table means a lot of checks. The project
+list with a hundred projects runs well over a thousand of them.
+
+Use an Enforcer subclass that lets load_rules() look at the files at
+most once per second. Edited policy files are still picked up without
+a restart. In a quick benchmark this saved 70 to 160 us per check, so
+roughly 100 to 240 ms for the page above.
+
+Written with Claude Opus and reviewed by the author. Long-term tested
+on a production cloud with about 1500 VMs and more than 50 hypervisors,
+and on several other environments, before submission.
+
+Partial-Bug: #2170688
+Assisted-By: Claude Opus
+Change-Id: I9325e7a5f6370f52217e0b730ba376ee102d10da
+Signed-off-by: Enrico Kern <[email removed]>
+(cherry picked from commit 7450bc0c2dfc7696606cf392100f44e4f03943c6)"
+1015654,https://review.opendev.org/c/openstack/cinder/+/1015654/1//COMMIT_MSG,openstack/cinder,"Disallow invalid IQNs in Cinder iSCSI targets
+
+Block initiator IQNs containing invalid characters
+for iSCSI volume targets managed by cinder-volume.
+
+This is done in rtstool.py to cover the specific case
+described in the bug, and is also done in targets/iscsi.py
+to standardize this checking across other targets.
+
+This check is not expected to introduce compatibility issues
+with deployments that are already in use. It checks that
+only valid characters are present but does not check that
+IQNs appear to be of any particular format otherwise.
+
+Closes-Bug: #2163562
+Generated-By: Claude Code Opus 4.8
+Change-Id: Idd9923720af6c1b2589899ff0b0d52fc4929eb45
+Signed-off-by: Eric Harney <[email removed]>
+(cherry picked from commit 4aaea83ebfc2b6bf212487b4554561fe92886aa8)
+(cherry picked from commit 20990c7f3033c55e59ed28ca2f391f935456fe89)
+(cherry picked from commit 6186c15cbbc5cb7cc6468e7db108aebd5a0bb099)"
+1006774,https://review.opendev.org/c/x/networking-arista/+/1006774/1//COMMIT_MSG,x/networking-arista,"Using oslo.messaging in networking-arista ML2 plugin for inter-process communication
+
+This patch fixes an issue that was introduced by the removal of eventlet in the
+networking-arista ML2 plugin.
+The networking-arista ML2 plugin replaced multiprocessing.Queue with queue.Queue
+and changed from worker_process_count=1 (forked process) to worker_process_count=0
+(in-process thread). This works when neutron runs as a single process, but neutron
+now runs as three separate daemons:
+  - neutron-api.service
+  - neutron-rpc-server.service
+  - neutron-periodic-workers.service
+Each daemon gets its own AristaDriver with its own queue.Queue, so events put on
+the queue in the API process never reach the sync worker thread running in a
+different daemon. As a result, resources from OpenStack are not synced with CVX.
+
+To resolve this, we are using oslo.messaging in the networking-arista ML2 plugin
+for inter-process communication.
+
+Change-Id: I8de8913c7f6fd6f47b758e4836e4e0b8fbf39eca"
+1013581,https://review.opendev.org/c/openstack/swift/+/1013581/1//COMMIT_MSG,openstack/swift,"sq? teardown only buckets in test region
+
+Change-Id: I2cd9efa9a336d9fd2e9e247d1859d488398f3858
+Signed-off-by: Alistair Coles <[email removed]>"
+1011237,https://review.opendev.org/c/starlingx/upstream/+/1011237/1//COMMIT_MSG,starlingx/upstream,"Rebase rabbitmq-server package to the latest used snapshot
+
+Update the snapshot from where we take the rabbitmq-server package to
+better align with the 13.7 point release.
+
+This commit also Replace the salsa dl_path tarballs with the archive
+pool directory of the snapshot already pinned in stx.conf
+(20260925T082640Z).
+
+Test Plan:
+PASS: downloader
+PASS: build-pkgs
+PASS: build-image
+PASS: install on SX-lab and DX-lab
+
+Story: 2011770
+Task: XXXXX
+
+Change-Id: I39cbb8365be93711b7bfbd9fb0c6a1012a4ef6af
+Signed-off-by: Catalin Rapiteanu <[email removed]>"
+1017466,https://review.opendev.org/c/x/networking-mlnx/+/1017466/1//COMMIT_MSG,x/networking-mlnx,"Strip a trailing slash from the SDN Controller URL
+
+SdnRestClient called self.url.rstrip(""/"") without keeping the result,
+so a [sdn] url ending in a slash gave request URLs with a double
+slash.
+
+Assisted-By: Claude Opus 5.5
+Change-Id: I501aa6ccd6d122918e3a9118374d22dd14e727dc
+Signed-off-by: Will Szumski <[email removed]>"
+1014032,https://review.opendev.org/c/openstack/heat/+/1014032/1//COMMIT_MSG,openstack/heat,"Pass policy target in CFN API enforcement
+
+The CFN API policy enforcement never passed a target, so it was
+always empty. This was fine with the legacy rules, which never
+referenced target attributes, but the new secure RBAC rules for
+stack-user-accessible actions (e.g. DescribeStackResource, used by
+CFN-compatible agents to poll deployment metadata) check
+'role:heat_stack_user and project_id:%(project_id)s', which can
+never match with an empty target. This results in 403 for every
+caller once enforce_new_defaults is enabled.
+
+Pass the project id from the request context as the policy target,
+the same way the native Heat API does.
+
+Task: 55973
+Change-Id: I2809dfcc496efb85b997ad0e8f3fb45862c3a0b2
+Signed-off-by: Rabi Mishra <[email removed]>
+(cherry picked from commit e2772eba6d67bf47cd133a0fbfd8c61b4070ac84)"
+1012939,https://review.opendev.org/c/starlingx/test/+/1012939/1//COMMIT_MSG,starlingx/test,"B&R: enable registry filesystem backup/restore and raise multi-host restore timeout
+
+Set backup_registry_filesystem on the shared system backup and
+restore_registry_filesystem on the optimized restore paths (simplex and
+multi-host); conventional restore is left unflagged, preserving its
+behaviour. Add a per-call timeout to ansible_playbook_restore (default
+2100s unchanged) and pass 3600s for multi-host restores, which reinstall
+nodes and bring up Ceph and exceed the previous 35-minute cap.
+
+Change-Id: I06a0a2d7fb347fb83e947362e948079d11cf7f04
+Signed-off-by: Tashia Nasir <[email removed]>"
+1012357,https://review.opendev.org/c/starlingx/stx-puppet/+/1012357/1//COMMIT_MSG,starlingx/stx-puppet,"Remove legacy nvidia_vgpu_drivers puppet class
+
+Remove the platform::compute::nvidia_vgpu_drivers class and its require
+in platform::compute, for both the trixie and bullseye manifests. This
+class ran the legacy /usr/share/nvidia install/uninstall scripts.
+
+NVIDIA GPU management is being replaced by the new app-nvidia-gpu-operator
+application.
+
+Tests:
+  build-pkgs -c -p sysinv,puppet-manifests -> Successfully built: 2
+  No remaining references to platform::compute::nvidia_vgpu_drivers
+
+Story: 2011242
+Task: 55892
+
+Assisted-by: Kiro
+Change-Id: I20c0df6ddeed78d1ae424befdef42f0632e2ae5e
+Signed-off-by: David Bastos <[email removed]>"
+1014479,https://review.opendev.org/c/openstack/oslo.privsep/+/1014479/1//COMMIT_MSG,openstack/oslo.privsep,"Add type argument to ``ConfigType`` subclass
+
+``oslo_config.types.ConfigType`` is now a generic class parameterized
+on the output type of the conversion. Because mypy runs with
+``disallow_any_generics``, the bare reference in the ``CapNameOrInt``
+subclass declaration fails:
+
+    oslo_privsep/priv_context.py:41:20: error: Missing type
+    arguments for generic type ""ConfigType""  [type-arg]
+
+``CapNameOrInt.__call__()`` always returns an ``int`` (a capability
+resolved from ``CAPS_BYNAME`` or a parsed number), so parameterize
+the base class with ``int``. As a side effect, a
+``types.List(CapNameOrInt())`` option now correctly types as a
+``list[int]`` instead of a ``list[Any]``.
+
+Assisted-By: GLM 5.3
+Signed-off-by: Rodolfo Alonso Hernandez <[email removed]>
+Change-Id: I5af0e9140b240933f821a99621db98ab967599b9"
+1017836,https://review.opendev.org/c/openstack/codegenerator/+/1017836/1//COMMIT_MSG,openstack/codegenerator,"Fix key-manager OpenAPI spec
+
+Correct the vendored Barbican schemas against the actual API: use the
+project-access and URL field names, wrap effective quotas in the
+quotas key, and fix the orders (202), project-quotas update (204),
+secret metadata update (201) and consumer add/remove status codes.
+Relax over-strict required fields, add the missing transport-key
+schemas and query parameters, the single-consumer GET endpoints, and
+the secret creator_id and transport_key_ref fields.
+
+Change-Id: I5658641172f15ac2ec2b4b73e971b6c45666a9d7
+Signed-off-by: Artem Goncharov <[email removed]>"
+1016925,https://review.opendev.org/c/openstack/openstacksdk/+/1016925/1//COMMIT_MSG,openstack/openstacksdk,"object-store: Strip X-Static-Large-Object header
+
+Change-Id: I460b13692d32efd8652d604a6ab172dec45d3730
+Signed-off-by: Stephen Finucane <[email removed]>"
+1013447,https://review.opendev.org/c/openstack/neutron-lib/+/1013447/1//COMMIT_MSG,openstack/neutron-lib,"Add DVR ARP dst-mac tables to INT_BR_ALL_TABLES
+
+ARP_DVR_MAC_TO_DST_MAC (3) and ARP_DVR_MAC_TO_DST_MAC_PHYSICAL (4) are
+br-int tables but were missing from INT_BR_ALL_TABLES, so the OVS agent
+never cleaned up their stale flows on restart.
+
+Related-Bug: #2170618
+Assisted-By: Claude Opus 5.5 <[email removed]>
+Signed-off-by: Arnaud Morin <[email removed]>
+Change-Id: I19d55fddcc767786a275b7906a9626076af5a0b1"
+1013884,https://review.opendev.org/c/openstack/openstack-helm/+/1013884/1//COMMIT_MSG,openstack/openstack-helm,"[WIP] feat: Provision the remaining identities with Keystone custom resources
+
+Declare the Keystone identity of every chart that still runs the
+ks-user, ks-service and ks-endpoints jobs as Keystone custom resources,
+the same way as the charts converted by commit 175b61e0 (""Declarative
+Keystone identity management"").
+
+Each chart renders Domain, Project, Role, User and RoleAssignment
+resources in templates/identity-entities.yaml, plus a Service and an
+Endpoint per service type it publishes. The template is gated by
+manifests.identity_entities (off by default) and cannot be enabled
+together with the ks jobs. With default values every chart renders as
+before.
+
+Each chart gets an identity-entities.yaml override that disables the ks
+jobs and makes the components that waited on them wait on the Ready
+condition of the User and Endpoint resources instead.
+
+Special cases:
+- ceph-rgw renders the resources only with conf.rgw_ks.enabled, like
+  its jobs.
+- mariadb and postgresql render them only with
+  conf.backup.remote_backup.enabled, and fail if the backup user's
+  auth_url points to a keystone the controller does not manage.
+- magnum keeps its ks-user-domain job, like heat.
+- prometheus-openstack-exporter: dependency_jobs_filter strips the job
+  name only up to the first dash, so it never drops
+  prometheus-openstack-exporter-ks-user. The override replaces the jobs
+  list instead.
+- rally waits on the resources in run_task and cron_run_task, not
+  manage_db, which never talks to keystone.
+- The templates render no Project for the administrative project
+  created by keystone-manage bootstrap (skyline's user is scoped to it):
+  the controller would rewrite its description.
+
+The chart-specific 2026.1 jobs, except horizon, now also deploy with
+identity-entities.yaml.
+
+Changelog: added: The Keystone identity can be provisioned from Keystone
+  Domain, Project, Role, User, RoleAssignment, Service and Endpoint
+  custom resources (manifests.identity_entities) instead of the ks-user,
+  ks-service and ks-endpoints jobs
+Charts: aodh, barbican, blazar, ceilometer, ceph-rgw, cloudkitty,
+  cyborg, designate, freezer, gnocchi, ironic, magnum, manila, mariadb,
+  masakari, mistral, octavia, postgresql, prometheus-openstack-exporter,
+  rally, skyline, swift, tacker, tempest, trove, watcher, zaqar
+Assisted-By: Claude Opus 5.5
+Signed-off-by: Vladimir Kozhukalov <[email removed]>
+Change-Id: I83bd4ebd6020f993347b8c6f61b268ccd4604735"
+1007590,https://review.opendev.org/c/openstack/ironic/+/1007590/1//COMMIT_MSG,openstack/ironic,"Use official service type name for cinder
+
+Correct the default service type name used to discover cinder, so that
+the official name is used instead of a legacy alias.
+
+This follows the global change being made in multiple projects such
+as glance.
+
+Change-Id: Ia015c6ccb04b044f9f4a0554ddd2aef061b986fd
+Signed-off-by: Takashi Kajinami <[email removed]>"
+1012361,https://review.opendev.org/c/openstack/liberasurecode/+/1012361/1//COMMIT_MSG,openstack/liberasurecode,"Add partial reconstruction API for multi-site rebuilds
+
+Rebuilding one fragment is a single row of the inverted decode matrix
+applied to k surviving fragments. A a remote site can combine the
+fragments it holds and ship one fragment-sized partial instead of every
+fragment.
+
+Change-Id: I77ab4b35ad7eacafaef2f378a4a70dd4c26c2040"
+1014674,https://review.opendev.org/c/openstack/neutron-lib/+/1014674/1//COMMIT_MSG,openstack/neutron-lib,"Reject joined subnet service types
+
+A subnet service type such as
+""network:floatingip, network:router_gateway"" starts with a valid
+prefix, so it was accepted and stored as one service type. It matches
+no port's device_owner, so the subnet silently matches no ports. The
+openstackclient table output sorts the list and joins it with "", "",
+which makes the bad value look the same as a correct two-item list.
+
+Reject an entry if any comma-separated part after the first starts
+with a service type prefix. Rejecting all commas or whitespace would
+break valid entries: Nova sets device_owner to ""compute:<az>"", and
+availability zone names can contain commas and spaces, but not "":"".
+
+Closes-Bug: #2173644
+Change-Id: Idda646f316eb556808f799d1dfae2a51c460ee25
+Assisted-By: Claude Opus 5.5
+Signed-off-by: Mike Lowe <[email removed]>"
+1012246,https://review.opendev.org/c/openstack/freezer/+/1012246/1//COMMIT_MSG,openstack/freezer,"Delete the freezer-api records of removed cinder backups
+
+Removing cindernative backups reports the ids of their freezer-api
+records, which freezer-scheduler then deletes, since
+I30f2c8ec6444c9e00a33c770eb269f53fd41d114. Removing cinder backups
+reported nothing, so their records stayed in freezer-api after the
+backups were gone.
+
+Do for cinder backups what is done for cindernative ones:
+freezer-scheduler creates the record before running the backup and
+freezer-agent stores its id with the backup. A cinder backup lives in
+the storage rather than in Cinder, so the id goes into the headers
+stored with the backup stream, as x-object-meta-freezer-backup-id
+since Swift keeps only object metadata. A new storage method,
+get_stream_headers, reads the headers add_stream stored, and the admin
+action returns the ids of the backups it removes as
+deleted_freezer_backup_ids.
+
+The backups of several volumes (--cinder-vol-name) and of the retries
+of a backup share its record, which is reported once. Backups made
+before this change have no id, so their records are left in place.
+
+Assisted-By: Claude Opus 5.5 <[email removed]>
+Change-Id: Ic8f350cd70f5ed9a0da7a1de4c2e32b9ae028c3e
+Signed-off-by: Simon Zhou <[email removed]>"
+1017278,https://review.opendev.org/c/starlingx/test/+/1017278/1//COMMIT_MSG,starlingx/test,"Fix tunnel forwarder reuse across labs
+
+SSHTunnelRestClient cached its port forwarders by remote port only.
+When the active lab changed (for example from a system controller to
+one of its subclouds), a lookup for the same port returned the first
+lab's forwarder, so REST requests were sent to the wrong lab.
+
+Key the forwarder cache by (remote_host, remote_port) so each lab
+gets its own forwarder.
+
+Change-Id: I5eb1c667fbbac084da68c9b1fbbe61196e1c2c69
+Signed-off-by: Brian Freedman <[email removed]>"
+1016830,https://review.opendev.org/c/openstack/storlets/+/1016830/1//COMMIT_MSG,openstack/storlets,"Use md5 hash for socket name
+
+In linux path to a unix domain socket should be <= 108 bytes. In case
+storlet_id is quite long the generated socket path may exceed this
+length.
+
+Use md5 hash to limit the path length.
+
+Change-Id: Ie40ab10124732e6bf3089d66a6f226f919dc54f5
+Signed-off-by: Takashi Kajinami <[email removed]>"
+1014550,https://review.opendev.org/c/openstack/swift/+/1014550/1//COMMIT_MSG,openstack/swift,"sq? UploadPart: fixup part upload compat test
+
+Change-Id: I663b8ef92ee374f17ee100a982ed8ab17bcdfeb7
+Signed-off-by: Alistair Coles <[email removed]>"
+1003643,https://review.opendev.org/c/openstack/openstack-ansible-os_ironic/+/1003643/1//COMMIT_MSG,openstack/openstack-ansible-os_ironic,"Use Direct URL syntax for pip packages
+
+Usage of #egg has been deprecated and supplying extra requirements
+for the egg is no longer supported since pip 26.0 [1]
+
+Usage of Direct URL is conformant with PEP 508 [2]
+
+[1] https://pip.pypa.io/en/latest/news/#v26-0
+[2] https://peps.python.org/pep-0508/
+
+Change-Id: I92c2e7b3d47805806e6707ede1c6c72bc7d6f1c8
+Signed-off-by: Dmitriy Rabotyagov <[email removed]>"
+1016414,https://review.opendev.org/c/openstack/swift/+/1016414/1//COMMIT_MSG,openstack/swift,"sq? Validate object GET payload hashes in operation context
+
+An object path and GET method also identify requests for other S3
+operations, such as GetObjectAcl. AWS accepts a malformed payload hash
+for that operation even when GetObject rejects it. Checking the path
+in request construction therefore applies the GetObject rule too
+broadly.
+
+Classify the payload hash once and let GetObject explicitly apply the
+optional SigV4 format rule. Preserve the existing authentication and
+transport setup and the SigV2 behavior.
+
+This follows the same direction as the checksum work in [1]: controllers
+apply operation-specific validation with the context they need, while
+the request provides shared validation mechanics.
+
+[1] Related-Change: Iecf9aec7eea679daed09f5a08f1ee5daa6dc784f
+
+Assisted-By: Codex:GPT-6
+Change-Id: I56ed71b42d4b4b2139ee529bc753c8660937ea11
+Signed-off-by: Clay Gerrard <[email removed]>"
+940622,https://review.opendev.org/c/openstack/glance_store/+/940622/1//COMMIT_MSG,openstack/glance_store,"WIP: Test RBD store add in native thread
+
+Change-Id: I2ce1b340fbc78e8b09e4763465def699530a817a"
+1018062,https://review.opendev.org/c/starlingx/distcloud/+/1018062/1//COMMIT_MSG,starlingx/distcloud,"Mark subcloud out-of-sync when a release is removing
+
+This commit makes the software audit mark a subcloud as out-of-sync
+when any of its software releases is in the 'removing' state. The
+out-of-sync status lets the cleanup strategy run and finish removing
+the release.
+
+Test Plan:
+  Success cases:
+  - PASS: Audit a subcloud that has a release in 'removing' state and
+          verify the software endpoint status is out-of-sync.
+  - PASS: Run the cleanup strategy and verify the software endpoint
+          status transitions to in-sync.
+
+Closes-bug: 2178459
+
+Change-Id: I165faedc99d0dd7addab9e05c28356865d7279da
+Signed-off-by: Victor Romano <[email removed]>"
+797739,https://review.opendev.org/c/openstack/ironic/+/797739/1//COMMIT_MSG,openstack/ironic,"DNM/WIP - Add FIPS jobs
+
+This commit adds jobs to confirm ironic functionality when FIPS is
+enabled.  For simplicity, we have removed the other gate jobs until
+we get the jobs working, and then the ironic team can decide which
+jobs to keep.
+
+Change-Id: If026b9afd0356a4fd1ac0a2157a06b8d5b0b176c"
+1014242,https://review.opendev.org/c/openstack/ironic-tempest-plugin/+/1014242/1//COMMIT_MSG,openstack/ironic-tempest-plugin,"Remove stable/2025.1 job
+
+The branch was transitioned to the unmaintained phase.
+
+Generated-By: Opus 4.6
+Change-Id: I1733c46250be3ec13e51a065163a248b9a5cb9de
+Signed-off-by: Ghanshyam Maan <[email removed]>"
+1015293,https://review.opendev.org/c/openstack/neutron/+/1015293/1//COMMIT_MSG,openstack/neutron,"bgp: Use a constant for an LR policy
+
+TrivialFix
+
+Related-Bug: #2111276
+
+Change-Id: Ie98960501918a893f06b334245d18596a3a6dacf
+Signed-off-by: Jakub Libosvar <[email removed]>
+Signed-off-by: Hemanth Nakkina <[email removed]>
+(cherry picked from commit 6bdc9e97acd04e67af44ef6fc9372310c49ac57c)"
+1016450,https://review.opendev.org/c/openstack/service-types-authority/+/1016450/1//COMMIT_MSG,openstack/service-types-authority,"trivial: Fix identation in service-types.yaml
+
+Lists should be indented by 2 spaces to keep yamllint happy. It also
+makes this file much easier to read.
+
+Change-Id: I714ead9f7f80fb74720ebbce8313ae87071b6f62
+Signed-off-by: Stephen Finucane <[email removed]>"
+1006332,https://review.opendev.org/c/openstack/charm-cinder-ceph/+/1006332/1//COMMIT_MSG,openstack/charm-cinder-ceph,"Cleanup Zed CI
+
+* update:
+  - charmcraft.yaml for v3
+  - tox.ini to use py3.10 by default
+  - test-requirements.in to use zaza for juju3
+  - update test bundles to work with charmcraft v3
+* generate:
+  - merged-requirements-py310.txt
+  - test-requirements-py310.txt
+* add:
+   - update-requirements env to tox.ini
+* .zuul.yaml:
+  - switch to charm jobs to get py310 support
+
+Change-Id: I1d82157dea933d3d3e1dae8b3c83e4662c984eb0
+Signed-off-by: Zachary Raines <[email removed]>"
+1011471,https://review.opendev.org/c/openstack/cinder/+/1011471/1//COMMIT_MSG,openstack/cinder,"Add Glance preferred stores support
+
+Cinder can now send the configured ordered Glance store preferences
+to Glance when downloading an image. This helps deployments choose
+a local or co-located image copy.
+
+Implements blueprint glance-preferred-stores
+Assisted-By: claude-4.5-sonnet for tests and reno
+Change-Id: I9e3cd1645a4841f00dd13af9ff1a8b2e78c84ccf
+Signed-off-by: Abhishek Kekane <[email removed]>"
+1014103,https://review.opendev.org/c/openstack/cloudkitty/+/1014103/1//COMMIT_MSG,openstack/cloudkitty,"Fix incomplete query in State.get_metadata
+
+Filter by name was not applied due to missing re-assignment.
+
+Change-Id: I92e6a334e9c707c0fbb810c30c475b3fae7196b2
+Signed-off-by: Takashi Kajinami <[email removed]>"
+1014375,https://review.opendev.org/c/openstack/kolla-ansible/+/1014375/1//COMMIT_MSG,openstack/kolla-ansible,"Replace letsencrypt_cert_server in sample globals.yml
+
+The variable was split into letsencrypt_external_cert_server and
+letsencrypt_internal_cert_server [1], but globals.yml was not updated.
+
+[1] https://review.opendev.org/c/openstack/kolla-ansible/+/925971
+
+Change-Id: I4e0bfb6e8904dddaf8af2308792b94bcd4b1292a
+Signed-off-by: Bartosz Bezak <[email removed]>
+(cherry picked from commit e23cc0f2e536d8d7a30b55dbb8cdf37a999b75ad)"
