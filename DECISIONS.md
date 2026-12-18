@@ -325,6 +325,12 @@ Veli's words: "keep quartile as primary, add subject-only as second".
   each rule and the 50 hand labels (N = lacks rationale) must be at least 0.6; below it,
   H3b with that definition is reported as exploratory. Precision, recall and kappa are
   reported with 95% ranges either way.
+- **Result of the check (2026-12-18, `scripts/check_hand_labels.py`):** 48 of 50 messages
+  usable (2 labelled "?"). Veli labelled 40 Y, 3 L, 5 N. Primary rule: kappa 0.55
+  (0.03 below to 0.90), precision 3/5, recall 3/5. Subject-only rule: kappa 0.54 (0.00 to
+  1.00), precision 2/2, recall 2/5. Both are below 0.6, so **H3b is reported as
+  exploratory** for both definitions, as decided above. Every message labelled L has a
+  detected bug link.
 
 ## Still to decide
 
