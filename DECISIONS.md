@@ -321,7 +321,10 @@ Veli's words: "keep quartile as primary, add subject-only as second".
   and no linked bug or story: 420 changes. Reason: OpenStack's commit message convention
   puts the "why" in the body. Both definitions are checked against the 50 hand labels
   and both are reported.
-- Not yet decided: what level of agreement with the hand labels is enough.
+- **Agreement threshold (decided before comparing):** Veli: "use 0.6". Cohen's kappa between
+  each rule and the 50 hand labels (N = lacks rationale) must be at least 0.6; below it,
+  H3b with that definition is reported as exploratory. Precision, recall and kappa are
+  reported with 95% ranges either way.
 
 ## Still to decide
 
