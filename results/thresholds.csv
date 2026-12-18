@@ -1,0 +1,86 @@
+test,outcome,at_least,n_at_least,n_below,median_at_least,median_below,rank_biserial,share_at_least,share_below
+H1 lines,review_comments,2,1153,2260,64.0,23.0,0.288,,
+H1 lines,review_comments,3,819,2594,87.0,24.0,0.348,,
+H1 lines,review_comments,4,617,2796,108.0,25.0,0.412,,
+H1 lines,review_comments,5,491,2922,135.0,26.0,0.456,,
+H1 lines,review_comments,6,400,3013,155.5,26.0,0.501,,
+H1 files,review_comments,2,1153,2260,3.0,2.0,0.163,,
+H1 files,review_comments,3,819,2594,3.0,2.0,0.198,,
+H1 files,review_comments,4,617,2796,3.0,2.0,0.25,,
+H1 files,review_comments,5,491,2922,3.0,2.0,0.295,,
+H1 files,review_comments,6,400,3013,3.0,2.0,0.31,,
+H3a human,human_comments,2,895,1596,,,-0.09,0.391,0.481
+H3a human,human_comments,3,629,1862,,,-0.087,0.383,0.47
+H3a human,human_comments,4,468,2023,,,-0.1,0.368,0.467
+H3a human,human_comments,5,377,2114,,,-0.085,0.377,0.461
+H3a human,human_comments,6,310,2181,,,-0.088,0.371,0.459
+H4,human_comments,2,555,923,0.5,0.5,-0.056,,
+H4,human_comments,3,391,1087,0.5,0.5,-0.019,,
+H4,human_comments,4,292,1186,0.5,0.5,-0.022,,
+H4,human_comments,5,238,1240,0.5,0.5,-0.03,,
+H4,human_comments,6,199,1279,0.5,0.5,-0.047,,
+H6,human_comments,2,1114,2299,,,0.149,0.284,0.135
+H6,human_comments,3,781,2632,,,0.146,0.296,0.15
+H6,human_comments,4,575,2838,,,0.158,0.315,0.157
+H6,human_comments,5,457,2956,,,0.172,0.333,0.16
+H6,human_comments,6,371,3042,,,0.187,0.35,0.163
+H7,review_comments,2,1153,2260,,,0.237,0.56,0.323
+H7,review_comments,3,819,2594,,,0.239,0.585,0.346
+H7,review_comments,4,617,2796,,,0.251,0.609,0.358
+H7,review_comments,5,491,2922,,,0.25,0.617,0.368
+H7,review_comments,6,400,3013,,,0.248,0.622,0.374
+"H1 lines, human",human_comments,2,1114,2299,64.0,23.0,0.282,,
+"H1 lines, human",human_comments,3,781,2632,84.0,24.0,0.337,,
+"H1 lines, human",human_comments,4,575,2838,108.0,25.0,0.403,,
+"H1 lines, human",human_comments,5,457,2956,129.0,26.0,0.448,,
+"H1 lines, human",human_comments,6,371,3042,155.0,27.0,0.495,,
+"H1 files, human",human_comments,2,1114,2299,3.0,2.0,0.163,,
+"H1 files, human",human_comments,3,781,2632,3.0,2.0,0.192,,
+"H1 files, human",human_comments,4,575,2838,3.0,2.0,0.249,,
+"H1 files, human",human_comments,5,457,2956,3.0,2.0,0.294,,
+"H1 files, human",human_comments,6,371,3042,3.0,2.0,0.308,,
+"H7, human",human_comments,2,1114,2299,,,0.219,0.551,0.332
+"H7, human",human_comments,3,781,2632,,,0.222,0.575,0.353
+"H7, human",human_comments,4,575,2838,,,0.23,0.595,0.365
+"H7, human",human_comments,5,457,2956,,,0.226,0.6,0.373
+"H7, human",human_comments,6,371,3042,,,0.228,0.606,0.379
+H7 without CI commands,review_no_ci,2,1049,2364,,,0.168,0.52,0.352
+H7 without CI commands,review_no_ci,3,752,2661,,,0.194,0.555,0.361
+H7 without CI commands,review_no_ci,4,568,2845,,,0.213,0.581,0.368
+H7 without CI commands,review_no_ci,5,458,2955,,,0.225,0.598,0.373
+H7 without CI commands,review_no_ci,6,380,3033,,,0.23,0.608,0.378
+"H7 without CI commands, human",human_no_ci,2,1003,2410,,,0.143,0.504,0.361
+"H7 without CI commands, human",human_no_ci,3,708,2705,,,0.17,0.538,0.368
+"H7 without CI commands, human",human_no_ci,4,529,2884,,,0.191,0.565,0.374
+"H7 without CI commands, human",human_no_ci,5,424,2989,,,0.199,0.578,0.379
+"H7 without CI commands, human",human_no_ci,6,354,3059,,,0.212,0.593,0.381
+H6 OpenDev-wide,human_comments,2,1114,2299,,,0.059,0.092,0.032
+H6 OpenDev-wide,human_comments,3,781,2632,,,0.054,0.093,0.039
+H6 OpenDev-wide,human_comments,4,575,2838,,,0.07,0.11,0.04
+H6 OpenDev-wide,human_comments,5,457,2956,,,0.079,0.12,0.041
+H6 OpenDev-wide,human_comments,6,371,3042,,,0.087,0.129,0.042
+H4 touches any core,human_comments,2,555,923,1.0,1.0,-0.037,,
+H4 touches any core,human_comments,3,391,1087,1.0,1.0,0.005,,
+H4 touches any core,human_comments,4,292,1186,1.0,1.0,0.0,,
+H4 touches any core,human_comments,5,238,1240,1.0,1.0,0.003,,
+H4 touches any core,human_comments,6,199,1279,1.0,1.0,-0.006,,
+H3b human,human_comments,2,1114,2299,,,-0.088,0.181,0.27
+H3b human,human_comments,3,781,2632,,,-0.083,0.177,0.26
+H3b human,human_comments,4,575,2838,,,-0.072,0.181,0.253
+H3b human,human_comments,5,457,2956,,,-0.056,0.193,0.248
+H3b human,human_comments,6,371,3042,,,-0.062,0.186,0.248
+"H3b subject-only, human",human_comments,2,1114,2299,,,-0.028,0.104,0.132
+"H3b subject-only, human",human_comments,3,781,2632,,,-0.025,0.104,0.129
+"H3b subject-only, human",human_comments,4,575,2838,,,-0.01,0.115,0.125
+"H3b subject-only, human",human_comments,5,457,2956,,,-0.003,0.12,0.123
+"H3b subject-only, human",human_comments,6,371,3042,,,-0.014,0.111,0.125
+H8,human_comments,2,1110,1619,29.67,20.41,0.102,,
+H8,human_comments,3,778,1951,35.46,21.32,0.122,,
+H8,human_comments,4,572,2157,35.805,22.34,0.118,,
+H8,human_comments,5,456,2273,35.805,22.53,0.134,,
+H8,human_comments,6,370,2359,44.97,22.53,0.163,,
+H8 first round,first_round_human_comments,2,859,1870,29.68,21.935000000000002,0.084,,
+H8 first round,first_round_human_comments,3,495,2234,35.46,22.485,0.109,,
+H8 first round,first_round_human_comments,4,305,2424,44.54,22.705,0.148,,
+H8 first round,first_round_human_comments,5,210,2519,45.2,22.9,0.166,,
+H8 first round,first_round_human_comments,6,149,2580,45.74,23.275,0.154,,

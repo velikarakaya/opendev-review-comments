@@ -1,0 +1,21 @@
+test,hypothesis,predictor,outcome,changes,rho,p,family,n_yes,median_yes,mean_yes,n_no,median_no,mean_no,p_holm
+H1 lines,H1,lines_first,review_comments,3413,0.249,3.0701883060194095e-49,holm,,,,,,,1.8421129836116456e-48
+H1 files,H1,files_first,review_comments,3413,0.147,5.429301770969385e-18,holm,,,,,,,2.171720708387754e-17
+H3a human,H3a,no_test_first,human_comments,2491,-0.1,6.116469733588822e-07,holm,1117.0,0.0,2.16,1374.0,1.0,3.13,1.8349409200766465e-06
+H3a bot,H3a,no_test_first,automated_per_ps,2491,-0.052,0.009980402119375387,holm,1117.0,0.0,0.02,1374.0,0.0,0.08,0.019960804238750775
+H4,H4,core_share,human_comments,1478,-0.053,0.041361245363843065,holm,,,,,,,0.041361245363843065
+H6,H6,newcomer_project,human_comments,3413,0.196,8.54864068656762e-31,holm,626.0,2.0,4.23,2787.0,0.0,2.22,4.27432034328381e-30
+H7,H7,zuul_failed_any,review_comments,3413,0.252,9.841432436497413e-51,holm,1377.0,1.0,4.68,2036.0,0.0,1.62,6.889002705548189e-50
+"H1 lines, human",H1,lines_first,human_comments,3413,0.237,8.286845973629381e-45,alongside,,,,,,,
+"H1 files, human",H1,files_first,human_comments,3413,0.145,2.1828336400269897e-17,alongside,,,,,,,
+"H7, human",H7,zuul_failed_any,human_comments,3413,0.23,3.875337662055601e-42,alongside,1377.0,1.0,4.08,2036.0,0.0,1.58,
+H7 without CI commands,H7,zuul_failed_any,review_no_ci,3413,0.161,3.1886796026170486e-21,alongside,1377.0,1.0,4.29,2036.0,0.0,1.61,
+"H7 without CI commands, human",H7,zuul_failed_any,human_no_ci,3413,0.136,1.8504151329841163e-15,alongside,1377.0,1.0,3.68,2036.0,0.0,1.57,
+H6 OpenDev-wide,H6,newcomer_opendev,human_comments,3413,0.141,1.518414704005054e-16,alongside,176.0,2.0,6.0,3237.0,1.0,2.4,
+H4 touches any core,H4,touches_core,human_comments,1478,-0.05,0.05614272047456536,alongside,,,,,,,
+H3b human,H3b,short_no_rationale,human_comments,3413,-0.121,1.3321996360233147e-12,exploratory,822.0,0.0,2.55,2591.0,1.0,2.6,
+H3b bot,H3b,short_no_rationale,automated_per_ps,3413,-0.015,0.3711784493906001,exploratory,822.0,0.0,0.03,2591.0,0.0,0.05,
+"H3b subject-only, human",H3b,subject_only_no_link,human_comments,3413,-0.054,0.001766018277042629,exploratory,420.0,0.0,3.05,2993.0,1.0,2.52,
+"H3b subject-only, bot",H3b,subject_only_no_link,automated_per_ps,3413,-0.003,0.8406266138305866,exploratory,420.0,0.0,0.04,2993.0,0.0,0.05,
+H8,H8,hours_to_first_review,human_comments,2729,0.116,1.2797137621289116e-09,exploratory,,,,,,,
+H8 first round,H8,hours_to_first_review,first_round_human_comments,2729,0.103,6.009364440855344e-08,exploratory,,,,,,,

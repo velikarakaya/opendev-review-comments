@@ -1,0 +1,20 @@
+outcome,part,term,ratio,low,high,p,changes
+review_comments,any comment (logit),const,0.299,0.173,0.518,1.618319967939114e-05,3413
+review_comments,any comment (logit),log_lines,1.241,1.133,1.359,3.532231653800289e-06,3413
+review_comments,any comment (logit),log_files,0.764,0.617,0.945,0.013316708964789228,3413
+review_comments,any comment (logit),has_test_first,0.979,0.692,1.383,0.9028593475412385,3413
+review_comments,any comment (logit),no_code_first,1.063,0.702,1.609,0.7731912646629555,3413
+review_comments,any comment (logit),short_no_rationale,0.629,0.427,0.924,0.018246134649271953,3413
+review_comments,any comment (logit),newcomer_project,2.537,1.848,3.481,8.243092924460017e-09,3413
+review_comments,any comment (logit),zuul_failed_any,2.485,1.868,3.305,3.9145372344266326e-10,3413
+review_comments,any comment (logit),branch_main,1.835,1.19,2.83,0.006042148441691395,3413
+review_comments,how many (truncated NB),const,0.053,0.028,0.098,1.6150947794441787e-20,1810
+review_comments,how many (truncated NB),log_lines,1.681,1.528,1.849,1.671775246755335e-26,1810
+review_comments,how many (truncated NB),log_files,0.855,0.68,1.075,0.1797480115011063,1810
+review_comments,how many (truncated NB),has_test_first,0.718,0.527,0.977,0.035228871980406015,1810
+review_comments,how many (truncated NB),no_code_first,0.992,0.744,1.323,0.9572930762030893,1810
+review_comments,how many (truncated NB),short_no_rationale,1.136,0.805,1.603,0.4685662424036491,1810
+review_comments,how many (truncated NB),newcomer_project,1.509,1.191,1.91,0.0006417877879562019,1810
+review_comments,how many (truncated NB),zuul_failed_any,2.243,1.765,2.849,3.814621640182329e-11,1810
+review_comments,how many (truncated NB),branch_main,3.795,2.706,5.324,1.1206720582443709e-14,1810
+review_comments,how many (truncated NB),alpha,63.758,5.04,806.629,0.0013317023355834112,1810

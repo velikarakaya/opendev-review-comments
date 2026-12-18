@@ -92,3 +92,17 @@ python3 -m unittest discover tests
    prints the agreement (with Cohen's kappa for H3b).
 7. The tests check the rules for closing time, bots, authors, message text, emails and
    file types.
+
+## Hypothesis tests
+
+```bash
+.venv/bin/python scripts/analyse.py
+```
+
+Runs the tests fixed in DECISIONS.md on the 3,413 primary changes and writes `results/`:
+`tests.csv` (one Spearman test per hypothesis, Holm over the 7 confirmatory tests, group
+medians and means), `thresholds.csv` (each predictor at 2, 3, 4, 5 and 6+ comments,
+descriptive), `model_review_comments.csv` and `model_human_comments.csv` (the hurdle
+model: a logit for any comment, then a zero-truncated negative binomial for how many,
+standard errors clustered by project), `model_h8.csv` and `h2.csv`.
+

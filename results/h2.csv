@@ -1,0 +1,4 @@
+measure,very_small_lines,medium_lines,n_small,n_medium,median_small,median_medium,mean_small,mean_medium,rank_biserial,p
+density,1-8,8-120.75,915,1621,0.0,0.014492753623188406,0.3339,0.0589,0.057,0.010931058621813834
+human_comments,1-8,8-120.75,915,1621,0.0,1.0,0.9224,1.8735,-0.176,1.436543578974517e-15
+share with >= 1 human comment,,,915,1621,,,0.404,0.539,,
