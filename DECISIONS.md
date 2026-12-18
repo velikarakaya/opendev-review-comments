@@ -290,6 +290,17 @@ Veli's words: "for f2 count them as automated review, for r3 i pick a" (R2 and R
 - **K1:** "top decile" is the top 10% of the files changed at least once in the project
   in the 12 months (H4).
 - **K2:** H4 uses the files of the first patch set.
+- **K3 (decided 2026-12-18, before testing):** Veli: "for sensivity we should look any file.
+  our main observation must be builded upon code files". Primary: core files are ranked
+  among code files only, and only the change's code files are compared (test files,
+  documentation, YAML, release notes and generated files left out, as in the file rules
+  of point 7). Sensitivity: any file (K1 as first written). Seen before this decision: of
+  1,433 primary changes touching a core file (any file), 472 touched only core test, docs
+  or YAML files, such as values.yaml and tox.ini. With code files, 1,478 primary changes
+  have a code file in their first patch set; 689 have none and are left out of primary H4.
+- **Commit counting for H4 (Claude's call, open to change):** every non-merge commit on
+  the main branch counts, including a second copy of the same patch that came in through
+  a merged branch (opendev.org's file history page hides such copies).
 - **H7 amended (2026-12-18, before testing).** Veli: "for h7 ci failure prs gets more code
   review comments my expecetation is this", confirmed as "Yes, record it". H7 now reads:
   "changes with a failing Verified/Zuul result get more code review comments", with

@@ -1,89 +1,414 @@
-change,url,project,branch,core_share,details
-1010627,https://review.opendev.org/c/openstack/mistral/+/1010627,openstack/mistral,master,0.5,"Window: 12 months before 2026-10-15 09:41 UTC. 260 files changed in it; core = changed in at least 2 commits.
+change,url,project,branch,core_share,core_share_any,details
+1010627,https://review.opendev.org/c/openstack/mistral/+/1010627,openstack/mistral,master,,0.5,"Window: 2025-10-15 to 2026-10-15 09:41 UTC (the 12 months before the change was created).
+Core code file: changed in at least 3 commits. Core (any file): at least 2.
+Commits are counted on the full history of the main branch. The opendev.org
+history page can show fewer when the same patch came in twice through a merged
+branch; then check that each listed commit ID changes the file.
 
-CORE    2 commits  mistral/tests/unit/api/v2/test_members.py
-      https://opendev.org/openstack/mistral/commits/branch/master/mistral/tests/unit/api/v2/test_members.py
-        0 commits  mistral/tests/unit/engine/test_cron_trigger.py
-      https://opendev.org/openstack/mistral/commits/branch/master/mistral/tests/unit/engine/test_cron_trigger.py"
-1011978,https://review.opendev.org/c/openstack/openstack-helm/+/1011978,openstack/openstack-helm,master,0.5,"Window: 12 months before 2026-10-23 04:36 UTC. 3246 files changed in it; core = changed in at least 4 commits.
+mistral/tests/unit/api/v2/test_members.py
+  2 commits in the window: core (any file), not a code file
+    8fe77b42 2026-10-12
+    24ce8a16 2026-10-08
+  history: https://opendev.org/openstack/mistral/commits/branch/master/mistral/tests/unit/api/v2/test_members.py
 
-        0 commits  neutron/templates/bin/_neutron-ovn-init.sh.tpl
-      https://opendev.org/openstack/openstack-helm/commits/branch/master/neutron/templates/bin/_neutron-ovn-init.sh.tpl
-CORE   55 commits  neutron/values.yaml
-      https://opendev.org/openstack/openstack-helm/commits/branch/master/neutron/values.yaml"
-1017349,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1017349,starlingx/ansible-playbooks,master,0.375,"Window: 12 months before 2026-11-25 13:15 UTC. 3124 files changed in it; core = changed in at least 4 commits.
+mistral/tests/unit/engine/test_cron_trigger.py
+  0 commits in the window: not core, not a code file
+  history: https://opendev.org/openstack/mistral/commits/branch/master/mistral/tests/unit/engine/test_cron_trigger.py
+"
+1011978,https://review.opendev.org/c/openstack/openstack-helm/+/1011978,openstack/openstack-helm,master,0.0,0.5,"Window: 2025-10-23 to 2026-10-23 04:36 UTC (the 12 months before the change was created).
+Core code file: changed in at least 3 commits. Core (any file): at least 4.
+Commits are counted on the full history of the main branch. The opendev.org
+history page can show fewer when the same patch came in twice through a merged
+branch; then check that each listed commit ID changes the file.
 
-        1 commits  .coveragerc
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/.coveragerc
-CORE   19 commits  playbookconfig/src/playbooks/roles/backup/backup-system/tasks/main.yml
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/backup/backup-system/tasks/main.yml
-CORE    5 commits  playbookconfig/src/playbooks/roles/backup/prepare-env/tasks/main.yml
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/backup/prepare-env/tasks/main.yml
-        2 commits  playbookconfig/src/playbooks/roles/backup/prepare-env/vars/main.yml
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/backup/prepare-env/vars/main.yml
-CORE   12 commits  playbookconfig/src/playbooks/roles/optimized-restore/complete-restore/tasks/main.yml
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/optimized-restore/complete-restore/tasks/main.yml
-CORE   14 commits  playbookconfig/src/playbooks/roles/optimized-restore/prepare-env/tasks/main.yml
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/optimized-restore/prepare-env/tasks/main.yml
-CORE    7 commits  playbookconfig/src/playbooks/roles/optimized-restore/restore-data/tasks/restore-ceph-data.yml
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/optimized-restore/restore-data/tasks/restore-ceph-data.yml
-CORE   20 commits  playbookconfig/src/playbooks/roles/optimized-restore/restore-data/tasks/restore-postgres-and-sysinv.yml
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/optimized-restore/restore-data/tasks/restore-postgres-and-sysinv.yml
-        2 commits  playbookconfig/src/playbooks/roles/recover-ceph-data/files/prepare_ceph_partitions.py
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/recover-ceph-data/files/prepare_ceph_partitions.py
-        2 commits  playbookconfig/src/playbooks/roles/recover-ceph-data/files/recover_ceph_data.py
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/recover-ceph-data/files/recover_ceph_data.py
-        3 commits  playbookconfig/src/playbooks/roles/recover-ceph-data/files/recover_cephfs.sh
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/recover-ceph-data/files/recover_cephfs.sh
-CORE    5 commits  playbookconfig/src/playbooks/roles/recover-ceph-data/tasks/main.yml
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/recover-ceph-data/tasks/main.yml
-        2 commits  playbookconfig/src/playbooks/roles/recover-ceph-data/vars/main.yml
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/recover-ceph-data/vars/main.yml
-        2 commits  playbookconfig/src/playbooks/roles/restore-openstack/prepare-env/tasks/main.yml
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/restore-openstack/prepare-env/tasks/main.yml
-CORE   18 commits  playbookconfig/src/playbooks/roles/restore-platform/restore-more-data/tasks/main.yml
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/restore-platform/restore-more-data/tasks/main.yml
-CORE    4 commits  playbookconfig/src/playbooks/roles/restore-platform/restore-more-data/vars/main.yml
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/restore-platform/restore-more-data/vars/main.yml
-        2 commits  playbookconfig/src/playbooks/test/tc_recover_ceph_data.yml
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/test/tc_recover_ceph_data.yml
-        1 commits  tests/unit/test_ansible_playbooks_remaining.py
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_ansible_playbooks_remaining.py
-        2 commits  tests/unit/test_keystone_endpoints.py
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_keystone_endpoints.py
-        1 commits  tests/unit/test_mocked_large_modules.py
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_mocked_large_modules.py
-        2 commits  tests/unit/test_roles_storage.py
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_roles_storage.py
-        2 commits  tests/unit/test_roles_utilities.py
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_roles_utilities.py
-        2 commits  tests/unit/test_roles_utilities_deep.py
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_roles_utilities_deep.py
-        2 commits  tests/unit/test_rook_ceph_download.py
-      https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_rook_ceph_download.py"
-1011782,https://review.opendev.org/c/openstack/neutron-lib/+/1011782,openstack/neutron-lib,master,1.0,"Window: 12 months before 2026-10-21 20:43 UTC. 439 files changed in it; core = changed in at least 4 commits.
+neutron/templates/bin/_neutron-ovn-init.sh.tpl
+  0 commits in the window: not core
+  history: https://opendev.org/openstack/openstack-helm/commits/branch/master/neutron/templates/bin/_neutron-ovn-init.sh.tpl
 
-CORE    4 commits  neutron_lib/api/definitions/multiprovidernet.py
-      https://opendev.org/openstack/neutron-lib/commits/branch/master/neutron_lib/api/definitions/multiprovidernet.py
-CORE    4 commits  neutron_lib/api/definitions/vlantransparent.py
-      https://opendev.org/openstack/neutron-lib/commits/branch/master/neutron_lib/api/definitions/vlantransparent.py
-CORE   13 commits  pyproject.toml
-      https://opendev.org/openstack/neutron-lib/commits/branch/master/pyproject.toml"
-1014526,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014526,starlingx/openstack-armada-app,master,0.0,"Window: 12 months before 2026-11-06 13:58 UTC. 969 files changed in it; core = changed in at least 5 commits.
+neutron/values.yaml
+  55 commits in the window: core (any file), not a code file
+    caccda6e 2026-10-23
+    0a9b53cd 2026-10-22
+    025ee069 2026-10-20
+    cef6b990 2026-10-17
+    d3c8ac71 2026-10-16
+    ed85ddfb 2026-10-16
+    cb8a7b59 2026-10-15
+    1275eff8 2026-10-15
+    719efb71 2026-10-13
+    175b61e0 2026-10-07
+    28102470 2026-09-30
+    b847322e 2026-09-30
+    96eccac0 2026-09-29
+    1c095f37 2026-09-29
+    0b800962 2026-09-24
+    4e05862f 2026-09-23
+    b8f14932 2026-09-22
+    11d35053 2026-09-22
+    65f89744 2026-09-15
+    dd5656a9 2026-09-09
+    082d92b4 2026-08-27
+    13fba8af 2026-08-26
+    0294cf83 2026-08-20
+    644e7d76 2026-08-20
+    e0b4ac0e 2026-08-17
+    d91658ab 2026-08-01
+    fd5baacc 2026-07-27
+    11592d60 2026-07-23
+    5340e677 2026-07-17
+    d141687d 2026-07-02
+    6ec11324 2026-06-18
+    9d891d3e 2026-06-12
+    72bc3884 2026-06-08
+    fcf1cd19 2026-05-27
+    e66e0ecb 2026-05-06
+    4df43bd8 2026-05-04
+    105a735c 2026-04-22
+    8077e00f 2026-04-18
+    c665eedf 2026-04-14
+    84b08bf6 2026-04-10
+    ae0f1847 2026-03-26
+    f82fe597 2026-03-11
+    3bc47c1e 2026-03-03
+    42fd5a3b 2026-02-26
+    93876fa6 2026-02-25
+    645bfa08 2026-02-23
+    0408ccdd 2026-01-17
+    0b5a30b3 2026-01-05
+    527d0578 2025-12-22
+    9b270fe3 2025-12-17
+    67e8d927 2025-12-04
+    02f5fab8 2025-11-26
+    c1be7b83 2025-11-26
+    9a28908d 2025-11-26
+    40c03a46 2025-11-24
+  history: https://opendev.org/openstack/openstack-helm/commits/branch/master/neutron/values.yaml
+"
+1017349,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1017349,starlingx/ansible-playbooks,master,0.25,0.375,"Window: 2025-11-25 to 2026-11-25 13:15 UTC (the 12 months before the change was created).
+Core code file: changed in at least 3 commits. Core (any file): at least 4.
+Commits are counted on the full history of the main branch. The opendev.org
+history page can show fewer when the same patch came in twice through a merged
+branch; then check that each listed commit ID changes the file.
 
-        2 commits  upstream/openstack/python-cinderclient/debian/bullseye/patches/0001-Add-location-parameter-for-volume-backup-creation.patch
-      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-cinderclient/debian/bullseye/patches/0001-Add-location-parameter-for-volume-backup-creation.patch
-        2 commits  upstream/openstack/python-cinderclient/debian/bullseye/patches/series
-      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-cinderclient/debian/bullseye/patches/series
-        2 commits  upstream/openstack/python-cinderclient/debian/trixie/patches/0001-Add-location-parameter-for-volume-backup-creation.patch
-      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-cinderclient/debian/trixie/patches/0001-Add-location-parameter-for-volume-backup-creation.patch
-        2 commits  upstream/openstack/python-cinderclient/debian/trixie/patches/series
-      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-cinderclient/debian/trixie/patches/series
-        2 commits  upstream/openstack/python-openstackclient/debian/bullseye/patches/0002-Volume-backup-location-metadata-with-default-ceph-v3.patch
-      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-openstackclient/debian/bullseye/patches/0002-Volume-backup-location-metadata-with-default-ceph-v3.patch
-        2 commits  upstream/openstack/python-openstackclient/debian/bullseye/patches/series
-      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-openstackclient/debian/bullseye/patches/series
-        1 commits  upstream/openstack/python-openstackclient/debian/trixie/patches/0002-Volume-backup-location-metadata-no-default-v3.patch
-      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-openstackclient/debian/trixie/patches/0002-Volume-backup-location-metadata-no-default-v3.patch
-        4 commits  upstream/openstack/python-openstackclient/debian/trixie/patches/series
-      https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-openstackclient/debian/trixie/patches/series"
+.coveragerc
+  1 commits in the window: not core
+    3fb32198 2026-08-04
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/.coveragerc
+
+playbookconfig/src/playbooks/roles/backup/backup-system/tasks/main.yml
+  19 commits in the window: core (any file), not a code file
+    6985e09c 2026-11-20
+    d1b9b99c 2026-11-16
+    57eb386c 2026-11-11
+    f8893443 2026-10-07
+    b0b30791 2026-10-05
+    df4f4466 2026-09-19
+    e19165c6 2026-09-13
+    d72cb2b8 2026-09-10
+    793a5e2c 2026-08-31
+    99cefd10 2026-08-27
+    67cf5900 2026-08-18
+    ea5c4a08 2026-08-12
+    42d6d907 2026-04-15
+    b5dab062 2026-04-10
+    23b582e8 2026-04-10
+    76703bf6 2026-04-10
+    e3c8fd84 2026-03-17
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/backup/backup-system/tasks/main.yml
+
+playbookconfig/src/playbooks/roles/backup/prepare-env/tasks/main.yml
+  5 commits in the window: core (any file), not a code file
+    26fe18e8 2026-10-06
+    7509094d 2026-10-01
+    8004dd6f 2026-03-13
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/backup/prepare-env/tasks/main.yml
+
+playbookconfig/src/playbooks/roles/backup/prepare-env/vars/main.yml
+  2 commits in the window: not core, not a code file
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/backup/prepare-env/vars/main.yml
+
+playbookconfig/src/playbooks/roles/optimized-restore/complete-restore/tasks/main.yml
+  12 commits in the window: core (any file), not a code file
+    6519e3d6 2026-11-06
+    c2b528b2 2026-09-16
+    d2bd8d44 2026-08-19
+    9760236e 2026-06-09
+    35e28b1f 2026-05-28
+    84010a9f 2026-05-27
+    343ef58c 2026-05-25
+    ccbad1a1 2026-05-14
+    52f7fdf8 2026-05-08
+    23b582e8 2026-04-10
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/optimized-restore/complete-restore/tasks/main.yml
+
+playbookconfig/src/playbooks/roles/optimized-restore/prepare-env/tasks/main.yml
+  14 commits in the window: core (any file), not a code file
+    fedd151e 2026-09-25
+    107064df 2026-08-18
+    cbcae0ad 2026-08-18
+    67b7890d 2026-07-28
+    321634dd 2026-07-20
+    4c7f0e93 2026-06-23
+    e71c35a7 2026-06-23
+    c2096264 2026-06-11
+    9760236e 2026-06-09
+    2d4c8ca2 2026-05-28
+    5a62dcd6 2026-05-18
+    def2d558 2026-05-18
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/optimized-restore/prepare-env/tasks/main.yml
+
+playbookconfig/src/playbooks/roles/optimized-restore/restore-data/tasks/restore-ceph-data.yml
+  7 commits in the window: core (any file), not a code file
+    c2096264 2026-06-11
+    9760236e 2026-06-09
+    23b582e8 2026-04-10
+    b9fa1f74 2026-03-18
+    83d900a5 2026-03-06
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/optimized-restore/restore-data/tasks/restore-ceph-data.yml
+
+playbookconfig/src/playbooks/roles/optimized-restore/restore-data/tasks/restore-postgres-and-sysinv.yml
+  20 commits in the window: core (any file), not a code file
+    4cf91ea4 2026-09-09
+    0e085f9c 2026-08-25
+    d2bd8d44 2026-08-19
+    49a45c4a 2026-08-07
+    b2caf9cf 2026-07-31
+    321634dd 2026-07-20
+    81e1d47c 2026-07-07
+    a4eeda0f 2026-06-17
+    c2096264 2026-06-11
+    3af70925 2026-05-25
+    343ef58c 2026-05-25
+    d1fccf9f 2026-05-20
+    08a3f67c 2026-05-19
+    3ad67bbb 2026-05-14
+    ccbad1a1 2026-05-14
+    e500cf49 2026-04-10
+    23b582e8 2026-04-10
+    76703bf6 2026-04-10
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/optimized-restore/restore-data/tasks/restore-postgres-and-sysinv.yml
+
+playbookconfig/src/playbooks/roles/recover-ceph-data/files/prepare_ceph_partitions.py
+  2 commits in the window: not core
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/recover-ceph-data/files/prepare_ceph_partitions.py
+
+playbookconfig/src/playbooks/roles/recover-ceph-data/files/recover_ceph_data.py
+  2 commits in the window: not core
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/recover-ceph-data/files/recover_ceph_data.py
+
+playbookconfig/src/playbooks/roles/recover-ceph-data/files/recover_cephfs.sh
+  3 commits in the window: CORE CODE
+    54a2dcf1 2026-02-23
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/recover-ceph-data/files/recover_cephfs.sh
+
+playbookconfig/src/playbooks/roles/recover-ceph-data/tasks/main.yml
+  5 commits in the window: core (any file), not a code file
+    b5dab062 2026-04-10
+    23b582e8 2026-04-10
+    76703bf6 2026-04-10
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/recover-ceph-data/tasks/main.yml
+
+playbookconfig/src/playbooks/roles/recover-ceph-data/vars/main.yml
+  2 commits in the window: not core, not a code file
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/recover-ceph-data/vars/main.yml
+
+playbookconfig/src/playbooks/roles/restore-openstack/prepare-env/tasks/main.yml
+  2 commits in the window: not core, not a code file
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/restore-openstack/prepare-env/tasks/main.yml
+
+playbookconfig/src/playbooks/roles/restore-platform/restore-more-data/tasks/main.yml
+  18 commits in the window: core (any file), not a code file
+    d1b9b99c 2026-11-16
+    57eb386c 2026-11-11
+    378e7369 2026-09-24
+    ab7dcfe0 2026-08-19
+    d0696364 2026-08-07
+    47bf5bf6 2026-08-05
+    87b89f6e 2026-07-29
+    c0cf7b58 2026-07-13
+    9b27cce2 2026-05-20
+    83c040ed 2026-04-30
+    b5dab062 2026-04-10
+    23b582e8 2026-04-10
+    76703bf6 2026-04-10
+    b9fa1f74 2026-03-18
+    83d900a5 2026-03-06
+    635cf6cc 2026-02-20
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/restore-platform/restore-more-data/tasks/main.yml
+
+playbookconfig/src/playbooks/roles/restore-platform/restore-more-data/vars/main.yml
+  4 commits in the window: core (any file), not a code file
+    d0696364 2026-08-07
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+    5072e37e 2026-01-07
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/roles/restore-platform/restore-more-data/vars/main.yml
+
+playbookconfig/src/playbooks/test/tc_recover_ceph_data.yml
+  2 commits in the window: not core, not a code file
+    b6837e72 2026-02-11
+    7eec2fee 2026-01-20
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/playbookconfig/src/playbooks/test/tc_recover_ceph_data.yml
+
+tests/unit/test_ansible_playbooks_remaining.py
+  1 commits in the window: not core, not a code file
+    3fb32198 2026-08-04
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_ansible_playbooks_remaining.py
+
+tests/unit/test_keystone_endpoints.py
+  2 commits in the window: not core, not a code file
+    5ef342af 2026-11-04
+    3fb32198 2026-08-04
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_keystone_endpoints.py
+
+tests/unit/test_mocked_large_modules.py
+  1 commits in the window: not core, not a code file
+    3fb32198 2026-08-04
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_mocked_large_modules.py
+
+tests/unit/test_roles_storage.py
+  2 commits in the window: not core, not a code file
+    5ef342af 2026-11-04
+    3fb32198 2026-08-04
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_roles_storage.py
+
+tests/unit/test_roles_utilities.py
+  2 commits in the window: not core, not a code file
+    5ef342af 2026-11-04
+    3fb32198 2026-08-04
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_roles_utilities.py
+
+tests/unit/test_roles_utilities_deep.py
+  2 commits in the window: not core, not a code file
+    5ef342af 2026-11-04
+    3fb32198 2026-08-04
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_roles_utilities_deep.py
+
+tests/unit/test_rook_ceph_download.py
+  2 commits in the window: not core, not a code file
+    5ef342af 2026-11-04
+    3fb32198 2026-08-04
+  history: https://opendev.org/starlingx/ansible-playbooks/commits/branch/master/tests/unit/test_rook_ceph_download.py
+"
+1011782,https://review.opendev.org/c/openstack/neutron-lib/+/1011782,openstack/neutron-lib,master,0.3333,1.0,"Window: 2025-10-21 to 2026-10-21 20:43 UTC (the 12 months before the change was created).
+Core code file: changed in at least 5 commits. Core (any file): at least 4.
+Commits are counted on the full history of the main branch. The opendev.org
+history page can show fewer when the same patch came in twice through a merged
+branch; then check that each listed commit ID changes the file.
+
+neutron_lib/api/definitions/multiprovidernet.py
+  4 commits in the window: core (any file)
+    a97e51d 2026-10-21
+    230d219 2026-06-16
+    b8010af 2026-06-16
+    aa674e6 2026-06-16
+  history: https://opendev.org/openstack/neutron-lib/commits/branch/master/neutron_lib/api/definitions/multiprovidernet.py
+
+neutron_lib/api/definitions/vlantransparent.py
+  4 commits in the window: core (any file)
+    a97e51d 2026-10-21
+    230d219 2026-06-16
+    b8010af 2026-06-16
+    aa674e6 2026-06-16
+  history: https://opendev.org/openstack/neutron-lib/commits/branch/master/neutron_lib/api/definitions/vlantransparent.py
+
+pyproject.toml
+  13 commits in the window: CORE CODE
+    8ca5971 2026-10-21
+    a97e51d 2026-10-21
+    413aff2 2026-10-21
+    10ed974 2026-10-14
+    6822ff1 2026-10-09
+    ad483d9 2026-09-30
+    a215cd1 2026-07-08
+    0206cb6 2026-07-07
+    cc6c8e2 2026-06-06
+    2c0d114 2026-05-14
+    9b573f2 2026-02-17
+    ea75b13 2026-01-20
+    19f92f6 2026-01-20
+  history: https://opendev.org/openstack/neutron-lib/commits/branch/master/pyproject.toml
+"
+1014526,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014526,starlingx/openstack-armada-app,master,0.125,0.0,"Window: 2025-11-06 to 2026-11-06 13:58 UTC (the 12 months before the change was created).
+Core code file: changed in at least 4 commits. Core (any file): at least 5.
+Commits are counted on the full history of the main branch. The opendev.org
+history page can show fewer when the same patch came in twice through a merged
+branch; then check that each listed commit ID changes the file.
+
+upstream/openstack/python-cinderclient/debian/bullseye/patches/0001-Add-location-parameter-for-volume-backup-creation.patch
+  2 commits in the window: not core
+    ccdb1f2 2026-05-14
+    1b5ec2e 2026-05-14
+  history: https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-cinderclient/debian/bullseye/patches/0001-Add-location-parameter-for-volume-backup-creation.patch
+
+upstream/openstack/python-cinderclient/debian/bullseye/patches/series
+  2 commits in the window: not core
+    ccdb1f2 2026-05-14
+    1b5ec2e 2026-05-14
+  history: https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-cinderclient/debian/bullseye/patches/series
+
+upstream/openstack/python-cinderclient/debian/trixie/patches/0001-Add-location-parameter-for-volume-backup-creation.patch
+  2 commits in the window: not core
+    ccdb1f2 2026-05-14
+    1b5ec2e 2026-05-14
+  history: https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-cinderclient/debian/trixie/patches/0001-Add-location-parameter-for-volume-backup-creation.patch
+
+upstream/openstack/python-cinderclient/debian/trixie/patches/series
+  2 commits in the window: not core
+    ccdb1f2 2026-05-14
+    1b5ec2e 2026-05-14
+  history: https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-cinderclient/debian/trixie/patches/series
+
+upstream/openstack/python-openstackclient/debian/bullseye/patches/0002-Volume-backup-location-metadata-with-default-ceph-v3.patch
+  2 commits in the window: not core
+    ccdb1f2 2026-05-14
+    1b5ec2e 2026-05-14
+  history: https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-openstackclient/debian/bullseye/patches/0002-Volume-backup-location-metadata-with-default-ceph-v3.patch
+
+upstream/openstack/python-openstackclient/debian/bullseye/patches/series
+  2 commits in the window: not core
+    ccdb1f2 2026-05-14
+    1b5ec2e 2026-05-14
+  history: https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-openstackclient/debian/bullseye/patches/series
+
+upstream/openstack/python-openstackclient/debian/trixie/patches/0002-Volume-backup-location-metadata-no-default-v3.patch
+  1 commits in the window: not core
+    1f3d628 2026-10-15
+  history: https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-openstackclient/debian/trixie/patches/0002-Volume-backup-location-metadata-no-default-v3.patch
+
+upstream/openstack/python-openstackclient/debian/trixie/patches/series
+  4 commits in the window: CORE CODE
+    1f3d628 2026-10-15
+    1a0c178 2026-05-29
+    ccdb1f2 2026-05-14
+    1b5ec2e 2026-05-14
+  history: https://opendev.org/starlingx/openstack-armada-app/commits/branch/master/upstream/openstack/python-openstackclient/debian/trixie/patches/series
+"
