@@ -354,6 +354,32 @@ Veli's words: "keep quartile as primary, add subject-only as second".
   exploratory** for both definitions, as decided above. Every message labelled L has a
   detected bug link.
 
+## Test details (decided by Veli, 2026-12-18, before any test runs)
+
+Answers to four conflicts between the plan and the later amendments:
+
+- **M1, main model outcome: "Fit it twice".** The main hurdle model (H1, H3, H6, H7,
+  branch type) is fitted once on `review_comments` and once on `human_comments`. H1 and
+  H7 are read from the first (R3), H3 and H6 from the second.
+- **M2, H3 bot count: "automated_review".** "bot_comments" in H3a and H3b is
+  `automated_review` per patch set (primary) and per change. CI status is never an
+  outcome (R3).
+- **M3, Holm family: "7 tests, H3b out".** H1 lines, H1 files, H3a human, H3a bot, H4,
+  H6, H7. H3b (both outcomes, both definitions) is exploratory and uncorrected, with H2,
+  H5 and H8.
+- **M4, H3a in the main model: "Add no_code as covariate".** All primary changes stay in
+  the model, with `has_test_first` and `no_code_first` both as predictors.
+
+Claude's calls, open to change:
+
+- The "raw count" sensitivity of G1 equals the primary count since R1. The sensitivity
+  run instead leaves out CI commands (`not_review == "ci_command"` in `comments.csv`),
+  as already decided for H7.
+- H7 is directional since its amendment; its p-value is two-sided, reported with the
+  direction.
+- The main model has only the hypothesis predictors and branch type (Q7). Status and days
+  open are not added; they are handled by the separate tables (S1, S2).
+
 ## Still to decide
 
 - Language and tools: Python, with pandas, statsmodels and scipy for the models
