@@ -58,7 +58,7 @@ python3 scripts/export_discussions.py
 
 `changes.csv` gives counts for all comments, raw human comments (leaving out bots and
 the change's own author), and primary human review comments (also leaving out change-level
-CI commands such as "recheck", one-word acknowledgements and exact double posts). Inline and change-level
+CI commands such as "recheck" and exact double posts). Inline and change-level
 comments are separate columns.
 
 ## File rules and checks of the labels

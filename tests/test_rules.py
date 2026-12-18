@@ -68,15 +68,15 @@ class Bots(unittest.TestCase):
 
 
 class ReviewContent(unittest.TestCase):
-    def test_ci_commands_and_acknowledgements(self):
+    def test_ci_commands_only(self):
         for text, expected in [
             ("recheck", "ci_command"),
             ("recheck - unrelated failure in the gate", "ci_command"),
             ("Recheck\n\nThe failure is a known race.", "ci_command"),
             ("run-HPE 3PAR iSCSI Storage CI", "ci_command"),
-            ("Done", "acknowledgement"),
-            ("LGTM!", "acknowledgement"),
-            ("thanks.", "acknowledgement"),
+            ("Done", ""),
+            ("LGTM!", ""),
+            ("thanks.", ""),
             ("Done, and added a test.", ""),
             ("Thanks, but this breaks the API.", ""),
             ("Please recheck if this also happens here", ""),
@@ -84,7 +84,7 @@ class ReviewContent(unittest.TestCase):
             self.assertEqual(not_review_content(text), expected, text)
         # CI commands only trigger on change-level comments, never inline file comments.
         self.assertEqual(not_review_content("recheck if similar issue exists here?", "inline"), "")
-        self.assertEqual(not_review_content("Done", "inline"), "acknowledgement")
+        self.assertEqual(not_review_content("Done", "inline"), "")
 
     def test_changes_left_out(self):
         def change(owner, subject):

@@ -24,7 +24,6 @@ OUT = Path("data/sample")
 
 # Not review content (DECISIONS.md, point 6). Kept in the raw count.
 CI_COMMAND = re.compile(r"recheck\b|run-\S[^\n]*$", re.I)
-ACKNOWLEDGEMENTS = {"done", "acknowledged", "lgtm", "thanks"}
 # Changes left out of the primary analysis (point 6), identified by account.
 AUTOMATED_OWNERS = {
     38816: "AI agent (Sword Nimi)",
@@ -146,21 +145,20 @@ def is_human(row):
 
 
 def not_review_content(text, kind="patchset_level"):
-    """Return "ci_command", "acknowledgement" or "" for a comment's text.
+    """Return "ci_command" or "" for a comment's text.
+
+    "Done", "LGTM", "Thanks" and "Acknowledged" are review (decision Q2 changed, point 6).
 
     comment_rows marks a repeated copy of one comment as "double_post"."""
     text = text.strip()
     # Zuul and third-party CI only trigger from change-level comments, not inline ones.
     if kind != "inline" and CI_COMMAND.match(text):
         return "ci_command"
-    # Only the whole comment, ignoring case and a final full stop or exclamation mark.
-    if text.lower().rstrip(".!") in ACKNOWLEDGEMENTS:
-        return "acknowledgement"
     return ""
 
 
 def is_human_review(row):
-    """Primary human count: also leaves out CI commands and acknowledgements."""
+    """Primary human count: also leaves out CI commands and double posts."""
     return is_human(row) and not row["not_review"]
 
 
