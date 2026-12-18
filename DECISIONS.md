@@ -265,6 +265,18 @@ Veli's words: "for v1 i would pick a, v2 it is ok".
 - **V2:** 46 abandoned primary changes were never marked ready; they are left out of H8
   and the number is reported.
 
+## Kinds of comments and the outcome for H1 and H7 (decided by Veli, 2026-12-18)
+
+Veli's words: "for f2 count them as automated review, for r3 i pick a" (R2 and R3).
+
+- **R2 (a):** Zuul's line comments with linter findings (621, for example "pep8: E501
+  line too long") count as automated review, not CI status.
+- **R3 (a):** for H1 and H7 the main outcome is `review_comments` (human review plus
+  automated review); `human_review` is reported alongside. CI status is never an outcome,
+  because a CI failure produces CI status comments by itself.
+- **R1** (the five kinds of comment: human review, automated review, CI status, author
+  reply, process) is still open.
+
 ## Still to decide
 
 - Language and tools: Python, with pandas, statsmodels and scipy for the models
