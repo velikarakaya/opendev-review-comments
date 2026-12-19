@@ -174,9 +174,9 @@ def main():
     out = Path("figures/comment_distribution.png")
     with args.input.open(newline="", encoding="utf-8") as handle:
         counts = [int(r["comments"]) for r in csv.DictReader(handle)]  # all 4,202 (D03)
-    # Groups: 0, 1, then split at the cut-offs of "several".
+    # Groups: 0, 1, then split at the cut-offs of "several" (deduplicated when median is 0).
     cutoffs = several_cutoffs(counts)
-    edges = [0, 1] + [k for _, k in cutoffs]
+    edges = sorted(set([0, 1] + [k for _, k in cutoffs]))
     bins = [(low, high - 1) for low, high in zip(edges, edges[1:])] + [(edges[-1], None)]
     names = [bin_name(low, high) for low, high in bins]
     values = group(counts, bins)
@@ -194,11 +194,12 @@ def main():
     axis.spines["left"].set_color("#cccccc")
     axis.set_title(f"Review comments per report ({len(counts):,} reports)",
                    loc="left", color=INK, fontsize=14, pad=12)
+    cutoff_note = ", ".join(f"{label} ({k}+)" for label, k in cutoffs)
     figure.text(0.02, 0.02, color=MUTED, fontsize=10, s=(
         f"Reports closed on OpenDev in November 2026. {sum(counts):,} comments; median "
         f"{median(counts):g}, mean {mean(counts):.1f}, maximum {max(counts)}.\n"
         "Counted: comments by reviewers who are people, not the author. Not counted: bots, author replies, CI.\n"
-        "Groups from 2 on start above the median, the top quarter, the top tenth and the top 5% of reports."))
+        f"Cut-offs of \"several\": {cutoff_note}."))
     figure.tight_layout(rect=(0.01, 0.11, 1, 1))
     out.parent.mkdir(exist_ok=True)
     figure.savefig(out, dpi=160, facecolor="white")

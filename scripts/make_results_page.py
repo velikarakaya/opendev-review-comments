@@ -15,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from analyse import AMENDED, COUNT, gini, hypotheses, load, several_cutoffs, top_share  # noqa: E402
+from analyse import AMENDED, COUNT, CURRENT_HYPOTHESES, gini, hypotheses, load, several_cutoffs, top_share  # noqa: E402
 from check_hand_labels import kappa  # noqa: E402
 from plot_hypotheses import quarters  # noqa: E402
 
@@ -97,9 +97,9 @@ DECISIONS = [
      "Translation, lock, generated and vendor files are not counted.", "H1, section 7"),
     ("Test files (H3a)", "A folder named test or tests, or a file name starting with test_ or ending "
      "with _test. Only reports that change code are compared.", "Section 7"),
-    ("Short message (H3b)", "{words} words or fewer (the shortest quarter) and no bug link. Checked by hand on "
-     "50 messages: the rule agreed too weakly (kappa {kappa:.2f}, below the 0.6 set before), so H3b is "
-     "exploratory.", "H3b definitions"),
+    ("Short message (H3b)", "{words} words or fewer (the shortest quarter of all 4,202) and no bug link. "
+     "Against 50 hand labels: kappa 0.55 on the original 26-word cut-off (below the 0.6 bar, so kept "
+     "exploratory even though the recomputed {words}-word cut-off gives kappa {kappa:.2f}).", "H3b definitions"),
     ("Core files (H4)", "The 10% of files changed most often in the project in the 12 months before the "
      "report, counting code files only; files tied at the cut-off are included. Only the {projects} projects with "
      "20 or more reports.", "H4, K1-K3, T1"),
@@ -223,10 +223,11 @@ def main():
     raw_rows = [(esc(name), f"{c.sum():,}", f"{c.median():g}", f"{c.max():,}", f"{top_share(c, 0.05):.0%}",
                  f"{gini(c):.2f}") for name, c in measures]
 
-    # 3. Hypotheses, word for word
+    # 3. Hypotheses, aligned with latest decisions (verbatim pre-registered wording stays in DECISIONS.md)
     hyp_rows = [(f"<b>{h}</b>", esc(name),
-                 esc(AMENDED[h]) + f'<br><span class="note">Amended before testing; first written as '
-                 f'"{esc(text.rstrip("."))}".</span>' if h in AMENDED else esc(text))
+                 esc(CURRENT_HYPOTHESES[h]) + (
+                     f'<br><span class="note">Amended before testing; first written as '
+                     f'"{esc(text.rstrip("."))}".</span>' if h in AMENDED else ""))
                 for h, name, text in hypotheses()]
 
     # 4. Results
@@ -247,8 +248,9 @@ def main():
     typed = int((d.comments_with_ci - d[COUNT]).sum())
     h7_check = sens[(sens.variant == "including CI commands") & (sens.test == "H7 CI failure")].iloc[0]
     h7_main = tests.set_index("test").loc["H7 CI failure"]
-    h7_note = (f"{typed:,} comments are “recheck” or other commands that people type to run CI again; they "
-               f"are not counted. Counted, H7 would be rho {h7_check.estimate:.2f} instead of {h7_main.rho:.2f}: "
+    h7_note = (f"{typed:,} comments are “recheck” or other CI commands typed by reviewers (non-authors; "
+               f"{int(d.ci_commands.sum()):,} including authors); they are not counted. Counted, H7 would be "
+               f"rho {h7_check.estimate:.2f} instead of {h7_main.rho:.2f}: "
                f"<b>{h7[True]:.0%}</b> of reports where CI failed would get 2 or more comments, against "
                f"<b>{h7[False]:.0%}</b> where it never failed.")
     h2_text = (f"Very small reports ({esc(h2.loc['comments'].very_small_lines)} lines) get "

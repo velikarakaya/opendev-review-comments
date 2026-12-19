@@ -112,7 +112,7 @@ TASKS = [
         "question": "Open the report and read its comments. Does the hypothesis explain how many "
                     "comments it got? Write in the note what the comments are about.",
         "id": "case",
-        "show": ["case", "hypothesis_text", "rule", "drawn_from", "change", "project"],
+        "show": ["case", "hypotheses_covered", "comments", "distribution_label", "hypothesis_text", "hypothesis_result", "rule", "change", "project"],
         "text": "details",
         "links": ["url"],
         "labels": [

@@ -1,24 +1,72 @@
-case,hypothesis,hypothesis_text,role,rule,drawn_from,change,project,url,subject,comments,details
-H1-fits,H1,changes with more lines changed and more files changed get more human_comments.,fits,"Large report (lines in the top quarter), with several comments",344 reports,1017385,openstack/kolla-ansible,https://review.opendev.org/c/openstack/kolla-ansible/+/1017385?tab=comments,CI: Move scenario specific globals into separate files,3,"CI: Move scenario specific globals into separate files
+case,hypothesis,hypotheses_covered,hypothesis_text,hypothesis_result,role,rule,drawn_from,change,project,url,subject,comments,distribution_label,details
+H1-fits,H1,"H1 (+269/-4 lines, 10 files), H3b (short msg), H6 (newcomer), H7 (CI failed), H8 (137h wait)",Changes with more lines changed and more files changed get more reviewer comments.,"SUPPORTED (lines): Spearman rho = +0.178 (p_Holm = 1.1e-30), files rho = +0.111 (p_Holm = 1.8e-12). Hurdle model: log_lines RR = 1.76 (p = 5.9e-22); controlling for lines, log_files OR = 0.77 (p = 0.043), RR = 0.85 (p = 0.227).",fits,"Large report (lines in the top quarter), with 6+ reviewer comments (top tenth)",203 reports,1014912,openstack/glance_store,https://review.opendev.org/c/openstack/glance_store/+/1014912?tab=comments,Added: S3 Store tempurl generation,8,6–9 (top tenth),"Added: S3 Store tempurl generation
 
-Review comments: 3
-Not counted: 4 CI commands (""recheck"", ""run-...""), 12 CI results
-Status: MERGED, open 2 days
-Size: 351 lines changed (158 added, 193 deleted) in 38 files, on patch set 1 of 2
+Review comments (human reviewers only): 8  [6–9 (top tenth)]
+Not counted: 0 CI commands (""recheck"", ""run-...""), 6 CI results, 6 review-bot/author comments
+Status: MERGED, open 8 days
+Size: 273 lines changed (269 added, 4 deleted) in 10 files, on patch set 1 of 3
   (one report is one commit; each new version of it is a patch set. Size is measured on
    patch set 1, the version reviewers saw first, without translation, lock, generated
    and vendored files.)
 Test file in patch set 1: yes
-Author is a newcomer to the project: no
+Author is a newcomer to the project: yes
+Zuul CI failed at least once: yes
+Core files: 0% of its 5 code files
+Short commit message without a bug link: yes
+Hours from ready for review to the first human review: 137.4
+Review-bot line comments (Archon, teim-ci, Zuul): 3, with a reply by a person: 0"
+H2-fits,H2,"H2 (only 3 lines, 9 comments = 3.0/line), H6 (newcomer), H7 (CI failed), abandoned case",Very small changes (1–5 lines) have a higher comment density (reviewer comments per changed line) than medium-sized changes (6–127 lines).,"SUPPORTED (exploratory density): very small (1-5 lines) average 0.30 comments/line vs 0.06 for medium (6-127 lines) (rank-biserial r = +0.086, p = 1.0e-05); in raw counts, small get fewer (0.65 vs 1.50).",fits,"Very small report (lines in the lowest quarter), with 6+ reviewer comments (top tenth)",16 reports,955456,openstack/watcher,https://review.opendev.org/c/openstack/watcher/+/955456?tab=comments,Remove unused sg-core based job configuration,9,6–9 (top tenth),"Remove unused sg-core based job configuration
+
+Review comments (human reviewers only): 9  [6–9 (top tenth)]
+Not counted: 0 CI commands (""recheck"", ""run-...""), 6 CI results, 7 review-bot/author comments
+Status: ABANDONED, open 470 days
+Size: 3 lines changed (0 added, 3 deleted) in 1 files, on patch set 1 of 3
+  (one report is one commit; each new version of it is a patch set. Size is measured on
+   patch set 1, the version reviewers saw first, without translation, lock, generated
+   and vendored files.)
+Test file in patch set 1: no
+Author is a newcomer to the project: yes
 Zuul CI failed at least once: yes
 Core files: not measured (project not among the 46 with 20+ reports, or no code files)
 Short commit message without a bug link: no
-Hours from ready for review to the first human review: 5.8
+Hours from ready for review to the first human review: 1.1
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H1-against,H1,changes with more lines changed and more files changed get more human_comments.,goes against,"Large report (lines in the top quarter), with no comments",234 reports,1015591,starlingx/kernel,https://review.opendev.org/c/starlingx/kernel/+/1015591?tab=comments,intel-ice: remove the old ice driver patch,0,"intel-ice: remove the old ice driver patch
+H4-fits,H4,"H4 (100% core file), H3a (code with no test file in PS1), H6 (newcomer), H7 (CI failed), H8 (315h wait)",Changes touching files in the top 10% of 12-month change frequency in their project get more reviewer comments.,"NO CLEAR DIFFERENCE: Spearman rho = -0.016 (p_Holm = 0.499, n = 1,741). Hurdle model: core_share OR = 0.93 (p = 0.675), RR = 1.15 (p = 0.389).",fits,"All of the report's code files are core files, with 6+ reviewer comments (top tenth)",58 reports,995001,openstack/cinder,https://review.opendev.org/c/openstack/cinder/+/995001?tab=comments,image_utils: use concurrency-aware tpool wrapping,16,10+ (top 5%),"image_utils: use concurrency-aware tpool wrapping
 
-Review comments: 0
-Not counted: 0 CI commands (""recheck"", ""run-...""), 5 CI results
+Review comments (human reviewers only): 16  [10+ (top 5%)]
+Not counted: 2 CI commands (""recheck"", ""run-...""), 138 CI results, 23 review-bot/author comments
+Status: MERGED, open 133 days
+Size: 15 lines changed (9 added, 6 deleted) in 1 files, on patch set 1 of 11
+  (one report is one commit; each new version of it is a patch set. Size is measured on
+   patch set 1, the version reviewers saw first, without translation, lock, generated
+   and vendored files.)
+Test file in patch set 1: no
+Author is a newcomer to the project: yes
+Zuul CI failed at least once: yes
+Core files: 100% of its 1 code files
+Short commit message without a bug link: no
+Hours from ready for review to the first human review: 314.8
+Review-bot line comments (Archon, teim-ci, Zuul): 6, with a reply by a person: 0"
+H5-fits,H5,"H5 (2 bot comments with 2 human replies), H1 (+987 lines), H8 (450h wait), E2 (design spec)","In sampled case studies, ambiguous review-bot line comments are followed by human follow-up questions.",EXPLORATORY (qualitative case study): evaluated by hand via Tabs 6 & 7 (20 sampled Archon / teim-ci / Zuul line comments) and this fits/against pair.,fits,"Review bots (Archon, teim-ci, Zuul) commented on lines, a person replied",17 reports,1005099,openstack/watcher-specs,https://review.opendev.org/c/openstack/watcher-specs/+/1005099?tab=comments,Update Audit Pipeline for 2027.1 cycle,29,10+ (top 5%),"Update Audit Pipeline for 2027.1 cycle
+
+Review comments (human reviewers only): 29  [10+ (top 5%)]
+Not counted: 0 CI commands (""recheck"", ""run-...""), 8 CI results, 28 review-bot/author comments
+Status: MERGED, open 55 days
+Size: 987 lines changed (987 added, 0 deleted) in 1 files, on patch set 1 of 3
+  (one report is one commit; each new version of it is a patch set. Size is measured on
+   patch set 1, the version reviewers saw first, without translation, lock, generated
+   and vendored files.)
+Test file in patch set 1: no
+Author is a newcomer to the project: no
+Zuul CI failed at least once: no
+Core files: not measured (project not among the 46 with 20+ reports, or no code files)
+Short commit message without a bug link: no
+Hours from ready for review to the first human review: 449.6
+Review-bot line comments (Archon, teim-ci, Zuul): 2, with a reply by a person: 2"
+H6-against,H6,"Counter-example for H6 (newcomer), H1 (1,020 lines), H3a (no test); illustrates E1 (+1/-1,019 deletion)",Authors with fewer than 3 earlier changes in the project get more reviewer comments.,"SUPPORTED (strongest bivariate effect): Spearman rho = +0.216 (p_Holm = 1.4e-44; mean 3.95 for newcomers vs 1.67 for other authors). Hurdle model: OR = 2.81 (p = 1.7e-09), RR = 1.67 (p = 7.5e-05).",goes against,"Author has fewer than 3 earlier changes in the project, with 0 reviewer comments",227 reports,1015591,starlingx/kernel,https://review.opendev.org/c/starlingx/kernel/+/1015591?tab=comments,intel-ice: remove the old ice driver patch,0,0 (no reviewer comments),"intel-ice: remove the old ice driver patch
+
+Review comments (human reviewers only): 0  [0 (no reviewer comments)]
+Not counted: 0 CI commands (""recheck"", ""run-...""), 5 CI results, 0 review-bot/author comments
 Status: MERGED, open 10 days
 Size: 1020 lines changed (1 added, 1019 deleted) in 2 files, on patch set 1 of 2
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -31,227 +79,19 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 94.3
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H2-fits,H2,very small changes have a higher comment density (human_comments per changed line) than medium-sized changes.,fits,"Very small report (lines in the lowest quarter), with several comments",93 reports,1014333,starlingx/ansible-playbooks,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1014333?tab=comments,Use stx-storage-utils image for LVM storage,7,"Use stx-storage-utils image for LVM storage
+H8-against,H8,"Counter-example for H8 (178h wait), H1 (+211/-29), H7 (CI failed); H3a contrast (large patch WITH tests, 0 comments)","Longer time from ready-for-review to first human review is associated with more reviewer comments, controlling for size.","SUPPORTED for getting any comment (exploratory): Spearman rho = +0.189 (p = 1.1e-28, n = 3,407). Hurdle model controlling for size: log_hours OR = 1.18 (p = 3.6e-06), count RR = 1.02 (p = 0.506, ns).",goes against,"Waited longest for the first human review (top quarter), with 0 reviewer comments",306 reports,1014759,openstack/openstacksdk,https://review.opendev.org/c/openstack/openstacksdk/+/1014759?tab=comments,Simplify error processing logic,0,0 (no reviewer comments),"Simplify error processing logic
 
-Review comments: 7
-Not counted: 1 CI commands (""recheck"", ""run-...""), 13 CI results
-Status: MERGED, open 25 days
-Size: 2 lines changed (1 added, 1 deleted) in 1 files, on patch set 1 of 11
-  (one report is one commit; each new version of it is a patch set. Size is measured on
-   patch set 1, the version reviewers saw first, without translation, lock, generated
-   and vendored files.)
-Test file in patch set 1: no
-Author is a newcomer to the project: yes
-Zuul CI failed at least once: yes
-Core files: not measured (project not among the 46 with 20+ reports, or no code files)
-Short commit message without a bug link: no
-Hours from ready for review to the first human review: 0.0
-Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H2-against,H2,very small changes have a higher comment density (human_comments per changed line) than medium-sized changes.,goes against,"Very small report (lines in the lowest quarter), with no comments",376 reports,1017283,openstack/openstacksdk,https://review.opendev.org/c/openstack/openstacksdk/+/1017283?tab=comments,Add evpn_vni attribute to Network resource,0,"Add evpn_vni attribute to Network resource
-
-Review comments: 0
-Not counted: 0 CI commands (""recheck"", ""run-...""), 4 CI results
-Status: MERGED, open 3 days
-Size: 3 lines changed (3 added, 0 deleted) in 1 files, on patch set 1 of 1
-  (one report is one commit; each new version of it is a patch set. Size is measured on
-   patch set 1, the version reviewers saw first, without translation, lock, generated
-   and vendored files.)
-Test file in patch set 1: no
-Author is a newcomer to the project: yes
-Zuul CI failed at least once: no
-Core files: 0% of its 1 code files
-Short commit message without a bug link: no
-Hours from ready for review to the first human review: 12.9
-Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H3-fits,H3,"changes with no test files in the diff, or with a short commit message lacking rationale (no explanation of why, no linked bug), get more bot_comments and more human_comments.",fits,"No test file in a code change, or a short commit message without a bug link, with several comments",332 reports,969284,openstack/horizon,https://review.opendev.org/c/openstack/horizon/+/969284?tab=comments,Optimize listing of floating IPs,8,"Optimize listing of floating IPs
-
-Review comments: 8
-Not counted: 0 CI commands (""recheck"", ""run-...""), 9 CI results
-Status: MERGED, open 336 days
-Size: 50 lines changed (29 added, 21 deleted) in 1 files, on patch set 1 of 8
-  (one report is one commit; each new version of it is a patch set. Size is measured on
-   patch set 1, the version reviewers saw first, without translation, lock, generated
-   and vendored files.)
-Test file in patch set 1: no
-Author is a newcomer to the project: no
-Zuul CI failed at least once: yes
-Core files: 100% of its 1 code files
-Short commit message without a bug link: no
-Hours from ready for review to the first human review: 2582.6
-Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H3-against,H3,"changes with no test files in the diff, or with a short commit message lacking rationale (no explanation of why, no linked bug), get more bot_comments and more human_comments.",goes against,"No test file in a code change, or a short commit message without a bug link, with no comments",578 reports,1017437,openstack/cursive,https://review.opendev.org/c/openstack/cursive/+/1017437?tab=comments,pre-commit: Bump versions,0,"pre-commit: Bump versions
-
-Review comments: 0
-Not counted: 0 CI commands (""recheck"", ""run-...""), 4 CI results
-Status: MERGED, open 2 days
-Size: 2 lines changed (1 added, 1 deleted) in 1 files, on patch set 1 of 1
-  (one report is one commit; each new version of it is a patch set. Size is measured on
-   patch set 1, the version reviewers saw first, without translation, lock, generated
-   and vendored files.)
-Test file in patch set 1: no
-Author is a newcomer to the project: yes
-Zuul CI failed at least once: no
-Core files: not measured (project not among the 46 with 20+ reports, or no code files)
-Short commit message without a bug link: yes
-Hours from ready for review to the first human review: 45.2
-Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H4-fits,H4,changes touching files in the top decile of change frequency in their project over the prior 12 months get more human_comments.,fits,"All of the report's code files are core files, with several comments",137 reports,1008155,openstack/neutron-vpnaas,https://review.opendev.org/c/openstack/neutron-vpnaas/+/1008155?tab=comments,Validate IPsec Jinja2 templates,1,"Validate IPsec Jinja2 templates
-
-Review comments: 1
-Not counted: 3 CI commands (""recheck"", ""run-...""), 11 CI results
-Status: MERGED, open 36 days
-Size: 80 lines changed (80 added, 0 deleted) in 3 files, on patch set 1 of 4
+Review comments (human reviewers only): 0  [0 (no reviewer comments)]
+Not counted: 0 CI commands (""recheck"", ""run-...""), 5 CI results, 0 review-bot/author comments
+Status: MERGED, open 7 days
+Size: 240 lines changed (211 added, 29 deleted) in 2 files, on patch set 1 of 2
   (one report is one commit; each new version of it is a patch set. Size is measured on
    patch set 1, the version reviewers saw first, without translation, lock, generated
    and vendored files.)
 Test file in patch set 1: yes
-Author is a newcomer to the project: no
-Zuul CI failed at least once: yes
-Core files: 100% of its 1 code files
-Short commit message without a bug link: no
-Hours from ready for review to the first human review: 33.8
-Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H4-against,H4,changes touching files in the top decile of change frequency in their project over the prior 12 months get more human_comments.,goes against,"All of the report's code files are core files, with no comments",194 reports,1013004,openstack/glance,https://review.opendev.org/c/openstack/glance/+/1013004?tab=comments,Return 503 for unavailable store backend,0,"Return 503 for unavailable store backend
-
-Review comments: 0
-Not counted: 0 CI commands (""recheck"", ""run-...""), 5 CI results
-Status: MERGED, open 4 days
-Size: 29 lines changed (29 added, 0 deleted) in 3 files, on patch set 1 of 1
-  (one report is one commit; each new version of it is a patch set. Size is measured on
-   patch set 1, the version reviewers saw first, without translation, lock, generated
-   and vendored files.)
-Test file in patch set 1: yes
-Author is a newcomer to the project: no
-Zuul CI failed at least once: no
-Core files: 100% of its 1 code files
-Short commit message without a bug link: no
-Hours from ready for review to the first human review: 75.3
-Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H5-fits,H5,"for a few case studies, check whether ambiguous bot comments are followed by human follow-up questions.",fits,"Review bots (Archon, teim-ci, Zuul) commented on lines, a person replied",17 reports,997050,openstack/cyborg,https://review.opendev.org/c/openstack/cyborg/+/997050?tab=comments,"Add generic mdev driver, config section and docs",46,"Add generic mdev driver, config section and docs
-
-Review comments: 46
-Not counted: 0 CI commands (""recheck"", ""run-...""), 69 CI results
-Status: MERGED, open 134 days
-Size: 1365 lines changed (1292 added, 73 deleted) in 9 files, on patch set 1 of 26
-  (one report is one commit; each new version of it is a patch set. Size is measured on
-   patch set 1, the version reviewers saw first, without translation, lock, generated
-   and vendored files.)
-Test file in patch set 1: yes
-Author is a newcomer to the project: no
-Zuul CI failed at least once: yes
-Core files: not measured (project not among the 46 with 20+ reports, or no code files)
-Short commit message without a bug link: no
-Hours from ready for review to the first human review: 533.7
-Review-bot line comments (Archon, teim-ci, Zuul): 18, with a reply by a person: 2"
-H5-against,H5,"for a few case studies, check whether ambiguous bot comments are followed by human follow-up questions.",goes against,"Review bots (Archon, teim-ci, Zuul) commented on lines, no person replied",293 reports,1013366,inaugust/gerrit-change-network,https://review.opendev.org/c/inaugust/gerrit-change-network/+/1013366?tab=comments,Add a separate plugin for remote Gerrit tracking and reviews,0,"Add a separate plugin for remote Gerrit tracking and reviews
-
-Review comments: 0
-Not counted: 0 CI commands (""recheck"", ""run-...""), 9 CI results
-Status: MERGED, open 6 days
-Size: 7987 lines changed (7987 added, 0 deleted) in 57 files, on patch set 1 of 8
-  (one report is one commit; each new version of it is a patch set. Size is measured on
-   patch set 1, the version reviewers saw first, without translation, lock, generated
-   and vendored files.)
-Test file in patch set 1: yes
-Author is a newcomer to the project: yes
-Zuul CI failed at least once: yes
-Core files: not measured (project not among the 46 with 20+ reports, or no code files)
-Short commit message without a bug link: no
-Hours from ready for review to the first human review: 142.4
-Review-bot line comments (Archon, teim-ci, Zuul): 4, with a reply by a person: 0"
-H6-fits,H6,authors with fewer than 3 prior changes in the project get more human_comments.,fits,"Author has fewer than 3 earlier changes in the project, with several comments",224 reports,1012941,openstack/neutron,https://review.opendev.org/c/openstack/neutron/+/1012941?tab=comments,[OVN] Store the network MTU on the existing localports,3,"[OVN] Store the network MTU on the existing localports
-
-Review comments: 3
-Not counted: 4 CI commands (""recheck"", ""run-...""), 26 CI results
-Status: MERGED, open 5 days
-Size: 67 lines changed (61 added, 6 deleted) in 3 files, on patch set 1 of 3
-  (one report is one commit; each new version of it is a patch set. Size is measured on
-   patch set 1, the version reviewers saw first, without translation, lock, generated
-   and vendored files.)
-Test file in patch set 1: yes
-Author is a newcomer to the project: yes
-Zuul CI failed at least once: yes
-Core files: 0% of its 1 code files
-Short commit message without a bug link: no
-Hours from ready for review to the first human review: 0.3
-Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H6-against,H6,authors with fewer than 3 prior changes in the project get more human_comments.,goes against,"Author has fewer than 3 earlier changes in the project, with no comments",134 reports,1013977,starlingx/gui,https://review.opendev.org/c/starlingx/gui/+/1013977?tab=comments,Add key type selection to kube-rootca-update strategy form,0,"Add key type selection to kube-rootca-update strategy form
-
-Review comments: 0
-Not counted: 0 CI commands (""recheck"", ""run-...""), 5 CI results
-Status: MERGED, open 10 days
-Size: 35 lines changed (35 added, 0 deleted) in 2 files, on patch set 1 of 2
-  (one report is one commit; each new version of it is a patch set. Size is measured on
-   patch set 1, the version reviewers saw first, without translation, lock, generated
-   and vendored files.)
-Test file in patch set 1: no
-Author is a newcomer to the project: yes
-Zuul CI failed at least once: yes
-Core files: not measured (project not among the 46 with 20+ reports, or no code files)
-Short commit message without a bug link: no
-Hours from ready for review to the first human review: 46.8
-Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H7-fits,H7,changes with a failing Verified/Zuul result get more code review comments.,fits,"Zuul CI failed at least once, with several comments",500 reports,1012531,openstack/kayobe,https://review.opendev.org/c/openstack/kayobe/+/1012531?tab=comments,Fix Dell SONiC switch config template,4,"Fix Dell SONiC switch config template
-
-Review comments: 4
-Not counted: 1 CI commands (""recheck"", ""run-...""), 7 CI results
-Status: MERGED, open 14 days
-Size: 26 lines changed (23 added, 3 deleted) in 2 files, on patch set 1 of 3
-  (one report is one commit; each new version of it is a patch set. Size is measured on
-   patch set 1, the version reviewers saw first, without translation, lock, generated
-   and vendored files.)
-Test file in patch set 1: no
 Author is a newcomer to the project: no
 Zuul CI failed at least once: yes
 Core files: 0% of its 1 code files
 Short commit message without a bug link: no
-Hours from ready for review to the first human review: 3.5
-Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H7-against,H7,changes with a failing Verified/Zuul result get more code review comments.,goes against,"Zuul CI failed at least once, with no comments",180 reports,928871,openstack/python-openstackclient,https://review.opendev.org/c/openstack/python-openstackclient/+/928871?tab=comments,Add volume backup summary command,0,"Add volume backup summary command
-
-Review comments: 0
-Not counted: 0 CI commands (""recheck"", ""run-...""), 1 CI results
-Status: ABANDONED, open 801 days
-Size: 107 lines changed (105 added, 2 deleted) in 3 files, on patch set 1 of 1
-  (one report is one commit; each new version of it is a patch set. Size is measured on
-   patch set 1, the version reviewers saw first, without translation, lock, generated
-   and vendored files.)
-Test file in patch set 1: yes
-Author is a newcomer to the project: yes
-Zuul CI failed at least once: yes
-Core files: 0% of its 1 code files
-Short commit message without a bug link: yes
-Hours from ready for review to the first human review: never reviewed by a person
-Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H8-fits,H8,"longer time to first human review is associated with more human_comments, controlling for size.",fits,"Waited longest for the first human review (top quarter), with several comments",246 reports,1011951,starlingx/utilities,https://review.opendev.org/c/starlingx/utilities/+/1011951?tab=comments,Factory-install: dont persist install_bootnum in boot.env,9,"Factory-install: dont persist install_bootnum in boot.env
-
-Review comments: 9
-Not counted: 0 CI commands (""recheck"", ""run-...""), 6 CI results
-Status: MERGED, open 28 days
-Size: 20 lines changed (10 added, 10 deleted) in 1 files, on patch set 1 of 4
-  (one report is one commit; each new version of it is a patch set. Size is measured on
-   patch set 1, the version reviewers saw first, without translation, lock, generated
-   and vendored files.)
-Test file in patch set 1: no
-Author is a newcomer to the project: no
-Zuul CI failed at least once: no
-Core files: not measured (project not among the 46 with 20+ reports, or no code files)
-Short commit message without a bug link: no
-Hours from ready for review to the first human review: 257.6
-Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H8-against,H8,"longer time to first human review is associated with more human_comments, controlling for size.",goes against,"Waited longest for the first human review (top quarter), with no comments",119 reports,1009576,starlingx/nfv,https://review.opendev.org/c/starlingx/nfv/+/1009576?tab=comments,Update .gitreview for r/stx.13.0,0,"Update .gitreview for r/stx.13.0
-
-Review comments: 0
-Not counted: 0 CI commands (""recheck"", ""run-...""), 4 CI results
-Status: MERGED, open 27 days
-Size: 1 lines changed (1 added, 0 deleted) in 1 files, on patch set 1 of 1
-  (one report is one commit; each new version of it is a patch set. Size is measured on
-   patch set 1, the version reviewers saw first, without translation, lock, generated
-   and vendored files.)
-Test file in patch set 1: no
-Author is a newcomer to the project: no
-Zuul CI failed at least once: no
-Core files: not measured (project not among the 46 with 20+ reports, or no code files)
-Short commit message without a bug link: yes
-Hours from ready for review to the first human review: 648.1
+Hours from ready for review to the first human review: 177.8
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"

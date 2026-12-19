@@ -113,6 +113,20 @@ MODELS = [
 # H7 as amended before testing (DECISIONS.md, "H7 amended"); the original stays in point 5.
 AMENDED = {"H7": "changes with a failing Verified/Zuul result get more code review comments."}
 
+# Plain-English hypothesis statements aligned with the latest decisions (D06: reviewer comments
+# by people only, no bots/author replies/recheck; H3 single count; H7 directional). The verbatim
+# pre-registered wording remains preserved in DECISIONS.md section 5.
+CURRENT_HYPOTHESES = {
+    "H1": "Changes with more lines changed and more files changed get more reviewer comments.",
+    "H2": "Very small changes (1–5 lines) have a higher comment density (reviewer comments per changed line) than medium-sized changes (6–127 lines).",
+    "H3": "Code changes with no test files in the diff (H3a), or changes with a short commit message lacking rationale and no bug link (H3b, exploratory), get more reviewer comments.",
+    "H4": "Changes touching files in the top 10% of 12-month change frequency in their project get more reviewer comments.",
+    "H5": "In sampled case studies, ambiguous review-bot line comments are followed by human follow-up questions.",
+    "H6": "Authors with fewer than 3 earlier changes in the project get more reviewer comments.",
+    "H7": "Changes with a failing Verified/Zuul result get more reviewer comments (excluding CI commands such as 'recheck').",
+    "H8": "Longer time from ready-for-review to first human review is associated with more reviewer comments, controlling for size.",
+}
+
 
 def hypotheses():
     """[(id, short name, text)] of H1-H8, word for word from DECISIONS.md point 5."""
@@ -217,6 +231,9 @@ def hurdle(d, outcome, predictors, cluster=True):
     for part, fit in (("logit", logit), ("count", count)):
         if not fit.mle_retvals["converged"] or not np.isfinite(fit.llf):
             raise ValueError(f"the {part} part did not converge")
+        non_alpha = fit.params.drop(labels=["alpha"], errors="ignore")
+        if (non_alpha.abs() > 15).any() or not np.all(np.isfinite(fit.bse)):
+            raise ValueError(f"the {part} part had quasi-complete separation")
     rows = []
     for part, fit, measure in (("any comment (logit)", logit, "odds ratio"),
                                ("how many (truncated NB)", count, "rate ratio")):
