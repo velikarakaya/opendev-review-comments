@@ -210,7 +210,7 @@ def main():
     # 3. Hypotheses, word for word
     hyp_rows = [(f"<b>{h}</b>", esc(name),
                  esc(AMENDED[h]) + f'<br><span class="note">Amended before testing; first written as '
-                 f'"{esc(text)}".</span>' if h in AMENDED else esc(text))
+                 f'"{esc(text.rstrip("."))}".</span>' if h in AMENDED else esc(text))
                 for h, name, text in hypotheses()]
 
     # 4. Results
