@@ -48,8 +48,9 @@ python3 scripts/export_discussions.py
 
 `changes.csv` gives, per change, all comments and each of the five kinds (human review,
 automated review, author replies, CI status, CI commands). **`comments` is the count used in
-the figures and every test: human review + automated review + the author's replies.** Not
-counted: CI status (bots reporting test runs) and CI commands (`ci_commands`: "recheck",
+the figures and every test: comments by reviewers who are people, not the change's author**
+(as Thongtanunam et al., EMSE 2017). `comments_bots_author` adds review bots and the
+author's replies (a sensitivity check). Not counted: CI status (bots reporting test runs) and CI commands (`ci_commands`: "recheck",
 "reverify", "regate", "check experimental" and "run-..." typed by people to run CI again). `human_comments` leaves out bots, the change's
 own author and CI commands;
 `review_comments` is human plus automated review. Inline and
@@ -112,7 +113,7 @@ Runs the tests fixed in DECISIONS.md and writes `results/`. Every table is made 
 4,202 changes (D03) and again for merged, abandoned, and open <=30, 31-365 and >365
 days (the `group` column):
 `tests.csv` (one Spearman test per hypothesis on `comments`, Holm over the 6
-confirmatory tests; people only is a sensitivity check), `thresholds.csv` (each predictor at the "several" cut-offs taken from
+confirmatory tests; with review bots and author replies is a sensitivity check), `thresholds.csv` (each predictor at the "several" cut-offs taken from
 the data: above the median, top quarter, top tenth and top 5%; descriptive), `models.csv` (hurdle models: a logit for any comment, then a zero-truncated
 negative binomial for how many, standard errors clustered by project; the main model, H4 and
 H8), `h2.csv` and `comment_groups.csv` (the counted comments by kind).

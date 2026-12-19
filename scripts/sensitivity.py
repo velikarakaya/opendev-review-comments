@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
-from analyse import COUNT, HUMAN, MODEL, OUT, TESTS, hurdle, load, spearman_tests
+from analyse import COUNT, MODEL, OUT, TESTS, hurdle, load, spearman_tests
 
 CONFIRMATORY = [t for t in TESTS if t[4] == "holm"]
 
@@ -39,7 +39,7 @@ def variants(d):
     yield "final patch set", "H1, Q6", final, CONFIRMATORY
     yield "inline comments only", "G2", swap(d, **{COUNT: "comments_inline"}), CONFIRMATORY
     yield "including CI commands", "G1, R1", swap(d, **{COUNT: "comments_with_ci"}), CONFIRMATORY
-    yield "people only (no review bots, no author replies)", "D07", swap(d, **{COUNT: HUMAN}), CONFIRMATORY
+    yield "with review bots and author replies", "D06", swap(d, **{COUNT: "comments_bots_author"}), CONFIRMATORY
     yield "master/main only", "Q11", d[d.branch_main], CONFIRMATORY
     yield "YAML as code", "section 7", swap(d, no_code_first="no_code_first_yaml_as_code"), only("H3a")
     yield "H4 any file", "K3", swap(d, core_share="core_share_any", files="files_any"), only("H4")
@@ -70,10 +70,15 @@ def model_rows(d):
     mixed = big.groupby("project")[COUNT].transform(lambda y: (y > 0).any() and (y == 0).any())
     fe = big[mixed]
     dummies = pd.get_dummies(fe.project, prefix="p", drop_first=True, dtype=float)
-    runs = [("plain negative binomial", "Q9", plain_nb(d, MODEL)),
-            (f"project fixed effects, {fe.project.nunique()} of 46 projects", "Q7",
-             hurdle(pd.concat([fe, dummies], axis=1), COUNT, MODEL + list(dummies.columns), cluster=False))]
+    runs = [("plain negative binomial", "Q9", plain_nb(d, MODEL))]
     rows = []
+    name = f"project fixed effects, {fe.project.nunique()} of 46 projects"
+    try:
+        runs.append((name, "Q7", hurdle(pd.concat([fe, dummies], axis=1), COUNT,
+                                        MODEL + list(dummies.columns), cluster=False)))
+    except ValueError as error:  # reported as not fitted, like the models in analyse.py
+        rows.append({"variant": name, "decision": "Q7", "kind": "model", "test": f"not fitted: {error}",
+                     "changes": len(fe)})
     for name, decision, result in runs:
         for _, r in result[result.term.isin(MODEL)].iterrows():
             # The plain NB's single count is set next to the hurdle's count part, a different

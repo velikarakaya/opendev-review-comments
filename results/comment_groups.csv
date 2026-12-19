@@ -1,19 +1,25 @@
 group,comments,total,changes_with_any,changes
-primary,review comments (counted),16701,2349,4202
+primary,review comments by people (counted),8479,1809,4202
+primary,review bots and author replies (not counted),8222,1585,4202
 primary,CI commands typed by people (not counted),2327,1016,4202
 primary,CI build results (not counted),29057,4136,4202
-merged,review comments (counted),14933,2047,3554
+merged,review comments by people (counted),7485,1579,3554
+merged,review bots and author replies (not counted),7448,1377,3554
 merged,CI commands typed by people (not counted),1965,917,3554
 merged,CI build results (not counted),25601,3554,3554
-abandoned,review comments (counted),1768,302,648
+abandoned,review comments by people (counted),994,230,648
+abandoned,review bots and author replies (not counted),774,208,648
 abandoned,CI commands typed by people (not counted),362,99,648
 abandoned,CI build results (not counted),3456,582,648
-open <=30 days,review comments (counted),9302,1869,3499
+open <=30 days,review comments by people (counted),4562,1377,3499
+open <=30 days,review bots and author replies (not counted),4740,1220,3499
 open <=30 days,CI commands typed by people (not counted),1412,750,3499
 open <=30 days,CI build results (not counted),19275,3434,3499
-open 31-365 days,review comments (counted),6300,380,553
+open 31-365 days,review comments by people (counted),3271,341,553
+open 31-365 days,review bots and author replies (not counted),3029,295,553
 open 31-365 days,CI commands typed by people (not counted),771,208,553
 open 31-365 days,CI build results (not counted),7582,552,553
-open >365 days,review comments (counted),1099,100,150
+open >365 days,review comments by people (counted),646,91,150
+open >365 days,review bots and author replies (not counted),453,70,150
 open >365 days,CI commands typed by people (not counted),144,58,150
 open >365 days,CI build results (not counted),2200,150,150

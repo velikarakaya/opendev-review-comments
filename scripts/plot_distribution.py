@@ -2,8 +2,7 @@
 """Plot how many review comments each report (change) received. Needs matplotlib.
 
 Reads data/november/changes.csv and writes figures/comment_distribution.png. The count is
-the `comments` column: every comment except CI build results (human review, automated
-review and the author's replies).
+the `comments` column: comments by reviewers who are people, not the author (D06).
 """
 import argparse
 import csv
@@ -198,7 +197,7 @@ def main():
     figure.text(0.02, 0.02, color=MUTED, fontsize=10, s=(
         f"Reports closed on OpenDev in November 2026. {sum(counts):,} comments; median "
         f"{median(counts):g}, mean {mean(counts):.1f}, maximum {max(counts)}.\n"
-        "Counted: comments by reviewers, review bots and the author. Not counted: CI build results.\n"
+        "Counted: comments by reviewers who are people, not the author. Not counted: bots, author replies, CI.\n"
         "Groups from 2 on start above the median, the top quarter, the top tenth and the top 5% of reports."))
     figure.tight_layout(rect=(0.01, 0.11, 1, 1))
     out.parent.mkdir(exist_ok=True)

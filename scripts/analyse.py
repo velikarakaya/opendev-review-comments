@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Test the hypotheses, as fixed in DECISIONS.md.
 
-The count is `comments`: human review, automated review and the author's replies. Not
-counted: CI build results and CI commands such as "recheck" (decided 2026-12-19). Comments by
-people only is a sensitivity check (sensitivity.py), not a second column (D07).
+The count is `comments`: comments by reviewers who are people, not the author (D06, as in
+Thongtanunam et al., EMSE 2017). Not counted: review bots, the author's replies, CI build
+results and CI commands such as "recheck". With review bots and author replies is a
+sensitivity check (sensitivity.py).
 
 Every table is made for the primary changes and again for each group of S1 and S2
 (merged, abandoned, open <=30, 31-365 and >365 days), in a `group` column. Writes:
@@ -33,7 +34,7 @@ OUT = Path("results")
 # the top tenth and the top 5% of the primary reports. See several_cutoffs().
 PERCENTILES = [("above the median", 50), ("top quarter", 75), ("top tenth", 90), ("top 5%", 95)]
 COUNT, HUMAN = "comments", "human_comments"
-COUNTED = ["human_review", "automated_review", "author_reply"]  # not ci_status, ci_command
+COUNTED = ["human_review"]  # D06: people who are not the author; see comment_rules.py
 
 # S1 and S2: every table for all primary changes, then for each group.
 GROUPS = [
@@ -50,15 +51,18 @@ def load():
     changes = pd.read_csv(DATA / "changes.csv")
     variables = pd.read_csv(DATA / "variables.csv")
     core = pd.read_csv(DATA / "core_files.csv")
-    comments = pd.read_csv(DATA / "comments.csv", usecols=["change", "kind", "comment_kind", "not_review"])
-    counts = [COUNT, HUMAN, "ci_commands", "ci_status"]
+    comments = pd.read_csv(DATA / "comments.csv", usecols=["change", "kind", "comment_kind", "not_review", "by_author"])
+    counts = [COUNT, "comments_bots_author", "ci_commands", "ci_status"]
     d = variables.merge(changes[["change"] + counts], on="change").merge(core, on=["change", "project"], how="left")
 
     def per_change(rows):
         return d.change.map(rows.change.value_counts()).fillna(0).astype(int)
 
     # Sensitivity: including CI commands ("recheck", "run-...") typed by reviewers or authors.
-    d["comments_with_ci"] = d[COUNT] + per_change(comments[comments.comment_kind == "ci_command"])
+    commands = comments[comments.comment_kind == "ci_command"]
+    d["comments_with_ci"] = d[COUNT] + per_change(commands[~commands.by_author])
+    # The count the 16 cases were drawn on (D29): bots, author replies and every CI command.
+    d["comments_as_drawn"] = d.comments_bots_author + per_change(commands)
     # Sensitivity (G2): inline comments only.
     d["comments_inline"] = per_change(comments[(comments.kind == "inline") & comments.comment_kind.isin(COUNTED)])
     # Predictors in the direction each hypothesis expects to raise the count.
@@ -273,7 +277,8 @@ def h2(d):
 
 def comment_groups(d):
     """Review comments (counted, one count: D07) and the CI comments that are not counted."""
-    groups = [("review comments (counted)", d[COUNT]),
+    groups = [("review comments by people (counted)", d[COUNT]),
+              ("review bots and author replies (not counted)", d.comments_bots_author - d[COUNT]),
               ("CI commands typed by people (not counted)", d.ci_commands),
               ("CI build results (not counted)", d.ci_status)]
     return pd.DataFrame([{"comments": name, "total": int(c.sum()), "changes_with_any": int((c > 0).sum()),

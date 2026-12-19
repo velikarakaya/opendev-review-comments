@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One simple figure per hypothesis: the share of reports with several comments, by group.
 
-"Several" here is 2 or more comments (more than the median report). Groups are the two
+"Several" here is 2 or more comments (more than once, as Veli first put it). Groups are the two
 sides of a yes/no question, or quarters of the reports for a number (size, waiting time).
 Writes figures/h1.png ... figures/h8.png (no H5: it is read by hand).
 Run from the repository root: .venv/bin/python scripts/plot_hypotheses.py
@@ -12,7 +12,7 @@ import matplotlib
 import numpy as np
 import pandas as pd
 
-from analyse import COUNT, load, several_cutoffs
+from analyse import COUNT, load
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -74,12 +74,11 @@ def save(figure, name, note):
     plt.close(figure)
 
 
-NOTE = "Bars: share of reports with 2 or more review comments (more than the median report); below it, the median."
+NOTE = "Bars: share of reports with 2 or more reviewer comments (more than once); below it, the median."
 
 
 def main():
     d = load()
-    assert dict(several_cutoffs(d[COUNT]))["above the median"] == 2
     OUT.mkdir(exist_ok=True)
 
     figure, (left, right) = plt.subplots(1, 2, figsize=(13, 5.6))

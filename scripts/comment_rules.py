@@ -182,7 +182,11 @@ def comment_kind(row, account):
     return "ci_status" if row["not_review"] == "ci_command" else "automated_review"
 
 
-COUNTED = ("human_review", "automated_review", "author_reply")
+# D06 (decided 2026-12-19): only comments by reviewers who are people, as in Thongtanunam et
+# al. (EMSE 2017), who remove messages by automated tools and by the patch author.
+COUNTED = ("human_review",)
+# The earlier count (review bots and the author's replies too), kept as a sensitivity check.
+WITH_BOTS_AND_AUTHOR = ("human_review", "automated_review", "author_reply")
 
 
 def excluded_because(change):
@@ -212,6 +216,7 @@ def summarise(record, rows):
         # The main count: human review + automated review + the author's replies. Not
         # counted: CI status and CI commands ("recheck", decided 2026-12-19).
         "comments": sum(r["comment_kind"] in COUNTED for r in rows),
+        "comments_bots_author": sum(r["comment_kind"] in WITH_BOTS_AND_AUTHOR for r in rows),
         # R1 and R3: review_comments = human review + automated review.
         "review_comments": sum(r["comment_kind"] in ("human_review", "automated_review")
                                for r in rows),

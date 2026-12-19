@@ -720,3 +720,24 @@ Veli read the 30 decisions in tab 0 (24 kept, 3 to change, 3 unsure). Changes:
   Thongtanunam, McIntosh, Hassan and Iida, "Investigating Code Review Practices in
   Defective Files", MSR 2015 (Qt): "risky files" are files with defects in the prior
   release, a different definition (defects, not change frequency).
+
+## D06: count only reviewers, as Thongtanunam et al. (decided by Veli, 2026-12-19)
+
+Veli's words: "do same as thongtanunam et al. emse 2017, for d06". The count used in every
+test and figure is now comments by reviewers who are people, not the change's author
+(comment kind `human_review`). Review bots and the author's replies are no longer counted;
+the earlier count (`comments_bots_author`) is the sensitivity check "with review bots and
+author replies". This also matches the wording of H1, H2, H4, H6 and H8 ("human_comments").
+
+Consequences, all from the data:
+- 8,479 comments counted on 4,202 reports; the median report gets 0, so the "several"
+  cut-offs become 1+ (above the median), 2+ (top quarter), 6+ (top tenth), 10+ (top 5%).
+  The figures and the page keep 2 or more ("more than once", Veli's own first words).
+- "Including CI commands" now adds only the commands typed by reviewers, not the author.
+- The 16 cases stay fixed. They were drawn on the first count, now kept as
+  `comments_as_drawn`; on the new count H4-fits (1008155) has 1 comment.
+- The model with project fixed effects does not converge on this count; it is reported as
+  not fitted.
+- Main tests (4,202): H1 lines 0.18, H1 files 0.11, H3a -0.08 (opposite), H4 -0.02 (no
+  clear difference), H6 0.22, H7 0.13: the same verdicts as before. The check with review
+  bots and author replies gives the same verdict on all 6.

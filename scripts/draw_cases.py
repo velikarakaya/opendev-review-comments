@@ -41,9 +41,9 @@ SITUATIONS = [
 # The 16 cases were drawn on 2026-12-18 with the count then in use, which included CI
 # commands ("recheck"); decided 2026-12-19 to keep them, so the draw keeps that count. All
 # 16 still fit their rule under the new count (fits: 4+, the new top quarter; against: 0).
-DRAWN_ON = "comments_with_ci"
-ROLES = [("fits", "and comments_with_ci >= {several}", "with several comments"),
-         ("goes against", "and comments_with_ci == 0", "with no comments")]
+DRAWN_ON = "comments_as_drawn"
+ROLES = [("fits", "and comments_as_drawn >= {several}", "with several comments"),
+         ("goes against", "and comments_as_drawn == 0", "with no comments")]
 # The reports drawn on 2026-12-18 (seed above). Kept since, as decided on 2026-12-19: later
 # changes to the count and to H8 would make the same seed pick other reports. Each is
 # checked against its rule on every run.

@@ -26,9 +26,9 @@ ROWS = [
      "(whole words). CI results posted from personal accounts are found by how the message starts "
      "('Build failed'). All 81 bot accounts checked by hand.", B, V, "2, Hand checks"),
     ("D06", "What a comment is", "The author is the change's owner or whoever uploaded the patch set commented "
-     "on. Their comments are 'author replies'.", B, V, "2"),
-    ("D07", "What is counted", "One count, 'review comments': by people, review bots (Archon, linter line comments) "
-     "and the author, not split. People only is a sensitivity check.", A, V,
+     "on. Their comments are 'author replies' and are not counted, as Thongtanunam et al. (EMSE 2017).", "before tests; changed after", V, "2; Decision list checked"),
+    ("D07", "What is counted", "One count: comments by reviewers who are people, not the author (Thongtanunam et al., EMSE "
+     "2017). With review bots (Archon, linters) and author replies is a sensitivity check.", A, V,
      "One count for all hypotheses; Decision list checked"),
     ("D08", "What is counted", "Short replies count: 'Done', 'LGTM', 'Thanks', emoji, pings, links, process "
      "notes (C1-C12). Double posts count (3 comments).", B, V, "6"),
@@ -41,8 +41,8 @@ ROWS = [
     ("D11", "What is counted", "A comment that starts with a CI command is a CI command as a whole, with the "
      "text after it (the reason OpenStack asks for), no exceptions. As in Maipradit et al. 2023 and Brus et "
      "al. 2025, and the OpenStack Project Team Guide.", A, V, "Decision list checked"),
-    ("D13", "Several", "'Several' is taken from the data: more than the median report (2+), the top quarter "
-     "(4+), the top tenth (11+), the top 5% (17+), of all 4,202. The tests use the full count, so they do not depend on it.",
+    ("D13", "Several", "'Several' is taken from the data: more than the median report, the top quarter "
+     "(2+), the top tenth (6+), the top 5% (10+) of all 4,202 on reviewer comments; the median is 0, so above it is 1+. Figures use 2+ ('more than once'). The tests use the full count, so they do not depend on it.",
      A, V, "Several from the data"),
     ("D14", "H1, H2 size", "Size = lines added + deleted, and files, on patch set 1 (the version reviewers "
      "saw first), without translation, lock, generated and vendored files. Final patch set as a check.",

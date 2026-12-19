@@ -81,10 +81,10 @@ LEFT_OUT = [
 DECISIONS = [
     ("Which reports", "Closed (merged or abandoned) from 2026-11-01 to 2026-12-01 UTC. The closing time "
      "is checked for each report: the submit time, or the last “Abandoned” message.", "Scope"),
-    ("What is counted", "Comments by reviewers, review bots and the report's author. Not counted: CI build "
-     "results, and CI commands such as “recheck” that ask CI to run again. Both decided after the first "
-     "results (the first count was people only, then CI commands were counted).",
-     "One count for all hypotheses; Recheck not counted"),
+    ("What is counted", "Comments by reviewers who are people, not the report's author (as Thongtanunam et "
+     "al., EMSE 2017). Not counted: review bots, the author's replies, CI build results, and CI commands such "
+     "as “recheck” that ask CI to run again. With review bots and author replies is a check.",
+     "Decision list checked; Recheck not counted"),
     ("“Several”", "Not defined by the task, so taken from the data: more comments than the median report "
      "({above the median} or more), the top quarter ({top quarter}+), the top tenth ({top tenth}+) and the top 5% "
      "({top 5%}+). Decided after the first "
@@ -113,9 +113,11 @@ DECISIONS = [
 
 # Each sensitivity run: the assumption it checks and the alternative.
 ASSUMPTIONS = {
-    "all 4,202 changes": ("Reports by bots, the AI agent and DNM are left out", "Keep all 4,202 reports"),
+    "without bots, AI agent and DNM (3,413)": ("All 4,202 reports", "Leave out reports by bots, the AI agent and DNM"),
+    "with review bots and author replies": ("Only comments by reviewers who are people",
+                                            "Also count review bots and the author's replies"),
     "final patch set": ("Size and test files are measured on the first patch set", "Use the final patch set"),
-    "inline comments only": ("All review comments count", "Only comments on lines of code"),
+    "inline comments only": ("All reviewer comments count", "Only comments on lines of code"),
     "including CI commands": ("“recheck” and other CI commands are not counted", "Count them as comments"),
     "master/main only": ("Reports on every branch", "Only reports on the main branch"),
     "YAML as code": ("YAML files are not code (H3a)", "YAML files count as code"),
@@ -134,6 +136,8 @@ ASSUMPTIONS = {
 def same_result(same_direction, significant, primary_significant):
     """A check gives the main result again: the same direction and p < 0.05 when the main
     test was significant, and p >= 0.05 when it was not."""
+    same_direction, significant, primary_significant = (
+        x.astype(bool) for x in (same_direction, significant, primary_significant))
     return (same_direction & significant).where(primary_significant, ~significant)
 
 
@@ -189,8 +193,9 @@ def main():
     # 1. Data
     merged = (changes.status == "MERGED").sum()
     left_out = variables.excluded.value_counts()
-    kinds = [("Review comments: by reviewers, review bots (code review agents, linters) and the report's author",
-              primary[COUNT].sum(), "counted"),
+    kinds = [("Comments by reviewers (people, not the author)", primary[COUNT].sum(), "counted"),
+             ("Comments by review bots (code review agents, linters)", primary.automated_review.sum(), "not counted"),
+             ("Replies by the report's author", primary.author_replies.sum(), "not counted"),
              ("CI commands typed by people (“recheck”, “run-…”)", primary.ci_commands.sum(), "not counted"),
              ("CI build results (bots reporting test runs)", primary.ci_status.sum(), "not counted")]
     kind_rows = [(esc(k), f"{n:,}", esc(c)) for k, n, c in kinds]
@@ -263,6 +268,10 @@ def main():
                   f'<a href="{esc(c.url)}">{c.change}</a><br><small>{esc(c.subject)}</small>', c.comments)
                  for c in cases.itertuples()]
 
+    low = cases[(cases.role == "fits") & (cases.comments < 2)]
+    few_fits = (" On this count, “fits” " + ", ".join(f"{c.case} ({c.change}: {c.comments})" for c in low.itertuples())
+                + " has fewer than 2.") if len(low) else ""
+
     decision_rows = [(f"<b>{esc(a)}</b>", esc(fill(b)), f"<small>{esc(c)}</small>") for a, b, c in DECISIONS]
 
     # Checks: each run, how many of the main tests give the same result (same_result).
@@ -289,6 +298,9 @@ def main():
     models_sens = pd.read_csv(RESULTS / "sensitivity.csv").query("kind == 'model'")
     model_rows = []
     for name, part in models_sens.groupby("variant", sort=False):
+        if part.test.str.startswith("not fitted").any():
+            model_rows.append((esc("Reports compared only within their own project"), "not fitted (did not converge)"))
+            continue
         kept = (part.same_direction & (part.significant == part.primary_significant)).sum()
         label = ("One count model instead of the two-part model" if name.startswith("plain") else
                  "Reports compared only within their own project (" + name.split(", ", 1)[1] + ")")
@@ -358,9 +370,10 @@ significance):</p>
 {table(["Fitted instead", "Terms unchanged"], model_rows)}"""),
         ("cases", "7. Cases", f"""
 <p>Two reports for each hypothesis, drawn at random by a fixed rule (<code>scripts/draw_cases.py</code>):
-one that <b>fits</b> it (the situation the hypothesis describes, with several comments: 5 or more, the top
-quarter, counted with “recheck” as when they were drawn; all still have {f["top quarter"]} or more without it) and one that <b>goes against</b> it (the same situation, no comments). Each is read
-by hand and discussed against the hypothesis.</p>
+one that <b>fits</b> it (the situation the hypothesis describes, with several comments) and one that
+<b>goes against</b> it (the same situation, no comments). They were drawn on the first count (review bots,
+author replies and “recheck” included, 5 or more for “fits”) and are kept fixed. The last column is the
+count used now, comments by reviewers.{few_fits}</p>
 {table(["", "", "Situation", "Report", "Review comments"], case_rows)}
 <p class="pending">Reading and discussion: not done yet.</p>"""),
         ("report", "8. Report", '<p class="pending">Not written yet.</p>'),
