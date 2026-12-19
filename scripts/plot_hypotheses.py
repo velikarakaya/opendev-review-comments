@@ -123,15 +123,15 @@ def main():
     yes_no(axis, d, "newcomer_project", "newcomer\n(<3 earlier changes)", "other authors", "H6: author's experience in the project")
     save(figure, "h6.png", NOTE)
 
-    # H7: with and without "recheck", side by side.
+    # H7: review comments, and the same counting "recheck" and other CI commands, side by side.
     figure, axis = plt.subplots(figsize=(11, 6))
     names = ["Zuul CI failed\nat least once", "never failed"]
     parts = [d[d.zuul_failed_any], d[~d.zuul_failed_any]]
     bars(axis, names, parts, BLUE, -0.2, 0.38)
-    bars(axis, names, parts, ORANGE, 0.2, 0.38, count="comments_no_ci")
+    bars(axis, names, parts, ORANGE, 0.2, 0.38, count="comments_with_ci")
     style(axis, names, "H7: CI failure")
     axis.set_ylim(0, 1.3)
-    axis.legend(axis.containers[:2], ["all review comments", "without “recheck” and other CI commands"],
+    axis.legend(axis.containers[:2], ["review comments", "also counting “recheck” and other CI commands"],
                 frameon=False, fontsize=12.5, loc="upper right", ncols=2)
     save(figure, "h7.png", NOTE)
 

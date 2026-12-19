@@ -47,10 +47,12 @@ python3 scripts/export_discussions.py
    .venv/bin/pip install -r requirements.txt
    ```
 
-`changes.csv` gives, per change, all comments and each of the four kinds (human review,
-automated review, CI status, author replies). **`comments` is the count used in the figure
-and every test: every comment except CI status** (human review + automated review + the
-author's replies). `human_comments` leaves out bots and the change's own author;
+`changes.csv` gives, per change, all comments and each of the five kinds (human review,
+automated review, author replies, CI status, CI commands). **`comments` is the count used in
+the figures and every test: human review + automated review + the author's replies.** Not
+counted: CI status (bots reporting test runs) and CI commands (`ci_commands`: "recheck" and
+"run-..." typed by people to run CI again). `human_comments` leaves out bots, the change's
+own author and CI commands;
 `review_comments` is human plus automated review. Inline and
 change-level comments are separate columns. `comments_tab` must equal Gerrit's own
 comment count; `download_all.py` prints the changes where it does not (none).
@@ -119,7 +121,7 @@ PYTHONPATH=scripts .venv/bin/python scripts/sensitivity.py
 ```
 
 Repeats the 6 confirmatory tests under every other sensitivity analysis in DECISIONS.md
-(all 4,202 changes, final patch set, inline only, without CI commands, master/main only,
+(all 4,202 changes, final patch set, inline only, including CI commands, master/main only,
 YAML as code, H4 with any file or "touches any core file", H6 OpenDev-wide, H7 failed on
 the final patch set) and the main model
 as a plain negative binomial and with project fixed effects. Writes

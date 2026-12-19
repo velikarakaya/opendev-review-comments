@@ -157,13 +157,19 @@ def not_review_content(text, kind="patchset_level"):
 
 
 def is_human_review(row):
-    """Primary human count. Since R1, CI commands and double posts count as human review
-    too; not_review still marks them, so they can be left out in a sensitivity analysis."""
+    """A person's comment or vote on someone else's change (used for H8's first review).
+    CI commands are included here; the counts leave them out (comment_kind "ci_command")."""
     return is_human(row)
 
 
 def comment_kind(row, account):
-    """One of four kinds (R1): human_review, automated_review, ci_status, author_reply."""
+    """One of five kinds: human_review, automated_review, author_reply (counted), and
+    ci_status, ci_command (not counted).
+
+    ci_command (decided 2026-12-19, after the first results): "recheck" and "run-..." typed
+    by a person or the author. They ask CI to run again and say nothing about the code."""
+    if not row["is_bot"] and row["not_review"] == "ci_command":
+        return "ci_command"
     if row["by_author"]:
         return "author_reply"
     if not row["is_bot"]:
@@ -173,6 +179,9 @@ def comment_kind(row, account):
     if row["kind"] == "message":
         return "automated_review" if account in REVIEW_AGENTS else "ci_status"
     return "ci_status" if row["not_review"] == "ci_command" else "automated_review"
+
+
+COUNTED = ("human_review", "automated_review", "author_reply")
 
 
 def excluded_because(change):
@@ -188,7 +197,7 @@ def excluded_because(change):
 def summarise(record, rows):
     change = record["change"]
     every = Counter(r["kind"] == "inline" for r in rows)
-    human = Counter(r["kind"] == "inline" for r in rows if is_human_review(r))
+    human = Counter(r["kind"] == "inline" for r in rows if r["comment_kind"] == "human_review")
     return {
         "change": change["_number"],
         "url": f"{BASE}/c/{change['project']}/+/{change['_number']}?tab=comments",
@@ -199,14 +208,15 @@ def summarise(record, rows):
         "all_comments": len(rows),
         "bot_comments": sum(r["is_bot"] for r in rows),
         "human_comments": sum(human.values()),
-        # The main count (decided 2026-12-18): every comment except CI status, that is
-        # human review + automated review + the author's replies.
-        "comments": sum(r["comment_kind"] != "ci_status" for r in rows),
+        # The main count: human review + automated review + the author's replies. Not
+        # counted: CI status and CI commands ("recheck", decided 2026-12-19).
+        "comments": sum(r["comment_kind"] in COUNTED for r in rows),
         # R1 and R3: review_comments = human review + automated review.
         "review_comments": sum(r["comment_kind"] in ("human_review", "automated_review")
                                for r in rows),
         "automated_review": sum(r["comment_kind"] == "automated_review" for r in rows),
         "ci_status": sum(r["comment_kind"] == "ci_status" for r in rows),
+        "ci_commands": sum(r["comment_kind"] == "ci_command" for r in rows),
         "author_replies": sum(r["comment_kind"] == "author_reply" for r in rows),
         "ai_marked": sum(r["ai_marked"] and r["comment_kind"] == "human_review" for r in rows),
         "inline_all": every[True],

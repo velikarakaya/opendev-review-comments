@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Test the hypotheses, as fixed in DECISIONS.md.
 
-The count is `comments`: every comment on a report except CI build results (human review,
-automated review and the author's replies). Each test is also given on human comments
+The count is `comments`: human review, automated review and the author's replies. Not
+counted: CI build results and CI commands such as "recheck" (decided 2026-12-19). Each test is also given on human comments
 only, as a second column.
 
 Every table is made for the primary changes and again for each group of S1 and S2
@@ -33,7 +33,7 @@ OUT = Path("results")
 # the top tenth and the top 5% of the primary reports. See several_cutoffs().
 PERCENTILES = [("above the median", 50), ("top quarter", 75), ("top tenth", 90), ("top 5%", 95)]
 COUNT, HUMAN = "comments", "human_comments"
-COUNTED = ["human_review", "automated_review", "author_reply"]  # every kind but CI status
+COUNTED = ["human_review", "automated_review", "author_reply"]  # not ci_status, ci_command
 
 # S1 and S2: every table for all primary changes, then for each group.
 GROUPS = [
@@ -51,15 +51,14 @@ def load(primary_only=True):
     variables = pd.read_csv(DATA / "variables.csv")
     core = pd.read_csv(DATA / "core_files.csv")
     comments = pd.read_csv(DATA / "comments.csv", usecols=["change", "kind", "comment_kind", "not_review"])
-    counts = [COUNT, HUMAN, "automated_review", "author_replies", "ai_marked"]
+    counts = [COUNT, HUMAN, "automated_review", "author_replies", "ai_marked", "ci_commands", "ci_status"]
     d = variables.merge(changes[["change"] + counts], on="change").merge(core, on=["change", "project"], how="left")
 
     def per_change(rows):
         return d.change.map(rows.change.value_counts()).fillna(0).astype(int)
 
-    # Sensitivity: without CI commands ("recheck", "run-...") typed by reviewers or authors.
-    commands = comments[comments.comment_kind.isin(COUNTED) & (comments.not_review == "ci_command")]
-    d["comments_no_ci"] = d[COUNT] - per_change(commands)
+    # Sensitivity: including CI commands ("recheck", "run-...") typed by reviewers or authors.
+    d["comments_with_ci"] = d[COUNT] + per_change(comments[comments.comment_kind == "ci_command"])
     # Sensitivity (G2): inline comments only.
     d["comments_inline"] = per_change(comments[(comments.kind == "inline") & comments.comment_kind.isin(COUNTED)])
     # Predictors in the direction each hypothesis expects to raise the count.
@@ -206,10 +205,13 @@ def hurdle(d, outcome, predictors, cluster=True):
     pos = y > 0
     cov = lambda g: {"cov_type": "cluster", "cov_kwds": {"groups": g}} if cluster else {}
     logit = sm.Logit((y > 0).astype(int), X).fit(disp=0, **cov(groups))
+    # Start the truncated NB from a plain NB on the same changes: from statsmodels' default
+    # start the H4 model ends in NaN; where both converge they give the same estimates.
+    start = sm.NegativeBinomial(y[pos], X[pos]).fit(disp=0, maxiter=1000).params.to_numpy()
     count = TruncatedLFNegativeBinomialP(y[pos], X[pos], truncation=0).fit(
-        disp=0, maxiter=1000, **cov(groups[pos]))
+        disp=0, maxiter=1000, start_params=start, **cov(groups[pos]))
     for part, fit in (("logit", logit), ("count", count)):
-        if not fit.mle_retvals["converged"]:
+        if not fit.mle_retvals["converged"] or not np.isfinite(fit.llf):
             raise ValueError(f"the {part} part did not converge")
     rows = []
     for part, fit, measure in (("any comment (logit)", logit, "odds ratio"),

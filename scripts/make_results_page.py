@@ -81,9 +81,10 @@ LEFT_OUT = [
 DECISIONS = [
     ("Which reports", "Closed (merged or abandoned) from 2026-11-01 to 2026-12-01 UTC. The closing time "
      "is checked for each report: the submit time, or the last “Abandoned” message.", "Scope"),
-    ("What is counted", "Every comment except CI build results: by reviewers, review bots and the "
-     "report's author. Decided after the first results (the first count was people only).",
-     "One count for all hypotheses"),
+    ("What is counted", "Comments by reviewers, review bots and the report's author. Not counted: CI build "
+     "results, and CI commands such as “recheck” that ask CI to run again. Both decided after the first "
+     "results (the first count was people only, then CI commands were counted).",
+     "One count for all hypotheses; Recheck not counted"),
     ("“Several”", "Not defined by the task, so taken from the data: more comments than the median report "
      "({above the median} or more), the top quarter ({top quarter}+), the top tenth ({top tenth}+) and the top 5% "
      "({top 5%}+). Decided after the first "
@@ -115,7 +116,7 @@ ASSUMPTIONS = {
     "all 4,202 changes": ("Reports by bots, the AI agent and DNM are left out", "Keep all 4,202 reports"),
     "final patch set": ("Size and test files are measured on the first patch set", "Use the final patch set"),
     "inline comments only": ("All review comments count", "Only comments on lines of code"),
-    "without CI commands": ("“recheck” typed by people counts as a comment", "Leave out “recheck” and other CI commands"),
+    "including CI commands": ("“recheck” and other CI commands are not counted", "Count them as comments"),
     "master/main only": ("Reports on every branch", "Only reports on the main branch"),
     "YAML as code": ("YAML files are not code (H3a)", "YAML files count as code"),
     "H4 any file": ("Core files are ranked among code files (H4)", "Rank all files"),
@@ -128,6 +129,12 @@ ASSUMPTIONS = {
     "open 31-365 days": ("Reports of any age together", "Open 31 to 365 days"),
     "open >365 days": ("Reports of any age together", "Open more than a year"),
 }
+
+
+def same_result(same_direction, significant, primary_significant):
+    """A check gives the main result again: the same direction and p < 0.05 when the main
+    test was significant, and p >= 0.05 when it was not."""
+    return (same_direction & significant).where(primary_significant, ~significant)
 
 
 def several(s):
@@ -186,6 +193,7 @@ def main():
     kinds = [("Comments by reviewers (people)", primary.human_comments.sum(), "counted"),
              ("Comments by review bots (code review agents, linters)", primary.automated_review.sum(), "counted"),
              ("Replies by the report's author", primary.author_replies.sum(), "counted"),
+             ("CI commands typed by people (“recheck”, “run-…”)", primary.ci_commands.sum(), "not counted"),
              ("CI build results (bots reporting test runs)", primary.ci_status.sum(), "not counted")]
     kind_rows = [(esc(k), f"{n:,}", esc(c)) for k, n, c in kinds]
     left_rows = []
@@ -222,17 +230,19 @@ def main():
         r["subset"] = subsets.get(r.test)
         p, p_human = (r.p_holm, r.p_human_holm) if r.family == "holm" else (r.p, r.p_human)
         checks = sens[sens.test == r.test]
-        held = f"{(checks.same_direction & checks.significant).sum()} of {len(checks)}" if len(checks) else "–"
+        kept = same_result(checks.same_direction, checks.significant, checks.primary_significant)
+        held = f"{kept.sum()} of {len(checks)}" if len(checks) else "–"
         rows.append((f"<b>{esc(r.hypothesis)}</b>", result_in_words(compared[r.test], r, d), verdict(r.rho, p),
                      verdict(r.rho_human, p_human), held,
                      "" if r.family == "holm" else "<small>exploratory</small>"))
-    h7 = d.groupby("zuul_failed_any").comments_no_ci.apply(lambda c: (c >= 2).mean())
-    typed = int((d[COUNT] - d.comments_no_ci).sum())
-    h7_check = sens[(sens.variant == "without CI commands") & (sens.test == "H7 CI failure")].iloc[0]
-    holds = "still holds" if h7_check.same_direction and h7_check.significant else "no longer holds"
-    h7_note = (f"{typed:,} of the counted comments are “recheck” or other commands that people type to run "
-               f"CI again. Without them, H7 {holds}: <b>{h7[True]:.0%}</b> of reports where CI failed get 2 or "
-               f"more comments, against <b>{h7[False]:.0%}</b> where it never failed.")
+    h7 = d.groupby("zuul_failed_any").comments_with_ci.apply(lambda c: (c >= 2).mean())
+    typed = int((d.comments_with_ci - d[COUNT]).sum())
+    h7_check = sens[(sens.variant == "including CI commands") & (sens.test == "H7 CI failure")].iloc[0]
+    h7_main = tests.set_index("test").loc["H7 CI failure"]
+    h7_note = (f"{typed:,} comments are “recheck” or other commands that people type to run CI again; they "
+               f"are not counted. Counted, H7 would be rho {h7_check.estimate:.2f} instead of {h7_main.rho:.2f}: "
+               f"<b>{h7[True]:.0%}</b> of reports where CI failed would get 2 or more comments, against "
+               f"<b>{h7[False]:.0%}</b> where it never failed.")
     h2_text = (f"Very small reports ({esc(h2.loc['comments'].very_small_lines)} lines) get "
                f"<b>{h2.loc['comments per changed line'].mean_small:.2f}</b> comments per changed line, "
                f"medium reports ({esc(h2.loc['comments'].medium_lines)} lines) "
@@ -252,14 +262,17 @@ def main():
 
     decision_rows = [(f"<b>{esc(a)}</b>", esc(fill(b)), f"<small>{esc(c)}</small>") for a, b, c in DECISIONS]
 
-    # Checks: each run, how many of the main tests keep their direction and p < 0.05.
+    # Checks: each run, how many of the main tests give the same result (same_result).
     all_tests = pd.read_csv(RESULTS / "tests.csv")
     base = tests.set_index("test")
     runs = []
     for name, part in sens.groupby("variant", sort=False):
-        runs.append((name, part.test, part.same_direction & part.significant, part.changes.max()))
+        runs.append((name, part.test, same_result(part.same_direction, part.significant, part.primary_significant),
+                     part.changes.max()))
     for group, part in all_tests[(all_tests.family == "holm") & (all_tests.group != "primary")].groupby("group", sort=False):
-        same = (part.rho * base.loc[part.test, "rho"].to_numpy() > 0) & (part.p < 0.05)
+        main = base.loc[part.test]
+        same = same_result(pd.Series(part.rho.to_numpy() * main.rho.to_numpy() > 0, index=part.index),
+                           part.p < 0.05, pd.Series(main.p_holm.to_numpy() < 0.05, index=part.index))
         runs.append((group, part.test, same, part.changes.max()))
     check_rows = []
     for name, names, held, reports in runs:
@@ -331,15 +344,15 @@ are the group's median number of comments and its number of reports.</p>
 <code>models.csv</code>, <code>sensitivity.csv</code>, <code>h2.csv</code>.</p>"""),
         ("checks", "6. Checks of the assumptions", f"""
 <p>Each assumption above could be made differently. Each main test is repeated with the other choice;
-the table shows how many of the main tests give the same result (same direction, p &lt; 0.05).</p>
+the table shows how many of the main tests give the same result (the same direction and p &lt; 0.05, or again no clear difference).</p>
 {table(["Assumption", "Tested instead", "Reports", "Main tests unchanged", "Result"], check_rows)}
 <p>The model with all predictors together, fitted two other ways (terms with the same direction and
 significance):</p>
 {table(["Fitted instead", "Terms unchanged"], model_rows)}"""),
         ("cases", "7. Cases", f"""
 <p>Two reports for each hypothesis, drawn at random by a fixed rule (<code>scripts/draw_cases.py</code>):
-one that <b>fits</b> it (the situation the hypothesis describes, with several comments: {f["top quarter"]} or more,
-the top quarter) and one that <b>goes against</b> it (the same situation, no comments). Each is read
+one that <b>fits</b> it (the situation the hypothesis describes, with several comments: 5 or more, the top
+quarter, counted with “recheck” as when they were drawn; all still have {f["top quarter"]} or more without it) and one that <b>goes against</b> it (the same situation, no comments). Each is read
 by hand and discussed against the hypothesis.</p>
 {table(["", "", "Situation", "Report", "Review comments"], case_rows)}
 <p class="pending">Reading and discussion: not done yet.</p>"""),

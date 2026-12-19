@@ -175,6 +175,14 @@ class Rows(unittest.TestCase):
                          {"lint": "automated_review", "rev": "human_review",
                           "own": "author_reply", "ci": "ci_status", "agent": "automated_review"})
 
+    def test_recheck_is_not_counted(self):
+        rows = comment_rows(self.record({}, [
+            self.message("r1", self.REVIEWER, "Patch Set 1:\n\nrecheck"),
+            self.message("r2", self.OWNER, "Patch Set 1:\n\nrecheck post timeout"),
+            self.message("q", self.REVIEWER, "Patch Set 1:\n\nWill need a recheck, the failure looks unrelated.")]))
+        self.assertEqual({r["id"]: r["comment_kind"] for r in rows},
+                         {"r1": "ci_command", "r2": "ci_command", "q": "human_review"})
+
     def test_bot_copies_are_not_double_posts(self):
         bot = {"_account_id": 9, "name": "Intel NFV CI"}
         message = self.message("m1", bot, "Patch Set 4:\n\nBuild succeeded.", 4)

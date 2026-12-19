@@ -1,66 +1,66 @@
 variant,decision,kind,test,changes,estimate,p,primary_estimate,same_direction,significant,primary_significant
-primary,,spearman,H1 lines,3413,0.248,6.400006435148579e-49,0.248,True,True,True
-primary,,spearman,H1 files,3413,0.173,3.0305703590838074e-24,0.173,True,True,True
-primary,,spearman,H3a no test file,2491,-0.095,1.82118081984293e-06,-0.095,True,True,True
-primary,,spearman,H4 core files,1478,-0.053,0.04301074181579528,-0.053,True,True,True
-primary,,spearman,H6 newcomer,3413,0.167,8.442699004709978e-23,0.167,True,True,True
-primary,,spearman,H7 CI failure,3413,0.391,4.339510379669551e-125,0.391,True,True,True
-"all 4,202 changes",G5,spearman,H1 lines,4202,0.34,4.388803217045764e-114,0.248,True,True,True
-"all 4,202 changes",G5,spearman,H1 files,4202,0.259,3.1201096875456975e-65,0.173,True,True,True
-"all 4,202 changes",G5,spearman,H3a no test file,3041,-0.188,1.036673220714602e-25,-0.095,True,True,True
-"all 4,202 changes",G5,spearman,H4 core files,1741,-0.058,0.016335767404128634,-0.053,True,True,True
-"all 4,202 changes",G5,spearman,H6 newcomer,4202,0.162,4.8028565600253533e-26,0.167,True,True,True
-"all 4,202 changes",G5,spearman,H7 CI failure,4202,0.409,9.338436053381848e-169,0.391,True,True,True
-final patch set,"H1, Q6",spearman,H1 lines,3413,0.296,3.29103578702658e-70,0.248,True,True,True
-final patch set,"H1, Q6",spearman,H1 files,3413,0.239,1.6133554313841005e-45,0.173,True,True,True
-final patch set,"H1, Q6",spearman,H3a no test file,2523,-0.124,4.3338302792757467e-10,-0.095,True,True,True
-final patch set,"H1, Q6",spearman,H4 core files,1478,-0.053,0.04301074181579528,-0.053,True,True,True
-final patch set,"H1, Q6",spearman,H6 newcomer,3413,0.167,8.442699004709978e-23,0.167,True,True,True
-final patch set,"H1, Q6",spearman,H7 CI failure,3413,0.391,4.339510379669551e-125,0.391,True,True,True
-inline comments only,G2,spearman,H1 lines,3413,0.314,6.488381477855104e-79,0.248,True,True,True
-inline comments only,G2,spearman,H1 files,3413,0.182,6.213284836230711e-27,0.173,True,True,True
-inline comments only,G2,spearman,H3a no test file,2491,-0.078,9.361390378639143e-05,-0.095,True,True,True
-inline comments only,G2,spearman,H4 core files,1478,-0.039,0.1353531429632393,-0.053,True,False,True
-inline comments only,G2,spearman,H6 newcomer,3413,0.136,1.7195314660765349e-15,0.167,True,True,True
-inline comments only,G2,spearman,H7 CI failure,3413,0.191,1.632672601033037e-29,0.391,True,True,True
-without CI commands,"G1, R1",spearman,H1 lines,3413,0.245,6.545665838868984e-48,0.248,True,True,True
-without CI commands,"G1, R1",spearman,H1 files,3413,0.161,3.0912446258926386e-21,0.173,True,True,True
-without CI commands,"G1, R1",spearman,H3a no test file,2491,-0.096,1.7111673240384522e-06,-0.095,True,True,True
-without CI commands,"G1, R1",spearman,H4 core files,1478,-0.04,0.126125567829678,-0.053,True,False,True
-without CI commands,"G1, R1",spearman,H6 newcomer,3413,0.205,1.3080742861495788e-33,0.167,True,True,True
-without CI commands,"G1, R1",spearman,H7 CI failure,3413,0.168,5.571407686728325e-23,0.391,True,True,True
-master/main only,Q11,spearman,H1 lines,2758,0.267,4.462402480129198e-46,0.248,True,True,True
-master/main only,Q11,spearman,H1 files,2758,0.191,4.325496402870422e-24,0.173,True,True,True
-master/main only,Q11,spearman,H3a no test file,2042,-0.134,1.2473956560933407e-09,-0.095,True,True,True
-master/main only,Q11,spearman,H4 core files,1191,-0.061,0.03659036226485073,-0.053,True,True,True
-master/main only,Q11,spearman,H6 newcomer,2758,0.194,8.293906022323321e-25,0.167,True,True,True
-master/main only,Q11,spearman,H7 CI failure,2758,0.368,4.1439665315628476e-89,0.391,True,True,True
-YAML as code,section 7,spearman,H3a no test file,3148,-0.098,3.330175747908606e-08,-0.095,True,True,True
-H4 any file,K3,spearman,H4 core files,2162,-0.063,0.003251708385356684,-0.053,True,True,True
-H4 touches any core file,H4,spearman,H4 core files,1478,-0.028,0.288600661099169,-0.053,True,False,True
-H6 OpenDev-wide,H6,spearman,H6 newcomer,3413,0.119,2.7571039784106166e-12,0.167,True,True,True
-H7 failed on final patch set,H7,spearman,H7 CI failure,3413,-0.014,0.41230658086325456,0.391,False,False,True
-plain negative binomial,Q9,model,log_lines (count (plain NB)),3413,1.49,5.548911363052299e-23,1.649,True,True,True
-plain negative binomial,Q9,model,log_files (count (plain NB)),3413,0.846,0.07215162989289887,0.813,True,False,False
-plain negative binomial,Q9,model,has_test_first (count (plain NB)),3413,0.836,0.1561131472684642,0.678,True,False,True
-plain negative binomial,Q9,model,no_code_first (count (plain NB)),3413,1.265,0.03962365935643156,0.956,False,True,False
-plain negative binomial,Q9,model,short_no_rationale (count (plain NB)),3413,0.884,0.4131062557985897,1.216,False,False,False
-plain negative binomial,Q9,model,newcomer_project (count (plain NB)),3413,1.911,1.2090075521738275e-09,1.63,True,True,True
-plain negative binomial,Q9,model,zuul_failed_any (count (plain NB)),3413,3.054,1.7934114870818473e-30,2.394,True,True,True
-plain negative binomial,Q9,model,branch_main (count (plain NB)),3413,2.159,3.7005965127149595e-07,2.642,True,True,True
-"project fixed effects, 42 of 46 projects",Q7,model,log_lines (any comment (logit)),2141,1.12,0.0407163979938925,1.105,True,True,True
-"project fixed effects, 42 of 46 projects",Q7,model,log_files (any comment (logit)),2141,1.054,0.6996248647643502,0.935,False,False,False
-"project fixed effects, 42 of 46 projects",Q7,model,has_test_first (any comment (logit)),2141,1.189,0.306162058613231,1.149,True,False,False
-"project fixed effects, 42 of 46 projects",Q7,model,no_code_first (any comment (logit)),2141,1.084,0.6893303788992562,1.546,True,False,False
-"project fixed effects, 42 of 46 projects",Q7,model,short_no_rationale (any comment (logit)),2141,0.734,0.06072164237778018,0.565,True,False,True
-"project fixed effects, 42 of 46 projects",Q7,model,newcomer_project (any comment (logit)),2141,2.208,4.355612247034069e-05,2.4,True,True,True
-"project fixed effects, 42 of 46 projects",Q7,model,zuul_failed_any (any comment (logit)),2141,12.688,5.284728821917427e-60,6.736,True,True,True
-"project fixed effects, 42 of 46 projects",Q7,model,branch_main (any comment (logit)),2141,2.202,7.662513706821195e-06,1.498,True,True,False
-"project fixed effects, 42 of 46 projects",Q7,model,log_lines (how many (truncated NB)),1437,1.441,5.315925619164004e-21,1.649,True,True,True
-"project fixed effects, 42 of 46 projects",Q7,model,log_files (how many (truncated NB)),1437,0.93,0.41157095962512347,0.813,True,False,False
-"project fixed effects, 42 of 46 projects",Q7,model,has_test_first (how many (truncated NB)),1437,0.997,0.9787316691359088,0.678,True,False,True
-"project fixed effects, 42 of 46 projects",Q7,model,no_code_first (how many (truncated NB)),1437,1.082,0.5852254851774463,0.956,False,False,False
-"project fixed effects, 42 of 46 projects",Q7,model,short_no_rationale (how many (truncated NB)),1437,0.992,0.9438445401960943,1.216,False,False,False
-"project fixed effects, 42 of 46 projects",Q7,model,newcomer_project (how many (truncated NB)),1437,1.746,6.058907407864947e-07,1.63,True,True,True
-"project fixed effects, 42 of 46 projects",Q7,model,zuul_failed_any (how many (truncated NB)),1437,2.192,1.2746750868865748e-18,2.394,True,True,True
-"project fixed effects, 42 of 46 projects",Q7,model,branch_main (how many (truncated NB)),1437,3.472,1.591037544884518e-22,2.642,True,True,True
+primary,,spearman,H1 lines,3413,0.245,6.545665838868984e-48,0.245,True,True,True
+primary,,spearman,H1 files,3413,0.161,3.0912446258926386e-21,0.161,True,True,True
+primary,,spearman,H3a no test file,2491,-0.096,1.7111673240384522e-06,-0.096,True,True,True
+primary,,spearman,H4 core files,1478,-0.04,0.126125567829678,-0.04,True,False,False
+primary,,spearman,H6 newcomer,3413,0.205,1.3080742861495788e-33,0.205,True,True,True
+primary,,spearman,H7 CI failure,3413,0.168,5.571407686728325e-23,0.168,True,True,True
+"all 4,202 changes",G5,spearman,H1 lines,4202,0.339,3.320530474907013e-113,0.245,True,True,True
+"all 4,202 changes",G5,spearman,H1 files,4202,0.253,2.047287049944493e-62,0.161,True,True,True
+"all 4,202 changes",G5,spearman,H3a no test file,3041,-0.189,6.690143564358972e-26,-0.096,True,True,True
+"all 4,202 changes",G5,spearman,H4 core files,1741,-0.044,0.06818788230677271,-0.04,True,False,False
+"all 4,202 changes",G5,spearman,H6 newcomer,4202,0.188,7.046013462436623e-35,0.205,True,True,True
+"all 4,202 changes",G5,spearman,H7 CI failure,4202,0.191,6.482448532831638e-36,0.168,True,True,True
+final patch set,"H1, Q6",spearman,H1 lines,3413,0.289,7.345167015900549e-67,0.245,True,True,True
+final patch set,"H1, Q6",spearman,H1 files,3413,0.224,4.9418471998170625e-40,0.161,True,True,True
+final patch set,"H1, Q6",spearman,H3a no test file,2523,-0.129,6.801054872379954e-11,-0.096,True,True,True
+final patch set,"H1, Q6",spearman,H4 core files,1478,-0.04,0.126125567829678,-0.04,True,False,False
+final patch set,"H1, Q6",spearman,H6 newcomer,3413,0.205,1.3080742861495788e-33,0.205,True,True,True
+final patch set,"H1, Q6",spearman,H7 CI failure,3413,0.168,5.571407686728325e-23,0.168,True,True,True
+inline comments only,G2,spearman,H1 lines,3413,0.314,6.488381477855104e-79,0.245,True,True,True
+inline comments only,G2,spearman,H1 files,3413,0.182,6.213284836230711e-27,0.161,True,True,True
+inline comments only,G2,spearman,H3a no test file,2491,-0.078,9.361390378639143e-05,-0.096,True,True,True
+inline comments only,G2,spearman,H4 core files,1478,-0.039,0.1353531429632393,-0.04,True,False,False
+inline comments only,G2,spearman,H6 newcomer,3413,0.136,1.7195314660765349e-15,0.205,True,True,True
+inline comments only,G2,spearman,H7 CI failure,3413,0.191,1.632672601033037e-29,0.168,True,True,True
+including CI commands,"G1, R1",spearman,H1 lines,3413,0.248,6.400006435148579e-49,0.245,True,True,True
+including CI commands,"G1, R1",spearman,H1 files,3413,0.173,3.0305703590838074e-24,0.161,True,True,True
+including CI commands,"G1, R1",spearman,H3a no test file,2491,-0.095,1.82118081984293e-06,-0.096,True,True,True
+including CI commands,"G1, R1",spearman,H4 core files,1478,-0.053,0.04301074181579528,-0.04,True,True,False
+including CI commands,"G1, R1",spearman,H6 newcomer,3413,0.167,8.442699004709978e-23,0.205,True,True,True
+including CI commands,"G1, R1",spearman,H7 CI failure,3413,0.391,4.339510379669551e-125,0.168,True,True,True
+master/main only,Q11,spearman,H1 lines,2758,0.262,2.0253439346767953e-44,0.245,True,True,True
+master/main only,Q11,spearman,H1 files,2758,0.169,3.7350838892371616e-19,0.161,True,True,True
+master/main only,Q11,spearman,H3a no test file,2042,-0.144,6.245945952510485e-11,-0.096,True,True,True
+master/main only,Q11,spearman,H4 core files,1191,-0.047,0.10380586362860536,-0.04,True,False,False
+master/main only,Q11,spearman,H6 newcomer,2758,0.214,6.440586693541223e-30,0.205,True,True,True
+master/main only,Q11,spearman,H7 CI failure,2758,0.174,4.353102996097775e-20,0.168,True,True,True
+YAML as code,section 7,spearman,H3a no test file,3148,-0.094,1.402288606271944e-07,-0.096,True,True,True
+H4 any file,K3,spearman,H4 core files,2162,-0.092,1.7821467845102276e-05,-0.04,True,True,False
+H4 touches any core file,H4,spearman,H4 core files,1478,-0.025,0.32851157038429635,-0.04,True,False,False
+H6 OpenDev-wide,H6,spearman,H6 newcomer,3413,0.144,2.7700228609139747e-17,0.205,True,True,True
+H7 failed on final patch set,H7,spearman,H7 CI failure,3413,-0.006,0.7445647717465166,0.168,False,False,True
+plain negative binomial,Q9,model,log_lines (count (plain NB)),3413,1.581,4.4700436492855344e-24,1.738,True,True,True
+plain negative binomial,Q9,model,log_files (count (plain NB)),3413,0.836,0.09090000923916049,0.809,True,False,False
+plain negative binomial,Q9,model,has_test_first (count (plain NB)),3413,0.8,0.11002110569636703,0.574,True,False,True
+plain negative binomial,Q9,model,no_code_first (count (plain NB)),3413,1.194,0.16180710508303975,0.771,False,False,False
+plain negative binomial,Q9,model,short_no_rationale (count (plain NB)),3413,0.808,0.21103235337076254,1.07,False,False,False
+plain negative binomial,Q9,model,newcomer_project (count (plain NB)),3413,2.077,5.0736585083443884e-11,1.587,True,True,True
+plain negative binomial,Q9,model,zuul_failed_any (count (plain NB)),3413,2.138,8.360683028646045e-15,2.217,True,True,True
+plain negative binomial,Q9,model,branch_main (count (plain NB)),3413,3.023,8.07259545009463e-11,4.151,True,True,True
+"project fixed effects, 43 of 46 projects",Q7,model,log_lines (any comment (logit)),2167,1.188,0.000616613114984522,1.173,True,True,True
+"project fixed effects, 43 of 46 projects",Q7,model,log_files (any comment (logit)),2167,1.076,0.5379004156603182,0.917,False,False,False
+"project fixed effects, 43 of 46 projects",Q7,model,has_test_first (any comment (logit)),2167,1.201,0.2267535039138453,1.232,True,False,False
+"project fixed effects, 43 of 46 projects",Q7,model,no_code_first (any comment (logit)),2167,1.146,0.4571464057724356,1.535,True,False,False
+"project fixed effects, 43 of 46 projects",Q7,model,short_no_rationale (any comment (logit)),2167,0.766,0.0714425342317848,0.601,True,False,True
+"project fixed effects, 43 of 46 projects",Q7,model,newcomer_project (any comment (logit)),2167,2.551,6.59142448373417e-08,2.797,True,True,True
+"project fixed effects, 43 of 46 projects",Q7,model,zuul_failed_any (any comment (logit)),2167,1.951,1.8281155248841647e-08,1.546,True,True,True
+"project fixed effects, 43 of 46 projects",Q7,model,branch_main (any comment (logit)),2167,3.279,2.4944201121221242e-14,1.798,True,True,True
+"project fixed effects, 43 of 46 projects",Q7,model,log_lines (how many (truncated NB)),1215,1.48,1.3640800513903655e-19,1.738,True,True,True
+"project fixed effects, 43 of 46 projects",Q7,model,log_files (how many (truncated NB)),1215,0.996,0.9644800052935432,0.809,True,False,False
+"project fixed effects, 43 of 46 projects",Q7,model,has_test_first (how many (truncated NB)),1215,0.897,0.41464709727331417,0.574,True,False,True
+"project fixed effects, 43 of 46 projects",Q7,model,no_code_first (how many (truncated NB)),1215,0.981,0.9088192084366576,0.771,True,False,False
+"project fixed effects, 43 of 46 projects",Q7,model,short_no_rationale (how many (truncated NB)),1215,1.075,0.5582380517155792,1.07,True,False,False
+"project fixed effects, 43 of 46 projects",Q7,model,newcomer_project (how many (truncated NB)),1215,1.692,1.026422316454177e-05,1.587,True,True,True
+"project fixed effects, 43 of 46 projects",Q7,model,zuul_failed_any (how many (truncated NB)),1215,1.979,2.361366268904228e-12,2.217,True,True,True
+"project fixed effects, 43 of 46 projects",Q7,model,branch_main (how many (truncated NB)),1215,3.794,3.030851692760735e-18,4.151,True,True,True

@@ -38,8 +38,12 @@ SITUATIONS = [
     ("H7", "Zuul CI failed at least once", "zuul_failed_any", "primary"),
     ("H8", "Waited longest for the first human review (top quarter)", "hours_to_first_review >= {long}", "primary"),
 ]
-ROLES = [("fits", "and comments >= {several}", "with several comments"),
-         ("goes against", "and comments == 0", "with no comments")]
+# The 16 cases were drawn on 2026-12-18 with the count then in use, which included CI
+# commands ("recheck"); decided 2026-12-19 to keep them, so the draw keeps that count. All
+# 16 still fit their rule under the new count (fits: 4+, the new top quarter; against: 0).
+DRAWN_ON = "comments_with_ci"
+ROLES = [("fits", "and comments_with_ci >= {several}", "with several comments"),
+         ("goes against", "and comments_with_ci == 0", "with no comments")]
 H5_ACCOUNTS = [("Archon [review agent]", 7), ("teim-ci", 7), ("Zuul", 6)]
 
 
@@ -55,8 +59,14 @@ def details(r):
         "",
         f"Review comments: {r[COUNT]}  (people {r.human_comments}, review bots {r.automated_review}, "
         f"author {r.author_replies})",
-        f"Status: {r.status}, open {r.days_open:.0f} days, {r.patch_sets} patch sets",
-        f"First patch set: {r.lines_first} lines, {r.files_first} files, test file: {yes(r.has_test_first)}",
+        f"Not counted: {r.ci_commands} CI commands (\"recheck\", \"run-...\"), {r.ci_status} CI results",
+        f"Status: {r.status}, open {r.days_open:.0f} days",
+        f"Size: {r.lines_first} lines changed ({r.added_first} added, {r.deleted_first} deleted) in "
+        f"{r.files_first} files, on patch set 1 of {r.patch_sets}",
+        "  (one report is one commit; each new version of it is a patch set. Size is measured on",
+        "   patch set 1, the version reviewers saw first, without translation, lock, generated",
+        "   and vendored files.)",
+        f"Test file in patch set 1: {yes(r.has_test_first)}",
         f"Author is a newcomer to the project: {yes(r.newcomer_project)}",
         f"Zuul CI failed at least once: {yes(r.zuul_failed_any)}",
         f"Core files: {core}",
@@ -69,7 +79,7 @@ def details(r):
 
 
 def draw_cases(d, everything, rng):
-    several = dict(several_cutoffs(d[COUNT]))["top quarter"]
+    several = dict(several_cutoffs(d[DRAWN_ON]))["top quarter"]
     values = {"several": several, "large": d.lines_first.quantile(0.75),
               "small": d[d.lines_first > 0].lines_first.quantile(0.25),
               "long": d.hours_to_first_review.quantile(0.75)}

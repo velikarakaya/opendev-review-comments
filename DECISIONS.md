@@ -550,3 +550,33 @@ to decide" (language, cases and report format are all decided now).
 - Claude's calls, open to change: the figures' fonts were enlarged for reading on the
   page; the names E1 and E2 keep them apart from H1-H8.
 
+## "recheck" is not counted (2026-12-19, after the first results)
+
+Veli's words, while reading the first case (1017385): "we took review comments as 9 and it
+includes rechecks". Chosen: "Leave them out" and "Keep the same 16". This changes R1 and
+the count of "One count for all hypotheses", after the results were seen.
+
+- CI commands typed by people or the author ("recheck", "run-..."; `not_review ==
+  "ci_command"`) are a fifth kind, `ci_command`, and are not counted in `comments`,
+  `human_comments`, `review_comments` or `author_replies`. They stay in comments.csv and
+  discussions.json.gz. 2,090 in the primary reports (12.3% of the old count); 1017385 goes
+  from 9 to 5. A change-level comment that starts with "recheck" and goes on with review
+  text is also left out (known limitation).
+- The sensitivity check is turned round: "including CI commands" (was "without").
+- Results that change: H7 rho 0.391 -> 0.168 (still supported); H4 p 0.043 -> 0.126 (was
+  "Opposite", now "no clear difference"); H6 0.167 -> 0.205. "Several" cut-offs: 2, 4, 11,
+  21 (were 2, 5, 12, 22). Gini 0.82 (was 0.78); the top 5% get 54% of comments (was 49%).
+- The 16 cases are kept: `draw_cases.py` still draws on the count with CI commands (cut-off
+  5), so the same reports come out; all still fit their rule on the new count (fits: 4+).
+- H8's "first human review" is unchanged: a "recheck" by a reviewer still counts as the
+  first review. **Open for Veli to decide.**
+- Claude's calls, open to change: (1) the truncated NB part of the hurdle model now starts
+  from a plain NB fitted on the same changes; from statsmodels' default start the H4 model
+  ended in NaN on the new count, and where both converge they give the same estimates.
+  A fit with a NaN likelihood now counts as not converged. (2) "Holds in other checks"
+  counts a check as holding when it gives the same result: same direction and p < 0.05,
+  or, for a main test that was not significant (H4 now), again p >= 0.05.
+
+The labelling page shows each case's size: lines changed (added, deleted) and files on
+patch set 1 of N. A report is one commit; each new version of it is a patch set.
+

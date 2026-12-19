@@ -38,7 +38,7 @@ def variants(d, everything):
                  no_test_first="no_test_final", no_code_first="no_code_final")
     yield "final patch set", "H1, Q6", final, CONFIRMATORY
     yield "inline comments only", "G2", swap(d, **{COUNT: "comments_inline"}), CONFIRMATORY
-    yield "without CI commands", "G1, R1", swap(d, **{COUNT: "comments_no_ci"}), CONFIRMATORY
+    yield "including CI commands", "G1, R1", swap(d, **{COUNT: "comments_with_ci"}), CONFIRMATORY
     yield "master/main only", "Q11", d[d.branch_main], CONFIRMATORY
     yield "YAML as code", "section 7", swap(d, no_code_first="no_code_first_yaml_as_code"), only("H3a")
     yield "H4 any file", "K3", swap(d, core_share="core_share_any", files="files_any"), only("H4")

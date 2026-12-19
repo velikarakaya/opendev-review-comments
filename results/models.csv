@@ -1,257 +1,295 @@
-group,model,outcome,part,term,measure,estimate,low,high,p,changes,note
-primary,main,comments,any comment (logit),const,odds ratio,0.484,0.276,0.848,0.011248202080406975,3413,
-primary,main,comments,any comment (logit),log_lines,odds ratio,1.105,1.0,1.221,0.04948087105256939,3413,
-primary,main,comments,any comment (logit),log_files,odds ratio,0.935,0.74,1.18,0.5696037703626299,3413,
-primary,main,comments,any comment (logit),has_test_first,odds ratio,1.149,0.842,1.568,0.38052699225128306,3413,
-primary,main,comments,any comment (logit),no_code_first,odds ratio,1.546,0.91,2.628,0.10701880448791522,3413,
-primary,main,comments,any comment (logit),short_no_rationale,odds ratio,0.565,0.406,0.786,0.0006972305077517363,3413,
-primary,main,comments,any comment (logit),newcomer_project,odds ratio,2.4,1.666,3.458,2.622258756762255e-06,3413,
-primary,main,comments,any comment (logit),zuul_failed_any,odds ratio,6.736,4.534,10.006,3.496990655502371e-21,3413,
-primary,main,comments,any comment (logit),branch_main,odds ratio,1.498,0.937,2.397,0.09163042972342322,3413,
-primary,main,comments,how many (truncated NB),const,rate ratio,0.123,0.063,0.24,9.024291042784324e-10,2247,
-primary,main,comments,how many (truncated NB),log_lines,rate ratio,1.649,1.506,1.804,2.1214353273484825e-27,2247,
-primary,main,comments,how many (truncated NB),log_files,rate ratio,0.813,0.655,1.01,0.06124041011925103,2247,
-primary,main,comments,how many (truncated NB),has_test_first,rate ratio,0.678,0.511,0.899,0.006947928132961107,2247,
-primary,main,comments,how many (truncated NB),no_code_first,rate ratio,0.956,0.696,1.313,0.7811539012205702,2247,
-primary,main,comments,how many (truncated NB),short_no_rationale,rate ratio,1.216,0.796,1.857,0.3665031917605166,2247,
-primary,main,comments,how many (truncated NB),newcomer_project,rate ratio,1.63,1.282,2.073,6.740300951207477e-05,2247,
-primary,main,comments,how many (truncated NB),zuul_failed_any,rate ratio,2.394,1.847,3.104,4.316655719894311e-11,2247,
-primary,main,comments,how many (truncated NB),branch_main,rate ratio,2.642,1.715,4.069,1.0386042261458288e-05,2247,
-primary,main,comments,how many (truncated NB),alpha,alpha,5.125,1.548,8.701,0.0049810280597496264,2247,
-primary,H4,comments,any comment (logit),const,odds ratio,0.667,0.255,1.743,0.40844170156834314,1478,
-primary,H4,comments,any comment (logit),log_lines,odds ratio,1.154,0.986,1.352,0.0748533509298942,1478,
-primary,H4,comments,any comment (logit),log_files,odds ratio,0.871,0.643,1.178,0.3696122723852612,1478,
-primary,H4,comments,any comment (logit),has_test_first,odds ratio,0.986,0.616,1.579,0.9523295108775061,1478,
-primary,H4,comments,any comment (logit),short_no_rationale,odds ratio,0.574,0.333,0.991,0.04617761940449737,1478,
-primary,H4,comments,any comment (logit),newcomer_project,odds ratio,3.002,1.767,5.1,4.771417980870908e-05,1478,
-primary,H4,comments,any comment (logit),zuul_failed_any,odds ratio,7.932,3.846,16.358,2.054356717331579e-08,1478,
-primary,H4,comments,any comment (logit),branch_main,odds ratio,1.118,0.556,2.249,0.7539371086378593,1478,
-primary,H4,comments,any comment (logit),core_share,odds ratio,0.821,0.599,1.126,0.22180347425227442,1478,
-primary,H4,comments,how many (truncated NB),const,rate ratio,0.122,0.04,0.37,0.00020297186385769242,1025,
-primary,H4,comments,how many (truncated NB),log_lines,rate ratio,1.62,1.412,1.859,6.3157830816732264e-12,1025,
-primary,H4,comments,how many (truncated NB),log_files,rate ratio,0.808,0.553,1.179,0.26774629880033807,1025,
-primary,H4,comments,how many (truncated NB),has_test_first,rate ratio,0.865,0.564,1.327,0.5072191081524318,1025,
-primary,H4,comments,how many (truncated NB),short_no_rationale,rate ratio,0.98,0.59,1.631,0.9394174743990616,1025,
-primary,H4,comments,how many (truncated NB),newcomer_project,rate ratio,1.489,1.086,2.041,0.01347903507277389,1025,
-primary,H4,comments,how many (truncated NB),zuul_failed_any,rate ratio,1.84,1.264,2.678,0.0014522136935365075,1025,
-primary,H4,comments,how many (truncated NB),branch_main,rate ratio,2.88,1.845,4.494,3.2003478725097615e-06,1025,
-primary,H4,comments,how many (truncated NB),core_share,rate ratio,1.106,0.84,1.457,0.47199672384942737,1025,
-primary,H4,comments,how many (truncated NB),alpha,alpha,5.36,-0.519,11.24,0.07394178833196274,1025,
-primary,H8,comments,any comment (logit),const,odds ratio,0.551,0.331,0.917,0.021721706313711182,2729,
-primary,H8,comments,any comment (logit),log_hours,odds ratio,1.132,1.073,1.194,5.356389342589062e-06,2729,
-primary,H8,comments,any comment (logit),log_lines,odds ratio,1.247,1.091,1.424,0.0011785255069294536,2729,
-primary,H8,comments,any comment (logit),log_files,odds ratio,1.03,0.724,1.465,0.8699805380518315,2729,
-primary,H8,comments,any comment (logit),branch_main,odds ratio,1.882,1.179,3.004,0.008000991004013584,2729,
-primary,H8,comments,how many (truncated NB),const,rate ratio,0.172,0.102,0.29,4.187928809150144e-11,2031,
-primary,H8,comments,how many (truncated NB),log_hours,rate ratio,1.053,1.0,1.11,0.05194225110109567,2031,
-primary,H8,comments,how many (truncated NB),log_lines,rate ratio,1.591,1.421,1.783,1.0121797858116009e-15,2031,
-primary,H8,comments,how many (truncated NB),log_files,rate ratio,0.841,0.622,1.138,0.26171566532653645,2031,
-primary,H8,comments,how many (truncated NB),branch_main,rate ratio,3.568,2.588,4.919,8.168471736871088e-15,2031,
-primary,H8,comments,how many (truncated NB),alpha,alpha,4.191,2.019,6.363,0.00015555186199301725,2031,
-merged,main,comments,any comment (logit),const,odds ratio,0.544,0.286,1.035,0.06365801483652407,2866,
-merged,main,comments,any comment (logit),log_lines,odds ratio,1.109,0.99,1.244,0.07512619810691909,2866,
-merged,main,comments,any comment (logit),log_files,odds ratio,0.925,0.705,1.213,0.5731125826012256,2866,
-merged,main,comments,any comment (logit),has_test_first,odds ratio,1.33,0.918,1.926,0.13111310038823557,2866,
-merged,main,comments,any comment (logit),no_code_first,odds ratio,1.876,0.935,3.762,0.07656387421663147,2866,
-merged,main,comments,any comment (logit),short_no_rationale,odds ratio,0.474,0.324,0.695,0.0001300564176321793,2866,
-merged,main,comments,any comment (logit),newcomer_project,odds ratio,3.707,2.444,5.62,6.919697458602154e-10,2866,
-merged,main,comments,any comment (logit),zuul_failed_any,odds ratio,8.915,5.241,15.165,6.970034688048039e-16,2866,
-merged,main,comments,any comment (logit),branch_main,odds ratio,1.208,0.687,2.125,0.5118715886304354,2866,
-merged,main,comments,how many (truncated NB),const,rate ratio,0.099,0.051,0.19,4.8895734761772764e-12,1947,
-merged,main,comments,how many (truncated NB),log_lines,rate ratio,1.677,1.529,1.838,2.924290392996698e-28,1947,
-merged,main,comments,how many (truncated NB),log_files,rate ratio,0.792,0.637,0.984,0.03565706269829163,1947,
-merged,main,comments,how many (truncated NB),has_test_first,rate ratio,0.671,0.49,0.919,0.012773353486549963,1947,
-merged,main,comments,how many (truncated NB),no_code_first,rate ratio,0.898,0.638,1.263,0.5364875393846913,1947,
-merged,main,comments,how many (truncated NB),short_no_rationale,rate ratio,1.131,0.765,1.673,0.5364238530760161,1947,
-merged,main,comments,how many (truncated NB),newcomer_project,rate ratio,1.659,1.304,2.112,3.816192768059907e-05,1947,
-merged,main,comments,how many (truncated NB),zuul_failed_any,rate ratio,2.297,1.737,3.038,5.5012951510610805e-09,1947,
-merged,main,comments,how many (truncated NB),branch_main,rate ratio,3.649,2.753,4.837,2.227363883895764e-19,1947,
-merged,main,comments,how many (truncated NB),alpha,alpha,4.809,1.402,8.216,0.0056652970592657535,1947,
-merged,H4,comments,any comment (logit),const,odds ratio,0.695,0.246,1.959,0.49072809580354393,1226,
-merged,H4,comments,any comment (logit),log_lines,odds ratio,1.246,1.044,1.486,0.014528598720838263,1226,
-merged,H4,comments,any comment (logit),log_files,odds ratio,0.782,0.512,1.196,0.2569418070563645,1226,
-merged,H4,comments,any comment (logit),has_test_first,odds ratio,0.966,0.551,1.692,0.9034016364811542,1226,
-merged,H4,comments,any comment (logit),short_no_rationale,odds ratio,0.506,0.263,0.973,0.040999075979913854,1226,
-merged,H4,comments,any comment (logit),newcomer_project,odds ratio,5.611,2.737,11.502,2.48275590190355e-06,1226,
-merged,H4,comments,any comment (logit),zuul_failed_any,odds ratio,9.501,3.572,25.275,6.4769858588219135e-06,1226,
-merged,H4,comments,any comment (logit),branch_main,odds ratio,0.976,0.452,2.106,0.9499825681990995,1226,
-merged,H4,comments,any comment (logit),core_share,odds ratio,0.762,0.524,1.108,0.15429918887899607,1226,
-merged,H4,comments,how many (truncated NB),const,rate ratio,0.109,0.039,0.304,2.2567720114260376e-05,874,
-merged,H4,comments,how many (truncated NB),log_lines,rate ratio,1.609,1.393,1.857,9.247175007966842e-11,874,
-merged,H4,comments,how many (truncated NB),log_files,rate ratio,0.835,0.568,1.227,0.3579016871288807,874,
-merged,H4,comments,how many (truncated NB),has_test_first,rate ratio,0.894,0.558,1.433,0.641481570132111,874,
-merged,H4,comments,how many (truncated NB),short_no_rationale,rate ratio,1.14,0.644,2.02,0.652441516151357,874,
-merged,H4,comments,how many (truncated NB),newcomer_project,rate ratio,1.668,1.218,2.285,0.0014216677325023077,874,
-merged,H4,comments,how many (truncated NB),zuul_failed_any,rate ratio,1.655,1.113,2.46,0.012728201057075006,874,
-merged,H4,comments,how many (truncated NB),branch_main,rate ratio,3.564,2.438,5.208,5.1959640805962887e-11,874,
-merged,H4,comments,how many (truncated NB),core_share,rate ratio,1.161,0.847,1.592,0.3519189168329331,874,
-merged,H4,comments,how many (truncated NB),alpha,alpha,4.577,-0.202,9.357,0.06052170948678927,874,
-merged,H8,comments,,,,,,,,2480,not fitted: the count part did not converge
-abandoned,main,comments,any comment (logit),const,odds ratio,0.338,0.139,0.824,0.016987635528468364,547,
-abandoned,main,comments,any comment (logit),log_lines,odds ratio,1.085,0.92,1.28,0.3319535805800212,547,
-abandoned,main,comments,any comment (logit),log_files,odds ratio,0.921,0.618,1.372,0.6855116392778567,547,
-abandoned,main,comments,any comment (logit),has_test_first,odds ratio,0.61,0.373,0.997,0.048756738434716534,547,
-abandoned,main,comments,any comment (logit),no_code_first,odds ratio,0.735,0.418,1.29,0.28279366202764444,547,
-abandoned,main,comments,any comment (logit),short_no_rationale,odds ratio,1.355,0.614,2.99,0.4521254519554766,547,
-abandoned,main,comments,any comment (logit),newcomer_project,odds ratio,1.076,0.671,1.726,0.7609035128991389,547,
-abandoned,main,comments,any comment (logit),zuul_failed_any,odds ratio,4.126,2.663,6.395,2.2754664095770494e-10,547,
-abandoned,main,comments,any comment (logit),branch_main,odds ratio,2.642,1.261,5.537,0.010043162309585496,547,
-abandoned,main,comments,how many (truncated NB),const,rate ratio,0.523,0.188,1.456,0.2148368171960634,300,
-abandoned,main,comments,how many (truncated NB),log_lines,rate ratio,1.497,1.283,1.748,3.0408521447219733e-07,300,
-abandoned,main,comments,how many (truncated NB),log_files,rate ratio,0.869,0.574,1.317,0.508538115050363,300,
-abandoned,main,comments,how many (truncated NB),has_test_first,rate ratio,0.946,0.625,1.433,0.7937644198708347,300,
-abandoned,main,comments,how many (truncated NB),no_code_first,rate ratio,1.423,0.839,2.416,0.1908249497204476,300,
-abandoned,main,comments,how many (truncated NB),short_no_rationale,rate ratio,0.92,0.515,1.644,0.7781777437945879,300,
-abandoned,main,comments,how many (truncated NB),newcomer_project,rate ratio,1.695,0.987,2.912,0.055980971695276424,300,
-abandoned,main,comments,how many (truncated NB),zuul_failed_any,rate ratio,2.204,1.572,3.088,4.466079899396711e-06,300,
-abandoned,main,comments,how many (truncated NB),branch_main,rate ratio,0.702,0.289,1.707,0.4353718719969314,300,
-abandoned,main,comments,how many (truncated NB),alpha,alpha,3.386,1.222,5.551,0.0021667162237607755,300,
-abandoned,H4,comments,any comment (logit),const,odds ratio,0.545,0.108,2.746,0.46157657444213107,252,
-abandoned,H4,comments,any comment (logit),log_lines,odds ratio,0.956,0.777,1.177,0.6705401197870933,252,
-abandoned,H4,comments,any comment (logit),log_files,odds ratio,1.191,0.728,1.947,0.48671801188873187,252,
-abandoned,H4,comments,any comment (logit),has_test_first,odds ratio,0.76,0.411,1.405,0.38151632890840603,252,
-abandoned,H4,comments,any comment (logit),short_no_rationale,odds ratio,1.024,0.482,2.177,0.9509789522205728,252,
-abandoned,H4,comments,any comment (logit),newcomer_project,odds ratio,1.139,0.613,2.118,0.6802520810678431,252,
-abandoned,H4,comments,any comment (logit),zuul_failed_any,odds ratio,4.666,2.335,9.324,1.2958654247602709e-05,252,
-abandoned,H4,comments,any comment (logit),branch_main,odds ratio,1.71,0.479,6.105,0.40881551399235816,252,
-abandoned,H4,comments,any comment (logit),core_share,odds ratio,1.027,0.444,2.375,0.9502944286805116,252,
-abandoned,H4,comments,how many (truncated NB),const,rate ratio,0.551,0.068,4.439,0.575210982337039,151,
-abandoned,H4,comments,how many (truncated NB),log_lines,rate ratio,1.482,1.175,1.869,0.0008878398591615414,151,
-abandoned,H4,comments,how many (truncated NB),log_files,rate ratio,0.719,0.402,1.286,0.26660450955307835,151,
-abandoned,H4,comments,how many (truncated NB),has_test_first,rate ratio,0.855,0.46,1.589,0.6209338049411225,151,
-abandoned,H4,comments,how many (truncated NB),short_no_rationale,rate ratio,0.465,0.187,1.157,0.09954492189917984,151,
-abandoned,H4,comments,how many (truncated NB),newcomer_project,rate ratio,0.695,0.358,1.351,0.28359664773795723,151,
-abandoned,H4,comments,how many (truncated NB),zuul_failed_any,rate ratio,2.689,1.482,4.879,0.0011398289704643663,151,
-abandoned,H4,comments,how many (truncated NB),branch_main,rate ratio,1.253,0.463,3.391,0.6568336129914567,151,
-abandoned,H4,comments,how many (truncated NB),core_share,rate ratio,0.71,0.429,1.173,0.18099591994126674,151,
-abandoned,H4,comments,how many (truncated NB),alpha,alpha,4.358,-1.869,10.586,0.17016745220065588,151,
-abandoned,H8,comments,any comment (logit),const,odds ratio,3.487,0.397,30.664,0.2601624309089178,249,
-abandoned,H8,comments,any comment (logit),log_hours,odds ratio,0.887,0.635,1.239,0.481634985415788,249,
-abandoned,H8,comments,any comment (logit),log_lines,odds ratio,1.27,0.756,2.134,0.3660646420697182,249,
-abandoned,H8,comments,any comment (logit),log_files,odds ratio,2.317,0.371,14.479,0.36874354665312614,249,
-abandoned,H8,comments,any comment (logit),branch_main,odds ratio,1.486,0.322,6.864,0.6118457139600989,249,
-abandoned,H8,comments,how many (truncated NB),const,rate ratio,0.523,0.238,1.148,0.1061969653247528,233,
-abandoned,H8,comments,how many (truncated NB),log_hours,rate ratio,1.019,0.923,1.124,0.71338849346953,233,
-abandoned,H8,comments,how many (truncated NB),log_lines,rate ratio,1.485,1.254,1.758,4.477722369534037e-06,233,
-abandoned,H8,comments,how many (truncated NB),log_files,rate ratio,0.968,0.617,1.519,0.8891328588667057,233,
-abandoned,H8,comments,how many (truncated NB),branch_main,rate ratio,1.823,0.867,3.835,0.11349461520672521,233,
-abandoned,H8,comments,how many (truncated NB),alpha,alpha,2.122,1.091,3.154,5.492313297485087e-05,233,
-open <=30 days,main,comments,any comment (logit),const,odds ratio,0.456,0.244,0.85,0.01349557709230524,2759,
-open <=30 days,main,comments,any comment (logit),log_lines,odds ratio,1.071,0.955,1.201,0.24110943506925564,2759,
-open <=30 days,main,comments,any comment (logit),log_files,odds ratio,0.955,0.754,1.21,0.7041422310221344,2759,
-open <=30 days,main,comments,any comment (logit),has_test_first,odds ratio,1.214,0.86,1.712,0.27005557838963357,2759,
-open <=30 days,main,comments,any comment (logit),no_code_first,odds ratio,1.649,0.858,3.166,0.13328468591938097,2759,
-open <=30 days,main,comments,any comment (logit),short_no_rationale,odds ratio,0.543,0.377,0.781,0.000998225879603097,2759,
-open <=30 days,main,comments,any comment (logit),newcomer_project,odds ratio,2.368,1.56,3.593,5.1012831407550145e-05,2759,
-open <=30 days,main,comments,any comment (logit),zuul_failed_any,odds ratio,6.864,4.24,11.114,4.678386667211425e-15,2759,
-open <=30 days,main,comments,any comment (logit),branch_main,odds ratio,1.545,0.901,2.649,0.11403802368606428,2759,
-open <=30 days,main,comments,how many (truncated NB),const,rate ratio,0.134,0.069,0.263,4.591517031972093e-09,1721,
-open <=30 days,main,comments,how many (truncated NB),log_lines,rate ratio,1.498,1.36,1.65,2.977951358554621e-16,1721,
-open <=30 days,main,comments,how many (truncated NB),log_files,rate ratio,0.891,0.73,1.088,0.2587560200092228,1721,
-open <=30 days,main,comments,how many (truncated NB),has_test_first,rate ratio,0.835,0.614,1.134,0.24798646128353063,1721,
-open <=30 days,main,comments,how many (truncated NB),no_code_first,rate ratio,0.969,0.687,1.367,0.8588924863173819,1721,
-open <=30 days,main,comments,how many (truncated NB),short_no_rationale,rate ratio,1.053,0.598,1.852,0.8591114134452169,1721,
-open <=30 days,main,comments,how many (truncated NB),newcomer_project,rate ratio,1.442,1.076,1.932,0.014147284966864284,1721,
-open <=30 days,main,comments,how many (truncated NB),zuul_failed_any,rate ratio,1.729,1.341,2.23,2.4643070473177794e-05,1721,
-open <=30 days,main,comments,how many (truncated NB),branch_main,rate ratio,2.647,1.473,4.757,0.0011347226703978144,1721,
-open <=30 days,main,comments,how many (truncated NB),alpha,alpha,4.818,0.029,9.606,0.04860914059390998,1721,
-open <=30 days,H4,comments,any comment (logit),const,odds ratio,0.588,0.212,1.631,0.3079782129596259,1194,
-open <=30 days,H4,comments,any comment (logit),log_lines,odds ratio,1.183,0.968,1.446,0.10059049014604361,1194,
-open <=30 days,H4,comments,any comment (logit),log_files,odds ratio,0.833,0.574,1.21,0.3381732009138947,1194,
-open <=30 days,H4,comments,any comment (logit),has_test_first,odds ratio,0.908,0.529,1.558,0.725531026944614,1194,
-open <=30 days,H4,comments,any comment (logit),short_no_rationale,odds ratio,0.535,0.299,0.959,0.03576767859579178,1194,
-open <=30 days,H4,comments,any comment (logit),newcomer_project,odds ratio,4.009,2.284,7.036,1.315209053324551e-06,1194,
-open <=30 days,H4,comments,any comment (logit),zuul_failed_any,odds ratio,8.715,3.623,20.968,1.3401850520079306e-06,1194,
-open <=30 days,H4,comments,any comment (logit),branch_main,odds ratio,1.09,0.508,2.337,0.8254136953373453,1194,
-open <=30 days,H4,comments,any comment (logit),core_share,odds ratio,0.84,0.575,1.226,0.36615836531626866,1194,
-open <=30 days,H4,comments,how many (truncated NB),const,rate ratio,0.147,0.065,0.332,3.97096556368649e-06,785,
-open <=30 days,H4,comments,how many (truncated NB),log_lines,rate ratio,1.463,1.291,1.659,2.686212875515266e-09,785,
-open <=30 days,H4,comments,how many (truncated NB),log_files,rate ratio,0.966,0.701,1.329,0.8297872768346908,785,
-open <=30 days,H4,comments,how many (truncated NB),has_test_first,rate ratio,0.967,0.651,1.435,0.8668989736258819,785,
-open <=30 days,H4,comments,how many (truncated NB),short_no_rationale,rate ratio,0.864,0.52,1.438,0.5750475599346601,785,
-open <=30 days,H4,comments,how many (truncated NB),newcomer_project,rate ratio,1.314,0.961,1.797,0.08734189566613364,785,
-open <=30 days,H4,comments,how many (truncated NB),zuul_failed_any,rate ratio,1.192,0.921,1.542,0.18245816705613094,785,
-open <=30 days,H4,comments,how many (truncated NB),branch_main,rate ratio,3.537,2.249,5.563,4.530624577452306e-08,785,
-open <=30 days,H4,comments,how many (truncated NB),core_share,rate ratio,1.03,0.808,1.312,0.8138487458468879,785,
-open <=30 days,H4,comments,how many (truncated NB),alpha,alpha,3.513,0.002,7.025,0.0498538800428933,785,
-open <=30 days,H8,comments,any comment (logit),const,odds ratio,0.536,0.315,0.913,0.021644446884231276,2177,
-open <=30 days,H8,comments,any comment (logit),log_hours,odds ratio,1.098,1.024,1.178,0.008832182606094098,2177,
-open <=30 days,H8,comments,any comment (logit),log_lines,odds ratio,1.216,1.051,1.407,0.00845671030814643,2177,
-open <=30 days,H8,comments,any comment (logit),log_files,odds ratio,1.051,0.72,1.534,0.7983207288868812,2177,
-open <=30 days,H8,comments,any comment (logit),branch_main,odds ratio,1.967,1.191,3.249,0.008210663758636334,2177,
-open <=30 days,H8,comments,how many (truncated NB),const,rate ratio,0.217,0.132,0.355,1.3302779353402575e-09,1538,
-open <=30 days,H8,comments,how many (truncated NB),log_hours,rate ratio,0.944,0.892,1.0,0.049416934430667796,1538,
-open <=30 days,H8,comments,how many (truncated NB),log_lines,rate ratio,1.511,1.38,1.654,3.550302499342252e-19,1538,
-open <=30 days,H8,comments,how many (truncated NB),log_files,rate ratio,0.966,0.772,1.21,0.7658916338219277,1538,
-open <=30 days,H8,comments,how many (truncated NB),branch_main,rate ratio,3.511,2.498,4.935,4.869973721556824e-13,1538,
-open <=30 days,H8,comments,how many (truncated NB),alpha,alpha,2.661,1.381,3.941,4.619302850814839e-05,1538,
-open 31-365 days,main,comments,any comment (logit),const,odds ratio,0.723,0.284,1.84,0.49661182737021425,514,
-open 31-365 days,main,comments,any comment (logit),log_lines,odds ratio,1.134,0.913,1.409,0.2544008854119787,514,
-open 31-365 days,main,comments,any comment (logit),log_files,odds ratio,1.07,0.54,2.122,0.8457600640935745,514,
-open 31-365 days,main,comments,any comment (logit),has_test_first,odds ratio,1.602,0.812,3.162,0.17419288114180975,514,
-open 31-365 days,main,comments,any comment (logit),no_code_first,odds ratio,1.357,0.649,2.84,0.4176412329311542,514,
-open 31-365 days,main,comments,any comment (logit),short_no_rationale,odds ratio,0.748,0.391,1.43,0.380083170195025,514,
-open 31-365 days,main,comments,any comment (logit),newcomer_project,odds ratio,2.386,1.201,4.741,0.01304266490875755,514,
-open 31-365 days,main,comments,any comment (logit),zuul_failed_any,odds ratio,5.085,2.932,8.818,7.068801106978101e-09,514,
-open 31-365 days,main,comments,any comment (logit),branch_main,odds ratio,1.199,0.575,2.501,0.6289922226090381,514,
-open 31-365 days,main,comments,how many (truncated NB),const,rate ratio,0.394,0.22,0.706,0.0017206180323930782,412,
-open 31-365 days,main,comments,how many (truncated NB),log_lines,rate ratio,1.687,1.495,1.904,2.4827149642941546e-17,412,
-open 31-365 days,main,comments,how many (truncated NB),log_files,rate ratio,0.831,0.59,1.171,0.29089283290620094,412,
-open 31-365 days,main,comments,how many (truncated NB),has_test_first,rate ratio,0.669,0.453,0.988,0.04333364136175423,412,
-open 31-365 days,main,comments,how many (truncated NB),no_code_first,rate ratio,1.29,0.801,2.076,0.2953043038754892,412,
-open 31-365 days,main,comments,how many (truncated NB),short_no_rationale,rate ratio,1.023,0.672,1.558,0.9160433788644428,412,
-open 31-365 days,main,comments,how many (truncated NB),newcomer_project,rate ratio,1.441,1.017,2.042,0.04000540123457143,412,
-open 31-365 days,main,comments,how many (truncated NB),zuul_failed_any,rate ratio,2.705,1.928,3.795,8.419339690894017e-09,412,
-open 31-365 days,main,comments,how many (truncated NB),branch_main,rate ratio,2.16,1.373,3.399,0.0008689968224943208,412,
-open 31-365 days,main,comments,how many (truncated NB),alpha,alpha,1.809,1.149,2.47,7.929931476496176e-08,412,
-open 31-365 days,H4,comments,any comment (logit),const,odds ratio,1.777,0.398,7.933,0.4513713735954539,208,
-open 31-365 days,H4,comments,any comment (logit),log_lines,odds ratio,0.938,0.614,1.431,0.7653182396408288,208,
-open 31-365 days,H4,comments,any comment (logit),log_files,odds ratio,1.432,0.348,5.894,0.6186486954506005,208,
-open 31-365 days,H4,comments,any comment (logit),has_test_first,odds ratio,2.693,0.828,8.764,0.09976637337602205,208,
-open 31-365 days,H4,comments,any comment (logit),short_no_rationale,odds ratio,0.426,0.167,1.091,0.0755018077151268,208,
-open 31-365 days,H4,comments,any comment (logit),newcomer_project,odds ratio,1.07,0.47,2.44,0.871439025445897,208,
-open 31-365 days,H4,comments,any comment (logit),zuul_failed_any,odds ratio,4.938,1.911,12.761,0.00097882534504933,208,
-open 31-365 days,H4,comments,any comment (logit),branch_main,odds ratio,1.089,0.314,3.773,0.8933821513840721,208,
-open 31-365 days,H4,comments,any comment (logit),core_share,odds ratio,0.66,0.315,1.379,0.2688068221505753,208,
-open 31-365 days,H4,comments,how many (truncated NB),const,rate ratio,0.424,0.152,1.183,0.10121144620102507,174,
-open 31-365 days,H4,comments,how many (truncated NB),log_lines,rate ratio,1.637,1.343,1.996,1.1081899200517377e-06,174,
-open 31-365 days,H4,comments,how many (truncated NB),log_files,rate ratio,0.645,0.337,1.236,0.18634171222813012,174,
-open 31-365 days,H4,comments,how many (truncated NB),has_test_first,rate ratio,1.135,0.569,2.262,0.7191209910665104,174,
-open 31-365 days,H4,comments,how many (truncated NB),short_no_rationale,rate ratio,0.789,0.41,1.521,0.47944754259110733,174,
-open 31-365 days,H4,comments,how many (truncated NB),newcomer_project,rate ratio,1.451,0.86,2.448,0.1627794715300136,174,
-open 31-365 days,H4,comments,how many (truncated NB),zuul_failed_any,rate ratio,3.1,1.678,5.729,0.00030490665977887495,174,
-open 31-365 days,H4,comments,how many (truncated NB),branch_main,rate ratio,2.122,1.282,3.511,0.0034153449973939637,174,
-open 31-365 days,H4,comments,how many (truncated NB),core_share,rate ratio,1.254,0.714,2.204,0.4304487563308632,174,
-open 31-365 days,H4,comments,how many (truncated NB),alpha,alpha,2.13,1.02,3.239,0.0001690039490983841,174,
-open 31-365 days,H8,comments,any comment (logit),const,odds ratio,4.854,0.828,28.445,0.07991679810867393,447,
-open 31-365 days,H8,comments,any comment (logit),log_hours,odds ratio,0.971,0.835,1.13,0.7061953663772184,447,
-open 31-365 days,H8,comments,any comment (logit),log_lines,odds ratio,1.397,1.057,1.847,0.018923878912268106,447,
-open 31-365 days,H8,comments,any comment (logit),log_files,odds ratio,1.137,0.459,2.82,0.7810740126466642,447,
-open 31-365 days,H8,comments,any comment (logit),branch_main,odds ratio,0.472,0.103,2.161,0.33327812354191555,447,
-open 31-365 days,H8,comments,how many (truncated NB),const,rate ratio,1.185,0.597,2.355,0.6273408861566236,393,
-open 31-365 days,H8,comments,how many (truncated NB),log_hours,rate ratio,0.924,0.845,1.009,0.07805152886435537,393,
-open 31-365 days,H8,comments,how many (truncated NB),log_lines,rate ratio,1.64,1.422,1.892,1.1472265885815754e-11,393,
-open 31-365 days,H8,comments,how many (truncated NB),log_files,rate ratio,0.816,0.532,1.251,0.35111718545047643,393,
-open 31-365 days,H8,comments,how many (truncated NB),branch_main,rate ratio,2.449,1.447,4.142,0.000842849274391298,393,
-open 31-365 days,H8,comments,how many (truncated NB),alpha,alpha,2.163,1.249,3.077,3.528653791488283e-06,393,
-open >365 days,main,comments,any comment (logit),const,odds ratio,0.653,0.069,6.179,0.7102381801472868,140,
-open >365 days,main,comments,any comment (logit),log_lines,odds ratio,1.801,0.991,3.274,0.05364038452600529,140,
-open >365 days,main,comments,any comment (logit),log_files,odds ratio,1.248,0.461,3.375,0.6625270429305667,140,
-open >365 days,main,comments,any comment (logit),has_test_first,odds ratio,0.312,0.045,2.152,0.23720737362258293,140,
-open >365 days,main,comments,any comment (logit),no_code_first,odds ratio,1.146,0.261,5.041,0.856430916607593,140,
-open >365 days,main,comments,any comment (logit),short_no_rationale,odds ratio,0.269,0.112,0.647,0.0033777851521797045,140,
-open >365 days,main,comments,any comment (logit),newcomer_project,odds ratio,1.455,0.383,5.521,0.5817272525588542,140,
-open >365 days,main,comments,any comment (logit),zuul_failed_any,odds ratio,1.797,0.718,4.493,0.21023860424354623,140,
-open >365 days,main,comments,any comment (logit),branch_main,odds ratio,1.213,0.211,6.968,0.8289583929145375,140,
-open >365 days,main,comments,how many (truncated NB),const,rate ratio,0.156,0.04,0.6,0.006893905551975197,114,
-open >365 days,main,comments,how many (truncated NB),log_lines,rate ratio,1.221,0.965,1.547,0.09658621494246585,114,
-open >365 days,main,comments,how many (truncated NB),log_files,rate ratio,1.732,0.867,3.458,0.1194752022981098,114,
-open >365 days,main,comments,how many (truncated NB),has_test_first,rate ratio,0.787,0.396,1.563,0.49432997779632015,114,
-open >365 days,main,comments,how many (truncated NB),no_code_first,rate ratio,1.39,0.474,4.083,0.5486756642987592,114,
-open >365 days,main,comments,how many (truncated NB),short_no_rationale,rate ratio,1.069,0.541,2.111,0.8474787711479768,114,
-open >365 days,main,comments,how many (truncated NB),newcomer_project,rate ratio,1.65,0.791,3.441,0.18152539730335915,114,
-open >365 days,main,comments,how many (truncated NB),zuul_failed_any,rate ratio,1.528,0.715,3.266,0.27403842571571146,114,
-open >365 days,main,comments,how many (truncated NB),branch_main,rate ratio,5.979,2.443,14.631,8.991956483670554e-05,114,
-open >365 days,main,comments,how many (truncated NB),alpha,alpha,2.242,0.961,3.522,0.0005992008846588271,114,
-open >365 days,H4,comments,,,,,,,,76,not fitted: the logit part did not converge
-open >365 days,H8,comments,,,,,,,,105,not fitted: the logit part did not converge
+group,model,outcome,part,term,measure,estimate,low,high,p,changes
+primary,main,comments,any comment (logit),const,odds ratio,0.319,0.176,0.578,0.0001669228663224422,3413
+primary,main,comments,any comment (logit),log_lines,odds ratio,1.173,1.07,1.286,0.0006776039352441474,3413
+primary,main,comments,any comment (logit),log_files,odds ratio,0.917,0.737,1.141,0.4378633817063897,3413
+primary,main,comments,any comment (logit),has_test_first,odds ratio,1.232,0.876,1.735,0.23083244202516395,3413
+primary,main,comments,any comment (logit),no_code_first,odds ratio,1.535,0.929,2.538,0.09462652151940724,3413
+primary,main,comments,any comment (logit),short_no_rationale,odds ratio,0.601,0.425,0.85,0.003926377808143853,3413
+primary,main,comments,any comment (logit),newcomer_project,odds ratio,2.797,1.964,3.985,1.2045829544573924e-08,3413
+primary,main,comments,any comment (logit),zuul_failed_any,odds ratio,1.546,1.216,1.965,0.00037294123216295065,3413
+primary,main,comments,any comment (logit),branch_main,odds ratio,1.798,1.089,2.969,0.021916226911526386,3413
+primary,main,comments,how many (truncated NB),const,rate ratio,0.099,0.056,0.176,3.1443311144289998e-15,1886
+primary,main,comments,how many (truncated NB),log_lines,rate ratio,1.738,1.583,1.909,5.156258571866758e-31,1886
+primary,main,comments,how many (truncated NB),log_files,rate ratio,0.809,0.651,1.005,0.05586213390668617,1886
+primary,main,comments,how many (truncated NB),has_test_first,rate ratio,0.574,0.436,0.757,8.070080981121366e-05,1886
+primary,main,comments,how many (truncated NB),no_code_first,rate ratio,0.771,0.559,1.063,0.11247379134526295,1886
+primary,main,comments,how many (truncated NB),short_no_rationale,rate ratio,1.07,0.722,1.584,0.7370930374949662,1886
+primary,main,comments,how many (truncated NB),newcomer_project,rate ratio,1.587,1.269,1.984,5.0698866793615096e-05,1886
+primary,main,comments,how many (truncated NB),zuul_failed_any,rate ratio,2.217,1.735,2.833,2.010220676003622e-10,1886
+primary,main,comments,how many (truncated NB),branch_main,rate ratio,4.151,2.956,5.829,2.0758522735245945e-16,1886
+primary,main,comments,how many (truncated NB),alpha,alpha,3.674,1.848,5.499,8.01603691113798e-05,1886
+primary,H4,comments,any comment (logit),const,odds ratio,0.351,0.135,0.909,0.03112283763176813,1478
+primary,H4,comments,any comment (logit),log_lines,odds ratio,1.221,1.068,1.396,0.003492863302085782,1478
+primary,H4,comments,any comment (logit),log_files,odds ratio,0.854,0.655,1.114,0.24484629250235246,1478
+primary,H4,comments,any comment (logit),has_test_first,odds ratio,1.069,0.617,1.85,0.8128065814888985,1478
+primary,H4,comments,any comment (logit),short_no_rationale,odds ratio,0.671,0.383,1.174,0.16228906497390228,1478
+primary,H4,comments,any comment (logit),newcomer_project,odds ratio,3.581,2.045,6.271,8.083540592015829e-06,1478
+primary,H4,comments,any comment (logit),zuul_failed_any,odds ratio,1.684,1.218,2.327,0.001600065853200228,1478
+primary,H4,comments,any comment (logit),branch_main,odds ratio,1.513,0.692,3.308,0.29889920198549025,1478
+primary,H4,comments,any comment (logit),core_share,odds ratio,0.956,0.721,1.268,0.7544549162745302,1478
+primary,H4,comments,how many (truncated NB),const,rate ratio,0.122,0.042,0.355,0.00010929488945021684,830
+primary,H4,comments,how many (truncated NB),log_lines,rate ratio,1.68,1.451,1.945,4.056778886627008e-12,830
+primary,H4,comments,how many (truncated NB),log_files,rate ratio,0.822,0.572,1.18,0.28698146933303037,830
+primary,H4,comments,how many (truncated NB),has_test_first,rate ratio,0.718,0.481,1.072,0.10503271606166606,830
+primary,H4,comments,how many (truncated NB),short_no_rationale,rate ratio,0.982,0.557,1.732,0.950661341492262,830
+primary,H4,comments,how many (truncated NB),newcomer_project,rate ratio,1.348,1.012,1.795,0.04145530867085819,830
+primary,H4,comments,how many (truncated NB),zuul_failed_any,rate ratio,1.819,1.276,2.594,0.0009351109594506679,830
+primary,H4,comments,how many (truncated NB),branch_main,rate ratio,3.721,2.165,6.398,2.0017746627765385e-06,830
+primary,H4,comments,how many (truncated NB),core_share,rate ratio,1.049,0.816,1.35,0.7074389231907716,830
+primary,H4,comments,how many (truncated NB),alpha,alpha,3.769,0.913,6.625,0.009686385310291624,830
+primary,H8,comments,any comment (logit),const,odds ratio,0.366,0.204,0.659,0.0008037736683628829,2729
+primary,H8,comments,any comment (logit),log_hours,odds ratio,1.046,0.995,1.099,0.076382000467043,2729
+primary,H8,comments,any comment (logit),log_lines,odds ratio,1.317,1.172,1.479,3.4564758598758296e-06,2729
+primary,H8,comments,any comment (logit),log_files,odds ratio,0.881,0.66,1.176,0.3894505801995589,2729
+primary,H8,comments,any comment (logit),branch_main,odds ratio,2.254,1.339,3.795,0.002228020714202778,2729
+primary,H8,comments,how many (truncated NB),const,rate ratio,0.099,0.055,0.177,7.152486089414637e-15,1751
+primary,H8,comments,how many (truncated NB),log_hours,rate ratio,1.044,0.99,1.1,0.11353767208165871,1751
+primary,H8,comments,how many (truncated NB),log_lines,rate ratio,1.659,1.467,1.877,8.159957794634803e-16,1751
+primary,H8,comments,how many (truncated NB),log_files,rate ratio,0.864,0.636,1.173,0.3489695337306783,1751
+primary,H8,comments,how many (truncated NB),branch_main,rate ratio,5.21,3.76,7.219,3.465620124841956e-23,1751
+primary,H8,comments,how many (truncated NB),alpha,alpha,3.987,1.936,6.039,0.0001390901106508416,1751
+merged,main,comments,any comment (logit),const,odds ratio,0.336,0.177,0.639,0.0008755825568311366,2866
+merged,main,comments,any comment (logit),log_lines,odds ratio,1.179,1.063,1.308,0.0018393414981090258,2866
+merged,main,comments,any comment (logit),log_files,odds ratio,0.92,0.715,1.184,0.51774082186821,2866
+merged,main,comments,any comment (logit),has_test_first,odds ratio,1.417,0.948,2.118,0.0894814903827538,2866
+merged,main,comments,any comment (logit),no_code_first,odds ratio,1.8,0.967,3.352,0.0638846550392754,2866
+merged,main,comments,any comment (logit),short_no_rationale,odds ratio,0.54,0.376,0.775,0.0008310283745293054,2866
+merged,main,comments,any comment (logit),newcomer_project,odds ratio,3.817,2.53,5.76,1.7566718677024605e-10,2866
+merged,main,comments,any comment (logit),zuul_failed_any,odds ratio,1.44,1.098,1.889,0.008464903287664399,2866
+merged,main,comments,any comment (logit),branch_main,odds ratio,1.578,0.886,2.811,0.12173565329314182,2866
+merged,main,comments,how many (truncated NB),const,rate ratio,0.09,0.051,0.16,2.2045151118425874e-16,1613
+merged,main,comments,how many (truncated NB),log_lines,rate ratio,1.73,1.568,1.909,9.405501705002907e-28,1613
+merged,main,comments,how many (truncated NB),log_files,rate ratio,0.821,0.661,1.019,0.07402816838316864,1613
+merged,main,comments,how many (truncated NB),has_test_first,rate ratio,0.577,0.431,0.773,0.00022828734889083916,1613
+merged,main,comments,how many (truncated NB),no_code_first,rate ratio,0.748,0.518,1.08,0.12172246471572228,1613
+merged,main,comments,how many (truncated NB),short_no_rationale,rate ratio,1.211,0.78,1.88,0.3929694871142423,1613
+merged,main,comments,how many (truncated NB),newcomer_project,rate ratio,1.612,1.286,2.022,3.570372031470892e-05,1613
+merged,main,comments,how many (truncated NB),zuul_failed_any,rate ratio,2.069,1.594,2.684,4.5496422785038766e-08,1613
+merged,main,comments,how many (truncated NB),branch_main,rate ratio,5.084,3.746,6.9,1.6559598037460205e-25,1613
+merged,main,comments,how many (truncated NB),alpha,alpha,3.357,1.709,5.006,6.523784592234937e-05,1613
+merged,H4,comments,any comment (logit),const,odds ratio,0.344,0.125,0.951,0.03960389645459839,1226
+merged,H4,comments,any comment (logit),log_lines,odds ratio,1.287,1.101,1.505,0.001565160727178884,1226
+merged,H4,comments,any comment (logit),log_files,odds ratio,0.774,0.536,1.119,0.17325819924594088,1226
+merged,H4,comments,any comment (logit),has_test_first,odds ratio,1.154,0.605,2.2,0.6638484287023441,1226
+merged,H4,comments,any comment (logit),short_no_rationale,odds ratio,0.637,0.347,1.166,0.1438688826907983,1226
+merged,H4,comments,any comment (logit),newcomer_project,odds ratio,5.591,2.779,11.246,1.3889657469492728e-06,1226
+merged,H4,comments,any comment (logit),zuul_failed_any,odds ratio,1.557,1.07,2.265,0.02076751823379523,1226
+merged,H4,comments,any comment (logit),branch_main,odds ratio,1.461,0.611,3.491,0.3936947001361579,1226
+merged,H4,comments,any comment (logit),core_share,odds ratio,0.904,0.636,1.285,0.574661561191212,1226
+merged,H4,comments,how many (truncated NB),const,rate ratio,0.095,0.039,0.231,2.2372295398927782e-07,693
+merged,H4,comments,how many (truncated NB),log_lines,rate ratio,1.678,1.439,1.957,4.1016758122921366e-11,693
+merged,H4,comments,how many (truncated NB),log_files,rate ratio,0.879,0.614,1.257,0.4790181561632043,693
+merged,H4,comments,how many (truncated NB),has_test_first,rate ratio,0.736,0.484,1.121,0.15304911462503343,693
+merged,H4,comments,how many (truncated NB),short_no_rationale,rate ratio,1.231,0.649,2.334,0.5253524558297289,693
+merged,H4,comments,how many (truncated NB),newcomer_project,rate ratio,1.553,1.171,2.059,0.0022299765633726704,693
+merged,H4,comments,how many (truncated NB),zuul_failed_any,rate ratio,1.492,1.052,2.117,0.024792023695292566,693
+merged,H4,comments,how many (truncated NB),branch_main,rate ratio,5.358,3.667,7.829,4.1633887177879344e-18,693
+merged,H4,comments,how many (truncated NB),core_share,rate ratio,1.1,0.839,1.442,0.49063066796364974,693
+merged,H4,comments,how many (truncated NB),alpha,alpha,2.912,1.01,4.814,0.0026904470938063406,693
+merged,H8,comments,any comment (logit),const,odds ratio,0.316,0.172,0.58,0.00020000366873459613,2480
+merged,H8,comments,any comment (logit),log_hours,odds ratio,1.042,0.987,1.099,0.1368657611725856,2480
+merged,H8,comments,any comment (logit),log_lines,odds ratio,1.324,1.17,1.499,8.569168936146915e-06,2480
+merged,H8,comments,any comment (logit),log_files,odds ratio,0.903,0.663,1.229,0.5175388507833794,2480
+merged,H8,comments,any comment (logit),branch_main,odds ratio,2.244,1.291,3.901,0.004180985597867892,2480
+merged,H8,comments,how many (truncated NB),const,rate ratio,0.084,0.044,0.158,2.740739581644641e-14,1525
+merged,H8,comments,how many (truncated NB),log_hours,rate ratio,1.045,0.991,1.101,0.10187258237759592,1525
+merged,H8,comments,how many (truncated NB),log_lines,rate ratio,1.675,1.472,1.905,4.267383482439242e-15,1525
+merged,H8,comments,how many (truncated NB),log_files,rate ratio,0.846,0.626,1.144,0.2774562850402913,1525
+merged,H8,comments,how many (truncated NB),branch_main,rate ratio,6.105,4.326,8.616,7.60960952867198e-25,1525
+merged,H8,comments,how many (truncated NB),alpha,alpha,4.108,1.885,6.332,0.0002928920738163069,1525
+abandoned,main,comments,any comment (logit),const,odds ratio,0.24,0.089,0.648,0.004866772524002644,547
+abandoned,main,comments,any comment (logit),log_lines,odds ratio,1.133,0.971,1.321,0.11352714915032085,547
+abandoned,main,comments,any comment (logit),log_files,odds ratio,0.9,0.607,1.335,0.6008945986186294,547
+abandoned,main,comments,any comment (logit),has_test_first,odds ratio,0.617,0.374,1.02,0.05980791931024245,547
+abandoned,main,comments,any comment (logit),no_code_first,odds ratio,0.769,0.444,1.33,0.34713077772352485,547
+abandoned,main,comments,any comment (logit),short_no_rationale,odds ratio,1.05,0.506,2.181,0.8950475667244624,547
+abandoned,main,comments,any comment (logit),newcomer_project,odds ratio,1.223,0.795,1.881,0.3601587225591725,547
+abandoned,main,comments,any comment (logit),zuul_failed_any,odds ratio,2.727,1.888,3.938,8.772002676483288e-08,547
+abandoned,main,comments,any comment (logit),branch_main,odds ratio,3.239,1.482,7.076,0.0032047050752532003,547
+abandoned,main,comments,how many (truncated NB),const,rate ratio,0.227,0.08,0.644,0.005304621328600018,273
+abandoned,main,comments,how many (truncated NB),log_lines,rate ratio,1.706,1.479,1.968,2.34184667870651e-13,273
+abandoned,main,comments,how many (truncated NB),log_files,rate ratio,0.692,0.442,1.082,0.10623102227699892,273
+abandoned,main,comments,how many (truncated NB),has_test_first,rate ratio,0.736,0.494,1.097,0.132363069819531,273
+abandoned,main,comments,how many (truncated NB),no_code_first,rate ratio,0.966,0.586,1.591,0.8913586927727405,273
+abandoned,main,comments,how many (truncated NB),short_no_rationale,rate ratio,0.623,0.348,1.113,0.11015233950298785,273
+abandoned,main,comments,how many (truncated NB),newcomer_project,rate ratio,1.767,1.035,3.017,0.03686162457637106,273
+abandoned,main,comments,how many (truncated NB),zuul_failed_any,rate ratio,2.362,1.603,3.481,1.3839479899588625e-05,273
+abandoned,main,comments,how many (truncated NB),branch_main,rate ratio,1.626,0.726,3.639,0.23734302517793382,273
+abandoned,main,comments,how many (truncated NB),alpha,alpha,3.363,1.235,5.49,0.0019500588306837021,273
+abandoned,H4,comments,any comment (logit),const,odds ratio,0.374,0.058,2.405,0.30009464772597194,252
+abandoned,H4,comments,any comment (logit),log_lines,odds ratio,1.002,0.828,1.213,0.9819371165493243,252
+abandoned,H4,comments,any comment (logit),log_files,odds ratio,1.287,0.775,2.138,0.32908241869824373,252
+abandoned,H4,comments,any comment (logit),has_test_first,odds ratio,0.631,0.308,1.289,0.20627472744730957,252
+abandoned,H4,comments,any comment (logit),short_no_rationale,odds ratio,0.896,0.448,1.794,0.7574610058661545,252
+abandoned,H4,comments,any comment (logit),newcomer_project,odds ratio,1.339,0.788,2.276,0.28118822880658667,252
+abandoned,H4,comments,any comment (logit),zuul_failed_any,odds ratio,2.547,1.567,4.142,0.00016278321821493522,252
+abandoned,H4,comments,any comment (logit),branch_main,odds ratio,1.903,0.447,8.113,0.38427655073242994,252
+abandoned,H4,comments,any comment (logit),core_share,odds ratio,1.119,0.5,2.505,0.7845382970950663,252
+abandoned,H4,comments,how many (truncated NB),const,rate ratio,0.434,0.045,4.202,0.4712834519635304,137
+abandoned,H4,comments,how many (truncated NB),log_lines,rate ratio,1.522,1.188,1.951,0.0008954522419678863,137
+abandoned,H4,comments,how many (truncated NB),log_files,rate ratio,0.654,0.338,1.265,0.20731549622890977,137
+abandoned,H4,comments,how many (truncated NB),has_test_first,rate ratio,0.819,0.413,1.624,0.5676433198840627,137
+abandoned,H4,comments,how many (truncated NB),short_no_rationale,rate ratio,0.402,0.142,1.137,0.08585350011819193,137
+abandoned,H4,comments,how many (truncated NB),newcomer_project,rate ratio,0.617,0.324,1.175,0.14189405945755643,137
+abandoned,H4,comments,how many (truncated NB),zuul_failed_any,rate ratio,3.086,1.492,6.383,0.0023780686612231428,137
+abandoned,H4,comments,how many (truncated NB),branch_main,rate ratio,1.604,0.513,5.012,0.41638192475442615,137
+abandoned,H4,comments,how many (truncated NB),core_share,rate ratio,0.757,0.407,1.409,0.37977234672190485,137
+abandoned,H4,comments,how many (truncated NB),alpha,alpha,4.517,-1.841,10.876,0.16379078586785467,137
+abandoned,H8,comments,any comment (logit),const,odds ratio,5.717,1.392,23.469,0.015546286799568505,249
+abandoned,H8,comments,any comment (logit),log_hours,odds ratio,0.871,0.68,1.116,0.2752052043794586,249
+abandoned,H8,comments,any comment (logit),log_lines,odds ratio,1.251,0.88,1.779,0.21259976343986575,249
+abandoned,H8,comments,any comment (logit),log_files,odds ratio,0.884,0.309,2.528,0.8186879180566782,249
+abandoned,H8,comments,any comment (logit),branch_main,odds ratio,1.828,0.607,5.5,0.2832531852923674,249
+abandoned,H8,comments,how many (truncated NB),const,rate ratio,0.374,0.153,0.919,0.03199581781537405,226
+abandoned,H8,comments,how many (truncated NB),log_hours,rate ratio,0.997,0.892,1.115,0.9621841862076602,226
+abandoned,H8,comments,how many (truncated NB),log_lines,rate ratio,1.549,1.287,1.864,3.6775282734759697e-06,226
+abandoned,H8,comments,how many (truncated NB),log_files,rate ratio,0.935,0.544,1.608,0.8085962005979002,226
+abandoned,H8,comments,how many (truncated NB),branch_main,rate ratio,2.077,0.916,4.707,0.0800159314481475,226
+abandoned,H8,comments,how many (truncated NB),alpha,alpha,2.589,1.152,4.026,0.00041258362171509505,226
+open <=30 days,main,comments,any comment (logit),const,odds ratio,0.302,0.156,0.585,0.00038087041637258377,2759
+open <=30 days,main,comments,any comment (logit),log_lines,odds ratio,1.102,0.989,1.227,0.07800153792978844,2759
+open <=30 days,main,comments,any comment (logit),log_files,odds ratio,0.977,0.781,1.221,0.8361277419614258,2759
+open <=30 days,main,comments,any comment (logit),has_test_first,odds ratio,1.351,0.929,1.965,0.11534537273675795,2759
+open <=30 days,main,comments,any comment (logit),no_code_first,odds ratio,1.705,0.928,3.133,0.08548977248733029,2759
+open <=30 days,main,comments,any comment (logit),short_no_rationale,odds ratio,0.544,0.366,0.808,0.002551467634921128,2759
+open <=30 days,main,comments,any comment (logit),newcomer_project,odds ratio,2.625,1.782,3.867,1.0428751620373534e-06,2759
+open <=30 days,main,comments,any comment (logit),zuul_failed_any,odds ratio,1.348,1.019,1.783,0.036448161354882096,2759
+open <=30 days,main,comments,any comment (logit),branch_main,odds ratio,1.963,1.118,3.449,0.018885528345505935,2759
+open <=30 days,main,comments,how many (truncated NB),const,rate ratio,0.096,0.055,0.167,1.9173191511639705e-16,1415
+open <=30 days,main,comments,how many (truncated NB),log_lines,rate ratio,1.585,1.441,1.742,1.953408290764823e-21,1415
+open <=30 days,main,comments,how many (truncated NB),log_files,rate ratio,0.904,0.74,1.105,0.32361715035122685,1415
+open <=30 days,main,comments,how many (truncated NB),has_test_first,rate ratio,0.722,0.539,0.967,0.0289985756852004,1415
+open <=30 days,main,comments,how many (truncated NB),no_code_first,rate ratio,0.797,0.564,1.126,0.1974235308736526,1415
+open <=30 days,main,comments,how many (truncated NB),short_no_rationale,rate ratio,0.833,0.578,1.2,0.3262871541811081,1415
+open <=30 days,main,comments,how many (truncated NB),newcomer_project,rate ratio,1.444,1.1,1.897,0.008246167274343352,1415
+open <=30 days,main,comments,how many (truncated NB),zuul_failed_any,rate ratio,1.519,1.237,1.864,6.530907024089643e-05,1415
+open <=30 days,main,comments,how many (truncated NB),branch_main,rate ratio,5.204,3.635,7.449,2.0342847920927867e-19,1415
+open <=30 days,main,comments,how many (truncated NB),alpha,alpha,2.908,1.189,4.628,0.0009179909162520156,1415
+open <=30 days,H4,comments,any comment (logit),const,odds ratio,0.306,0.111,0.846,0.022402237261509233,1194
+open <=30 days,H4,comments,any comment (logit),log_lines,odds ratio,1.185,0.991,1.417,0.06220623460539753,1194
+open <=30 days,H4,comments,any comment (logit),log_files,odds ratio,0.926,0.679,1.263,0.6279397161996986,1194
+open <=30 days,H4,comments,any comment (logit),has_test_first,odds ratio,1.057,0.578,1.931,0.857531182901731,1194
+open <=30 days,H4,comments,any comment (logit),short_no_rationale,odds ratio,0.598,0.32,1.119,0.10780337971969335,1194
+open <=30 days,H4,comments,any comment (logit),newcomer_project,odds ratio,4.308,2.378,7.805,1.4621876425552235e-06,1194
+open <=30 days,H4,comments,any comment (logit),zuul_failed_any,odds ratio,1.533,1.068,2.202,0.020670322869824745,1194
+open <=30 days,H4,comments,any comment (logit),branch_main,odds ratio,1.521,0.648,3.573,0.33577406814386923,1194
+open <=30 days,H4,comments,any comment (logit),core_share,odds ratio,1.004,0.725,1.391,0.9816234855718453,1194
+open <=30 days,H4,comments,how many (truncated NB),const,rate ratio,0.117,0.056,0.244,1.2276168206004138e-08,614
+open <=30 days,H4,comments,how many (truncated NB),log_lines,rate ratio,1.53,1.343,1.744,1.6363095018854724e-10,614
+open <=30 days,H4,comments,how many (truncated NB),log_files,rate ratio,0.99,0.721,1.361,0.9521194000315715,614
+open <=30 days,H4,comments,how many (truncated NB),has_test_first,rate ratio,0.82,0.568,1.182,0.2868782653312627,614
+open <=30 days,H4,comments,how many (truncated NB),short_no_rationale,rate ratio,0.893,0.559,1.425,0.6351263736588678,614
+open <=30 days,H4,comments,how many (truncated NB),newcomer_project,rate ratio,1.217,0.88,1.684,0.23451628456690465,614
+open <=30 days,H4,comments,how many (truncated NB),zuul_failed_any,rate ratio,1.15,0.949,1.394,0.15260512822960398,614
+open <=30 days,H4,comments,how many (truncated NB),branch_main,rate ratio,5.449,3.432,8.652,6.616935211795994e-13,614
+open <=30 days,H4,comments,how many (truncated NB),core_share,rate ratio,0.988,0.763,1.28,0.9293266821952807,614
+open <=30 days,H4,comments,how many (truncated NB),alpha,alpha,2.314,0.779,3.85,0.0031389513775156182,614
+open <=30 days,H8,comments,any comment (logit),const,odds ratio,0.376,0.198,0.714,0.0027909609787518195,2177
+open <=30 days,H8,comments,any comment (logit),log_hours,odds ratio,1.004,0.933,1.08,0.9181634130969645,2177
+open <=30 days,H8,comments,any comment (logit),log_lines,odds ratio,1.26,1.103,1.439,0.0006646983084332711,2177
+open <=30 days,H8,comments,any comment (logit),log_files,odds ratio,0.905,0.662,1.237,0.5312922172527472,2177
+open <=30 days,H8,comments,any comment (logit),branch_main,odds ratio,2.42,1.366,4.289,0.0024601767015189286,2177
+open <=30 days,H8,comments,how many (truncated NB),const,rate ratio,0.127,0.072,0.225,1.426191292630562e-12,1304
+open <=30 days,H8,comments,how many (truncated NB),log_hours,rate ratio,0.96,0.904,1.019,0.17659990643983992,1304
+open <=30 days,H8,comments,how many (truncated NB),log_lines,rate ratio,1.556,1.413,1.713,2.4336536476769954e-19,1304
+open <=30 days,H8,comments,how many (truncated NB),log_files,rate ratio,0.985,0.786,1.233,0.8925301502630578,1304
+open <=30 days,H8,comments,how many (truncated NB),branch_main,rate ratio,4.978,3.355,7.387,1.5558002848279894e-15,1304
+open <=30 days,H8,comments,how many (truncated NB),alpha,alpha,2.536,1.274,3.798,8.182927127905498e-05,1304
+open 31-365 days,main,comments,any comment (logit),const,odds ratio,0.503,0.196,1.29,0.15256340498525373,514
+open 31-365 days,main,comments,any comment (logit),log_lines,odds ratio,1.348,1.125,1.616,0.0012135379104162131,514
+open 31-365 days,main,comments,any comment (logit),log_files,odds ratio,0.948,0.541,1.66,0.851713484968593,514
+open 31-365 days,main,comments,any comment (logit),has_test_first,odds ratio,1.656,0.969,2.83,0.06503646012870479,514
+open 31-365 days,main,comments,any comment (logit),no_code_first,odds ratio,1.144,0.648,2.021,0.6424656703992369,514
+open 31-365 days,main,comments,any comment (logit),short_no_rationale,odds ratio,0.719,0.422,1.226,0.2252071604186755,514
+open 31-365 days,main,comments,any comment (logit),newcomer_project,odds ratio,2.781,1.391,5.557,0.0037922191968050934,514
+open 31-365 days,main,comments,any comment (logit),zuul_failed_any,odds ratio,1.735,1.123,2.678,0.01296250361085218,514
+open 31-365 days,main,comments,any comment (logit),branch_main,odds ratio,1.097,0.483,2.492,0.8244471168536678,514
+open 31-365 days,main,comments,how many (truncated NB),const,rate ratio,0.263,0.13,0.534,0.00021794581995193484,371
+open 31-365 days,main,comments,how many (truncated NB),log_lines,rate ratio,1.772,1.556,2.018,7.341001811506097e-18,371
+open 31-365 days,main,comments,how many (truncated NB),log_files,rate ratio,0.808,0.572,1.141,0.2265866425474401,371
+open 31-365 days,main,comments,how many (truncated NB),has_test_first,rate ratio,0.561,0.371,0.846,0.005842946609421572,371
+open 31-365 days,main,comments,how many (truncated NB),no_code_first,rate ratio,1.005,0.577,1.75,0.9868394586751205,371
+open 31-365 days,main,comments,how many (truncated NB),short_no_rationale,rate ratio,1.062,0.644,1.751,0.8141094264421537,371
+open 31-365 days,main,comments,how many (truncated NB),newcomer_project,rate ratio,1.423,1.022,1.982,0.03690373791324677,371
+open 31-365 days,main,comments,how many (truncated NB),zuul_failed_any,rate ratio,2.468,1.745,3.49,3.197705796567471e-07,371
+open 31-365 days,main,comments,how many (truncated NB),branch_main,rate ratio,3.021,1.833,4.981,1.4508112681264729e-05,371
+open 31-365 days,main,comments,how many (truncated NB),alpha,alpha,2.004,1.094,2.914,1.5903495796259482e-05,371
+open 31-365 days,H4,comments,any comment (logit),const,odds ratio,0.67,0.118,3.804,0.6514849853655169,208
+open 31-365 days,H4,comments,any comment (logit),log_lines,odds ratio,1.278,0.906,1.801,0.16213533153685966,208
+open 31-365 days,H4,comments,any comment (logit),log_files,odds ratio,0.733,0.276,1.943,0.5319041953436388,208
+open 31-365 days,H4,comments,any comment (logit),has_test_first,odds ratio,2.297,0.912,5.787,0.07780737708711923,208
+open 31-365 days,H4,comments,any comment (logit),short_no_rationale,odds ratio,0.357,0.15,0.855,0.020700611861299817,208
+open 31-365 days,H4,comments,any comment (logit),newcomer_project,odds ratio,1.475,0.586,3.713,0.409376254656167,208
+open 31-365 days,H4,comments,any comment (logit),zuul_failed_any,odds ratio,1.868,0.87,4.012,0.10908902458946594,208
+open 31-365 days,H4,comments,any comment (logit),branch_main,odds ratio,1.783,0.348,9.125,0.4874081473454368,208
+open 31-365 days,H4,comments,any comment (logit),core_share,odds ratio,1.016,0.477,2.162,0.9679385421534918,208
+open 31-365 days,H4,comments,how many (truncated NB),const,rate ratio,0.347,0.099,1.211,0.09690365867669423,158
+open 31-365 days,H4,comments,how many (truncated NB),log_lines,rate ratio,1.721,1.438,2.06,3.1606525415827166e-09,158
+open 31-365 days,H4,comments,how many (truncated NB),log_files,rate ratio,0.653,0.346,1.232,0.18780655428994597,158
+open 31-365 days,H4,comments,how many (truncated NB),has_test_first,rate ratio,0.908,0.451,1.829,0.7877723482864093,158
+open 31-365 days,H4,comments,how many (truncated NB),short_no_rationale,rate ratio,0.874,0.411,1.859,0.7272518441755915,158
+open 31-365 days,H4,comments,how many (truncated NB),newcomer_project,rate ratio,1.475,0.908,2.395,0.11659699679664208,158
+open 31-365 days,H4,comments,how many (truncated NB),zuul_failed_any,rate ratio,2.689,1.465,4.934,0.001407583690255037,158
+open 31-365 days,H4,comments,how many (truncated NB),branch_main,rate ratio,2.32,1.331,4.042,0.0029756502726561284,158
+open 31-365 days,H4,comments,how many (truncated NB),core_share,rate ratio,1.121,0.685,1.834,0.6501870032120063,158
+open 31-365 days,H4,comments,how many (truncated NB),alpha,alpha,2.523,0.815,4.23,0.0037797481783089924,158
+open 31-365 days,H8,comments,any comment (logit),const,odds ratio,1.824,0.438,7.587,0.4088334242444629,447
+open 31-365 days,H8,comments,any comment (logit),log_hours,odds ratio,0.895,0.785,1.019,0.09346847305049123,447
+open 31-365 days,H8,comments,any comment (logit),log_lines,odds ratio,1.682,1.334,2.121,1.089508513577102e-05,447
+open 31-365 days,H8,comments,any comment (logit),log_files,odds ratio,0.946,0.467,1.915,0.8769485708976655,447
+open 31-365 days,H8,comments,any comment (logit),branch_main,odds ratio,0.703,0.227,2.173,0.5399650213906484,447
+open 31-365 days,H8,comments,how many (truncated NB),const,rate ratio,0.508,0.255,1.011,0.053785743868389246,354
+open 31-365 days,H8,comments,how many (truncated NB),log_hours,rate ratio,0.905,0.82,0.999,0.04757154905031597,354
+open 31-365 days,H8,comments,how many (truncated NB),log_lines,rate ratio,1.749,1.502,2.035,5.308061678763734e-13,354
+open 31-365 days,H8,comments,how many (truncated NB),log_files,rate ratio,0.838,0.555,1.265,0.3992917454984446,354
+open 31-365 days,H8,comments,how many (truncated NB),branch_main,rate ratio,4.162,2.429,7.134,2.120547760459606e-07,354
+open 31-365 days,H8,comments,how many (truncated NB),alpha,alpha,2.273,1.181,3.365,4.529657960240601e-05,354
+open >365 days,main,comments,any comment (logit),const,odds ratio,0.361,0.047,2.78,0.32800336155309506,140
+open >365 days,main,comments,any comment (logit),log_lines,odds ratio,1.757,1.179,2.617,0.005605784948657761,140
+open >365 days,main,comments,any comment (logit),log_files,odds ratio,1.377,0.432,4.39,0.5890412168399224,140
+open >365 days,main,comments,any comment (logit),has_test_first,odds ratio,0.367,0.07,1.911,0.2336937390595598,140
+open >365 days,main,comments,any comment (logit),no_code_first,odds ratio,1.192,0.362,3.93,0.7727192096808554,140
+open >365 days,main,comments,any comment (logit),short_no_rationale,odds ratio,0.576,0.27,1.227,0.1526163589179435,140
+open >365 days,main,comments,any comment (logit),newcomer_project,odds ratio,2.062,0.668,6.363,0.20813208671026084,140
+open >365 days,main,comments,any comment (logit),zuul_failed_any,odds ratio,0.866,0.33,2.274,0.7700939931685815,140
+open >365 days,main,comments,any comment (logit),branch_main,odds ratio,0.987,0.193,5.043,0.987145998206663,140
+open >365 days,main,comments,how many (truncated NB),const,rate ratio,0.134,0.033,0.548,0.005119575910376238,100
+open >365 days,main,comments,how many (truncated NB),log_lines,rate ratio,1.121,0.883,1.422,0.3487607310051588,100
+open >365 days,main,comments,how many (truncated NB),log_files,rate ratio,1.806,0.81,4.029,0.1486844027669784,100
+open >365 days,main,comments,how many (truncated NB),has_test_first,rate ratio,0.795,0.38,1.665,0.5430159980144191,100
+open >365 days,main,comments,how many (truncated NB),no_code_first,rate ratio,1.714,0.629,4.672,0.29246955806228525,100
+open >365 days,main,comments,how many (truncated NB),short_no_rationale,rate ratio,1.061,0.542,2.076,0.8629633084509891,100
+open >365 days,main,comments,how many (truncated NB),newcomer_project,rate ratio,1.47,0.743,2.91,0.268548849219596,100
+open >365 days,main,comments,how many (truncated NB),zuul_failed_any,rate ratio,1.567,0.718,3.421,0.2590821798371912,100
+open >365 days,main,comments,how many (truncated NB),branch_main,rate ratio,9.065,3.856,21.315,4.3337790748590396e-07,100
+open >365 days,main,comments,how many (truncated NB),alpha,alpha,2.425,0.576,4.275,0.010169866312654397,100
+open >365 days,H4,comments,any comment (logit),const,odds ratio,0.942,0.029,30.446,0.9729999647909477,76
+open >365 days,H4,comments,any comment (logit),log_lines,odds ratio,1.08,0.774,1.506,0.6504779251844848,76
+open >365 days,H4,comments,any comment (logit),log_files,odds ratio,3.166,0.794,12.625,0.10254284791060896,76
+open >365 days,H4,comments,any comment (logit),has_test_first,odds ratio,0.426,0.058,3.144,0.40265839849549245,76
+open >365 days,H4,comments,any comment (logit),short_no_rationale,odds ratio,1.385,0.367,5.217,0.6306772206037485,76
+open >365 days,H4,comments,any comment (logit),newcomer_project,odds ratio,1.149,0.288,4.586,0.8438456940627841,76
+open >365 days,H4,comments,any comment (logit),zuul_failed_any,odds ratio,0.526,0.186,1.484,0.22482937437655137,76
+open >365 days,H4,comments,any comment (logit),branch_main,odds ratio,1.403,0.166,11.845,0.7557154007514449,76
+open >365 days,H4,comments,any comment (logit),core_share,odds ratio,0.636,0.234,1.725,0.37387943060346407,76
+open >365 days,H4,comments,how many (truncated NB),const,rate ratio,0.007,0.001,0.06,4.0982193482765455e-06,58
+open >365 days,H4,comments,how many (truncated NB),log_lines,rate ratio,1.333,1.003,1.77,0.04751289588106593,58
+open >365 days,H4,comments,how many (truncated NB),log_files,rate ratio,2.023,0.977,4.188,0.05768981798204406,58
+open >365 days,H4,comments,how many (truncated NB),has_test_first,rate ratio,0.724,0.347,1.509,0.3885033538020052,58
+open >365 days,H4,comments,how many (truncated NB),short_no_rationale,rate ratio,0.874,0.446,1.714,0.6956419783594854,58
+open >365 days,H4,comments,how many (truncated NB),newcomer_project,rate ratio,1.348,0.583,3.118,0.4844885208946128,58
+open >365 days,H4,comments,how many (truncated NB),zuul_failed_any,rate ratio,1.493,0.533,4.181,0.4454601171347572,58
+open >365 days,H4,comments,how many (truncated NB),branch_main,rate ratio,44.617,13.326,149.383,7.255069983496028e-10,58
+open >365 days,H4,comments,how many (truncated NB),core_share,rate ratio,3.107,1.222,7.9,0.01723572696205588,58
+open >365 days,H4,comments,how many (truncated NB),alpha,alpha,2.649,0.009,5.289,0.049189194705827964,58
+open >365 days,H8,comments,any comment (logit),const,odds ratio,9.433,0.849,104.803,0.06774207417155684,105
+open >365 days,H8,comments,any comment (logit),log_hours,odds ratio,0.749,0.544,1.03,0.07558527586082672,105
+open >365 days,H8,comments,any comment (logit),log_lines,odds ratio,1.248,0.713,2.186,0.43753252458791436,105
+open >365 days,H8,comments,any comment (logit),log_files,odds ratio,1.093,0.189,6.336,0.9208083843705024,105
+open >365 days,H8,comments,any comment (logit),branch_main,odds ratio,2.209,0.198,24.635,0.519601903468225,105
+open >365 days,H8,comments,how many (truncated NB),const,rate ratio,0.372,0.124,1.117,0.07782576513199338,93
+open >365 days,H8,comments,how many (truncated NB),log_hours,rate ratio,0.958,0.877,1.046,0.3375597451941156,93
+open >365 days,H8,comments,how many (truncated NB),log_lines,rate ratio,1.197,0.927,1.546,0.16827769589050112,93
+open >365 days,H8,comments,how many (truncated NB),log_files,rate ratio,1.328,0.654,2.697,0.43302561475459933,93
+open >365 days,H8,comments,how many (truncated NB),branch_main,rate ratio,9.617,5.554,16.652,6.435467268511141e-16,93
+open >365 days,H8,comments,how many (truncated NB),alpha,alpha,2.273,0.732,3.814,0.0038510744779048363,93
