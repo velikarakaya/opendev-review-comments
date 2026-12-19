@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from analyse import COUNT, load, several_cutoffs  # noqa: E402
+from analyse import COUNT, gini, load, several_cutoffs, top_share  # noqa: E402
 from check_hand_labels import kappa  # noqa: E402
 from plot_hypotheses import quarters  # noqa: E402
 
@@ -35,7 +35,12 @@ COMPARED = {
     "H3b short message": ("Commit message of {words} words or fewer, no bug link", "Other messages", None),
     "H3b subject only": ("Commit message is only a subject line, no bug link", "Other messages", None),
     "H8 wait for review": "Hours from ready for review to the first human review",
+    "E1 lines added": "Lines added (first patch set)",
+    "E1 lines deleted": "Lines deleted (first patch set)",
+    "E2 spec project": ("Design specification project (name ends in -specs)", "Other projects", None),
 }
+# Exploratory questions added after the first results (DECISIONS.md, 2026-12-19).
+EXPLORATORY = {"E1": "lines added", "E2": "design specs"}
 
 
 def esc(value):
@@ -206,6 +211,9 @@ def main():
     at_least = [(esc(name), f"{k} or more", f"{(counts >= k).sum():,}", f"{(counts >= k).mean():.0%}")
                 for name, k in several_cutoffs(counts)]
     figure = base64.b64encode(Path("figures/comment_distribution.png").read_bytes()).decode()
+    concentration = [("Gini (0 = every report gets the same, 1 = one report gets all)", f"<b>{gini(counts):.2f}</b>")]
+    concentration += [(f"Share of all comments that go to the top {t:.0%} of reports", f"<b>{top_share(counts, t):.0%}</b>")
+                      for t in (0.01, 0.05, 0.10, 0.25)]
 
     # 3. Hypotheses, word for word
     # H7 as amended before testing (DECISIONS.md, "H7 amended"); the original stays in point 5.
@@ -244,9 +252,10 @@ def main():
                f"(<b>{h2.loc['comments'].mean_small:.1f}</b> vs <b>{h2.loc['comments'].mean_medium:.1f}</b> on average).")
 
     names = {h: f"{h} ({name})" for h, name, _ in hypotheses()}
+    names.update({h: f"{h} ({name}, exploratory)" for h, name in EXPLORATORY.items()})
     figures = "".join(
         f'<h3>{esc(names[h])}</h3><figure>{image(f"figures/{h.lower()}.png", names[h])}</figure>'
-        for h in ("H1", "H2", "H3", "H4", "H6", "H7", "H8"))
+        for h in ("H1", "H2", "H3", "H4", "H6", "H7", "H8", "E1", "E2"))
     cases = pd.read_csv(DATA / "cases.csv")
     case_rows = [(f"<b>{esc(c.hypothesis)}</b>", esc(c.role), esc(c.rule),
                   f'<a href="{esc(c.url)}">{c.change}</a><br><small>{esc(c.subject)}</small>', c.comments)
@@ -301,7 +310,11 @@ any test, by account or title, never by the number of comments. That leaves
 <figure><img src="data:image/png;base64,{figure}" alt="Review comments per report"></figure>
 <p>The task does not say what "several" means, so it is taken from the data: more comments than most
 reports get. The groups in the figure start at these cut-offs.</p>
-{table(["Several means", "Comments", "Reports", "Share"], at_least)}"""),
+{table(["Several means", "Comments", "Reports", "Share"], at_least)}
+<h3>How unequal</h3>
+<p>Most comments go to a few reports.</p>
+<figure>{image("figures/comment_concentration.png", "Lorenz curve and long tail of comments")}</figure>
+{table(["", ""], concentration)}"""),
         ("hypotheses", "3. Hypotheses", f"""
 <p>Why do some reports get several comments? Written before any test (copied from DECISIONS.md).</p>
 {table(["", "", "Hypothesis"], hyp_rows)}
@@ -318,10 +331,12 @@ chance (p &lt; 0.05; for the six main tests, corrected for testing six at once).
 <b>Opposite</b>: it goes the other way. <b>Holds in other checks</b>: how often the same result
 comes out when an assumption is made differently (section 6).</p>
 <p>{h7_note}</p>
+<p class="note"><b>E1</b> and <b>E2</b> were not among the hypotheses: they were added after the first
+results, from a comparison with another version of this study, and are exploratory.</p>
 <p><b>H2</b> (exploratory): {h2_text}</p>
 <h3 style="margin-top:28px">The same results as figures</h3>
-<p>Each bar is the share of reports with 2 or more review comments in one group; the number of
-reports is under the share.</p>
+<p>Each bar is the share of reports with 2 or more review comments in one group; under the share
+are the group's median number of comments and its number of reports.</p>
 {figures}
 <p class="note">Detailed tables: <code>results/tests.csv</code>, <code>thresholds.csv</code>,
 <code>models.csv</code>, <code>sensitivity.csv</code>, <code>h2.csv</code>.</p>"""),

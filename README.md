@@ -35,7 +35,9 @@ python3 scripts/export_discussions.py
    `not_review`), file, line, patch set and the comment it replies to. Emails are removed.
    Read it with `json.load(gzip.open("data/november/discussions.json.gz", "rt"))`.
 4. The fourth draws `figures/comment_distribution.png`: the review comments per report
-   (the `comments` column) for the changes in the primary analysis. Add `--all` to draw `figures/comment_distribution_all.png` for every change,
+   (the `comments` column) for the changes in the primary analysis, and
+   `figures/comment_concentration.png`: how unequal the counts are (Lorenz curve with the
+   Gini, and the share of reports with at least k comments on log scales). Add `--all` to draw `figures/comment_distribution_all.png` for every change,
    or `--total` to draw `figures/comment_distribution_total.png` for the unfiltered total
    comment counts across all 4,202 reports without separating human, author, or bot
    comments. It needs the packages in `requirements.txt`, installed in a local environment:
@@ -130,8 +132,10 @@ PYTHONPATH=scripts .venv/bin/python scripts/plot_hypotheses.py
 ```
 
 `plot_hypotheses.py` draws one figure per hypothesis (`figures/h1.png` to `h8.png`, none
-for H5, which is a case study): each bar is the share of reports with 2 or more review
-comments in one group.
+for H5, which is a case study), and `e1.png` and `e2.png` for the two exploratory questions
+added after the first results (lines added against deleted; design specification
+projects). Each bar is the share of reports with 2 or more review comments in one group,
+with the group's median and number of reports.
 
 Builds `results/overview.html`, one simple offline page: the data, the distribution of
 review comments per report, the hypotheses and the result of each in words, read from

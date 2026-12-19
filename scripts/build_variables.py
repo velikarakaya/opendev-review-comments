@@ -60,6 +60,12 @@ def size(number, which):
     return sum(lines(i) for i in files.values()), len(files)
 
 
+def added_deleted(number):
+    """Lines added and deleted on the first patch set, the same files as size() (exploratory)."""
+    files = [i for p, i in files_of(number, 0).items() if not generated_kind(p)]
+    return sum(i.get("lines_inserted", 0) for i in files), sum(i.get("lines_deleted", 0) for i in files)
+
+
 def zuul_verified(messages):
     """Zuul's Verified votes as (patch set, vote, time), oldest first."""
     votes = []
@@ -140,6 +146,7 @@ def main():
         final_paths = list(files_of(number, -1))
         lines_first, files_first = size(number, 0)
         lines_final, files_final = size(number, -1)
+        added_first, deleted_first = added_deleted(number)
         message = patch_sets[0]["message"]
 
         votes = zuul_verified(change["messages"])
@@ -169,6 +176,9 @@ def main():
             "files_first": files_first,
             "lines_final": lines_final,
             "files_final": files_final,
+            # Exploratory, added after the first results (2026-12-19): H1 split by direction.
+            "added_first": added_first,
+            "deleted_first": deleted_first,
             # H3a
             "has_test_first": any(TEST_FILE.search(p) for p in first_paths),
             "has_test_final": any(TEST_FILE.search(p) for p in final_paths),

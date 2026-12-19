@@ -67,6 +67,8 @@ def load(primary_only=True):
     d["log_lines"] = np.log1p(d.lines_first)
     d["log_files"] = np.log1p(d.files_first)
     d["log_hours"] = np.log1p(d.hours_to_first_review)
+    # E2 (exploratory, after the first results): design specification projects.
+    d["spec_project"] = d.project.str.endswith("-specs")
     return d[d.excluded.isna()].copy() if primary_only else d
 
 
@@ -84,6 +86,10 @@ TESTS = [
     ("H3b short message", "H3b", "short_no_rationale", None, "exploratory"),
     ("H3b subject only", "H3b", "subject_only_no_link", None, "exploratory"),
     ("H8 wait for review", "H8", "hours_to_first_review", REVIEWED, "exploratory"),
+    # Added after the first results (2026-12-19), from a comparison with another version:
+    ("E1 lines added", "E1", "added_first", None, "exploratory"),
+    ("E1 lines deleted", "E1", "deleted_first", None, "exploratory"),
+    ("E2 spec project", "E2", "spec_project", None, "exploratory"),
 ]
 
 MODEL = ["log_lines", "log_files", "has_test_first", "no_code_first", "short_no_rationale",
@@ -102,6 +108,20 @@ def several_cutoffs(counts):
     """[(name, k)]: a report has several comments if it has k or more, where k is one more
     than the given percentile of the primary reports' counts."""
     return [(name, int(np.floor(np.percentile(counts, p))) + 1) for name, p in PERCENTILES]
+
+
+def gini(counts):
+    """Gini coefficient: 0 when every report gets the same number of comments, near 1 when a
+    few reports get all of them."""
+    x = np.sort(np.asarray(counts, dtype=float))
+    n = len(x)
+    return float(((2 * np.arange(1, n + 1) - n - 1) * x).sum() / (n * x.sum()))
+
+
+def top_share(counts, top):
+    """Share of all comments that go to the `top` fraction of reports with the most comments."""
+    x = np.sort(np.asarray(counts))[::-1]
+    return x[:round(len(x) * top)].sum() / x.sum()
 
 
 def subset(d, where):

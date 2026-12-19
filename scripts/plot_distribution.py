@@ -11,7 +11,9 @@ from pathlib import Path
 from statistics import mean, median
 
 import matplotlib
-from analyse import several_cutoffs
+import numpy as np
+
+from analyse import gini, several_cutoffs, top_share
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -107,6 +109,56 @@ def plot_total(counts, out):
     print(f"Saved {out}")
 
 
+def plot_concentration(counts, cutoffs, out):
+    """Left: Lorenz curve with the Gini. Right: share of reports with at least k comments
+    (log-log), with the cut-offs of "several" marked."""
+    x = np.sort(np.asarray(counts))
+    n = len(x)
+    figure, (left, right) = plt.subplots(1, 2, figsize=(13, 5.6))
+
+    reports = np.arange(n + 1) / n * 100
+    comments = np.concatenate([[0], np.cumsum(x)]) / x.sum() * 100
+    left.plot([0, 100], [0, 100], color=GRAY, linestyle="--", linewidth=1.5)
+    left.plot(reports, comments, color=BLUE, linewidth=2.5)
+    left.text(3, 90, "dashed: every report gets\nthe same number of comments", color=MUTED, fontsize=12, va="top")
+    share = top_share(x, 0.05)
+    left.plot([95], [100 - share * 100], "o", color=INK, markersize=8)
+    left.annotate(f"the top 5% of reports\nget {share:.0%} of all comments",
+                  xy=(95, 100 - share * 100), xytext=(38, 25), fontsize=12.5, color=INK,
+                  arrowprops={"arrowstyle": "->", "color": INK})
+    left.set_title(f"How unequal: Gini {gini(x):.2f}", loc="left", fontsize=15, color=INK, pad=12)
+    left.set_xlabel("% of reports (fewest comments first)", color=MUTED, fontsize=12.5)
+    left.set_ylabel("% of all comments", color=MUTED, fontsize=12.5)
+    left.set_xlim(0, 100)
+    left.set_ylim(0, 100)
+
+    ks = np.arange(1, x.max() + 1)
+    at_least = [(x >= k).mean() * 100 for k in ks]
+    right.loglog(ks, at_least, color=BLUE, linewidth=2.5)
+    for label, k in cutoffs:
+        y = (x >= k).mean() * 100
+        right.plot([k], [y], "o", color=INK, markersize=7)
+        right.annotate(f"{k}+: {y:.0f}%", xy=(k, y), xytext=(8, 4), textcoords="offset points",
+                       fontsize=12, color=INK)
+    right.set_title("The long tail (both axes on a log scale)", loc="left", fontsize=15, color=INK, pad=12)
+    right.set_xlabel("at least this many comments", color=MUTED, fontsize=12.5)
+    right.set_ylabel("% of reports", color=MUTED, fontsize=12.5)
+    right.set_xticks([1, 2, 5, 10, 20, 50, 100, 200], ["1", "2", "5", "10", "20", "50", "100", "200"])
+    right.set_yticks([0.1, 1, 10, 100], ["0.1", "1", "10", "100"])
+    right.minorticks_off()
+
+    for axis in (left, right):
+        axis.spines[["top", "right"]].set_visible(False)
+        axis.spines[["left", "bottom"]].set_color("#cccccc")
+        axis.tick_params(colors=INK, labelsize=12)
+    figure.text(0.01, 0.015, f"{n:,} reports, primary analysis. Dots on the right: the cut-offs of "
+                "\"several\" (above the median, top quarter, top tenth, top 5%).", color=MUTED, fontsize=11.5)
+    figure.tight_layout(rect=(0, 0.06, 1, 1), w_pad=4)
+    figure.savefig(out, dpi=160, facecolor="white")
+    plt.close(figure)
+    print(f"Gini {gini(x):.2f}; top 5% get {share:.0%} of comments. Saved {out}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=Path("data/november/changes.csv"))
@@ -158,6 +210,8 @@ def main():
     out.parent.mkdir(exist_ok=True)
     figure.savefig(out, dpi=160, facecolor="white")
 
+    if not args.all:
+        plot_concentration(counts, cutoffs, Path("figures/comment_concentration.png"))
     for name, value in zip(names, values):
         print(f"{name:>6} {value:6,} ({value / len(counts):5.1%})")
     for label, k in cutoffs:

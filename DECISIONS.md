@@ -485,13 +485,6 @@ discuss them wrt to my hypothesis". This replaces the 10 cases above.
   comment no one replied to. Drawn from all reports, as above.
 - The 20 H5 bot comments stay, drawn separately with the same seed.
 
-## Still to decide
-
-- Language and tools: Python, with pandas, statsmodels and scipy for the models
-  (pinned in requirements.txt)
-- Cases to study, including ones that contradict the hypotheses
-- Report format and length
-
 ## Repository cleanup (2026-12-18)
 
 Veli's words: "remove audit and sample, rename scripts, drop duplicate columns, keep total figure".
@@ -534,4 +527,26 @@ Checked, not a bug: reports with more patch sets fail CI more often (21% with 1 
 64% with 3+). Among reports with only 1 patch set, 49% where CI failed get 2+ comments,
 against 15% where it never failed (351 failed), so H7 is not only an effect of more patch
 sets.
+
+## Concentration and two exploratory questions (2026-12-19)
+
+Veli's words: "check COMPARISON_AND_REVIEW.md, then we can increase readability and add
+aditional things from here such as gini. Our graphs, figures must be readable." Chosen
+from the options: Lorenz curve + Gini, a small concentration table and the log-log tail
+(CCDF); the median under each bar of the H figures; design specs and added against
+deleted lines as exploratory; ignore antigravity-solution/ and .DS_Store; remove "Still
+to decide" (language, cases and report format are all decided now).
+
+- Concentration (descriptive, primary reports): Gini 0.78; the top 5% of reports get 49%
+  of all comments, the top 10% get 64%. `figures/comment_concentration.png`.
+- **E1 (exploratory, after the first results):** H1's lines split into lines added and
+  lines deleted on the first patch set (`added_first`, `deleted_first` in variables.csv,
+  same files as `lines_first`; their sum equals `lines_first` in every change). Lines
+  added: rho 0.259; lines deleted: rho 0.017, p = 0.31.
+- **E2 (exploratory, after the first results):** reports in design specification projects
+  (project name ends in `-specs`): 35 reports, median 14 comments against 1; rho 0.086.
+- Both come from another version of the study (antigravity-solution/), seen after our
+  results, so they are not tests of a hypothesis written before.
+- Claude's calls, open to change: the figures' fonts were enlarged for reading on the
+  page; the names E1 and E2 keep them apart from H1-H8.
 
