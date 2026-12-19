@@ -568,8 +568,15 @@ the count of "One count for all hypotheses", after the results were seen.
   21 (were 2, 5, 12, 22). Gini 0.82 (was 0.78); the top 5% get 54% of comments (was 49%).
 - The 16 cases are kept: `draw_cases.py` still draws on the count with CI commands (cut-off
   5), so the same reports come out; all still fit their rule on the new count (fits: 4+).
-- H8's "first human review" is unchanged: a "recheck" by a reviewer still counts as the
-  first review. **Open for Veli to decide.**
+- H8: Veli's words: "no, recheck should not count as first review for H8". A "recheck" is
+  no longer a first human review (`is_human_review`). 124 changes get another first review
+  time; 2,716 primary changes are reviewed (was 2,729). H8 rho 0.115 -> 0.119.
+- The cases are now fixed to the 16 reports drawn on 2026-12-18 (`DRAWN` in
+  draw_cases.py), each checked against its rule on every run: with the new H8 times the
+  same seed picked another H8-fits report (1011774 instead of 1011951), which still fits
+  its rule (257.6 hours, cut-off 141.3).
+- In the group "open >365 days" (140 changes) the H8 model's logit part does not converge;
+  it is listed as not fitted.
 - Claude's calls, open to change: (1) the truncated NB part of the hurdle model now starts
   from a plain NB fitted on the same changes; from statsmodels' default start the H4 model
   ended in NaN on the new count, and where both converge they give the same estimates.

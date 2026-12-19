@@ -31,10 +31,10 @@ primary,H3b subject only,above the median,2,1289,2124,,,-0.038,0.099,0.137
 primary,H3b subject only,top quarter,4,809,2604,,,-0.024,0.105,0.129
 primary,H3b subject only,top tenth,11,333,3080,,,-0.01,0.114,0.124
 primary,H3b subject only,top 5%,21,166,3247,,,-0.003,0.12,0.123
-primary,H8 wait for review,above the median,2,1251,1478,32.52,18.905,0.128,,
-primary,H8 wait for review,top quarter,4,797,1932,32.52,21.6,0.111,,
-primary,H8 wait for review,top tenth,11,329,2400,58.89,22.265,0.211,,
-primary,H8 wait for review,top 5%,21,165,2564,78.31,22.855,0.251,,
+primary,H8 wait for review,above the median,2,1251,1465,32.79,19.18,0.131,,
+primary,H8 wait for review,top quarter,4,797,1919,32.79,21.65,0.113,,
+primary,H8 wait for review,top tenth,11,329,2387,58.89,22.34,0.213,,
+primary,H8 wait for review,top 5%,21,165,2551,78.31,22.89,0.256,,
 primary,E1 lines added,above the median,2,1289,2124,50.0,13.0,0.289,,
 primary,E1 lines added,top quarter,4,809,2604,71.0,14.0,0.415,,
 primary,E1 lines added,top tenth,11,333,3080,152.0,18.0,0.564,,
@@ -79,10 +79,10 @@ merged,H3b subject only,above the median,2,1092,1774,,,-0.043,0.087,0.13
 merged,H3b subject only,top quarter,4,699,2167,,,-0.02,0.099,0.119
 merged,H3b subject only,top tenth,11,293,2573,,,-0.001,0.113,0.114
 merged,H3b subject only,top 5%,21,144,2722,,,0.012,0.125,0.113
-merged,H8 wait for review,above the median,2,1076,1404,31.64,18.875,0.126,,
-merged,H8 wait for review,top quarter,4,697,1783,32.52,20.74,0.114,,
-merged,H8 wait for review,top tenth,11,293,2187,59.71,21.63,0.22,,
-merged,H8 wait for review,top 5%,21,144,2336,83.56,22.485,0.257,,
+merged,H8 wait for review,above the median,2,1076,1396,31.855,19.215,0.128,,
+merged,H8 wait for review,top quarter,4,697,1775,32.79,21.32,0.115,,
+merged,H8 wait for review,top tenth,11,293,2179,59.71,21.9,0.221,,
+merged,H8 wait for review,top 5%,21,144,2328,83.56,22.595,0.263,,
 merged,E1 lines added,above the median,2,1092,1774,50.0,13.0,0.318,,
 merged,E1 lines added,top quarter,4,699,2167,69.0,14.0,0.427,,
 merged,E1 lines added,top tenth,11,293,2573,152.0,18.0,0.575,,
@@ -127,10 +127,10 @@ abandoned,H3b subject only,above the median,2,197,350,,,-0.007,0.168,0.174
 abandoned,H3b subject only,top quarter,4,110,437,,,-0.033,0.145,0.178
 abandoned,H3b subject only,top tenth,11,40,507,,,-0.051,0.125,0.176
 abandoned,H3b subject only,top 5%,21,22,525,,,-0.084,0.091,0.175
-abandoned,H8 wait for review,above the median,2,175,74,38.1,20.509999999999998,0.013,,
-abandoned,H8 wait for review,top quarter,4,100,149,31.915,32.86,0.02,,
-abandoned,H8 wait for review,top tenth,11,36,213,34.985,31.62,0.094,,
-abandoned,H8 wait for review,top 5%,21,21,228,78.26,31.555,0.145,,
+abandoned,H8 wait for review,above the median,2,175,69,38.1,18.38,0.035,,
+abandoned,H8 wait for review,top quarter,4,100,144,31.915,32.24,0.03,,
+abandoned,H8 wait for review,top tenth,11,36,208,34.985,31.555,0.097,,
+abandoned,H8 wait for review,top 5%,21,21,223,78.26,31.49,0.147,,
 abandoned,E1 lines added,above the median,2,197,350,41.0,17.0,0.141,,
 abandoned,E1 lines added,top quarter,4,110,437,81.0,14.0,0.348,,
 abandoned,E1 lines added,top tenth,11,40,507,142.5,17.0,0.505,,
@@ -175,10 +175,10 @@ open <=30 days,H3b subject only,above the median,2,895,1864,,,-0.05,0.08,0.131
 open <=30 days,H3b subject only,top quarter,4,532,2227,,,-0.039,0.083,0.122
 open <=30 days,H3b subject only,top tenth,11,175,2584,,,-0.025,0.091,0.116
 open <=30 days,H3b subject only,top 5%,21,70,2689,,,-0.044,0.071,0.116
-open <=30 days,H8 wait for review,above the median,2,872,1305,22.12,15.02,0.062,,
-open <=30 days,H8 wait for review,top quarter,4,527,1650,21.07,16.16,0.042,,
-open <=30 days,H8 wait for review,top tenth,11,174,2003,24.880000000000003,16.58,0.105,,
-open <=30 days,H8 wait for review,top 5%,21,70,2107,25.05,17.22,0.104,,
+open <=30 days,H8 wait for review,above the median,2,872,1298,22.155,14.945,0.065,,
+open <=30 days,H8 wait for review,top quarter,4,527,1643,21.15,16.16,0.045,,
+open <=30 days,H8 wait for review,top tenth,11,174,1996,24.880000000000003,16.685000000000002,0.104,,
+open <=30 days,H8 wait for review,top 5%,21,70,2100,25.05,17.265,0.103,,
 open <=30 days,E1 lines added,above the median,2,895,1864,46.0,14.0,0.269,,
 open <=30 days,E1 lines added,top quarter,4,532,2227,67.5,15.0,0.388,,
 open <=30 days,E1 lines added,top tenth,11,175,2584,164.0,19.0,0.6,,
@@ -223,10 +223,10 @@ open 31-365 days,H3b subject only,above the median,2,311,203,,,-0.023,0.135,0.15
 open 31-365 days,H3b subject only,top quarter,4,221,293,,,-0.014,0.136,0.15
 open 31-365 days,H3b subject only,top tenth,11,126,388,,,-0.023,0.127,0.149
 open 31-365 days,H3b subject only,top 5%,21,80,434,,,0.007,0.15,0.143
-open 31-365 days,H8 wait for review,above the median,2,299,148,203.06,449.255,-0.145,,
-open 31-365 days,H8 wait for review,top quarter,4,214,233,194.53,342.81,-0.098,,
-open 31-365 days,H8 wait for review,top tenth,11,123,324,218.89,270.1,-0.072,,
-open 31-365 days,H8 wait for review,top 5%,21,79,368,190.96,264.15,-0.073,,
+open 31-365 days,H8 wait for review,above the median,2,299,145,222.55,594.92,-0.173,,
+open 31-365 days,H8 wait for review,top quarter,4,214,230,217.39999999999998,416.16499999999996,-0.118,,
+open 31-365 days,H8 wait for review,top tenth,11,123,321,244.87,330.59,-0.085,,
+open 31-365 days,H8 wait for review,top 5%,21,79,365,240.21,296.63,-0.078,,
 open 31-365 days,E1 lines added,above the median,2,311,203,55.0,8.0,0.421,,
 open 31-365 days,E1 lines added,top quarter,4,221,293,95.0,9.0,0.548,,
 open 31-365 days,E1 lines added,top tenth,11,126,388,153.5,14.0,0.585,,
@@ -271,10 +271,10 @@ open >365 days,H3b subject only,above the median,2,83,57,,,-0.112,0.169,0.281
 open >365 days,H3b subject only,top quarter,4,56,84,,,-0.03,0.196,0.226
 open >365 days,H3b subject only,top tenth,11,32,108,,,-0.035,0.188,0.222
 open >365 days,H3b subject only,top 5%,21,16,124,,,-0.03,0.188,0.218
-open >365 days,H8 wait for review,above the median,2,80,25,203.83499999999998,2661.99,-0.332,,
-open >365 days,H8 wait for review,top quarter,4,56,49,236.59499999999997,1282.95,-0.26,,
-open >365 days,H8 wait for review,top tenth,11,32,73,284.79499999999996,463.82,-0.071,,
-open >365 days,H8 wait for review,top 5%,21,16,89,332.08,354.55,-0.065,,
+open >365 days,H8 wait for review,above the median,2,80,22,247.89,3272.675,-0.351,,
+open >365 days,H8 wait for review,top quarter,4,56,46,236.59499999999997,1396.72,-0.293,,
+open >365 days,H8 wait for review,top tenth,11,32,70,284.79499999999996,965.725,-0.09,,
+open >365 days,H8 wait for review,top 5%,21,16,86,332.08,387.97,-0.08,,
 open >365 days,E1 lines added,above the median,2,83,57,50.0,13.0,0.268,,
 open >365 days,E1 lines added,top quarter,4,56,84,66.5,12.5,0.326,,
 open >365 days,E1 lines added,top tenth,11,32,108,80.0,16.5,0.341,,

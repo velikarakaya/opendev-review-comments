@@ -157,9 +157,9 @@ def not_review_content(text, kind="patchset_level"):
 
 
 def is_human_review(row):
-    """A person's comment or vote on someone else's change (used for H8's first review).
-    CI commands are included here; the counts leave them out (comment_kind "ci_command")."""
-    return is_human(row)
+    """A person's comment on someone else's change (used for H8's first review). CI commands
+    ("recheck") are not review (decided 2026-12-19)."""
+    return is_human(row) and row["not_review"] != "ci_command"
 
 
 def comment_kind(row, account):

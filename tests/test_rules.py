@@ -7,7 +7,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from gerrit import closed_at, in_window, without_emails
 from file_rules import TEST_FILE, generated_kind, touches_no_code
 from comment_rules import (
-    CI_RESULT, comment_rows, excluded_because, is_bot, not_review_content, redact, written_text)
+    CI_RESULT, comment_rows, excluded_because, is_bot, is_human_review, not_review_content, redact,
+    written_text)
 
 
 class ClosingTime(unittest.TestCase):
@@ -182,6 +183,7 @@ class Rows(unittest.TestCase):
             self.message("q", self.REVIEWER, "Patch Set 1:\n\nWill need a recheck, the failure looks unrelated.")]))
         self.assertEqual({r["id"]: r["comment_kind"] for r in rows},
                          {"r1": "ci_command", "r2": "ci_command", "q": "human_review"})
+        self.assertEqual([r["id"] for r in rows if is_human_review(r)], ["q"])
 
     def test_bot_copies_are_not_double_posts(self):
         bot = {"_account_id": 9, "name": "Intel NFV CI"}

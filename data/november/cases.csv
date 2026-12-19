@@ -223,7 +223,7 @@ Core files: 0% of its 1 code files
 Short commit message without a bug link: yes
 Hours from ready for review to the first human review: never reviewed by a person
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H8-fits,H8,"longer time to first human review is associated with more human_comments, controlling for size.",fits,"Waited longest for the first human review (top quarter), with several comments",243 reports,1011951,starlingx/utilities,https://review.opendev.org/c/starlingx/utilities/+/1011951?tab=comments,Factory-install: dont persist install_bootnum in boot.env,9,"Factory-install: dont persist install_bootnum in boot.env
+H8-fits,H8,"longer time to first human review is associated with more human_comments, controlling for size.",fits,"Waited longest for the first human review (top quarter), with several comments",246 reports,1011951,starlingx/utilities,https://review.opendev.org/c/starlingx/utilities/+/1011951?tab=comments,Factory-install: dont persist install_bootnum in boot.env,9,"Factory-install: dont persist install_bootnum in boot.env
 
 Review comments: 9  (people 9, review bots 0, author 0)
 Not counted: 0 CI commands (""recheck"", ""run-...""), 6 CI results
@@ -239,7 +239,7 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 257.6
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H8-against,H8,"longer time to first human review is associated with more human_comments, controlling for size.",goes against,"Waited longest for the first human review (top quarter), with no comments",120 reports,1009576,starlingx/nfv,https://review.opendev.org/c/starlingx/nfv/+/1009576?tab=comments,Update .gitreview for r/stx.13.0,0,"Update .gitreview for r/stx.13.0
+H8-against,H8,"longer time to first human review is associated with more human_comments, controlling for size.",goes against,"Waited longest for the first human review (top quarter), with no comments",119 reports,1009576,starlingx/nfv,https://review.opendev.org/c/starlingx/nfv/+/1009576?tab=comments,Update .gitreview for r/stx.13.0,0,"Update .gitreview for r/stx.13.0
 
 Review comments: 0  (people 0, review bots 0, author 0)
 Not counted: 0 CI commands (""recheck"", ""run-...""), 4 CI results

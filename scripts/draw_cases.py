@@ -44,6 +44,13 @@ SITUATIONS = [
 DRAWN_ON = "comments_with_ci"
 ROLES = [("fits", "and comments_with_ci >= {several}", "with several comments"),
          ("goes against", "and comments_with_ci == 0", "with no comments")]
+# The reports drawn on 2026-12-18 (seed above). Kept since, as decided on 2026-12-19: later
+# changes to the count and to H8 would make the same seed pick other reports. Each is
+# checked against its rule on every run.
+DRAWN = {"H1-fits": 1017385, "H1-against": 1015591, "H2-fits": 1014333, "H2-against": 1017283,
+         "H3-fits": 969284, "H3-against": 1017437, "H4-fits": 1008155, "H4-against": 1013004,
+         "H5-fits": 997050, "H5-against": 1013366, "H6-fits": 1012941, "H6-against": 1013977,
+         "H7-fits": 1012531, "H7-against": 928871, "H8-fits": 1011951, "H8-against": 1009576}
 H5_ACCOUNTS = [("Archon [review agent]", 7), ("teim-ci", 7), ("Zuul", 6)]
 
 
@@ -92,8 +99,14 @@ def draw_cases(d, everything, rng):
                 words = "a person replied" if role == "fits" else "no person replied"
             data = d if which == "primary" else everything
             pool = data.query(f"({query}) {extra}".format(**values)).sort_values("change")
-            r = pool.iloc[rng.randrange(len(pool))]
-            rows.append({"case": f"{hyp}-{'fits' if role == 'fits' else 'against'}", "hypothesis": hyp,
+            case = f"{hyp}-{'fits' if role == 'fits' else 'against'}"
+            if case in DRAWN:
+                if DRAWN[case] not in set(pool.change):
+                    raise SystemExit(f"{case}: report {DRAWN[case]} no longer fits its rule")
+                r = pool[pool.change == DRAWN[case]].iloc[0]
+            else:
+                r = pool.iloc[rng.randrange(len(pool))]
+            rows.append({"case": case, "hypothesis": hyp,
                          "hypothesis_text": stated[hyp],
                          "role": role, "rule": f"{situation.split(';')[0]}, {words}",
                          "drawn_from": f"{len(pool):,} reports", "change": r.change, "project": r.project,
