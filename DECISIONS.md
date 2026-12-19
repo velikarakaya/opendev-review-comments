@@ -610,3 +610,14 @@ finding is itself a result").
   the comments of the top 5% of reports (counted with CI commands); 161 of those 171
   reports are also in the top 5% without them.
 
+## Check: CI commands that carry review text (2026-12-19)
+
+Veli asked to check the known limitation that a comment starting with "recheck" is left out
+whole, even if it goes on with review. Primary reports, 2,127 CI commands: 1,207 the command
+only, 831 the command and a reason on the same line, 89 with more lines. The 12 longest of
+the 89 were read: all explain the CI failure (logs, timeouts, flaky tests). A search of
+the 89 for review words ("looks good", "should", "nit", "please", "+1", "code", ...) found
+15; 14 are about CI ("This patch should fix the failure <link>"). One mixes in review:
+1016366, "recheck / Thank you, looks good to me." The rule is kept; the limitation is 1
+comment.
+
