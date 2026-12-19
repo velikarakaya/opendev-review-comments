@@ -21,6 +21,21 @@ MAX_NOTE = 2000
 # The checks, in the order to do them. "show" lists the columns printed above the text.
 TASKS = [
     {
+        "key": "decisions",
+        "csv": "decision_list.csv",
+        "title": "0. Decision list",
+        "question": "Read the decision. Keep it as it is, or change it (say how in the note)?",
+        "id": "id",
+        "show": ["id", "topic", "when", "who", "record"],
+        "text": "decision",
+        "links": [],
+        "labels": [
+            ["K", "Keep"],
+            ["C", "Change (say how in the note)"],
+            ["?", "Not sure, discuss"],
+        ],
+    },
+    {
         "key": "bot_accounts",
         "csv": "bot_accounts_check.csv",
         "title": "1. Bot accounts",
