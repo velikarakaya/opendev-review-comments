@@ -633,3 +633,20 @@ hand-checked exception" and "Save it as a script + labelling tab".
 - Not read by hand: the 831 with a reason on the same line (one-liners such as "recheck
   post timeout") and the 1,207 with the command only.
 
+## Labelling rule for CI commands with more text (2026-12-19)
+
+Veli's words: "writing recheck then explaning thing ... should we consider as code review
+comment, ı think we should reviewing a tests logs are also code review". Chosen: "Analysis
+of failures counts".
+
+- R (counted as review): the person judges the change, or explains in their own words a
+  failure and whether this change causes it (e.g. 1011833: "... the code this change
+  touches never runs in them").
+- C (not counted): the command with a short label, pasted logs without explanation, "CI is
+  back", or a link to a fix in another change.
+- The 831 one-liners ("recheck post timeout", "recheck the docs failure looks unrelated")
+  stay C without being read one by one.
+- Why: counted comments without a leading command already include talk about CI failures
+  (at least 76, e.g. "I noticed Zuul failed, I think you hit bug(s)"), so the same kind of
+  text should not depend on its first word.
+
