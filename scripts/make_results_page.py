@@ -9,14 +9,13 @@ sensitivity.py:
 import base64
 import html
 import json
-import re
 import sys
 from pathlib import Path
 
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from analyse import COUNT, gini, load, several_cutoffs, top_share  # noqa: E402
+from analyse import AMENDED, COUNT, gini, hypotheses, load, several_cutoffs, top_share  # noqa: E402
 from check_hand_labels import kappa  # noqa: E402
 from plot_hypotheses import quarters  # noqa: E402
 
@@ -56,13 +55,6 @@ def table(header, rows):
 def image(path, alt):
     data = base64.b64encode(Path(path).read_bytes()).decode()
     return f'<img src="data:image/png;base64,{data}" alt="{esc(alt)}">'
-
-
-def hypotheses():
-    text = Path("DECISIONS.md").read_text(encoding="utf-8")
-    block = text.split("## 5. Hypotheses", 1)[1].split("```text", 1)[1].split("```", 1)[0]
-    found = re.findall(r"^(H\d) \(([^)]*)\):(.*?)(?=^H\d \(|\Z)", block, re.S | re.M)
-    return [(h, name, " ".join(body.split())) for h, name, body in found]
 
 
 def verdict(rho, p):
@@ -216,12 +208,9 @@ def main():
                       for t in (0.01, 0.05, 0.10, 0.25)]
 
     # 3. Hypotheses, word for word
-    # H7 as amended before testing (DECISIONS.md, "H7 amended"); the original stays in point 5.
-    amended = {"H7": ("changes with a failing Verified/Zuul result get more code review comments.",
-                      "a different number of human_comments (direction to be determined)")}
     hyp_rows = [(f"<b>{h}</b>", esc(name),
-                 esc(amended[h][0]) + f'<br><span class="note">Amended before testing; first written as '
-                 f'"{esc(amended[h][1])}".</span>' if h in amended else esc(text))
+                 esc(AMENDED[h]) + f'<br><span class="note">Amended before testing; first written as '
+                 f'"{esc(text)}".</span>' if h in AMENDED else esc(text))
                 for h, name, text in hypotheses()]
 
     # 4. Results

@@ -17,7 +17,7 @@ import random
 
 import pandas as pd
 
-from analyse import COUNT, DATA, load, several_cutoffs
+from analyse import AMENDED, COUNT, DATA, hypotheses, load, several_cutoffs
 
 SEED = 20261223  # fixed before drawing
 
@@ -73,6 +73,7 @@ def draw_cases(d, everything, rng):
     values = {"several": several, "large": d.lines_first.quantile(0.75),
               "small": d[d.lines_first > 0].lines_first.quantile(0.25),
               "long": d.hours_to_first_review.quantile(0.75)}
+    stated = {h: AMENDED.get(h, text) for h, _, text in hypotheses()}  # word for word, H7 as amended
     rows = []
     for hyp, situation, query, which in SITUATIONS:
         for role, extra, words in ROLES:
@@ -83,6 +84,7 @@ def draw_cases(d, everything, rng):
             pool = data.query(f"({query}) {extra}".format(**values)).sort_values("change")
             r = pool.iloc[rng.randrange(len(pool))]
             rows.append({"case": f"{hyp}-{'fits' if role == 'fits' else 'against'}", "hypothesis": hyp,
+                         "hypothesis_text": stated[hyp],
                          "role": role, "rule": f"{situation.split(';')[0]}, {words}",
                          "drawn_from": f"{len(pool):,} reports", "change": r.change, "project": r.project,
                          "url": r.url, "subject": r.subject, "comments": int(r[COUNT]), "details": details(r)})

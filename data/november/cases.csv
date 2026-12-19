@@ -1,5 +1,5 @@
-case,hypothesis,role,rule,drawn_from,change,project,url,subject,comments,details
-H1-fits,H1,fits,"Large report (lines in the top quarter), with several comments",344 reports,1017385,openstack/kolla-ansible,https://review.opendev.org/c/openstack/kolla-ansible/+/1017385?tab=comments,CI: Move scenario specific globals into separate files,9,"CI: Move scenario specific globals into separate files
+case,hypothesis,hypothesis_text,role,rule,drawn_from,change,project,url,subject,comments,details
+H1-fits,H1,changes with more lines changed and more files changed get more human_comments.,fits,"Large report (lines in the top quarter), with several comments",344 reports,1017385,openstack/kolla-ansible,https://review.opendev.org/c/openstack/kolla-ansible/+/1017385?tab=comments,CI: Move scenario specific globals into separate files,9,"CI: Move scenario specific globals into separate files
 
 Review comments: 9  (people 5, review bots 0, author 4)
 Status: MERGED, open 2 days, 2 patch sets
@@ -10,7 +10,7 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 5.8
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H1-against,H1,goes against,"Large report (lines in the top quarter), with no comments",234 reports,1015591,starlingx/kernel,https://review.opendev.org/c/starlingx/kernel/+/1015591?tab=comments,intel-ice: remove the old ice driver patch,0,"intel-ice: remove the old ice driver patch
+H1-against,H1,changes with more lines changed and more files changed get more human_comments.,goes against,"Large report (lines in the top quarter), with no comments",234 reports,1015591,starlingx/kernel,https://review.opendev.org/c/starlingx/kernel/+/1015591?tab=comments,intel-ice: remove the old ice driver patch,0,"intel-ice: remove the old ice driver patch
 
 Review comments: 0  (people 0, review bots 0, author 0)
 Status: MERGED, open 10 days, 2 patch sets
@@ -21,7 +21,7 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 94.3
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H2-fits,H2,fits,"Very small report (lines in the lowest quarter), with several comments",93 reports,1014333,starlingx/ansible-playbooks,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1014333?tab=comments,Use stx-storage-utils image for LVM storage,14,"Use stx-storage-utils image for LVM storage
+H2-fits,H2,very small changes have a higher comment density (human_comments per changed line) than medium-sized changes.,fits,"Very small report (lines in the lowest quarter), with several comments",93 reports,1014333,starlingx/ansible-playbooks,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1014333?tab=comments,Use stx-storage-utils image for LVM storage,14,"Use stx-storage-utils image for LVM storage
 
 Review comments: 14  (people 8, review bots 0, author 6)
 Status: MERGED, open 25 days, 11 patch sets
@@ -32,7 +32,7 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 0.0
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H2-against,H2,goes against,"Very small report (lines in the lowest quarter), with no comments",376 reports,1017283,openstack/openstacksdk,https://review.opendev.org/c/openstack/openstacksdk/+/1017283?tab=comments,Add evpn_vni attribute to Network resource,0,"Add evpn_vni attribute to Network resource
+H2-against,H2,very small changes have a higher comment density (human_comments per changed line) than medium-sized changes.,goes against,"Very small report (lines in the lowest quarter), with no comments",376 reports,1017283,openstack/openstacksdk,https://review.opendev.org/c/openstack/openstacksdk/+/1017283?tab=comments,Add evpn_vni attribute to Network resource,0,"Add evpn_vni attribute to Network resource
 
 Review comments: 0  (people 0, review bots 0, author 0)
 Status: MERGED, open 3 days, 1 patch sets
@@ -43,7 +43,7 @@ Core files: 0% of its 1 code files
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 12.9
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H3-fits,H3,fits,"No test file in a code change, or a short commit message without a bug link, with several comments",350 reports,969284,openstack/horizon,https://review.opendev.org/c/openstack/horizon/+/969284?tab=comments,Optimize listing of floating IPs,13,"Optimize listing of floating IPs
+H3-fits,H3,"changes with no test files in the diff, or with a short commit message lacking rationale (no explanation of why, no linked bug), get more bot_comments and more human_comments.",fits,"No test file in a code change, or a short commit message without a bug link, with several comments",350 reports,969284,openstack/horizon,https://review.opendev.org/c/openstack/horizon/+/969284?tab=comments,Optimize listing of floating IPs,13,"Optimize listing of floating IPs
 
 Review comments: 13  (people 8, review bots 0, author 5)
 Status: MERGED, open 336 days, 8 patch sets
@@ -54,7 +54,7 @@ Core files: 100% of its 1 code files
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 2582.6
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H3-against,H3,goes against,"No test file in a code change, or a short commit message without a bug link, with no comments",612 reports,1017437,openstack/cursive,https://review.opendev.org/c/openstack/cursive/+/1017437?tab=comments,pre-commit: Bump versions,0,"pre-commit: Bump versions
+H3-against,H3,"changes with no test files in the diff, or with a short commit message lacking rationale (no explanation of why, no linked bug), get more bot_comments and more human_comments.",goes against,"No test file in a code change, or a short commit message without a bug link, with no comments",612 reports,1017437,openstack/cursive,https://review.opendev.org/c/openstack/cursive/+/1017437?tab=comments,pre-commit: Bump versions,0,"pre-commit: Bump versions
 
 Review comments: 0  (people 0, review bots 0, author 0)
 Status: MERGED, open 2 days, 1 patch sets
@@ -65,7 +65,7 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: yes
 Hours from ready for review to the first human review: 45.2
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H4-fits,H4,fits,"All of the report's code files are core files, with several comments",137 reports,1008155,openstack/neutron-vpnaas,https://review.opendev.org/c/openstack/neutron-vpnaas/+/1008155?tab=comments,Validate IPsec Jinja2 templates,8,"Validate IPsec Jinja2 templates
+H4-fits,H4,changes touching files in the top decile of change frequency in their project over the prior 12 months get more human_comments.,fits,"All of the report's code files are core files, with several comments",137 reports,1008155,openstack/neutron-vpnaas,https://review.opendev.org/c/openstack/neutron-vpnaas/+/1008155?tab=comments,Validate IPsec Jinja2 templates,8,"Validate IPsec Jinja2 templates
 
 Review comments: 8  (people 1, review bots 0, author 7)
 Status: MERGED, open 36 days, 4 patch sets
@@ -76,7 +76,7 @@ Core files: 100% of its 1 code files
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 33.8
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H4-against,H4,goes against,"All of the report's code files are core files, with no comments",194 reports,1013004,openstack/glance,https://review.opendev.org/c/openstack/glance/+/1013004?tab=comments,Return 503 for unavailable store backend,0,"Return 503 for unavailable store backend
+H4-against,H4,changes touching files in the top decile of change frequency in their project over the prior 12 months get more human_comments.,goes against,"All of the report's code files are core files, with no comments",194 reports,1013004,openstack/glance,https://review.opendev.org/c/openstack/glance/+/1013004?tab=comments,Return 503 for unavailable store backend,0,"Return 503 for unavailable store backend
 
 Review comments: 0  (people 0, review bots 0, author 0)
 Status: MERGED, open 4 days, 1 patch sets
@@ -87,7 +87,7 @@ Core files: 100% of its 1 code files
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 75.3
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H5-fits,H5,fits,"Review bots (Archon, teim-ci, Zuul) commented on lines, a person replied",17 reports,997050,openstack/cyborg,https://review.opendev.org/c/openstack/cyborg/+/997050?tab=comments,"Add generic mdev driver, config section and docs",99,"Add generic mdev driver, config section and docs
+H5-fits,H5,"for a few case studies, check whether ambiguous bot comments are followed by human follow-up questions.",fits,"Review bots (Archon, teim-ci, Zuul) commented on lines, a person replied",17 reports,997050,openstack/cyborg,https://review.opendev.org/c/openstack/cyborg/+/997050?tab=comments,"Add generic mdev driver, config section and docs",99,"Add generic mdev driver, config section and docs
 
 Review comments: 99  (people 46, review bots 18, author 35)
 Status: MERGED, open 134 days, 26 patch sets
@@ -98,7 +98,7 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 533.7
 Review-bot line comments (Archon, teim-ci, Zuul): 18, with a reply by a person: 2"
-H5-against,H5,goes against,"Review bots (Archon, teim-ci, Zuul) commented on lines, no person replied",293 reports,1013366,inaugust/gerrit-change-network,https://review.opendev.org/c/inaugust/gerrit-change-network/+/1013366?tab=comments,Add a separate plugin for remote Gerrit tracking and reviews,14,"Add a separate plugin for remote Gerrit tracking and reviews
+H5-against,H5,"for a few case studies, check whether ambiguous bot comments are followed by human follow-up questions.",goes against,"Review bots (Archon, teim-ci, Zuul) commented on lines, no person replied",293 reports,1013366,inaugust/gerrit-change-network,https://review.opendev.org/c/inaugust/gerrit-change-network/+/1013366?tab=comments,Add a separate plugin for remote Gerrit tracking and reviews,14,"Add a separate plugin for remote Gerrit tracking and reviews
 
 Review comments: 14  (people 0, review bots 14, author 0)
 Status: MERGED, open 6 days, 8 patch sets
@@ -109,7 +109,7 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 142.4
 Review-bot line comments (Archon, teim-ci, Zuul): 4, with a reply by a person: 0"
-H6-fits,H6,fits,"Author has fewer than 3 earlier changes in the project, with several comments",224 reports,1012941,openstack/neutron,https://review.opendev.org/c/openstack/neutron/+/1012941?tab=comments,[OVN] Store the network MTU on the existing localports,11,"[OVN] Store the network MTU on the existing localports
+H6-fits,H6,authors with fewer than 3 prior changes in the project get more human_comments.,fits,"Author has fewer than 3 earlier changes in the project, with several comments",224 reports,1012941,openstack/neutron,https://review.opendev.org/c/openstack/neutron/+/1012941?tab=comments,[OVN] Store the network MTU on the existing localports,11,"[OVN] Store the network MTU on the existing localports
 
 Review comments: 11  (people 3, review bots 0, author 8)
 Status: MERGED, open 5 days, 3 patch sets
@@ -120,7 +120,7 @@ Core files: 0% of its 1 code files
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 0.3
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H6-against,H6,goes against,"Author has fewer than 3 earlier changes in the project, with no comments",134 reports,1013977,starlingx/gui,https://review.opendev.org/c/starlingx/gui/+/1013977?tab=comments,Add key type selection to kube-rootca-update strategy form,0,"Add key type selection to kube-rootca-update strategy form
+H6-against,H6,authors with fewer than 3 prior changes in the project get more human_comments.,goes against,"Author has fewer than 3 earlier changes in the project, with no comments",134 reports,1013977,starlingx/gui,https://review.opendev.org/c/starlingx/gui/+/1013977?tab=comments,Add key type selection to kube-rootca-update strategy form,0,"Add key type selection to kube-rootca-update strategy form
 
 Review comments: 0  (people 0, review bots 0, author 0)
 Status: MERGED, open 10 days, 2 patch sets
@@ -131,7 +131,7 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 46.8
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H7-fits,H7,fits,"Zuul CI failed at least once, with several comments",500 reports,1012531,openstack/kayobe,https://review.opendev.org/c/openstack/kayobe/+/1012531?tab=comments,Fix Dell SONiC switch config template,10,"Fix Dell SONiC switch config template
+H7-fits,H7,changes with a failing Verified/Zuul result get more code review comments.,fits,"Zuul CI failed at least once, with several comments",500 reports,1012531,openstack/kayobe,https://review.opendev.org/c/openstack/kayobe/+/1012531?tab=comments,Fix Dell SONiC switch config template,10,"Fix Dell SONiC switch config template
 
 Review comments: 10  (people 5, review bots 0, author 5)
 Status: MERGED, open 14 days, 3 patch sets
@@ -142,7 +142,7 @@ Core files: 0% of its 1 code files
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 3.5
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H7-against,H7,goes against,"Zuul CI failed at least once, with no comments",180 reports,928871,openstack/python-openstackclient,https://review.opendev.org/c/openstack/python-openstackclient/+/928871?tab=comments,Add volume backup summary command,0,"Add volume backup summary command
+H7-against,H7,changes with a failing Verified/Zuul result get more code review comments.,goes against,"Zuul CI failed at least once, with no comments",180 reports,928871,openstack/python-openstackclient,https://review.opendev.org/c/openstack/python-openstackclient/+/928871?tab=comments,Add volume backup summary command,0,"Add volume backup summary command
 
 Review comments: 0  (people 0, review bots 0, author 0)
 Status: ABANDONED, open 801 days, 1 patch sets
@@ -153,7 +153,7 @@ Core files: 0% of its 1 code files
 Short commit message without a bug link: yes
 Hours from ready for review to the first human review: never reviewed by a person
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H8-fits,H8,fits,"Waited longest for the first human review (top quarter), with several comments",243 reports,1011951,starlingx/utilities,https://review.opendev.org/c/starlingx/utilities/+/1011951?tab=comments,Factory-install: dont persist install_bootnum in boot.env,9,"Factory-install: dont persist install_bootnum in boot.env
+H8-fits,H8,"longer time to first human review is associated with more human_comments, controlling for size.",fits,"Waited longest for the first human review (top quarter), with several comments",243 reports,1011951,starlingx/utilities,https://review.opendev.org/c/starlingx/utilities/+/1011951?tab=comments,Factory-install: dont persist install_bootnum in boot.env,9,"Factory-install: dont persist install_bootnum in boot.env
 
 Review comments: 9  (people 9, review bots 0, author 0)
 Status: MERGED, open 28 days, 4 patch sets
@@ -164,7 +164,7 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 257.6
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H8-against,H8,goes against,"Waited longest for the first human review (top quarter), with no comments",120 reports,1009576,starlingx/nfv,https://review.opendev.org/c/starlingx/nfv/+/1009576?tab=comments,Update .gitreview for r/stx.13.0,0,"Update .gitreview for r/stx.13.0
+H8-against,H8,"longer time to first human review is associated with more human_comments, controlling for size.",goes against,"Waited longest for the first human review (top quarter), with no comments",120 reports,1009576,starlingx/nfv,https://review.opendev.org/c/starlingx/nfv/+/1009576?tab=comments,Update .gitreview for r/stx.13.0,0,"Update .gitreview for r/stx.13.0
 
 Review comments: 0  (people 0, review bots 0, author 0)
 Status: MERGED, open 27 days, 1 patch sets

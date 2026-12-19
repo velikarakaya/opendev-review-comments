@@ -17,6 +17,7 @@ Every table is made for the primary changes and again for each group of S1 and S
 
 Run from the repository root: .venv/bin/python scripts/analyse.py
 """
+import re
 from pathlib import Path
 
 import numpy as np
@@ -102,6 +103,18 @@ MODELS = [
     ("H4", [m for m in MODEL if m != "no_code_first"] + ["core_share"], "files > 0"),
     ("H8", H8_MODEL, REVIEWED),
 ]
+
+
+# H7 as amended before testing (DECISIONS.md, "H7 amended"); the original stays in point 5.
+AMENDED = {"H7": "changes with a failing Verified/Zuul result get more code review comments."}
+
+
+def hypotheses():
+    """[(id, short name, text)] of H1-H8, word for word from DECISIONS.md point 5."""
+    text = Path("DECISIONS.md").read_text(encoding="utf-8")
+    block = text.split("## 5. Hypotheses", 1)[1].split("```text", 1)[1].split("```", 1)[0]
+    found = re.findall(r"^(H\d) \(([^)]*)\):(.*?)(?=^H\d \(|\Z)", block, re.S | re.M)
+    return [(h, name, " ".join(body.split())) for h, name, body in found]
 
 
 def several_cutoffs(counts):
