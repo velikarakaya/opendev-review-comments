@@ -191,10 +191,10 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 46.8
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H7-fits,H7,changes with a failing Verified/Zuul result get more code review comments.,fits,"Zuul CI failed at least once, with several comments",500 reports,1012531,openstack/kayobe,https://review.opendev.org/c/openstack/kayobe/+/1012531?tab=comments,Fix Dell SONiC switch config template,10,"Fix Dell SONiC switch config template
+H7-fits,H7,changes with a failing Verified/Zuul result get more code review comments.,fits,"Zuul CI failed at least once, with several comments",500 reports,1012531,openstack/kayobe,https://review.opendev.org/c/openstack/kayobe/+/1012531?tab=comments,Fix Dell SONiC switch config template,9,"Fix Dell SONiC switch config template
 
-Review comments: 10  (people 5, review bots 0, author 5)
-Not counted: 0 CI commands (""recheck"", ""run-...""), 7 CI results
+Review comments: 9  (people 4, review bots 0, author 5)
+Not counted: 1 CI commands (""recheck"", ""run-...""), 7 CI results
 Status: MERGED, open 14 days
 Size: 26 lines changed (23 added, 3 deleted) in 2 files, on patch set 1 of 3
   (one report is one commit; each new version of it is a patch set. Size is measured on

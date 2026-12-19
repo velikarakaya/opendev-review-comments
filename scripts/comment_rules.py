@@ -18,7 +18,9 @@ from collections import Counter
 BASE = "https://review.opendev.org"
 
 # Not review content (DECISIONS.md, point 6). Kept in the raw count.
-CI_COMMAND = re.compile(r"recheck\b|run-\S[^\n]*$", re.I)
+# Zuul commands: "recheck", "reverify", "regate", "check experimental" (the last three added
+# 2026-12-19), and third-party CI triggers "run-...".
+CI_COMMAND = re.compile(r"(?:recheck|reverify|regate)\b|check[ -]experimental\b|run-\S[^\n]*$", re.I)
 # Changes left out of the primary analysis (point 6), identified by account.
 AUTOMATED_OWNERS = {
     38816: "AI agent (Sword Nimi)",

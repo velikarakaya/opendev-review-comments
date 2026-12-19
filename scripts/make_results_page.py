@@ -214,6 +214,13 @@ def main():
     concentration = [("Gini (0 = every report gets the same, 1 = one report gets all)", f"<b>{gini(counts):.2f}</b>")]
     concentration += [(f"Share of all comments that go to the top {t:.0%} of reports", f"<b>{top_share(counts, t):.0%}</b>")
                       for t in (0.01, 0.05, 0.10, 0.25)]
+    # Does the long tail come from CI? The same measures on the raw count and on CI alone.
+    measures = [("Every comment and message (raw)", primary.all_comments),
+                ("Review comments (the count used)", primary[COUNT]),
+                ("CI commands typed by people (“recheck”)", primary.ci_commands),
+                ("CI build results (bots)", primary.ci_status)]
+    raw_rows = [(esc(name), f"{c.sum():,}", f"{c.median():g}", f"{c.max():,}", f"{top_share(c, 0.05):.0%}",
+                 f"{gini(c):.2f}") for name, c in measures]
 
     # 3. Hypotheses, word for word
     hyp_rows = [(f"<b>{h}</b>", esc(name),
@@ -316,7 +323,10 @@ reports get. The groups in the figure start at these cut-offs.</p>
 <h3>How unequal</h3>
 <p>Most comments go to a few reports.</p>
 <figure>{image("figures/comment_concentration.png", "Lorenz curve and long tail of comments")}</figure>
-{table(["", ""], concentration)}"""),
+{table(["", ""], concentration)}
+<h3>Raw count against review comments</h3>
+<p>The same measures per report, before and after leaving out CI.</p>
+{table(["Per report", "Total", "Median", "Maximum", "Top 5% of reports get", "Gini"], raw_rows)}"""),
         ("hypotheses", "3. Hypotheses", f"""
 <p>Why do some reports get several comments? Written before any test (copied from DECISIONS.md).</p>
 {table(["", "", "Hypothesis"], hyp_rows)}

@@ -50,8 +50,8 @@ python3 scripts/export_discussions.py
 `changes.csv` gives, per change, all comments and each of the five kinds (human review,
 automated review, author replies, CI status, CI commands). **`comments` is the count used in
 the figures and every test: human review + automated review + the author's replies.** Not
-counted: CI status (bots reporting test runs) and CI commands (`ci_commands`: "recheck" and
-"run-..." typed by people to run CI again). `human_comments` leaves out bots, the change's
+counted: CI status (bots reporting test runs) and CI commands (`ci_commands`: "recheck",
+"reverify", "regate", "check experimental" and "run-..." typed by people to run CI again). `human_comments` leaves out bots, the change's
 own author and CI commands;
 `review_comments` is human plus automated review. Inline and
 change-level comments are separate columns. `comments_tab` must equal Gerrit's own

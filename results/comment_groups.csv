@@ -1,29 +1,29 @@
 group,comments,total,changes_with_any,changes
-primary,all counted comments,14889,1886,3413
-primary,  human review,8264,1620,3413
+primary,all counted comments,14852,1884,3413
+primary,  human review,8259,1618,3413
 primary,"    of which AI-marked (KIRO, 'Automated review (')",158,43,3413
 primary,  automated review (review bots),926,152,3413
-primary,  author replies,5699,1231,3413
-merged,all counted comments,13205,1613,2866
-merged,  human review,7275,1392,2866
+primary,  author replies,5667,1229,3413
+merged,all counted comments,13172,1611,2866
+merged,  human review,7270,1390,2866
 merged,"    of which AI-marked (KIRO, 'Automated review (')",124,37,2866
 merged,  automated review (review bots),842,128,2866
-merged,  author replies,5088,1064,2866
-abandoned,all counted comments,1684,273,547
+merged,  author replies,5060,1062,2866
+abandoned,all counted comments,1680,273,547
 abandoned,  human review,989,228,547
 abandoned,"    of which AI-marked (KIRO, 'Automated review (')",34,6,547
 abandoned,  automated review (review bots),84,24,547
-abandoned,  author replies,611,167,547
-open <=30 days,all counted comments,7532,1415,2759
-open <=30 days,  human review,4352,1192,2759
+abandoned,  author replies,607,167,547
+open <=30 days,all counted comments,7501,1414,2759
+open <=30 days,  human review,4349,1191,2759
 open <=30 days,"    of which AI-marked (KIRO, 'Automated review (')",126,33,2759
 open <=30 days,  automated review (review bots),304,78,2759
-open <=30 days,  author replies,2876,891,2759
-open 31-365 days,all counted comments,6258,371,514
-open 31-365 days,  human review,3266,337,514
+open <=30 days,  author replies,2848,889,2759
+open 31-365 days,all counted comments,6252,370,514
+open 31-365 days,  human review,3264,336,514
 open 31-365 days,"    of which AI-marked (KIRO, 'Automated review (')",32,10,514
 open 31-365 days,  automated review (review bots),578,67,514
-open 31-365 days,  author replies,2414,270,514
+open 31-365 days,  author replies,2410,270,514
 open >365 days,all counted comments,1099,100,140
 open >365 days,  human review,646,91,140
 open >365 days,"    of which AI-marked (KIRO, 'Automated review (')",0,0,140
