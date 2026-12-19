@@ -107,7 +107,7 @@ Runs the tests fixed in DECISIONS.md and writes `results/`. Every table is made 
 3,413 primary changes and again for merged, abandoned, and open <=30, 31-365 and >365
 days (the `group` column):
 `tests.csv` (one Spearman test per hypothesis on `comments`, with human comments only as
-a second column, Holm over the 6 confirmatory tests), `thresholds.csv` (each predictor at the "several" cut-offs taken from
+a second column, Holm over the 6 confirmatory tests in both columns), `thresholds.csv` (each predictor at the "several" cut-offs taken from
 the data: above the median, top quarter, top tenth and top 5%; descriptive), `models.csv` (hurdle models: a logit for any comment, then a zero-truncated
 negative binomial for how many, standard errors clustered by project; the main model, H4 and
 H8), `h2.csv` and `comment_groups.csv` (the counted comments by kind).

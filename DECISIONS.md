@@ -505,3 +505,33 @@ Veli's words: "remove audit and sample, rename scripts, drop duplicate columns, 
   `change_level_human_raw` (equal to the columns without `_raw` since R1) and
   `gerrit_total` (equal to `comments_tab` in all 4,202 changes; the check is still
   printed when the table is built). No other cell changed.
+
+## Second code review (2026-12-19)
+
+Veli's words: "review the code for analyses and show me potential bugs, and we also need to
+make repository basic as much as possible"; then "Fix all 6" and, on simplifying, "if code
+is used no need to simplify further". Nothing is unused, so no file was merged or removed.
+No verdict changed. Fixed:
+
+1. H2: the page said medium was "8-120.75 lines"; lines are whole numbers, so it is 9-120
+   (very small is 1-8). Label only.
+2. The results table and the figures grouped numbers differently ("highest quarter" was
+   ">= the 75th percentile" in the table, "above it" in the figure: for files, 932 against
+   660 reports). The table now uses the figure's groups (`quarters()` in
+   `plot_hypotheses.py`).
+3. The human-only column now has its own Holm correction over the 6 confirmatory tests
+   (`p_human_holm`). No verdict changed (H4: 0.041).
+4. The "final patch set" sensitivity measured test files on the final patch set but kept
+   "is it a code change" from the first. It now uses the final patch set for both
+   (`no_code_final`, new in variables.csv; 60 primary changes differ). H3a there: 2,523
+   changes, rho -0.124 (was 2,491, -0.134); still significant, same direction.
+5. Numbers in the page's text (26 words, kappa 0.55, the cut-offs of "several", 46
+   projects, "H7 still holds") are read from the data instead of typed in.
+6. cases.csv has `subject` and `comments` columns; the page no longer reads them out of
+   the text. The same 16 reports are drawn.
+
+Checked, not a bug: reports with more patch sets fail CI more often (21% with 1 patch set,
+64% with 3+). Among reports with only 1 patch set, 49% where CI failed get 2+ comments,
+against 15% where it never failed (351 failed), so H7 is not only an effect of more patch
+sets.
+

@@ -27,10 +27,11 @@ def quarters(x):
     group = np.searchsorted(cuts, x, side="left")  # 0: <= first cut, 1: <= second, ...
     edges = [x.min()] + cuts
     whole = (x == x.round()).all()  # counts: "8–32"; hours: "over 7.5–32"
-    low = (lambda a: f"{a + 1:g}") if whole else (lambda a: f"over {a:g}")
-    span = lambda a, b: a if a == f"{b:g}" else f"{a}–{b:g}"  # "2" rather than "2–2"
-    names = [span(f"{edges[0]:g}", cuts[0])] + [span(low(a), b) for a, b in zip(cuts, cuts[1:])]
-    names.append(f"{cuts[-1] + 1:g} or more" if whole else f"over {cuts[-1]:g}")
+    num = lambda v: f"{round(v, 1):g}"  # labels only: hours to one decimal
+    low = (lambda a: num(a + 1)) if whole else (lambda a: f"over {num(a)}")
+    span = lambda a, b: a if a == num(b) else f"{a}–{num(b)}"  # "2" rather than "2–2"
+    names = [span(num(edges[0]), cuts[0])] + [span(low(a), b) for a, b in zip(cuts, cuts[1:])]
+    names.append(f"{num(cuts[-1] + 1)} or more" if whole else f"over {num(cuts[-1])}")
     return group, names
 
 
@@ -121,7 +122,8 @@ def main():
     figure, axis = plt.subplots(figsize=(7.5, 4.2))
     bars(axis, [g for g, _ in groups], [several(p) for _, p in groups], [len(p) for _, p in groups])
     style(axis, [g for g, _ in groups], "H4: share of the report's code files that are core files")
-    save(figure, "h4.png", NOTE + " 46 largest projects.")
+    projects = pd.read_csv("data/november/core_files.csv").project.nunique()  # those with 20+ reports
+    save(figure, "h4.png", NOTE + f" {projects} largest projects.")
 
     figure, axis = plt.subplots(figsize=(7.5, 4.2))
     yes_no(axis, d, "newcomer_project", "newcomer\n(<3 earlier changes)", "other authors", "H6: author's experience in the project")
@@ -142,7 +144,7 @@ def main():
 
     r = d[d.hours_to_first_review.notna()]
     figure, axis = plt.subplots(figsize=(8.5, 4.2))
-    by_quarter(axis, r.assign(hours=r.hours_to_first_review.round(1)), "hours",
+    by_quarter(axis, r, "hours_to_first_review",
                "H8: wait for the first human review (exploratory)", "hours from ready for review (quarters of reports)")
     save(figure, "h8.png", NOTE + " Reports that got a first review from a person.")
     print("Saved figures/h1.png ... h8.png")

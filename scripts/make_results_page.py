@@ -8,6 +8,7 @@ sensitivity.py:
 """
 import base64
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -16,6 +17,8 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
 from analyse import COUNT, load, several_cutoffs  # noqa: E402
+from check_hand_labels import kappa  # noqa: E402
+from plot_hypotheses import quarters  # noqa: E402
 
 DATA = Path("data/november")
 RESULTS = Path("results")
@@ -26,10 +29,10 @@ COMPARED = {
     "H1 lines": "Lines changed (first patch set)",
     "H1 files": "Files changed (first patch set)",
     "H3a no test file": ("No test file", "With a test file", "code changes only"),
-    "H4 core files": "Share of the report's code files that the project changes most often (46 largest projects)",
+    "H4 core files": "Share of the report's code files that the project changes most often ({projects} largest projects)",
     "H6 newcomer": ("Author has fewer than 3 earlier changes in the project", "Other authors", None),
     "H7 CI failure": ("Zuul CI failed at least once", "Zuul CI never failed", None),
-    "H3b short message": ("Commit message of 26 words or fewer, no bug link", "Other messages", None),
+    "H3b short message": ("Commit message of {words} words or fewer, no bug link", "Other messages", None),
     "H3b subject only": ("Commit message is only a subject line, no bug link", "Other messages", None),
     "H8 wait for review": "Hours from ready for review to the first human review",
 }
@@ -85,7 +88,8 @@ DECISIONS = [
      "report's author. Decided after the first results (the first count was people only).",
      "One count for all hypotheses"),
     ("“Several”", "Not defined by the task, so taken from the data: more comments than the median report "
-     "(2 or more), the top quarter (5+), the top tenth (12+) and the top 5% (22+). Decided after the first "
+     "({above the median} or more), the top quarter ({top quarter}+), the top tenth ({top tenth}+) and the top 5% "
+     "({top 5%}+). Decided after the first "
      "results; the tests use the full count, so they do not depend on it.", "“Several” from the data"),
     ("When the hypotheses were written", "Before any test. The decisions were pushed to GitHub before the "
      "first test ran, so the order can be checked.", "5"),
@@ -95,11 +99,11 @@ DECISIONS = [
      "Translation, lock, generated and vendor files are not counted.", "H1, section 7"),
     ("Test files (H3a)", "A folder named test or tests, or a file name starting with test_ or ending "
      "with _test. Only reports that change code are compared.", "Section 7"),
-    ("Short message (H3b)", "26 words or fewer (the shortest quarter) and no bug link. Checked by hand on "
-     "50 messages: the rule agreed too weakly (kappa 0.55, below the 0.6 set before), so H3b is "
+    ("Short message (H3b)", "{words} words or fewer (the shortest quarter) and no bug link. Checked by hand on "
+     "50 messages: the rule agreed too weakly (kappa {kappa:.2f}, below the 0.6 set before), so H3b is "
      "exploratory.", "H3b definitions"),
     ("Core files (H4)", "The 10% of files changed most often in the project in the 12 months before the "
-     "report, counting code files only; files tied at the cut-off are included. Only the 46 projects with "
+     "report, counting code files only; files tied at the cut-off are included. Only the {projects} projects with "
      "20 or more reports.", "H4, K1-K3, T1"),
     ("Newcomer (H6)", "Fewer than 3 earlier merged or abandoned changes in the same project.", "H6"),
     ("CI failure (H7)", "Zuul voted Verified -1 or -2 at least once. Other CI systems are not used.", "H7"),
@@ -134,13 +138,21 @@ def several(s):
     return f"<b>{(s[COUNT] >= 2).mean():.0%}</b>"
 
 
-# H4's quarters are reports with no core file and with only core files.
-QUARTER_NAMES = {"H4 core files": ("none of its code files is a core file", "all its code files are core files")}
+def facts(d, variables):
+    """Numbers the page's text refers to, read from the data."""
+    primary = variables[variables.excluded.isna()]
+    hand = json.loads((DATA / "hand_checks.json").read_text(encoding="utf-8")).get("h3b", {})
+    short = dict(zip(variables.change.astype(str), variables.short_no_rationale))
+    pairs = [(short[c], v["label"] == "N") for c, v in hand.items() if v.get("label") in ("Y", "L", "N")]
+    return {"words": int(primary[primary.short_message].message_words.max()),
+            "projects": pd.read_csv(DATA / "core_files.csv").project.nunique(),  # H4: 20+ reports
+            "kappa": kappa(pairs),
+            **dict(several_cutoffs(d[COUNT]))}
 
 
-def result_in_words(test, row, d):
-    """Share with several comments in the two groups, or in the lowest and highest quarter."""
-    what = COMPARED[test]
+def result_in_words(what, row, d):
+    """Share with several comments in the two groups, or in the lowest and highest group of
+    the figure (quarters of reports; for H4, no core file against only core files)."""
     s = d.query(row.subset) if isinstance(row.subset, str) else d
     if isinstance(what, tuple):
         yes, no, note = what
@@ -148,10 +160,15 @@ def result_in_words(test, row, d):
         return (f"{esc(yes)}: {several(s[x])} get 2 or more comments<br>"
                 f"{esc(no)}: {several(s[~x])}" + (f" <small>({esc(note)})</small>" if note else ""))
     x = s[row.predictor]
-    low, high = x.quantile([0.25, 0.75])
-    low_name, high_name = QUARTER_NAMES.get(test, (f"lowest quarter (≤ {low:g})", f"highest quarter (≥ {high:g})"))
-    return (f"{esc(what)}<br>{esc(low_name)}: {several(s[x <= low])} get 2 or more comments<br>"
-            f"{esc(high_name)}: {several(s[x >= high])}")
+    if row.test == "H4 core files":
+        low, high = s[x == 0], s[x == 1]
+        low_name, high_name = "none of its code files is a core file", "all its code files are core files"
+    else:
+        group, names = quarters(x)
+        low, high = s[group == 0], s[group == len(names) - 1]
+        low_name, high_name = f"lowest quarter ({names[0]})", f"highest quarter ({names[-1]})"
+    return (f"{esc(what)}<br>{esc(low_name)}: {several(low)} get 2 or more comments<br>"
+            f"{esc(high_name)}: {several(high)}")
 
 
 def main():
@@ -162,6 +179,9 @@ def main():
     h2 = pd.read_csv(RESULTS / "h2.csv").query("group == 'primary'").set_index("measure")
     d = load()
     primary = changes[changes.change.isin(d.change)]
+    f = facts(d, variables)
+    fill = lambda v: v.format(**f) if isinstance(v, str) else v
+    compared = {k: tuple(map(fill, v)) if isinstance(v, tuple) else fill(v) for k, v in COMPARED.items()}
 
     # 1. Data
     merged = (changes.status == "MERGED").sum()
@@ -203,16 +223,18 @@ def main():
     for _, r in tests.iterrows():
         r = r.copy()
         r["subset"] = subsets.get(r.test)
-        p = r.p_holm if r.family == "holm" else r.p
+        p, p_human = (r.p_holm, r.p_human_holm) if r.family == "holm" else (r.p, r.p_human)
         checks = sens[sens.test == r.test]
         held = f"{(checks.same_direction & checks.significant).sum()} of {len(checks)}" if len(checks) else "–"
-        rows.append((f"<b>{esc(r.hypothesis)}</b>", result_in_words(r.test, r, d), verdict(r.rho, p),
-                     verdict(r.rho_human, r.p_human), held,
+        rows.append((f"<b>{esc(r.hypothesis)}</b>", result_in_words(compared[r.test], r, d), verdict(r.rho, p),
+                     verdict(r.rho_human, p_human), held,
                      "" if r.family == "holm" else "<small>exploratory</small>"))
     h7 = d.groupby("zuul_failed_any").comments_no_ci.apply(lambda c: (c >= 2).mean())
     typed = int((d[COUNT] - d.comments_no_ci).sum())
+    h7_check = sens[(sens.variant == "without CI commands") & (sens.test == "H7 CI failure")].iloc[0]
+    holds = "still holds" if h7_check.same_direction and h7_check.significant else "no longer holds"
     h7_note = (f"{typed:,} of the counted comments are “recheck” or other commands that people type to run "
-               f"CI again. Without them, H7 still holds: <b>{h7[True]:.0%}</b> of reports where CI failed get 2 or "
+               f"CI again. Without them, H7 {holds}: <b>{h7[True]:.0%}</b> of reports where CI failed get 2 or "
                f"more comments, against <b>{h7[False]:.0%}</b> where it never failed.")
     h2_text = (f"Very small reports ({esc(h2.loc['comments'].very_small_lines)} lines) get "
                f"<b>{h2.loc['comments per changed line'].mean_small:.2f}</b> comments per changed line, "
@@ -227,11 +249,10 @@ def main():
         for h in ("H1", "H2", "H3", "H4", "H6", "H7", "H8"))
     cases = pd.read_csv(DATA / "cases.csv")
     case_rows = [(f"<b>{esc(c.hypothesis)}</b>", esc(c.role), esc(c.rule),
-                  f'<a href="{esc(c.url)}">{c.change}</a><br><small>{esc(c.details.splitlines()[0])}</small>',
-                  esc(c.details.splitlines()[2].split("  ")[0].replace("Review comments: ", "")))
+                  f'<a href="{esc(c.url)}">{c.change}</a><br><small>{esc(c.subject)}</small>', c.comments)
                  for c in cases.itertuples()]
 
-    decision_rows = [(f"<b>{esc(a)}</b>", esc(b), f"<small>{esc(c)}</small>") for a, b, c in DECISIONS]
+    decision_rows = [(f"<b>{esc(a)}</b>", esc(fill(b)), f"<small>{esc(c)}</small>") for a, b, c in DECISIONS]
 
     # Checks: each run, how many of the main tests keep their direction and p < 0.05.
     all_tests = pd.read_csv(RESULTS / "tests.csv")
@@ -313,7 +334,7 @@ significance):</p>
 {table(["Fitted instead", "Terms unchanged"], model_rows)}"""),
         ("cases", "7. Cases", f"""
 <p>Two reports for each hypothesis, drawn at random by a fixed rule (<code>scripts/draw_cases.py</code>):
-one that <b>fits</b> it (the situation the hypothesis describes, with several comments: 5 or more,
+one that <b>fits</b> it (the situation the hypothesis describes, with several comments: {f["top quarter"]} or more,
 the top quarter) and one that <b>goes against</b> it (the same situation, no comments). Each is read
 by hand and discussed against the hypothesis.</p>
 {table(["", "", "Situation", "Report", "Review comments"], case_rows)}

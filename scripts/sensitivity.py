@@ -34,8 +34,9 @@ def variants(d, everything):
     """(name, decision, data, tests) for every Spearman sensitivity run."""
     yield "primary", "", d, CONFIRMATORY
     yield "all 4,202 changes", "G5", everything, CONFIRMATORY
-    yield "final patch set", "H1, Q6", swap(d, lines_first="lines_final", files_first="files_final",
-                                             no_test_first="no_test_final"), CONFIRMATORY
+    final = swap(d, lines_first="lines_final", files_first="files_final",
+                 no_test_first="no_test_final", no_code_first="no_code_final")
+    yield "final patch set", "H1, Q6", final, CONFIRMATORY
     yield "inline comments only", "G2", swap(d, **{COUNT: "comments_inline"}), CONFIRMATORY
     yield "without CI commands", "G1, R1", swap(d, **{COUNT: "comments_no_ci"}), CONFIRMATORY
     yield "master/main only", "Q11", d[d.branch_main], CONFIRMATORY

@@ -13,7 +13,7 @@ primary,,spearman,H7 CI failure,3413,0.391,4.339510379669551e-125,0.391,True,Tru
 "all 4,202 changes",G5,spearman,H7 CI failure,4202,0.409,9.338436053381848e-169,0.391,True,True,True
 final patch set,"H1, Q6",spearman,H1 lines,3413,0.296,3.29103578702658e-70,0.248,True,True,True
 final patch set,"H1, Q6",spearman,H1 files,3413,0.239,1.6133554313841005e-45,0.173,True,True,True
-final patch set,"H1, Q6",spearman,H3a no test file,2491,-0.134,2.1358526654426953e-11,-0.095,True,True,True
+final patch set,"H1, Q6",spearman,H3a no test file,2523,-0.124,4.3338302792757467e-10,-0.095,True,True,True
 final patch set,"H1, Q6",spearman,H4 core files,1478,-0.053,0.04301074181579528,-0.053,True,True,True
 final patch set,"H1, Q6",spearman,H6 newcomer,3413,0.167,8.442699004709978e-23,0.167,True,True,True
 final patch set,"H1, Q6",spearman,H7 CI failure,3413,0.391,4.339510379669551e-125,0.391,True,True,True

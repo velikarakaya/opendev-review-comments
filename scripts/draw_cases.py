@@ -85,7 +85,7 @@ def draw_cases(d, everything, rng):
             rows.append({"case": f"{hyp}-{'fits' if role == 'fits' else 'against'}", "hypothesis": hyp,
                          "role": role, "rule": f"{situation.split(';')[0]}, {words}",
                          "drawn_from": f"{len(pool):,} reports", "change": r.change, "project": r.project,
-                         "url": r.url, "details": details(r)})
+                         "url": r.url, "subject": r.subject, "comments": int(r[COUNT]), "details": details(r)})
     return pd.DataFrame(rows), values
 
 

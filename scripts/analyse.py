@@ -8,7 +8,7 @@ only, as a second column.
 Every table is made for the primary changes and again for each group of S1 and S2
 (merged, abandoned, open <=30, 31-365 and >365 days), in a `group` column. Writes:
   results/tests.csv           one Spearman test per hypothesis; Holm over the 6
-                              confirmatory tests, for the primary group only
+                              confirmatory tests (both columns), for the primary group only
   results/thresholds.csv      each predictor at each cut-off of "several" (descriptive)
   results/models.csv          hurdle models: logit for any comment, then zero-truncated
                               negative binomial for how many, SEs clustered by project
@@ -132,6 +132,7 @@ def spearman_tests(d, tests=TESTS, outcome=COUNT):
 def holm(t):
     family = t.family == "holm"
     t.loc[family, "p_holm"] = multipletests(t.loc[family, "p"], method="holm")[1]
+    t.loc[family, "p_human_holm"] = multipletests(t.loc[family, "p_human"], method="holm")[1]
     return t
 
 
@@ -222,7 +223,8 @@ def h2(d):
     for measure in ("density", COUNT):
         p = mannwhitneyu(small[measure], medium[measure]).pvalue if len(small) and len(medium) else np.nan
         rows.append({"measure": "comments per changed line" if measure == "density" else "comments",
-                     "very_small_lines": f"1-{q1:g}", "medium_lines": f"{q1:g}-{q3:g}",
+                     # lines are whole numbers: very small is 1..floor(q1), medium the rest up to q3
+                     "very_small_lines": f"1-{int(q1)}", "medium_lines": f"{int(q1) + 1}-{int(q3)}",
                      "zero_line_changes_left_out": len(d) - len(s),
                      "n_small": len(small), "n_medium": len(medium),
                      "median_small": small[measure].median(), "median_medium": medium[measure].median(),

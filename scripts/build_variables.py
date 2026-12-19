@@ -174,6 +174,7 @@ def main():
             "has_test_final": any(TEST_FILE.search(p) for p in final_paths),
             "no_code_first": touches_no_code(first_paths),
             "no_code_first_yaml_as_code": touches_no_code(first_paths, yaml_is_code=True),
+            "no_code_final": touches_no_code(final_paths),  # final patch set sensitivity
             # H3b: "short" is set below, from the quartile of the primary changes.
             "message_words": message_words(message),
             "bug_link": bool(BUG_LINK.search(message)),
