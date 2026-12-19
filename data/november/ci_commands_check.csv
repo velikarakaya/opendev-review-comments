@@ -1,0 +1,336 @@
+id,change,url,author,by_author,review_words,words_after,text
+29998546_624d1a04,1014254,https://review.opendev.org/c/openstack/devstack/+/1014254/comment/29998546_624d1a04/,Amit Uniyal,False,True,174,"recheck
+
+ironic-tempest-bios-ipmi-autodetect job failed again, this time with
+
+```
+2026-11-06 12:18:04.697885 | controller | all run-test: commands[1] | tempest run --regex test_baremetal_server_ops_wholedisk_image --concurrency=1
+2026-11-06 12:18:07.689071 | controller | The specified regex doesn't match with anythingERROR: InvocationError for command /opt/stack/tempest/.tox/tempest/bin/tempest run --regex test_baremetal_server_ops_wholedisk_image --concurrency=1 (exited with code 1)
+2026-11-06 12:18:07.689230 | controller | ___________________________________ summary ____________________________________
+2026-11-06 12:18:07.689240 | controller | ERROR:   all: commands failed
+2026-11-06 12:18:08.261701 | controller | ERROR
+2026-11-06 12:18:08.261999 | controller | {
+2026-11-06 12:18:08.262110 | controller |   ""delta"": ""0:00:20.199268"",
+2026-11-06 12:18:08.262227 | controller |   ""end"": ""2026-11-06 12:18:07.706791"",
+2026-11-06 12:18:08.262332 | controller |   ""msg"": ""non-zero return code"",
+2026-11-06 12:18:08.262427 | controller |   ""rc"": 1,
+2026-11-06 12:18:08.262537 | controller |   ""start"": ""2026-11-06 12:17:47.507523"",
+2026-11-06 12:18:08.262668 | controller |   ""warnings"": [
+2026-11-06 12:18:08.262762 | controller |     ""Module remote_tmp /home/tempest/.ansible/tmp did not exist and was created with a mode of 0700, this may cause issues when running as another user. To avoid this, create the remote_tmp dir with the correct permissions manually""
+2026-11-06 12:18:08.262874 | controller |   ]
+2026-11-06 12:18:08.262969 | controller | }
+```"
+19f94783_52d124f4,1010487,https://review.opendev.org/c/openstack/cinder/+/1010487/comment/19f94783_52d124f4/,Amit Uniyal,False,True,156,"recheck
+
+lot of rechecks these days
+
+```
+        Body: b'{""server"": {""accessIPv4"": """", ""accessIPv6"": """", ""addresses"": {}, ""created"": ""2026-11-03T19:00:41Z"", ""flavor"": {""id"": ""42"", ""links"": [{""rel"": ""bookmark"", ""href"": ""https://137.74.26.191/compute/flavors/42""}]}, ""hostId"": """", ""id"": ""1b6859db-d5c8-4b54-8cfe-b51630f131f9"", ""image"": {""id"": ""223edbd2-b63a-4b55-9ceb-93c62b1a4d35"", ""links"": [{""rel"": ""bookmark"", ""href"": ""https://137.74.26.191/compute/images/223edbd2-b63a-4b55-9ceb-93c62b1a4d35""}]}, ""links"": [{""rel"": ""self"", ""href"": ""https://137.74.26.191/compute/v2.1/servers/1b6859db-d5c8-4b54-8cfe-b51630f131f9""}, {""rel"": ""bookmark"", ""href"": ""https://137.74.26.191/compute/servers/1b6859db-d5c8-4b54-8cfe-b51630f131f9""}], ""metadata"": {}, ""name"": ""tempest-DeleteServersTestJSON-server-57549382"", ""status"": ""BUILD"", ""tenant_id"": ""f7fe26899604444b86c5385fad2819d4"", ""user_id"": ""30bb47a07571427c80bffbe4b03b96dd"", ""updated"": ""2026-11-03T19:00:41Z"", ""OS-DCF:diskConfig"": ""MANUAL"", ""progress"": 0, ""OS-EXT-AZ:availability_zone"": """", ""config_drive"": """", ""key_name"": null, ""OS-SRV-USG:launched_at"": null, ""OS-SRV-USG:terminated_at"": null, ""OS-EXT-STS:task_state"": ""scheduling"", ""OS-EXT-STS:vm_state"": ""building"", ""OS-EXT-STS:power_state"": 0, ""os-extended-volumes:volumes_attached"": []}}'
+2026-11-03 19:00:45,021 97977 INFO     [tempest.lib.common.rest_client] Request (DeleteServersTestJSON:test_delete_server_while_in_building_state): 500 DELETE https://137.74.26.191/compute/v2.1/servers/1b6859db-d5c8-4b54-8cfe-b51630f131f9 3.888s
+2026-11-03 19:00:45,021 97977 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Auth-Token': '<omitted>'}
+        Body: None
+    Response - Headers: {'date': 'Tue, 03 Nov 2026 19:00:41 GMT', 'server': 'Apache/2.4.58 (Ubuntu)', 'openstack-api-version': 'compute 2.1', 'x-openstack-nova-api-version': '2.1', 'vary': 'OpenStack-API-Version,X-OpenStack-Nova-API-Version', 'content-type': 'application/json; charset=UTF-8', 'content-length': '146', 'x-openstack-request-id': 'req-d879b890-d2d3-45f8-a80e-acc182171253', 'x-compute-request-id': 'req-d879b890-d2d3-45f8-a80e-acc182171253', 'connection': 'close', 'status': '500', 'content-location': 'https://137.74.26.191/compute/v2.1/servers/1b6859db-d5c8-4b54-8cfe-b51630f131f9'}
+        Body: b'{""computeFault"": {""code"": 500, ""message"": ""Unexpected API Error. Please contact the administrator\\n<class \'oslo_db.exception.DBReferenceError\'>""}}'
+}}}
+```"
+4f0d9262_ea22c85f,897929,https://review.opendev.org/c/openstack/openstacksdk/+/897929/comment/4f0d9262_ea22c85f/,Rajat Dhasmana,True,True,122,"recheck the docs failure looks unrelated
+
+2023-10-11 09:04:53.535429 | ubuntu-jammy | docs: 49346 C exit 1 (36.86 seconds) /home/zuul/src/opendev.org/openstack/openstacksdk> sphinx-build -W --keep-going -b html -j auto doc/source/ doc/build/html pid=8096 [tox/execute/api.py:279]
+2023-10-11 09:04:53.537049 | ubuntu-jammy | .pkg: 49348 W _exit> python /home/zuul/.local/tox/lib/python3.10/site-packages/pyproject_api/_backend.py True setuptools.build_meta __legacy__ [tox/tox_env/api.py:427]
+2023-10-11 09:04:53.538712 | ubuntu-jammy | Backend: run command _exit with args {}
+2023-10-11 09:04:53.540009 | ubuntu-jammy | Backend: Wrote response {'return': 0} to /tmp/pep517__exit-fuqtgwss.json
+2023-10-11 09:04:53.540066 | ubuntu-jammy | .pkg: 49351 I exit None (0.00 seconds) /home/zuul/src/opendev.org/openstack/openstacksdk> python /home/zuul/.local/tox/lib/python3.10/site-packages/pyproject_api/_backend.py True setuptools.build_meta __legacy__ pid=6347 [tox/execute/api.py:279]
+2023-10-11 09:04:53.592588 | ubuntu-jammy | .pkg: 49403 D delete package /home/zuul/src/opendev.org/openstack/openstacksdk/.tox/.tmp/package/2/openstacksdk-1.6.0.dev49.tar.gz [tox/tox_env/python/virtual_env/package/pyproject.py:206]
+2023-10-11 09:04:53.594330 | ubuntu-jammy |   docs: FAIL code 1 (49.04=setup[12.19]+cmd[36.86] seconds)
+2023-10-11 09:04:53.642842 | ubuntu-jammy |   evaluation failed :( (49.19 seconds)
+2023-10-11 09:04:54.221733 | ubuntu-jammy | ERROR"
+b7fd0e5d21ae2cc4eb786e25ce0540f04f1e178c,1011833,https://review.opendev.org/c/openstack/ovn-octavia-provider/+/1011833#message-b7fd0e5d21ae2cc4eb786e25ce0540f04f1e178c,fivetime,True,True,87,"recheck
+
+The gate failures (test_cascade_delete, test_listener, test_member; earlier test_hm and test_pool) are the functional job's validation reading the northbound row one step behind the operation it has just finished: ls_refs off by one, the pool key or the octavia:healthmonitors key not yet updated, cascade delete still seeing the three load balancers. None of those tests raises a Service_Monitor event, so the code this change touches never runs in them, and the same test_listener failure hit the gate of 1010805 on 2026-10-29, before this change was in the tree."
+2fb7bb4d_d6c36ee9,1011690,https://review.opendev.org/c/openstack/neutron/+/1011690/comment/2fb7bb4d_d6c36ee9/,Helen Chen,True,True,58,"recheck
+
+Likely infra/timing issue, since the error message is that not all FRR daemons are up.
+
+  File ""/home/zuul/src/opendev.org/openstack/neutron/neutron/agent/linux/utils.py"", line 160, in execute
+    raise exceptions.ProcessExecutionError(msg,
+neutron_lib.exceptions.ProcessExecutionError: Exit code: 1; Cmd: ['vtysh', '--vty_socket', '/run/frr', '-N', 'frr-b-272c7ad3-1661-4aea-bb29-ebc5be0cba36', '-c', 'write memory']; Stdin: ; Stdout: Note: this version of vtysh never writes vtysh.conf
+% Not all daemons are up, cannot write config.
+; Stderr:"
+f85c21a6_305810f9,1010389,https://review.opendev.org/c/openstack/openstack-ansible-ceph_client/+/1010389/comment/f85c21a6_305810f9/,Dmitriy Rabotyagov,True,True,31,"recheck
+```
+[ERROR]: Task failed: Module failed: Error pulling quay.io/gotmax23/ubuntu-systemd - code: None message: unknown: failed to copy: httpReadSeeker: failed open: unexpected status from GET request to https://quay.io/v2/gotmax23/ubuntu-systemd/manifests/sha256:9fff99ead7b4edd32ec78f2581a556e0849f73255d5798ac0cd56a87a6744f23: 502 Bad Gateway
+```"
+eb3e9b3d_0e0de3c1,999994,https://review.opendev.org/c/openstack/glance_store/+/999994/comment/eb3e9b3d_0e0de3c1/,Elod Illes,False,True,17,"recheck - glance_store-src-ceph-tempest job FAILURE, 1 test case failed: test_instance_snapshot_image_hash_verification
+
+testtools.matchers._impl.MismatchError: None matches Is(None): checksum should not be None for instance snapshot image when do_secure_hash is enabled"
+372e0096_b908e582,1009153,https://review.opendev.org/c/openstack/manila/+/1009153/comment/372e0096_b908e582/,Carlos Eduardo,False,True,9,"recheck
+CI should be back to its normal state now"
+ef4c5a53_aa31f941,1004590,https://review.opendev.org/c/openstack/neutron-specs/+/1004590/comment/ef4c5a53_aa31f941/,Helen Chen,True,True,8,"recheck
+
+This patch should have resolved the error https://review.opendev.org/c/openstack/openstack-zuul-jobs/+/1013477"
+011f8f90_fe09882d,1005659,https://review.opendev.org/c/openstack/ironic/+/1005659/comment/011f8f90_fe09882d/,Jacob Anders,True,True,8,"recheck
+
+Tempest POST_FAILURE - unlikely to be code related"
+fbdde034_ba058ce8,1011690,https://review.opendev.org/c/openstack/neutron/+/1011690/comment/fbdde034_ba058ce8/,Helen Chen,True,True,7,"recheck
+
+This patch should fix the failure https://review.opendev.org/c/openstack/openstack-zuul-jobs/+/1013477"
+8fdcd9ff_b06b3feb,1007649,https://review.opendev.org/c/openstack/ironic/+/1007649/comment/8fdcd9ff_b06b3feb/,Dmitry Tantsur,False,True,6,"recheck
+
+The CI should feed better today"
+79eadfdf_a8634062,1016366,https://review.opendev.org/c/openstack/ceilometer/+/1016366/comment/79eadfdf_a8634062/,Matthias Runge,False,True,6,"recheck
+
+Thank you, looks good to me."
+09a01e7e_fe3218e6,894203,https://review.opendev.org/c/openstack/openstacksdk/+/894203/comment/09a01e7e_fe3218e6/,stephenfin,True,True,3,"recheck flake
+
+fixed in https://review.opendev.org/c/openstack/openstacksdk/+/1016461"
+5aa8324a_62adb31a,999994,https://review.opendev.org/c/openstack/glance_store/+/999994/comment/5aa8324a_62adb31a/,Elod Illes,False,True,2,"recheck - glance_store-src-ceph-tempest failed, though the logs are not available anymore, but a patch [1] that fixes some issue with the tempest job has landed recently.
+
+[1] https://review.opendev.org/c/openstack/glance_store/+/1010552"
+b1a7b587_e0cb37fa,1010487,https://review.opendev.org/c/openstack/cinder/+/1010487/comment/b1a7b587_e0cb37fa/,Amit Uniyal,False,False,96,"recheck
+
+unrelated timeout
+```
+2026-10-30 14:09:26.251718 | debian-trixie | Traceback (most recent call last):
+2026-10-30 14:09:26.251882 | debian-trixie |   File ""<string>"", line 1, in <module>
+2026-10-30 14:09:26.251886 | debian-trixie |     import lzma
+2026-10-30 14:09:26.251890 | debian-trixie |   File ""/usr/local/lib/python3.14/lzma.py"", line 28, in <module>
+2026-10-30 14:09:26.251892 | debian-trixie |     from _lzma import *
+2026-10-30 14:09:26.251896 | debian-trixie | ModuleNotFoundError: No module named '_lzma'
+2026-10-30 14:09:26.256828 | debian-trixie | WARNING: The Python lzma extension was not compiled. Missing the lzma lib?
+2026-10-30 14:09:27.816854 | debian-trixie | Installed Python-3.14.10 to /usr/local
+2026-10-30 14:09:28.406422 | debian-trixie | ok: Runtime: 0:01:13.867923
+```"
+bae476e493f7424c88f5a342b60207e78c78522d,1014218,https://review.opendev.org/c/starlingx/config/+/1014218#message-bae476e493f7424c88f5a342b60207e78c78522d,Cole Walker,True,False,60,"recheck
+
+The sysinv-tox-bandit failure on patchset 1 was a transient CI network error cloning a transitive dependency (git clone of zerorpc-python failed: curl 56 GnuTLS recv error / fetch-pack unexpected disconnect / fatal early EOF, exit 128) during the bandit tox env install -- bandit itself never ran and there is no security finding. sysinv-tox-py39, flake8, and pylint all passed. Rechecking."
+e10f666e37b89ee0f5ff5798bb3623be2720c424,1012320,https://review.opendev.org/c/openstack/nova/+/1012320#message-e10f666e37b89ee0f5ff5798bb3623be2720c424,Lucas HENRY,True,False,57,"recheck
+
+nova-multi-cell failed on test_delete_server_while_in_building_state: the
+DELETE of an instance still in BUILD hit a FK violation
+(fk_instance_actions_instance_uuid) inserting the instance action into
+nova_cell0 — a race in the API between the delete and the build request
+moving to cell0. That path does no compute RPC, so it's unrelated to this
+change; the grenade and live-migration jobs passed."
+ea2c94f4_7589998e,1017188,https://review.opendev.org/c/openstack/nova/+/1017188/comment/ea2c94f4_7589998e/,Takashi Kajinami,True,False,50,"recheck hmmm the error is quite strange. it's not clear why it fails in that way.
+
+```
+2026-11-25 17:48:51.088033 | controller | ++ openstack --os-cloud devstack quota show --compute -f value -c Resource -c Limit
+2026-11-25 17:48:54.221639 | controller | No recognized column names in ['Resource', 'Limit']. Recognized columns are ['cores', 'instances', 'ram', 'fixed_ips', 'floating_ips', 'networks', 'security_group_rules', 'security_groups', 'injected-file-size', 'injected-path-size', 'injected-files', 'key-pairs', 'properties', 'server-group-members', 'server-groups'].
+```"
+19de3ffd_3c405d21,1011366,https://review.opendev.org/c/openstack/nova/+/1011366/comment/19de3ffd_3c405d21/,gibi,False,False,37,"recheck the tempest failures are mostly due to vif plug timeout
+``
+Oct 20 15:20:11.947460 npf12ce572dbf34 nova-compute[74847]: WARNING nova.compute.manager [None req-2723e489-d4b7-428d-a75f-022e2de1fcf9 tempest-AttachVolumeNegativeTest-1559270162 tempest-AttachVolumeNegativeTest-1559270162-project-member] [instance: 94424ce2-5815-4eeb-97a9-44e380faa736] Timeout waiting for ['network-vif-plugged-c5e1fae6-16e8-45ef-b83c-e38e9e791d27'] for instance with vm_state building and task_state spawning. Event states are: network-vif-plugged-c5e1fae6-16e8-45ef-b83c-e38e9e791d27: timed out after 300.00 seconds: nova.exception.InstanceEventTimeout
+```"
+c38a968f_b79b9391,1017618,https://review.opendev.org/c/openstack/manila/+/1017618/comment/c38a968f_b79b9391/,Carlos Eduardo,False,False,36,"recheck
+As per my research in the logs, I think we got unlucky with cephfsnfs. One snapshot failed to delete in snapshot manage test and it seems to influence the other tests. let's give it another shot."
+c494aec5_ba78855f,1013750,https://review.opendev.org/c/openstack/openstack-ansible/+/1013750/comment/c494aec5_ba78855f/,Dmitriy Rabotyagov,True,False,27,"recheck
+```
+    mode: '0644'
+    msg: Request failed
+    owner: root
+    response: 'HTTP Error 404: Not Found'
+    secontext: system_u:object_r:cert_t:s0
+    size: 1656
+    state: file
+    status_code: 404
+    uid: 0
+    url: http://download.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-10
+```"
+c53bf845_889dec9a,1012225,https://review.opendev.org/c/openstack/tempest/+/1012225/comment/c53bf845_889dec9a/,jihyeonkim,True,False,26,"recheck
+
+The snapshot offset test passed in the full jobs. The failures were in repository preparation and router/VM timeouts. Newer grenade runs have since passed repository preparation."
+d4623a26_ada3c6cb,942826,https://review.opendev.org/c/openstack/glance_store/+/942826/comment/d4623a26_ada3c6cb/,Pavlo Shchelokovskyy,True,False,25,"recheck
+
+see some DNS errors in glance-api, as well as misconfiguration of glance, [tasks]work_dir is not set while there's something attempting to use tasks API (tempest?)."
+4b8eee8c_ee9dd7a6,1013469,https://review.opendev.org/c/openstack/rally/+/1013469/comment/4b8eee8c_ee9dd7a6/,jihyeonkim,True,False,23,"recheck
+
+The failed jobs hit a tox staging directory permission error before
+the tests could run. The py311 job passed, including the new test."
+8e66fc5a_7f50146f,1016896,https://review.opendev.org/c/openstack/kayobe/+/1016896/comment/8e66fc5a_7f50146f/,Matt Crees,False,False,23,"recheck: gpg issue again. Three failures means it's genuine.
+
+[ERROR]: Task failed: Module failed: gpg: WARNING: no command supplied.  Trying to guess what you mean ...
+gpg: packet(6) with unknown version 6"
+26e62100_e3f5c571,1010015,https://review.opendev.org/c/openstack/neutron-tempest-plugin/+/1010015/comment/26e62100_e3f5c571/,lajoskatona,False,False,21,"recheck
+As we are in the middle of stable to unmaintained for 25.1 I am not sure if the jobs will pass"
+21e0ace7_f4323f70,1017376,https://review.opendev.org/c/openstack/neutron/+/1017376/comment/21e0ace7_f4323f70/,theogndr,True,False,21,"recheck
+
+openstack-tox-py311 failed on an unrelated flaky test:
+TestEvpnExecutor.test_deprovision_supersedes_provision
+(thread race, passed in the PS2 run; this change does not touch EVPN)."
+abf88849_9b4c2e52,942826,https://review.opendev.org/c/openstack/glance_store/+/942826/comment/abf88849_9b4c2e52/,Pavlo Shchelokovskyy,True,False,20,"recheck
+
+slow env in glance_store-src-ceph-tempest job?
+comparing to recent successful job run, tests here took on average x1.25 longer to run."
+5b2d387f_9dc1f123,992729,https://review.opendev.org/c/openstack/openstack-ansible/+/992729/comment/5b2d387f_9dc1f123/,Dmitriy Rabotyagov,True,False,20,"recheck 
+```
+    msg: 'Failed to download metadata for repo ''centos-nfv-openvswitch'': Cannot download
+        repomd.xml: Cannot download repodata/repomd.xml: All mirrors were tried'
+```"
+05cf1fdb_2944ba8b,1013899,https://review.opendev.org/c/openstack/nova/+/1013899/comment/05cf1fdb_2944ba8b/,Elod Illes,False,False,19,"recheck - nova-next job - POST_FAILURE
+
+test_delete_server_while_in_attached_volume failed with timeout: 
+
+Details: Failed to attach volume abfeeff5-f6b3-48c8-95b9-3c4c3625f283 to server 41002b74-5843-49a6-9d44-a5da1551b06a within the required time (196 s)."
+9336a496_ff0a95a5,977300,https://review.opendev.org/c/openstack/nova/+/977300/comment/9336a496_ff0a95a5/,Silvan Kaiser,True,False,18,"recheck
+run-Quobyte CI
+
+took sometime to get the Nova queue of our CI back after recent python dependency issues."
+5b89a89f_f2755034,1006537,https://review.opendev.org/c/openstack/charm-nova-compute-nvidia-vgpu/+/1006537/comment/5b89a89f_f2755034/,Felipe Reyes,True,False,18,"recheck
+
+```
+
+  File ""/tmp/ansible_snap_payload_k25ydekf/ansible_snap_payload.zip/ansible_collections/community/general/plugins/modules/snap.py"", line 318, in process_one
+    name = res[0].split()[1]
+           ~~~^^^
+IndexError: list index out of range
+```"
+988136f3_7cbd0d84,1014285,https://review.opendev.org/c/openstack/aodh/+/1014285/comment/988136f3_7cbd0d84/,Matthias Runge,False,False,18,"recheck
+
+[ERROR] /opt/stack/new/grenade/projects/70_cinder/resources.sh:68 Timed out waiting for volume cinder_grenade_vol bootable to be true
+2026-11-05 10:53:18.373 | 1 die /opt/stack/new/devstack/functions-common"
+1a57ada4_5e559220,1016032,https://review.opendev.org/c/openstack/neutron/+/1016032/comment/1a57ada4_5e559220/,Rodolfo Alonso,True,False,18,"recheck zuul error:
+```
+2026-11-18 07:45:57.190993 | ubuntu-noble | An unexpected error has occurred: CalledProcessError: command: ('/usr/bin/git', 'fetch', 'origin', '--tags')
+```"
+233b8005_c51353c2,1009822,https://review.opendev.org/c/openstack/oslo.config/+/1009822/comment/233b8005_c51353c2/,Clif Houck,True,False,17,"recheck seems like an unrelated CI issue:
+2026-11-18 19:18:07.835200 | controller | [   17.980121] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00001000"
+38fa3bb9_87ee0940,999994,https://review.opendev.org/c/openstack/glance_store/+/999994/comment/38fa3bb9_87ee0940/,lajoskatona,True,False,14,"recheck
+glance_store-src-ceph-tempest failure with rados.IOError: [errno 5] RADOS I/O error (error connecting to the cluster)"
+60260518_b78a5333,1008093,https://review.opendev.org/c/openstack/bifrost/+/1008093/comment/60260518_b78a5333/,Jed Preist,True,False,12,"recheck - invalid language extensions
+
+Tested and working in a deployment that previously used the curl fallback"
+71ed08c5_d522c084,1011690,https://review.opendev.org/c/openstack/neutron/+/1011690/comment/71ed08c5_d522c084/,Helen Chen,True,False,12,"recheck
+
+A change in the comment couldn't have caused a functional test failure."
+16d1a27e_52a32779,1014442,https://review.opendev.org/c/openstack/manila/+/1014442/comment/16d1a27e_52a32779/,Carlos Eduardo,False,False,11,"recheck
+Let's see if we can get rid of the CI instability"
+3f150356_09a1d887,1015711,https://review.opendev.org/c/openstack/releases/+/1015711/comment/3f150356_09a1d887/,lajoskatona,False,False,11,"recheck
+tox validate failure is not related (403  Forbidden from some mirrors)"
+918878e1_0b5acf65,1017188,https://review.opendev.org/c/openstack/nova/+/1017188/comment/918878e1_0b5acf65/,Takashi Kajinami,True,False,11,"recheck `
+tempest.exceptions.BuildErrorException: Server afb17168-cc43-4f59-a36f-366b70b00482 failed to build and is in ERROR status`"
+7b5e8dc0_151fb35c,999994,https://review.opendev.org/c/openstack/glance_store/+/999994/comment/7b5e8dc0_151fb35c/,Luigi Toscano,False,False,10,"recheck
+
+and hopefully the failure in tempest.scenario.test_snapshots_with_add_location.TestImageHashVerification.test_instance_snapshot_image_hash_verification is really not related"
+4870d2dd_d21bbd52,1010220,https://review.opendev.org/c/openstack/skyline-apiserver/+/1010220/comment/4870d2dd_d21bbd52/,Pavlo Shchelokovskyy,True,False,10,"recheck
+
+yarn install failed due to HTTP 502 when downloading spdx-license-ids-3.0.8.tgz"
+efef631a_4b76b620,1011690,https://review.opendev.org/c/openstack/neutron/+/1011690/comment/efef631a_4b76b620/,Helen Chen,True,False,10,"recheck again
+
+the second build infra version seems to be fixed now."
+5eb8bb2e_d61c633d,1014998,https://review.opendev.org/c/openstack/manila/+/1014998/comment/5eb8bb2e_d61c633d/,Goutham Pacha Ravi,True,False,10,"recheck
+
+we just merged a gate bug fix on this branch"
+c7f33c46_bae2ad76,1016204,https://review.opendev.org/c/openstack/neutron-vpnaas/+/1016204/comment/c7f33c46_bae2ad76/,lajoskatona,True,False,10,"recheck
+test master to see if the functional failure is 100%"
+74ecdfff_dd6d4c97,985874,https://review.opendev.org/c/openstack/horizon/+/985874/comment/74ecdfff_dd6d4c97/,Elod Illes,False,False,8,"recheck - tox issue:
+
+  File ""/home/zuul/.local/tox/lib/python3.12/site-packages/tox/util/file_view.py"", line 56, in _ensure_private_staging_path
+    raise PermissionError(msg)"
+48276c9c_93836f6e,999994,https://review.opendev.org/c/openstack/glance_store/+/999994/comment/48276c9c_93836f6e/,lajoskatona,True,False,8,"recheck
+test_instance_snapshot_image_hash_verification failure in glance_store_src_ceph_tempest job seems not related"
+551384ef_27be7cb0,999994,https://review.opendev.org/c/openstack/glance_store/+/999994/comment/551384ef_27be7cb0/,Luigi Toscano,False,False,8,"recheck
+
+and now a timeout, let's gather more evidence"
+0beda565_96e5c130,1004576,https://review.opendev.org/c/openstack/horizon/+/1004576/comment/0beda565_96e5c130/,Elod Illes,False,False,8,"recheck - tox issue:
+
+  File ""/home/zuul/.local/tox/lib/python3.12/site-packages/tox/util/file_view.py"", line 56, in _ensure_private_staging_path
+    raise PermissionError(msg)"
+ecf8c492_16179a62,1014442,https://review.opendev.org/c/openstack/manila/+/1014442/comment/ecf8c492_16179a62/,sakumbha,True,False,8,"recheck
+
+dummy-dhss was POST_FAILURE, all 1149 tempest tests passed."
+703e6709_e5130a95,1017096,https://review.opendev.org/c/openstack/neutron/+/1017096/comment/703e6709_e5130a95/,lajoskatona,False,False,8,"recheck
+functional failure is not related (OVN + evpn)"
+e7a912ec_90c7f082,1010842,https://review.opendev.org/c/openstack/swift/+/1010842/comment/e7a912ec_90c7f082/,Christian Schwede,True,False,7,"recheck
+
+Grenade failure is unrelated to this change."
+6f9a1c30_cfa32af4,1014442,https://review.opendev.org/c/openstack/manila/+/1014442/comment/6f9a1c30_cfa32af4/,Goutham Pacha Ravi,False,False,7,"recheck
+
+A fix was merged to this branch"
+077b14c4_d7b8d693,1017757,https://review.opendev.org/c/openstack/kolla-ansible/+/1017757/comment/077b14c4_d7b8d693/,Jens Harbott (frickler),False,False,7,"recheck linter fixed
+clean cherry-pick, fast-approving to reduce CI load"
+7ff54117_5dbd8901,973567,https://review.opendev.org/c/openstack/manila/+/973567/comment/7ff54117_5dbd8901/,Carlos Eduardo,False,False,6,"recheck
+flaky test on the LVM job"
+476bf237_11b68291,1012617,https://review.opendev.org/c/openstack/neutron/+/1012617/comment/476bf237_11b68291/,lajoskatona,False,False,6,"recheck
+some tox fix was already released..."
+5762c220_d5b93a08,1013802,https://review.opendev.org/c/openstack/swift/+/1013802/comment/5762c220_d5b93a08/,Alistair Coles,True,False,6,"recheck
+
+unrelated devstack error ""Invalid volume: """
+b9f8af49_8262e354,1014448,https://review.opendev.org/c/openstack/manila/+/1014448/comment/b9f8af49_8262e354/,Goutham Pacha Ravi,True,False,6,"recheck
+
+plugin tox issues now addressed elsewhere"
+ea2e8e75_fb80b0b8,1016896,https://review.opendev.org/c/openstack/kayobe/+/1016896/comment/ea2e8e75_fb80b0b8/,Pierre Riteau,True,False,6,"recheck
+gpg: packet(6) with unknown version 6"
+1a39359b_45678573,973591,https://review.opendev.org/c/openstack/cinder/+/973591/comment/1a39359b_45678573/,Biser Milanov,True,False,5,"recheck
+
+I think failures are unrelated"
+eedcec07_67640e7c,999994,https://review.opendev.org/c/openstack/glance_store/+/999994/comment/eedcec07_67640e7c/,lajoskatona,True,False,5,"recheck
+test_instance_snapshot_image_hash_verification failure is not related"
+ddfd6a55_4ee06e02,1010487,https://review.opendev.org/c/openstack/cinder/+/1010487/comment/ddfd6a55_4ee06e02/,Eric Harney,True,False,5,"recheck
+
+odd failure in pep8 job"
+b68375b0_f1365685,1015893,https://review.opendev.org/c/openstack/neutron-tempest-plugin/+/1015893/comment/b68375b0_f1365685/,lajoskatona,False,False,5,"recheck
+fwaas-25.2 failure is not related"
+48090ec8_9ae1c8c8,889296,https://review.opendev.org/c/openstack/openstacksdk/+/889296/comment/48090ec8_9ae1c8c8/,Michael Johnson,False,False,4,"recheck
+We need fresh logs"
+75947784_2395a2db,973591,https://review.opendev.org/c/openstack/cinder/+/973591/comment/75947784_2395a2db/,Biser Milanov,True,False,4,"recheck
+
+unrelated test_create_accept_volume_transfer in cinder-tempest-plugin-lvm-lio-barbican"
+ac7aa01e_0da31d15,1009155,https://review.opendev.org/c/openstack/neutron-fwaas/+/1009155/comment/ac7aa01e_0da31d15/,lajoskatona,False,False,4,"recheck
+let's have fresh results"
+45cce20b_939a1923,1012322,https://review.opendev.org/c/openstack/cinder/+/1012322/comment/45cce20b_939a1923/,Eric Harney,True,False,4,"recheck
+
+unrelated error in tempest-slow-py3"
+ee0b60be_99586e73,1012322,https://review.opendev.org/c/openstack/cinder/+/1012322/comment/ee0b60be_99586e73/,Eric Harney,True,False,4,"recheck
+
+unrelated failure in tempest-slow-py3"
+2e52871f_c8fd84a9,1013601,https://review.opendev.org/c/openstack/python-manilaclient/+/1013601/comment/2e52871f_c8fd84a9/,Goutham Pacha Ravi,True,False,4,"recheck
+
+gate fix went in"
+909b09be_88ce0f7e,946622,https://review.opendev.org/c/openstack/manila-tempest-plugin/+/946622/comment/909b09be_88ce0f7e/,Carlos Eduardo,False,False,3,"recheck
+Logs are gone"
+f94f41b9_ec8d7020,983040,https://review.opendev.org/c/openstack/manila/+/983040/comment/f94f41b9_ec8d7020/,Carlos Eduardo,False,False,3,"recheck
+Logs are gone"
+3ef5f415_786684df,1012322,https://review.opendev.org/c/openstack/cinder/+/1012322/comment/3ef5f415_786684df/,Eric Harney,True,False,3,"recheck
+
+openstack-tox-py314 timed out"
+6ea5f709_387b0bab,1012322,https://review.opendev.org/c/openstack/cinder/+/1012322/comment/6ea5f709_387b0bab/,Eric Harney,True,False,3,"recheck
+
+openstack-tox-py314 timed out"
+dce31f0a_bd7160a7,1012322,https://review.opendev.org/c/openstack/cinder/+/1012322/comment/dce31f0a_bd7160a7/,Eric Harney,True,False,3,"recheck
+
+openstack-tox-py311 timed out"
+75a8a03f_58a00057,1012322,https://review.opendev.org/c/openstack/cinder/+/1012322/comment/75a8a03f_58a00057/,Eric Harney,True,False,3,"recheck
+
+openstack-tox-py311 timed out"
+e3abe2ed_5de2fe92,1014162,https://review.opendev.org/c/openstack/aodh/+/1014162/comment/e3abe2ed_5de2fe92/,Matthias Runge,False,False,3,"recheck
+
+Thank you zigo!"
+102883d9_b39e105b,1014299,https://review.opendev.org/c/openstack/swift/+/1014299/comment/102883d9_b39e105b/,Alistair Coles,True,False,3,"recheck
+
+unrelated test failure"
+7ff821b3_95a72f01,973591,https://review.opendev.org/c/openstack/cinder/+/973591/comment/7ff821b3_95a72f01/,Biser Milanov,True,False,2,"recheck
+
+unrelated again"
+b0e50a08_1af9fe59,1010487,https://review.opendev.org/c/openstack/cinder/+/1010487/comment/b0e50a08_1af9fe59/,Eric Harney,True,False,2,"recheck
+
+openstack-tox-docs POST_FAILURE"
+110175d3_8e159a6f,1012322,https://review.opendev.org/c/openstack/cinder/+/1012322/comment/110175d3_8e159a6f/,Eric Harney,True,False,2,"recheck
+
+openstacksdk-functional-devstack POST_FAILURE"
+72f8b7c6_9f922c47,1015326,https://review.opendev.org/c/openstack/neutron/+/1015326/comment/72f8b7c6_9f922c47/,lajoskatona,False,False,2,"recheck
+pep8 timeout"
+64080554_9fe2f38d,1015893,https://review.opendev.org/c/openstack/neutron-tempest-plugin/+/1015893/comment/64080554_9fe2f38d/,lajoskatona,False,False,2,"recheck
+neutron-tempest-plugin-fwaas-openvswitch timeout"
+f3eeb8a2_7487ae64,964572,https://review.opendev.org/c/openstack/charm-gnocchi/+/964572/comment/f3eeb8a2_7487ae64/,Felipe Reyes,True,False,1,"recheck
+
+retry_limit"
+7fd6731f_8cb09193,1000825,https://review.opendev.org/c/openstack/openstacksdk/+/1000825/comment/7fd6731f_8cb09193/,stephenfin,True,False,1,"recheck tox 4.67.5 has been blocked
+
+https://opendev.org/openstack/openstack-zuul-jobs/commit/bd16a13f0a4605e1d62d762d493787104e03ff23"
+b7327ff3_bda76e91,1006003,https://review.opendev.org/c/openstack/nova/+/1006003/comment/b7327ff3_bda76e91/,Ghanshyam Maan,False,False,1,"recheck graceful shutdown job which is failing becuase some of the live migration were quick to finish before shutdown started: ""One or more test is skipped due to operation is either completed or timed out before SIGTERM signal.
+"""
+af65d128_8110f1b0,1012151,https://review.opendev.org/c/openstack/neutron-lib/+/1012151/comment/af65d128_8110f1b0/,lajoskatona,False,False,1,"recheck
+nodefailure"
+e5233d6f_bbbd71ba,1016623,https://review.opendev.org/c/openstack/manila/+/1016623/comment/e5233d6f_bbbd71ba/,Goutham Pacha Ravi,False,False,1,"recheck
+
+POST_FAILURE"

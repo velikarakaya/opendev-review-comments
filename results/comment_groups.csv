@@ -1,11 +1,11 @@
 group,comments,total,changes_with_any,changes
-primary,all counted comments,14852,1884,3413
-primary,  human review,8259,1618,3413
+primary,all counted comments,14853,1884,3413
+primary,  human review,8260,1618,3413
 primary,"    of which AI-marked (KIRO, 'Automated review (')",158,43,3413
 primary,  automated review (review bots),926,152,3413
 primary,  author replies,5667,1229,3413
-merged,all counted comments,13172,1611,2866
-merged,  human review,7270,1390,2866
+merged,all counted comments,13173,1611,2866
+merged,  human review,7271,1390,2866
 merged,"    of which AI-marked (KIRO, 'Automated review (')",124,37,2866
 merged,  automated review (review bots),842,128,2866
 merged,  author replies,5060,1062,2866
@@ -14,8 +14,8 @@ abandoned,  human review,989,228,547
 abandoned,"    of which AI-marked (KIRO, 'Automated review (')",34,6,547
 abandoned,  automated review (review bots),84,24,547
 abandoned,  author replies,607,167,547
-open <=30 days,all counted comments,7501,1414,2759
-open <=30 days,  human review,4349,1191,2759
+open <=30 days,all counted comments,7502,1414,2759
+open <=30 days,  human review,4350,1191,2759
 open <=30 days,"    of which AI-marked (KIRO, 'Automated review (')",126,33,2759
 open <=30 days,  automated review (review bots),304,78,2759
 open <=30 days,  author replies,2848,889,2759

@@ -141,6 +141,22 @@ TASKS = [
             ["?", "Can't tell"],
         ],
     },
+    {
+        "key": "ci_commands",
+        "csv": "ci_commands_check.csv",
+        "title": "8. CI commands with more text",
+        "question": "This comment starts with a CI command (\"recheck\") and is not counted. Does the text "
+                    "after the command review the change, or only talk about CI?",
+        "id": "id",
+        "show": ["change", "author", "words_after"],
+        "text": "text",
+        "links": ["url"],
+        "labels": [
+            ["R", "Review: says something about the change itself (count it)"],
+            ["C", "Only CI: why it failed, logs, flaky tests, a fix elsewhere"],
+            ["?", "Can't tell"],
+        ],
+    },
 ]
 
 

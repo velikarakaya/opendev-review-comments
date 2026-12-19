@@ -71,6 +71,7 @@ python3 scripts/make_variables_check.py
 .venv/bin/python scripts/draw_cases.py
 python3 scripts/label_server.py
 python3 scripts/check_hand_labels.py
+.venv/bin/python scripts/check_ci_commands.py
 python3 -m unittest discover tests
 ```
 

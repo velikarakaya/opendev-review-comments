@@ -621,3 +621,15 @@ the 89 for review words ("looks good", "should", "nit", "please", "+1", "code", 
 1016366, "recheck / Thank you, looks good to me." The rule is kept; the limitation is 1
 comment.
 
+Veli's words: "can we include one also contained review text?" Chosen: "Yes, as a
+hand-checked exception" and "Save it as a script + labelling tab".
+
+- `REVIEW_DESPITE_COMMAND` in comment_rules.py lists comments that start with a CI command
+  but were found by hand to contain review; they count as review. First entry: 1016366's
+  comment 79eadfdf_a8634062. Primary count 14,852 -> 14,853.
+- `scripts/check_ci_commands.py` repeats the check above and writes the 89 multi-line ones
+  to data/november/ci_commands_check.csv; tab 8 of label_server.py shows them to be read
+  one by one (R = review, C = only CI). Those marked R are added to the list.
+- Not read by hand: the 831 with a reason on the same line (one-liners such as "recheck
+  post timeout") and the 1,207 with the command only.
+

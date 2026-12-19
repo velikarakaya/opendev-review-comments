@@ -36991,9 +36991,9 @@ f3782116_e5fc6e1d,https://review.opendev.org/c/openstack/watcher-specs/+/1016360
 **Suggestion**:
 Change line 209 from ``upgrades_parameters()`` to ``upgrade_parameters()`` to match the hook name defined in the dependency spec.",automated_review,False
 a430cd24_a6cb039d,https://review.opendev.org/c/openstack/requirements/+/1016361/comment/a430cd24_a6cb039d/,1016361,2026-11-19 12:00:16,patchset_level,/PATCHSET_LEVEL,Elod Illes,False,False,,"generated new-release patch, looks OK, fast-approving.",human_review,False
-79eadfdf_a8634062,https://review.opendev.org/c/openstack/ceilometer/+/1016366/comment/79eadfdf_a8634062/,1016366,2026-11-19 07:51:12,patchset_level,/PATCHSET_LEVEL,Matthias Runge,False,False,ci_command,"recheck
+79eadfdf_a8634062,https://review.opendev.org/c/openstack/ceilometer/+/1016366/comment/79eadfdf_a8634062/,1016366,2026-11-19 07:51:12,patchset_level,/PATCHSET_LEVEL,Matthias Runge,False,False,,"recheck
 
-Thank you, looks good to me.",ci_command,False
+Thank you, looks good to me.",human_review,False
 55b62252_f04d15c3,https://review.opendev.org/c/openstack/ceilometer/+/1016366/comment/55b62252_f04d15c3/,1016366,2026-11-19 15:58:32,inline,ceilometer/cache_utils.py,Takashi Kajinami,False,False,,"IIUC this isn't yet required in this specific code base, right ?
 Assuming this needs to be backported to stable branches can we migrate this part to the next change ?",human_review,False
 948b1398_00e9d5cd,https://review.opendev.org/c/openstack/ceilometer/+/1016366/comment/948b1398_00e9d5cd/,1016366,2026-11-19 16:01:36,inline,ceilometer/cache_utils.py,Takashi Kajinami,False,False,,Hmm this isn't even unused in the next change ?,human_review,False

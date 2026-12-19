@@ -21,6 +21,11 @@ BASE = "https://review.opendev.org"
 # Zuul commands: "recheck", "reverify", "regate", "check experimental" (the last three added
 # 2026-12-19), and third-party CI triggers "run-...".
 CI_COMMAND = re.compile(r"(?:recheck|reverify|regate)\b|check[ -]experimental\b|run-\S[^\n]*$", re.I)
+# Comments that start with a CI command but go on with review, found by hand
+# (scripts/check_ci_commands.py and its labelling tab). They count as review.
+REVIEW_DESPITE_COMMAND = {
+    "79eadfdf_a8634062",  # 1016366: "recheck / Thank you, looks good to me." (2026-12-19)
+}
 # Changes left out of the primary analysis (point 6), identified by account.
 AUTOMATED_OWNERS = {
     38816: "AI agent (Sword Nimi)",
@@ -112,7 +117,8 @@ def comment_rows(record):
             "author": redact(author.get("display_name") or author.get("name", "")),
             "is_bot": bot,
             "by_author": author["_account_id"] in authors,
-            "not_review": not_review_content(text, kind) or ("double_post" if double_post else ""),
+            "not_review": ("" if item["id"] in REVIEW_DESPITE_COMMAND else not_review_content(text, kind))
+                          or ("double_post" if double_post else ""),
             "text": redact(text),
         })
         rows[-1]["comment_kind"] = comment_kind(rows[-1], author["_account_id"])
