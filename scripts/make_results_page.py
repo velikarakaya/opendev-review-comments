@@ -63,7 +63,7 @@ def verdict(rho, p):
     return '<span class="yes">Supported</span>' if rho > 0 else '<span class="no">Opposite</span>'
 
 
-# Why each group is left out, as decided before any test (docs/analysis_plan.md, G5 and
+# Why each group was to be left out, as decided before any test; now a check (D03) (docs/analysis_plan.md, G5 and
 # Q3-Q5), and one example report of each group.
 LEFT_OUT = [
     ("OpenStack Release Bot", "Q3: “They are not human-authored, same logic as the AI agent.” "
@@ -144,11 +144,10 @@ def several(s):
 
 def facts(d, variables):
     """Numbers the page's text refers to, read from the data."""
-    primary = variables[variables.excluded.isna()]
     hand = json.loads((DATA / "hand_checks.json").read_text(encoding="utf-8")).get("h3b", {})
     short = dict(zip(variables.change.astype(str), variables.short_no_rationale))
     pairs = [(short[c], v["label"] == "N") for c, v in hand.items() if v.get("label") in ("Y", "L", "N")]
-    return {"words": int(primary[primary.short_message].message_words.max()),
+    return {"words": int(variables[variables.short_message].message_words.max()),
             "projects": pd.read_csv(DATA / "core_files.csv").project.nunique(),  # H4: 20+ reports
             "kappa": kappa(pairs),
             **dict(several_cutoffs(d[COUNT]))}
@@ -190,9 +189,8 @@ def main():
     # 1. Data
     merged = (changes.status == "MERGED").sum()
     left_out = variables.excluded.value_counts()
-    kinds = [("Comments by reviewers (people)", primary.human_comments.sum(), "counted"),
-             ("Comments by review bots (code review agents, linters)", primary.automated_review.sum(), "counted"),
-             ("Replies by the report's author", primary.author_replies.sum(), "counted"),
+    kinds = [("Review comments: by reviewers, review bots (code review agents, linters) and the report's author",
+              primary[COUNT].sum(), "counted"),
              ("CI commands typed by people (“recheck”, “run-…”)", primary.ci_commands.sum(), "not counted"),
              ("CI build results (bots reporting test runs)", primary.ci_status.sum(), "not counted")]
     kind_rows = [(esc(k), f"{n:,}", esc(c)) for k, n, c in kinds]
@@ -201,9 +199,7 @@ def main():
         ex = changes.set_index("change").loc[number]
         plural = lambda n, word: f"{n} {word}" + ("" if n == 1 else "s")
         example = (f'<a href="{esc(ex.url)}">{number}</a> “{esc(ex.subject)}”: '
-                   f"{plural(ex.comments, 'review comment')} ({ex.human_comments} by people, "
-                   f"{ex.automated_review} by review bots, {ex.author_replies} by the author), "
-                   f"{plural(ex.ci_status, 'CI result')}")
+                   f"{plural(ex.comments, 'review comment')}, {plural(ex.ci_status, 'CI result')}")
         left_rows.append((esc(group), f"{left_out[group]:,}", esc(reason), example))
 
     # 2. Distribution
@@ -235,12 +231,12 @@ def main():
     for _, r in tests.iterrows():
         r = r.copy()
         r["subset"] = subsets.get(r.test)
-        p, p_human = (r.p_holm, r.p_human_holm) if r.family == "holm" else (r.p, r.p_human)
+        p = r.p_holm if r.family == "holm" else r.p
         checks = sens[sens.test == r.test]
         kept = same_result(checks.same_direction, checks.significant, checks.primary_significant)
         held = f"{kept.sum()} of {len(checks)}" if len(checks) else "–"
         rows.append((f"<b>{esc(r.hypothesis)}</b>", result_in_words(compared[r.test], r, d), verdict(r.rho, p),
-                     verdict(r.rho_human, p_human), held,
+                     held,
                      "" if r.family == "holm" else "<small>exploratory</small>"))
     h7 = d.groupby("zuul_failed_any").comments_with_ci.apply(lambda c: (c >= 2).mean())
     typed = int((d.comments_with_ci - d[COUNT]).sum())
@@ -305,12 +301,13 @@ in November 2026, merged or abandoned. Downloaded with <code>scripts/download_al
 <div class="tiles"><div><span>{len(changes):,}</span>reports closed</div>
 <div><span>{merged:,}</span>merged</div><div><span>{len(changes) - merged:,}</span>abandoned</div>
 <div><span>{changes.project.nunique():,}</span>projects</div></div>
-<h3>Reports left out</h3>
-<p>Reports opened by bots or an AI agent are left out because no person wrote them, and
-“DNM” reports because they are test patches not meant to be merged. This was decided before
-any test, by account or title, never by the number of comments. That leaves
-<b>{len(primary):,} reports</b>. All {len(changes):,} are tested again as a check.</p>
-{table(["Left out", "Reports", "Reason (quoted from the decisions)", "Example"], left_rows)}
+<h3>Reports tested again without them</h3>
+<p>All <b>{len(primary):,} reports</b> are analysed. Before the tests, reports opened by bots or an
+AI agent were to be left out because no person wrote them, and “DNM” reports because they are test
+patches not meant to be merged (by account or title, never by the number of comments). After the
+first results this was changed (D03): all reports are the main analysis, and the
+{variables.excluded.isna().sum():,} reports without these groups are a check.</p>
+{table(["Group", "Reports", "First reason (quoted from the decisions)", "Example"], left_rows)}
 <h3>What counts as a review comment</h3>
 {table(["Comments on the {:,} reports".format(len(primary)), "Number", ""], kind_rows)}
 <p>All comments of every report, including CI results, are in
@@ -330,14 +327,14 @@ reports get. The groups in the figure start at these cut-offs.</p>
         ("hypotheses", "3. Hypotheses", f"""
 <p>Why do some reports get several comments? Written before any test (copied from DECISIONS.md).</p>
 {table(["", "", "Hypothesis"], hyp_rows)}
-<p class="note">Every hypothesis is tested on the review comments of section 1; the result on
-human comments only is shown next to it. H5 is checked by reading bot comments (section 5).</p>"""),
+<p class="note">Every hypothesis is tested on the review comments of section 1. H5 is checked by
+reading bot comments (section 5).</p>"""),
         ("decisions", "4. Decisions", f"""
 <p>How each thing is measured. The ID in the last column finds the decision, with the exact words and
 the reason, in <code>DECISIONS.md</code>.</p>
 {table(["", "Decision", "ID"], decision_rows)}"""),
         ("results", "5. Results", f"""
-{table(["", "What we compared", "Result", "Human comments only", "Holds in other checks", ""], rows)}
+{table(["", "What we compared", "Result", "Holds in other checks", ""], rows)}
 <p class="note"><b>Supported</b>: the difference goes the way the hypothesis says and is unlikely to be
 chance (p &lt; 0.05; for the six main tests, corrected for testing six at once).
 <b>Opposite</b>: it goes the other way. <b>Holds in other checks</b>: how often the same result

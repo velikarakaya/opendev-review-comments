@@ -2,18 +2,18 @@
 """Test the hypotheses, as fixed in DECISIONS.md.
 
 The count is `comments`: human review, automated review and the author's replies. Not
-counted: CI build results and CI commands such as "recheck" (decided 2026-12-19). Each test is also given on human comments
-only, as a second column.
+counted: CI build results and CI commands such as "recheck" (decided 2026-12-19). Comments by
+people only is a sensitivity check (sensitivity.py), not a second column (D07).
 
 Every table is made for the primary changes and again for each group of S1 and S2
 (merged, abandoned, open <=30, 31-365 and >365 days), in a `group` column. Writes:
   results/tests.csv           one Spearman test per hypothesis; Holm over the 6
-                              confirmatory tests (both columns), for the primary group only
+                              confirmatory tests, for the primary group only
   results/thresholds.csv      each predictor at each cut-off of "several" (descriptive)
   results/models.csv          hurdle models: logit for any comment, then zero-truncated
                               negative binomial for how many, SEs clustered by project
   results/h2.csv              comment density of very small against medium changes
-  results/comment_groups.csv  the comments counted, by kind, and the AI-marked ones (D2)
+  results/comment_groups.csv  the review comments counted, and the CI comments not counted
 
 Run from the repository root: .venv/bin/python scripts/analyse.py
 """
@@ -46,12 +46,12 @@ GROUPS = [
 ]
 
 
-def load(primary_only=True):
+def load():
     changes = pd.read_csv(DATA / "changes.csv")
     variables = pd.read_csv(DATA / "variables.csv")
     core = pd.read_csv(DATA / "core_files.csv")
     comments = pd.read_csv(DATA / "comments.csv", usecols=["change", "kind", "comment_kind", "not_review"])
-    counts = [COUNT, HUMAN, "automated_review", "author_replies", "ai_marked", "ci_commands", "ci_status"]
+    counts = [COUNT, HUMAN, "ci_commands", "ci_status"]
     d = variables.merge(changes[["change"] + counts], on="change").merge(core, on=["change", "project"], how="left")
 
     def per_change(rows):
@@ -69,7 +69,9 @@ def load(primary_only=True):
     d["log_hours"] = np.log1p(d.hours_to_first_review)
     # E2 (exploratory, after the first results): design specification projects.
     d["spec_project"] = d.project.str.endswith("-specs")
-    return d[d.excluded.isna()].copy() if primary_only else d
+    # D03 (changed 2026-12-19): all 4,202 reports are the main analysis. `excluded` names the
+    # release and proposal bots, the AI agent and DNM, left out only in a sensitivity check.
+    return d
 
 
 # Each test: name, hypothesis, predictor, which changes, family.
@@ -149,9 +151,8 @@ def spearman_tests(d, tests=TESTS, outcome=COUNT):
     for name, hyp, x, where, family in tests:
         s = subset(d, where)
         rho, p = spearman(s[x], s[outcome])
-        rho_h, p_h = spearman(s[x], s[HUMAN])
         row = {"test": name, "hypothesis": hyp, "predictor": x, "family": family, "changes": len(s),
-               "rho": round(rho, 3), "p": p, "rho_human": round(rho_h, 3), "p_human": p_h}
+               "rho": round(rho, 3), "p": p}
         if s[x].dtype == bool:  # mean and median count when the predictor is true and false
             for label, part in (("yes", s[s[x]]), ("no", s[~s[x]])):
                 row[f"n_{label}"] = len(part)
@@ -164,7 +165,6 @@ def spearman_tests(d, tests=TESTS, outcome=COUNT):
 def holm(t):
     family = t.family == "holm"
     t.loc[family, "p_holm"] = multipletests(t.loc[family, "p"], method="holm")[1]
-    t.loc[family, "p_human_holm"] = multipletests(t.loc[family, "p_human"], method="holm")[1]
     return t
 
 
@@ -272,12 +272,10 @@ def h2(d):
 
 
 def comment_groups(d):
-    """The comments counted, by kind. AI-marked comments (D2) are inside human review."""
-    groups = [("all counted comments", d[COUNT]),
-              ("  human review", d[HUMAN]),
-              ("    of which AI-marked (KIRO, 'Automated review (')", d.ai_marked),
-              ("  automated review (review bots)", d.automated_review),
-              ("  author replies", d.author_replies)]
+    """Review comments (counted, one count: D07) and the CI comments that are not counted."""
+    groups = [("review comments (counted)", d[COUNT]),
+              ("CI commands typed by people (not counted)", d.ci_commands),
+              ("CI build results (not counted)", d.ci_status)]
     return pd.DataFrame([{"comments": name, "total": int(c.sum()), "changes_with_any": int((c > 0).sum()),
                           "changes": len(d)} for name, c in groups])
 
@@ -303,7 +301,7 @@ def main():
     pd.set_option("display.width", 200)
     t = pd.concat(tables["tests"])
     print(f"{len(data)} primary changes; tables written to {OUT}/")
-    print(t[t.group == "primary"][["test", "changes", "rho", "p", "p_holm", "rho_human", "mean_yes", "mean_no"]]
+    print(t[t.group == "primary"][["test", "changes", "rho", "p", "p_holm", "mean_yes", "mean_no"]]
           .to_string(index=False))
     m = pd.concat(tables["models"])
     if "note" in m:

@@ -650,3 +650,73 @@ of failures counts".
   (at least 76, e.g. "I noticed Zuul failed, I think you hit bug(s)"), so the same kind of
   text should not depend on its first word.
 
+
+## Decision list checked (decided by Veli, 2026-12-19, after the first results)
+
+Veli read the 30 decisions in tab 0 (24 kept, 3 to change, 3 unsure). Changes:
+
+- **D11 and D12, CI commands with text after them: no exceptions.** Veli asked: "the
+  comments on patchset as ci's should we consider them or not? is there common practice
+  with its source." Answer: "no exceptions, follow the papers and we can use them as
+  supporting point to our decisions." A comment that starts with a CI command is a CI
+  command as a whole, reason included. This replaces the two sections above: the
+  exception for 1016366 is removed (primary count 14,853 -> 14,852), the rule "analysis
+  of failures counts" is dropped, and tab 8 is removed (the 27 labels stay in
+  hand_checks.json, unused). Supporting sources, read in full text:
+  - OpenStack Project Team Guide, "How to Handle Test Failures"
+    (https://docs.openstack.org/project-team-guide/testing.html): "Please do not **EVER**
+    simply `recheck` without a reason"; "comment on the patch the recheck command and a
+    reason"; "The gold standard for recheck commands is `recheck bug #XXXXXXX`". The reason
+    after a recheck is asked for by the CI process.
+  - Maipradit, Wang, Thongtanunam, Kula, Kamei, McIntosh, "Repeated Builds During Code
+    Review: An Empirical Study of the OpenStack Community", ASE 2023, section IV.A: rechecks
+    are found with the regular expression `(?:recheck)` on comments after a build failure
+    and studied as requests to repeat the build; the text after it is not separated.
+  - Brus, Maipradit, Barr, McIntosh, "Rechecking Recheck Requests in Continuous
+    Integration: An Empirical Study of OpenStack", ASE 2025, step DC-3: "we search for
+    user-initiated comments that contain the term 'recheck'"; a comment is a recheck
+    request "if it receives a response from a bot". Again the whole comment is a request.
+  - Known limitation kept: counted comments that do not start with a command can still talk
+    about CI failures (at least 76 found earlier).
+- **D07, one count.** Veli: "if we are not separating review comments by people or review
+  bots just put thme as review comment, do not separate auhtor repiles review bots and
+  people". Chosen: "Keep it as a sensitivity check". The page and the tests show one count,
+  "review comments"; people only is the sensitivity variant "people only (no review bots,
+  no author replies)". It gives the same verdict as the main count on all 6 main tests.
+- **D09, AI-marked comments.** Veli: "if it is not affecting our pipeline and empirical study
+  we can just keep them as review comments". Chosen: "Drop the flag and its line". The 158
+  stay review comments; the `ai_marked` column and its table line are removed. No result
+  changes.
+- **D03, the main set.** Chosen: "D03: test all 4,202 as main". This changes a decision made
+  before the tests: all 4,202 reports become the main analysis and the 3,413 without the
+  release and proposal bots, the AI agent and DNM become a sensitivity check.
+- **Thresholds after D03.** Chosen: "Recompute on 4,202". The H3b short-message cut-off is
+  now the lowest quarter of all 4,202 messages: 22 words (26 on the 3,413). Against Veli's 50
+  hand labels its kappa is now 0.63 (was 0.55); subject only stays 0.54. By the rule in "H3b
+  definitions" (kappa >= 0.6) H3b could become confirmatory; it stays exploratory until Veli
+  decides. The H4 projects (20+ reports) were already counted on all 4,202 reports
+  (clone_repos.py), so the 46 projects do not change. "Several" is now 2+ / 4+ / 11+ / 17+;
+  H2 groups are 1-5 and 6-127 lines.
+- **Claude's calls D15, D19, D21, D25, D27.** Chosen: "Keep all of them".
+- **Sources to look for:** D18 (core = top 10% of files), D20 (newcomer < 3 changes), D06
+  (author replies count).
+
+### Sources found for D20, D06 and D18 (2026-12-19, read in full text)
+
+- **D20 newcomer (< 3 earlier changes): supported.** Kovalenko and Bacchelli, "Code review
+  for newcomers: is it different?", CHASE 2018 (Qt, Eclipse, OpenStack on Gerrit): "We
+  consider newcomers the developers who are making their first, second, or third ever
+  contribution to a project." They chose a small fixed number because the contribution
+  counts are right-skewed. https://sback.it/publications/chase2018.pdf
+- **D06 author replies counted: prior work does it the other way.** Thongtanunam, McIntosh,
+  Hassan and Iida, "Review Participation in Modern Code Review", EMSE 2017 (Android, Qt,
+  OpenStack), section 3.2.2: to measure reviewer participation "we need to remove the
+  messages that are left by automated quality gating tools ... or written by the patch
+  author." McIntosh, Kamei, Adams and Hassan, EMSE 2016, measure discussion length as
+  "# non-automated comments", normalised by churn. Our sensitivity check "people only (no
+  review bots, no author replies)" is the Thongtanunam et al. definition; it gives the same
+  verdict on all 6 main tests.
+- **D18 core = top 10% most changed files: no direct source found.** The closest is
+  Thongtanunam, McIntosh, Hassan and Iida, "Investigating Code Review Practices in
+  Defective Files", MSR 2015 (Qt): "risky files" are files with defects in the prior
+  release, a different definition (defects, not change frequency).

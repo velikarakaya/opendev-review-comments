@@ -35,10 +35,9 @@ python3 scripts/export_discussions.py
    `not_review`), file, line, patch set and the comment it replies to. Emails are removed.
    Read it with `json.load(gzip.open("data/november/discussions.json.gz", "rt"))`.
 4. The fourth draws `figures/comment_distribution.png`: the review comments per report
-   (the `comments` column) for the changes in the primary analysis, and
+   (the `comments` column) for all 4,202 reports, and
    `figures/comment_concentration.png`: how unequal the counts are (Lorenz curve with the
-   Gini, and the share of reports with at least k comments on log scales). Add `--all` to draw `figures/comment_distribution_all.png` for every change,
-   or `--total` to draw `figures/comment_distribution_total.png` for the unfiltered total
+   Gini, and the share of reports with at least k comments on log scales). Add `--total` to draw `figures/comment_distribution_total.png` for the unfiltered total
    comment counts across all 4,202 reports without separating human, author, or bot
    comments. It needs the packages in `requirements.txt`, installed in a local environment:
 
@@ -110,10 +109,10 @@ python3 -m unittest discover tests
 ```
 
 Runs the tests fixed in DECISIONS.md and writes `results/`. Every table is made for the
-3,413 primary changes and again for merged, abandoned, and open <=30, 31-365 and >365
+4,202 changes (D03) and again for merged, abandoned, and open <=30, 31-365 and >365
 days (the `group` column):
-`tests.csv` (one Spearman test per hypothesis on `comments`, with human comments only as
-a second column, Holm over the 6 confirmatory tests in both columns), `thresholds.csv` (each predictor at the "several" cut-offs taken from
+`tests.csv` (one Spearman test per hypothesis on `comments`, Holm over the 6
+confirmatory tests; people only is a sensitivity check), `thresholds.csv` (each predictor at the "several" cut-offs taken from
 the data: above the median, top quarter, top tenth and top 5%; descriptive), `models.csv` (hurdle models: a logit for any comment, then a zero-truncated
 negative binomial for how many, standard errors clustered by project; the main model, H4 and
 H8), `h2.csv` and `comment_groups.csv` (the counted comments by kind).

@@ -64,8 +64,7 @@ def details(r):
     return "\n".join([
         f"{r.subject}",
         "",
-        f"Review comments: {r[COUNT]}  (people {r.human_comments}, review bots {r.automated_review}, "
-        f"author {r.author_replies})",
+        f"Review comments: {r[COUNT]}",
         f"Not counted: {r.ci_commands} CI commands (\"recheck\", \"run-...\"), {r.ci_status} CI results",
         f"Status: {r.status}, open {r.days_open:.0f} days",
         f"Size: {r.lines_first} lines changed ({r.added_first} added, {r.deleted_first} deleted) in "
@@ -159,8 +158,9 @@ def draw_h5(discussions, rng):
 def main():
     discussions = json.load(gzip.open(DATA / "discussions.json.gz", "rt", encoding="utf-8"))
     changes = pd.read_csv(DATA / "changes.csv", usecols=["change", "url", "subject", "status"])
-    everything = (load(primary_only=False).drop(columns=["status"]).merge(changes, on="change")
+    everything = (load().drop(columns=["status"]).merge(changes, on="change")
                   .merge(bot_line_flags(discussions), on="change"))
+    # The 16 cases were drawn from the 3,413 reports of the first main set and stay fixed (D29).
     d = everything[everything.excluded.isna()].copy()
     rng = random.Random(SEED)
     cases, values = draw_cases(d, everything, rng)

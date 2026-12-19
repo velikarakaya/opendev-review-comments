@@ -21,11 +21,8 @@ BASE = "https://review.opendev.org"
 # Zuul commands: "recheck", "reverify", "regate", "check experimental" (the last three added
 # 2026-12-19), and third-party CI triggers "run-...".
 CI_COMMAND = re.compile(r"(?:recheck|reverify|regate)\b|check[ -]experimental\b|run-\S[^\n]*$", re.I)
-# Comments that start with a CI command but go on with review, found by hand
-# (scripts/check_ci_commands.py and its labelling tab). They count as review.
-REVIEW_DESPITE_COMMAND = {
-    "79eadfdf_a8634062",  # 1016366: "recheck / Thank you, looks good to me." (2026-12-19)
-}
+# A comment that starts with a CI command is a CI command as a whole, with no exceptions
+# (decided 2026-12-19, as in Maipradit et al. 2023 and Brus et al. 2025; DECISIONS.md).
 # Changes left out of the primary analysis (point 6), identified by account.
 AUTOMATED_OWNERS = {
     38816: "AI agent (Sword Nimi)",
@@ -36,8 +33,6 @@ DNM = re.compile(r"DNM|do not merge", re.I)
 
 # Automated accounts whose change messages are review text, not CI status (R1).
 REVIEW_AGENTS = {38903: "Archon [review agent]"}
-# Comments that start with an AI tool's fixed marker (M1 KIRO, M2 "Automated review (").
-AI_MARKER = re.compile(r"KIRO[\w-]*(?: Comment)?:|KIRO-holistic|Automated review \(")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 # Accounts that say they are automated. Whole words only: "bot" is part of real surnames.
@@ -117,12 +112,10 @@ def comment_rows(record):
             "author": redact(author.get("display_name") or author.get("name", "")),
             "is_bot": bot,
             "by_author": author["_account_id"] in authors,
-            "not_review": ("" if item["id"] in REVIEW_DESPITE_COMMAND else not_review_content(text, kind))
-                          or ("double_post" if double_post else ""),
+            "not_review": not_review_content(text, kind) or ("double_post" if double_post else ""),
             "text": redact(text),
         })
         rows[-1]["comment_kind"] = comment_kind(rows[-1], author["_account_id"])
-        rows[-1]["ai_marked"] = bool(AI_MARKER.match(text.strip()))
 
     for file, comments in record["inline_comments"].items():
         kind = "patchset_level" if file == "/PATCHSET_LEVEL" else "inline"
@@ -226,7 +219,6 @@ def summarise(record, rows):
         "ci_status": sum(r["comment_kind"] == "ci_status" for r in rows),
         "ci_commands": sum(r["comment_kind"] == "ci_command" for r in rows),
         "author_replies": sum(r["comment_kind"] == "author_reply" for r in rows),
-        "ai_marked": sum(r["ai_marked"] and r["comment_kind"] == "human_review" for r in rows),
         "inline_all": every[True],
         "inline_human": human[True],
         "change_level_all": every[False],

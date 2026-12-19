@@ -190,10 +190,10 @@ class Rows(unittest.TestCase):
                          {"r1": "ci_command", "r2": "ci_command", "q": "human_review"})
         self.assertEqual([r["id"] for r in rows if is_human_review(r)], ["q"])
 
-    def test_hand_checked_exception_counts_as_review(self):
+    def test_ci_command_with_text_after_it_is_not_counted(self):
         rows = comment_rows(self.record({}, [
             self.message("79eadfdf_a8634062", self.REVIEWER, "Patch Set 1:\n\nrecheck\n\nThank you, looks good to me.")]))
-        self.assertEqual(rows[0]["comment_kind"], "human_review")
+        self.assertEqual(rows[0]["comment_kind"], "ci_command")
 
     def test_bot_copies_are_not_double_posts(self):
         bot = {"_account_id": 9, "name": "Intel NFV CI"}

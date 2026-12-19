@@ -151,7 +151,7 @@ def plot_concentration(counts, cutoffs, out):
         axis.spines[["top", "right"]].set_visible(False)
         axis.spines[["left", "bottom"]].set_color("#cccccc")
         axis.tick_params(colors=INK, labelsize=12)
-    figure.text(0.01, 0.015, f"{n:,} reports, primary analysis. Dots on the right: the cut-offs of "
+    figure.text(0.01, 0.015, f"{n:,} reports. Dots on the right: the cut-offs of "
                 "\"several\" (above the median, top quarter, top tenth, top 5%).", color=MUTED, fontsize=11.5)
     figure.tight_layout(rect=(0, 0.06, 1, 1), w_pad=4)
     figure.savefig(out, dpi=160, facecolor="white")
@@ -162,8 +162,6 @@ def plot_concentration(counts, cutoffs, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=Path("data/november/changes.csv"))
-    parser.add_argument("--all", action="store_true",
-                        help="all changes, instead of the primary analysis (sensitivity)")
     parser.add_argument("--total", action="store_true",
                         help="unfiltered total comments across all closed reports (no split)")
     args = parser.parse_args()
@@ -174,14 +172,11 @@ def main():
         plot_total(counts, Path("figures/comment_distribution_total.png"))
         return
 
-    out = Path("figures/comment_distribution" + ("_all" if args.all else "") + ".png")
+    out = Path("figures/comment_distribution.png")
     with args.input.open(newline="", encoding="utf-8") as handle:
-        rows = [r for r in csv.DictReader(handle) if args.all or not r["excluded"]]
-    counts = [int(r["comments"]) for r in rows]
-    # Groups: 0, 1, then split at the cut-offs of "several", taken from the primary reports.
-    with args.input.open(newline="", encoding="utf-8") as handle:
-        primary = [int(r["comments"]) for r in csv.DictReader(handle) if not r["excluded"]]
-    cutoffs = several_cutoffs(primary)
+        counts = [int(r["comments"]) for r in csv.DictReader(handle)]  # all 4,202 (D03)
+    # Groups: 0, 1, then split at the cut-offs of "several".
+    cutoffs = several_cutoffs(counts)
     edges = [0, 1] + [k for _, k in cutoffs]
     bins = [(low, high - 1) for low, high in zip(edges, edges[1:])] + [(edges[-1], None)]
     names = [bin_name(low, high) for low, high in bins]
@@ -198,8 +193,7 @@ def main():
     axis.tick_params(axis="y", length=0, labelsize=11, labelcolor=INK)
     axis.spines[["top", "right", "bottom"]].set_visible(False)
     axis.spines["left"].set_color("#cccccc")
-    which = "all" if args.all else "primary analysis"
-    axis.set_title(f"Review comments per report ({len(counts):,} reports, {which})",
+    axis.set_title(f"Review comments per report ({len(counts):,} reports)",
                    loc="left", color=INK, fontsize=14, pad=12)
     figure.text(0.02, 0.02, color=MUTED, fontsize=10, s=(
         f"Reports closed on OpenDev in November 2026. {sum(counts):,} comments; median "
@@ -210,8 +204,7 @@ def main():
     out.parent.mkdir(exist_ok=True)
     figure.savefig(out, dpi=160, facecolor="white")
 
-    if not args.all:
-        plot_concentration(counts, cutoffs, Path("figures/comment_concentration.png"))
+    plot_concentration(counts, cutoffs, Path("figures/comment_concentration.png"))
     for name, value in zip(names, values):
         print(f"{name:>6} {value:6,} ({value / len(counts):5.1%})")
     for label, k in cutoffs:

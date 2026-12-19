@@ -1,31 +1,19 @@
 group,comments,total,changes_with_any,changes
-primary,all counted comments,14853,1884,3413
-primary,  human review,8260,1618,3413
-primary,"    of which AI-marked (KIRO, 'Automated review (')",158,43,3413
-primary,  automated review (review bots),926,152,3413
-primary,  author replies,5667,1229,3413
-merged,all counted comments,13173,1611,2866
-merged,  human review,7271,1390,2866
-merged,"    of which AI-marked (KIRO, 'Automated review (')",124,37,2866
-merged,  automated review (review bots),842,128,2866
-merged,  author replies,5060,1062,2866
-abandoned,all counted comments,1680,273,547
-abandoned,  human review,989,228,547
-abandoned,"    of which AI-marked (KIRO, 'Automated review (')",34,6,547
-abandoned,  automated review (review bots),84,24,547
-abandoned,  author replies,607,167,547
-open <=30 days,all counted comments,7502,1414,2759
-open <=30 days,  human review,4350,1191,2759
-open <=30 days,"    of which AI-marked (KIRO, 'Automated review (')",126,33,2759
-open <=30 days,  automated review (review bots),304,78,2759
-open <=30 days,  author replies,2848,889,2759
-open 31-365 days,all counted comments,6252,370,514
-open 31-365 days,  human review,3264,336,514
-open 31-365 days,"    of which AI-marked (KIRO, 'Automated review (')",32,10,514
-open 31-365 days,  automated review (review bots),578,67,514
-open 31-365 days,  author replies,2410,270,514
-open >365 days,all counted comments,1099,100,140
-open >365 days,  human review,646,91,140
-open >365 days,"    of which AI-marked (KIRO, 'Automated review (')",0,0,140
-open >365 days,  automated review (review bots),44,7,140
-open >365 days,  author replies,409,70,140
+primary,review comments (counted),16701,2349,4202
+primary,CI commands typed by people (not counted),2327,1016,4202
+primary,CI build results (not counted),29057,4136,4202
+merged,review comments (counted),14933,2047,3554
+merged,CI commands typed by people (not counted),1965,917,3554
+merged,CI build results (not counted),25601,3554,3554
+abandoned,review comments (counted),1768,302,648
+abandoned,CI commands typed by people (not counted),362,99,648
+abandoned,CI build results (not counted),3456,582,648
+open <=30 days,review comments (counted),9302,1869,3499
+open <=30 days,CI commands typed by people (not counted),1412,750,3499
+open <=30 days,CI build results (not counted),19275,3434,3499
+open 31-365 days,review comments (counted),6300,380,553
+open 31-365 days,CI commands typed by people (not counted),771,208,553
+open 31-365 days,CI build results (not counted),7582,552,553
+open >365 days,review comments (counted),1099,100,150
+open >365 days,CI commands typed by people (not counted),144,58,150
+open >365 days,CI build results (not counted),2200,150,150

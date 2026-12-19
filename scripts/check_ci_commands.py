@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Check the comments that start with a CI command ("recheck", ...) but carry more text.
 
-The rules leave such a comment out of the count whole. This lists, for the primary
-reports, every change-level comment by a person that starts with a CI command, sorts them
-into three groups, and writes the ones with more lines after the command to
-data/november/ci_commands_check.csv, to be read by hand in label_server.py. A comment
-found to contain review goes into REVIEW_DESPITE_COMMAND in comment_rules.py.
+The rules leave such a comment out of the count whole, with no exceptions (decided
+2026-12-19, as in Maipradit et al. 2023 and Brus et al. 2025). This lists every
+change-level comment by a person that starts with a CI command, sorts them into three
+groups (command only, a reason on the same line, more lines), and writes the ones with
+more lines to data/november/ci_commands_check.csv, so the report can say what was left out.
 
 Run from the repository root: .venv/bin/python scripts/check_ci_commands.py
 """

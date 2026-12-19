@@ -195,6 +195,158 @@
    "saved_at": "2026-12-19 13:44:04"
   }
  },
+ "decisions": {
+  "D01": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:51:02"
+  },
+  "D02": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:51:06"
+  },
+  "D03": {
+   "label": "?",
+   "note": "",
+   "saved_at": "2026-12-19 13:51:21"
+  },
+  "D04": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:51:32"
+  },
+  "D05": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:51:46"
+  },
+  "D06": {
+   "label": "K",
+   "note": "they are author replies and also review comments",
+   "saved_at": "2026-12-19 13:52:20"
+  },
+  "D07": {
+   "label": "C",
+   "note": "if we are not separating review comments by people or review bots just put thme as review comment, do not separate auhtor repiles review bots and people",
+   "saved_at": "2026-12-19 13:54:12"
+  },
+  "D08": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:54:24"
+  },
+  "D09": {
+   "label": "C",
+   "note": "what does it affecting in the pipeline right now, if it is not affecting our pipeline and empirical study we can just keep them as review comments",
+   "saved_at": "2026-12-19 13:55:16"
+  },
+  "D10": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:55:24"
+  },
+  "D11": {
+   "label": "C",
+   "note": "there many be other expections",
+   "saved_at": "2026-12-19 13:55:45"
+  },
+  "D12": {
+   "label": "?",
+   "note": "",
+   "saved_at": "2026-12-19 13:56:12"
+  },
+  "D13": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:56:20"
+  },
+  "D14": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:56:40"
+  },
+  "D15": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:56:47"
+  },
+  "D16": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:56:55"
+  },
+  "D17": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:57:01"
+  },
+  "D18": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:57:10"
+  },
+  "D19": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:57:19"
+  },
+  "D20": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:57:23"
+  },
+  "D21": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:57:35"
+  },
+  "D22": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:57:38"
+  },
+  "D23": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:57:50"
+  },
+  "D24": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:57:55"
+  },
+  "D25": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:58:01"
+  },
+  "D26": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:58:08"
+  },
+  "D27": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:58:13"
+  },
+  "D28": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:58:23"
+  },
+  "D29": {
+   "label": "?",
+   "note": "",
+   "saved_at": "2026-12-19 13:58:40"
+  },
+  "D30": {
+   "label": "K",
+   "note": "",
+   "saved_at": "2026-12-19 13:58:46"
+  }
+ },
  "h3b": {
   "1003643": {
    "label": "Y",

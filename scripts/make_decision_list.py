@@ -3,21 +3,22 @@
 reviewed in tab 0 of label_server.py. The full record, with Veli's words, is DECISIONS.md.
 
 when: "before tests" (before any hypothesis test ran) or "after first results".
-who:  "Veli" or "Claude's call" (proposed by Claude, open to change).
+who:  "Veli" or "Claude's call, kept by Veli" (proposed by Claude, approved in the decision list check).
 """
 import csv
 from pathlib import Path
 
 B, A = "before tests", "after first results"
-V, C = "Veli", "Claude's call"
+V, C = "Veli", "Claude's call, kept by Veli 2026-12-19"
 ROWS = [
     # id, topic, decision, when, who, record (section of DECISIONS.md)
     ("D01", "Data", "A report is a Gerrit change, merged or abandoned, closed 2026-11-01 to 2026-12-01 (UTC). "
      "Closing time: the submit time (merged) or the last abandon message (abandoned). 4,202 reports.", B, V, "1"),
     ("D02", "Data", "All OpenDev projects (435), no subset.", B, V, "3"),
-    ("D03", "Data", "Left out of the main analysis, by account or title: OpenStack Release Bot (324), "
-     "OpenStack Proposal Bot (98), the AI agent Sword Nimi (289), titles with DNM / do not merge (78). "
-     "3,413 reports remain. All 4,202 are tested again as a check.", B, V, "6"),
+    ("D03", "Data", "All 4,202 reports are the main analysis. Tested again without OpenStack Release Bot "
+     "(324), OpenStack Proposal Bot (98), the AI agent Sword Nimi (289) and DNM titles (78): 3,413 reports. "
+     "(Before the tests these were to be left out; changed by Veli.)", "before tests; changed after", V,
+     "6; Decision list checked"),
     ("D04", "What a comment is", "A comment is written text: inline comments, change-level comments and text "
      "typed in change messages. Votes with no text and Gerrit's own events ('Uploaded patch set 2') are not "
      "comments.", B, V, "2"),
@@ -26,36 +27,35 @@ ROWS = [
      "('Build failed'). All 81 bot accounts checked by hand.", B, V, "2, Hand checks"),
     ("D06", "What a comment is", "The author is the change's owner or whoever uploaded the patch set commented "
      "on. Their comments are 'author replies'.", B, V, "2"),
-    ("D07", "What is counted", "The count used everywhere = review comments by people + review bots (Archon, "
-     "linter line comments) + the author's replies. People-only is shown as a second column.", A, V,
-     "One count for all hypotheses"),
+    ("D07", "What is counted", "One count, 'review comments': by people, review bots (Archon, linter line comments) "
+     "and the author, not split. People only is a sensitivity check.", A, V,
+     "One count for all hypotheses; Decision list checked"),
     ("D08", "What is counted", "Short replies count: 'Done', 'LGTM', 'Thanks', emoji, pings, links, process "
      "notes (C1-C12). Double posts count (3 comments).", B, V, "6"),
-    ("D09", "What is counted", "Comments marked as AI-written ('KIRO Comment:', 'Automated review (') stay "
-     "in the people count and are flagged (158).", B, V, "AI group, Hand checks"),
+    ("D09", "What is counted", "Comments marked as AI-written ('KIRO Comment:', 'Automated review (', 158) "
+     "are review comments like any other; no flag.", "before tests; changed after", V,
+     "AI group; Decision list checked"),
     ("D10", "What is counted", "Not counted: CI results from bots, and CI commands typed by people: "
-     "'recheck', 'reverify', 'regate', 'check experimental', 'run-...' (2,126 in the main reports). "
+     "'recheck', 'reverify', 'regate', 'check experimental', 'run-...' (2,327 in all reports). "
      "'Including CI commands' is a sensitivity check.", A, V, "recheck is not counted; More CI commands"),
-    ("D11", "What is counted", "A comment that starts with a CI command is left out whole, even with text "
-     "after it. Exception checked by hand: 1016366 ('recheck / Thank you, looks good to me.') counts.", A, V,
-     "Check: CI commands that carry review text"),
-    ("D12", "What is counted", "OPEN: should a 'recheck' followed by the person's own analysis of the failure "
-     "count as review? Chosen rule 'analysis of failures counts' (tab 8), on hold: how to apply it without "
-     "an arbitrary threshold is not decided.", A, V, "Labelling rule for CI commands with more text"),
+    ("D11", "What is counted", "A comment that starts with a CI command is a CI command as a whole, with the "
+     "text after it (the reason OpenStack asks for), no exceptions. As in Maipradit et al. 2023 and Brus et "
+     "al. 2025, and the OpenStack Project Team Guide.", A, V, "Decision list checked"),
     ("D13", "Several", "'Several' is taken from the data: more than the median report (2+), the top quarter "
-     "(4+), the top tenth (11+), the top 5% (21+). The tests use the full count, so they do not depend on it.",
+     "(4+), the top tenth (11+), the top 5% (17+), of all 4,202. The tests use the full count, so they do not depend on it.",
      A, V, "Several from the data"),
     ("D14", "H1, H2 size", "Size = lines added + deleted, and files, on patch set 1 (the version reviewers "
      "saw first), without translation, lock, generated and vendored files. Final patch set as a check.",
      B, V, "7, H1"),
-    ("D15", "H2", "Very small = lowest quarter of lines (1-8), medium = middle half (9-120); 0-line reports "
+    ("D15", "H2", "Very small = lowest quarter of lines (1-5), medium = middle half (6-127); 0-line reports "
      "left out. Compared by comments per changed line.", B, C, "Code review 1 (2)"),
     ("D16", "H3a tests", "Test file = a test/tests folder, a file starting test_ or ending _test, tests.py. "
      "Only reports that change code are compared (docs, YAML, release notes = no code; YAML as code is a "
      "check).", B, V, "7"),
-    ("D17", "H3b message", "Short = 26 words or fewer (lowest quarter) and no bug link; second rule: subject "
-     "line only. Both agreed too weakly with your 50 hand labels (kappa 0.55, 0.54 < 0.6), so H3b is "
-     "exploratory.", B, V, "H3b definitions"),
+    ("D17", "H3b message", "Short = the lowest quarter of all 4,202 messages (22 words or fewer; 26 on the "
+     "3,413) and no bug link; second rule: subject line only. Against your 50 hand labels: kappa 0.63 "
+     "(22 words) and 0.54 (subject only). H3b is exploratory: kept so until you decide.", B, V,
+     "H3b definitions; Decision list checked"),
     ("D18", "H4 core files", "Core = the 10% of code files changed most often in the project in the 12 "
      "months before the report, ties included; only the 46 projects with 20+ reports; the report's code "
      "files on patch set 1. Any file, and 'touches any core file', are checks.", B, V, "K1-K3, T1"),
@@ -78,7 +78,7 @@ ROWS = [
      "D3, Q8, Q9"),
     ("D25", "Tests", "The count part of the model starts from a plain negative binomial (otherwise the H4 model "
      "failed); same estimates where both work.", A, C, "recheck is not counted"),
-    ("D26", "Checks", "Every main test is repeated: all 4,202 reports, final patch set, inline only, including "
+    ("D26", "Checks", "Every main test is repeated: without bots, AI agent and DNM (3,413), people only, final patch set, inline only, including "
      "CI commands, main branch only, YAML as code, H4 any file / touches core, H6 OpenDev-wide, H7 final "
      "patch set, merged only, abandoned only, open <=30 / 31-365 / >365 days; the model as plain NB and with "
      "project fixed effects.", B, V, "S1, S2, G1-G5"),
@@ -90,7 +90,8 @@ ROWS = [
      "recheck, as when drawn), 'goes against' = the situation with 0 comments. Drawn with seed 20261223 and "
      "now fixed.", "before tests; kept after", V, "Case studies; recheck"),
     ("D30", "Cases", "H5 cases and the 20 H5 bot comments (7 Archon, 7 teim-ci, 6 Zuul) come from all 4,202 "
-     "reports, because almost all Archon comments are on the AI agent's reports.", B, C, "Case studies"),
+     "reports (now the main set), because almost all Archon comments are on the AI agent's reports.", B, C,
+     "Case studies"),
 ]
 
 

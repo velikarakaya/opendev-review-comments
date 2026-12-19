@@ -213,8 +213,8 @@ def main():
 
     with (OUT / "changes.csv").open(newline="", encoding="utf-8") as handle:
         excluded = {int(r["change"]): r["excluded"] for r in csv.DictReader(handle)}
-    words = sorted(r["message_words"] for r in out if not excluded[r["change"]])
-    q25 = words[(len(words) - 1) // 4]  # lowest quartile of the primary changes
+    words = sorted(r["message_words"] for r in out)
+    q25 = words[(len(words) - 1) // 4]  # lowest quartile of all 4,202 changes (D03, D17)
     for r in out:
         r["excluded"] = excluded[r["change"]]
         r["short_message"] = r["message_words"] <= q25

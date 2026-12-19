@@ -156,23 +156,6 @@ TASKS = [
             ["?", "Can't tell"],
         ],
     },
-    {
-        "key": "ci_commands",
-        "csv": "ci_commands_check.csv",
-        "title": "8. CI commands with more text",
-        "question": "This comment starts with a CI command (\"recheck\") and is not counted. R if the person "
-                    "reviews the change, or explains in their own words a failure and whether this change "
-                    "causes it. C if it is only a short label, pasted logs, 'CI is back' or a fix elsewhere.",
-        "id": "id",
-        "show": ["change", "author", "words_after"],
-        "text": "text",
-        "links": ["url"],
-        "labels": [
-            ["R", "Review or analysis: judges the change, or explains the failure and whether this change causes it"],
-            ["C", "Only CI: a short label, pasted logs without explanation, 'CI is back', a link to a fix elsewhere"],
-            ["?", "Can't tell"],
-        ],
-    },
 ]
 
 

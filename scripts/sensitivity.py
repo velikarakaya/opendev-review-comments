@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
-from analyse import COUNT, MODEL, OUT, TESTS, hurdle, load, spearman_tests
+from analyse import COUNT, HUMAN, MODEL, OUT, TESTS, hurdle, load, spearman_tests
 
 CONFIRMATORY = [t for t in TESTS if t[4] == "holm"]
 
@@ -30,15 +30,16 @@ def swap(d, **columns):
     return d
 
 
-def variants(d, everything):
+def variants(d):
     """(name, decision, data, tests) for every Spearman sensitivity run."""
     yield "primary", "", d, CONFIRMATORY
-    yield "all 4,202 changes", "G5", everything, CONFIRMATORY
+    yield "without bots, AI agent and DNM (3,413)", "D03", d[d.excluded.isna()], CONFIRMATORY
     final = swap(d, lines_first="lines_final", files_first="files_final",
                  no_test_first="no_test_final", no_code_first="no_code_final")
     yield "final patch set", "H1, Q6", final, CONFIRMATORY
     yield "inline comments only", "G2", swap(d, **{COUNT: "comments_inline"}), CONFIRMATORY
     yield "including CI commands", "G1, R1", swap(d, **{COUNT: "comments_with_ci"}), CONFIRMATORY
+    yield "people only (no review bots, no author replies)", "D07", swap(d, **{COUNT: HUMAN}), CONFIRMATORY
     yield "master/main only", "Q11", d[d.branch_main], CONFIRMATORY
     yield "YAML as code", "section 7", swap(d, no_code_first="no_code_first_yaml_as_code"), only("H3a")
     yield "H4 any file", "K3", swap(d, core_share="core_share_any", files="files_any"), only("H4")
@@ -88,11 +89,10 @@ def model_rows(d):
 
 
 def main():
-    everything = load(primary_only=False)
-    d = everything[everything.excluded.isna()].copy()
+    d = load()
     primary = spearman_tests(d, CONFIRMATORY).set_index("test")
     rows = []
-    for name, decision, data, tests in variants(d, everything):
+    for name, decision, data, tests in variants(d):
         for _, r in spearman_tests(data, tests).iterrows():
             base = primary.loc[r.test]
             rows.append({"variant": name, "decision": decision, "kind": "spearman",
