@@ -870,3 +870,11 @@ guidance write report.md".
   main test (p_Holm 0.022) but not in four sensitivity checks and not in the hurdle model.
 - Cassee et al. 2020 and Mukadam et al. 2013 are no longer cited: the sentences that used them
   were removed in the shorter report.
+
+### Short report (2026-12-20)
+
+Veli: "we can change wording of hypotheses's not their meaning but we can wrote in more
+understandable way. we need to write a short report summarizing your reasoning, hypotheses,
+and findings." REPORT.md is now short (about 2,000 words). The hypotheses are reworded in
+plain language with the same meaning, each with its reasoning. Full tables stay in
+results/overview.html; the long version is in git history (ef79959).
