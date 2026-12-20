@@ -43,8 +43,9 @@ python3 scripts/record_collection_time.py
 
 ### Comment Counting Definition (`changes.csv`)
 Following Thongtanunam et al. (EMSE 2017), Maipradit et al. (ASE 2023), and Brus et al. (ASE 2025):
-- **`comments` (primary count):** Written comments by **human reviewers** (people who are neither bots nor the change's author/patchset uploader), excluding CI build logs and CI trigger commands (`recheck`, `reverify`, `regate`, `check experimental`, `run-*`).
-- **`comments_bots_author`:** Adds review bots (`Archon`, `teim-ci`, Zuul linters) and author replies (evaluated as a sensitivity check).
+- **`comments` (primary count):** Written comments by reviewers who are not the change's author/patchset uploader: **people** and **AI code reviewers** (`Archon`, `teim-ci`). Not counted: Zuul linter lines, author replies, CI build results and CI trigger commands (`recheck`, `reverify`, `regate`, `check experimental`, `run-*`).
+- **`comments_people`:** People only (sensitivity check `people only, no AI reviewers`).
+- **`comments_bots_author`:** Adds Zuul linter lines and author replies (sensitivity check `with linters and author replies`).
 - **`ci_commands` & `ci_status`:** Tracked separately and excluded from the primary count (`including CI commands` is evaluated as a sensitivity check).
 
 ---
@@ -59,7 +60,7 @@ python3 -m unittest discover tests
 
 - `plot_distribution.py` generates:
   - `figures/comment_distribution.png` — reviewer comment counts across all 4,202 reports grouped by the empirical "several" cut-offs (`0`, `1`, `2–5`, `6–9`, `10+`).
-  - `figures/comment_concentration.png` — Lorenz curve (Gini = 0.84; top 5% get 56% of comments) and log-log complementary cumulative tail.
+  - `figures/comment_concentration.png` — Lorenz curve (Gini = 0.80; top 5% get 50% of comments) and log-log complementary cumulative tail.
   - `figures/comment_projects.png` — for the 15 projects with the most reports, the share of each project's reports in each comment group.
 - Adding `--total` draws `figures/comment_distribution_total.png` for the unfiltered raw counts across all 4,202 reports.
 - `python3 -m unittest discover tests` runs 24 unit tests covering closure windows, bot/CI-command rules, author rules, email redaction, and file classification.
@@ -84,7 +85,7 @@ PYTHONPATH=scripts .venv/bin/python scripts/plot_hypotheses.py
 
 1. **Predictor & audit builders:** `file_rules.py` (generated/test/no-code file rules), `make_bot_accounts.py` (all 81 bot/agent accounts), `make_h3b_sample.py` (50-message H3b audit), `download_history.py` (author prior-change counts for H6), `build_variables.py` (`data/november/variables.csv`), and `clone_repos.py` + `build_core_files.py` (blobless clones of the 46 projects with 20+ reports to compute 12-month core-file churn for H4).
 2. **`analyse.py`:** Runs Spearman rank tests (Holm–Bonferroni over the 6 confirmatory tests), descriptive "several" threshold tables, two-part hurdle models (logit + zero-truncated negative binomial, SEs clustered by project), H2 density comparisons, and comment-group breakdowns—for all 4,202 reports and separately by status (`merged`, `abandoned`) and age (`<=30`, `31-365`, `>365` days)—writing `results/*.csv`.
-3. **`sensitivity.py`:** Repeats the 6 confirmatory tests across all sensitivity specifications (`without bots, AI agent and DNM (3,413)`, `with review bots and author replies`, `including CI commands`, `final patch set`, `inline comments only`, `master/main only`, `YAML as code`, `H4 any file`, `H4 touches any core file`, `H6 OpenDev-wide`, `H7 failed on final patch set`, plain NB, and project fixed effects), writing `results/sensitivity.csv`.
+3. **`sensitivity.py`:** Repeats the 6 confirmatory tests across all sensitivity specifications (`without bots, AI agent and DNM (3,413)`, `people only, no AI reviewers`, `with linters and author replies`, `including CI commands`, `final patch set`, `inline comments only`, `master/main only`, `YAML as code`, `H4 any file`, `H4 touches any core file`, `H6 OpenDev-wide`, `H7 failed on final patch set`, plain NB, and project fixed effects), writing `results/sensitivity.csv`.
 4. **`plot_hypotheses.py`:** Generates `figures/h1.png`–`h8.png`, `e1.png`, and `e2.png`.
 
 ---

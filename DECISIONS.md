@@ -855,3 +855,18 @@ comments, we must add them if they are not basic ci checks".
   Validity that the cut-offs were set again after first results ("One line in limits"). DNM
   in the commit message body only (1016013): "Limitation only".
 - Figures: the hypothesis figures wrap their notes so they are not cut off.
+
+### REPORT.md rewritten on the current count (2026-12-20)
+
+Veli: "use current numbers, keep 1014391 with explanation, then push. also accoridng to my
+guidance write report.md".
+
+- All numbers are from the count with AI code reviewers; case notes use the current numbers.
+- 1014391 stays as H1-against, with the explanation that it was chosen as a 0-comment report
+  on the people-only count and has 2 comments by the AI reviewer Archon.
+- Case table states the measured facts: 1014153 had 2 reviewers who commented (not 3);
+  1008969's message is 107 words by our measure.
+- Claude's call (H4 was asked but not answered): "Opposite, not robust": significant in the
+  main test (p_Holm 0.022) but not in four sensitivity checks and not in the hurdle model.
+- Cassee et al. 2020 and Mukadam et al. 2013 are no longer cited: the sentences that used them
+  were removed in the shorter report.
