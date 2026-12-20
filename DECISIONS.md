@@ -875,6 +875,6 @@ guidance write report.md".
 
 Veli: "we can change wording of hypotheses's not their meaning but we can wrote in more
 understandable way. we need to write a short report summarizing your reasoning, hypotheses,
-and findings." REPORT.md is now short (about 2,000 words). The hypotheses are reworded in
+and findings." REPORT.md is now short (about 2,300 words with tables). The hypotheses are reworded in
 plain language with the same meaning, each with its reasoning. Full tables stay in
 results/overview.html; the long version is in git history (ef79959).
