@@ -54,8 +54,8 @@
  "cases": {
   "H1-against 1014391": {
    "label": "N",
-   "note": "at the change log there exists only ci checks and two archon review agent actions, the report has new patch set uploaded and previous one's are rebased on new patch sets. the 3 files on first patch is affected and the report is not reviewed by human reviewer, only as action there is LGTM signal on code review, but there is no explicit argument or discussion about report itself. the 2 of 3 files changed is test files, which composes of large portion of report itself, for those running ci and checking results might be easy for reviewers so they might ignore when they see the change is mostly about test files.",
-   "saved_at": "2026-12-20 02:01:28"
+   "note": "About 330 changed lines, but the owner is the AI agent account (Sword Nimi). An AI reviewer (Archon Spren) wrote a detailed Code-Review+1 as a change message. A human gave +2 with no comment, and it merged the same day.\nThe report is large and unreviewed only because of the counting rule: review agents are not counted. It is no evidence against size.\nThis report belongs to the AI-agent group that our own D03 check removes. That group is why H1 gets stronger (rho 0.178 to 0.246) without them.",
+   "saved_at": "2026-12-20 10:07:30"
   },
   "H1-fits": {
    "label": "",
@@ -64,18 +64,53 @@
   },
   "H1-fits 1014153": {
    "label": "Y",
-   "note": "the 7 comments are spread over 5 files in report, my hypothesis holds with this report. there are 4 reviewers who commented on this report and also one reviewer has several comments on questioning decisions and also questioning decisions after corrections which might be the reason why larger reports needs further explanation for reviewers.",
-   "saved_at": "2026-12-20 01:49:38"
+   "note": "The first patch set changes two near-identical files (trixie and bullseye lvm.pp), +86/-80 each. Three reviewers left 7 comments over 6 patch sets.\nThe comments are substantive. One flags a dmsetup grep that can match another volume group's entries and remove them. Others cover an unused parameter, idempotency and test coverage.\nThis matches the hypothesis. One caveat: the size is inflated by mirrored files, since the reviewed logic is roughly one file's worth.",
+   "saved_at": "2026-12-20 10:04:54"
   },
   "H2-against 942236": {
    "label": "N",
    "note": "the only changing line is comment line on py file. \"# All Rights Reserved.\" is removed in new version and reviewer can just look at it and pass it without paying much attention, it is not a design choice or implementation change. it is a basic decision so reviewer might choose to ignore discussing or giving their reasoning. these kind of reports might get 0 review comment as they do not require to think much on it.",
    "saved_at": "2026-12-20 02:07:27"
   },
+  "H3-against 1013068": {
+   "label": "N",
+   "note": "Type annotations plus a pyproject.toml line, from a core developer (Slawek Kaplonski). Two +2 votes with no comments. The only comment is \"recheck ... merged\", which is a CI command.\nThis agrees with the \"Opposite\" result and shows why. A pure annotation or refactor change needs no tests, but the H3a definition counts it as \"code without tests\". That is a construct-validity weakness.",
+   "saved_at": "2026-12-20 10:10:15"
+  },
   "H3-fits 1008969": {
-   "label": "",
-   "note": "there is no mention about test files explicitly but there are mentions about API check which related to test files itself but since hypothesis relates it with test files it does not seem proper to relate this report with lack of test files. only one api check does not strengthen hypothesis ",
-   "saved_at": "2026-12-20 02:55:11"
+   "label": "N",
+   "note": "No test file in the first patch set (utils.py, constants.py), and the message is 125 words, so it is not \"short\". It is abandoned on a feature branch (f/multiplex2) after 13 patch sets.\nAll 4 comments come at patch set 12 and are about design: duplicate code, a needless constant, the term \"footprint\" and monitor-count semantics. None are about missing tests.\nIt fits the selection rule but cannot support H3a, since the overall result runs the other way.",
+   "saved_at": "2026-12-20 10:08:44"
+  },
+  "H4-against 1016013": {
+   "label": "N",
+   "note": "The commit message says \"DNM: verification build ... Do not merge\", the author set Workflow-1, and abandoned it after one day as \"lab-disproven\".\nDNM exclusion only looks at the title, so a clear DNM report stayed in the sample. This is a measurement flaw, and it is evidence neither for nor against H4.",
+   "saved_at": "2026-12-20 10:11:30"
+  },
+  "H4-fits 1014152": {
+   "label": "N",
+   "note": "This is the sibling of Case 1: same author, same subject, same topic, sibling repository (stx-puppet vs starlingx/config). The two are not independent.\nThe comments are about whether a test covers host-lvg-delete and about unused pool_name and provisioning fields. Nothing is about caution on frequently changed files.\nA single case cannot show a null result either way.",
+   "saved_at": "2026-12-20 10:10:53"
+  },
+  "H6-against 1014162": {
+   "label": "N",
+   "note": "It is a small security fix with a test and a release note, two +2 votes, merged in about 15 hours. The only comment is \"recheck Thank you zigo!\", which counts as a CI command.\nThis illustrates the weakness of \"new to the project\". Our own check shows it: \"new to OpenDev as a whole\" gives rho 0.166 against 0.216.",
+   "saved_at": "2026-12-20 10:13:25"
+  },
+  "H6-fits 1006029": {
+   "label": "Y",
+   "note": "Two core reviewers (Rodolfo Alonso, Terry Wilson) challenged the approach. The author reworked it, and the subject changed between patch sets 1 and 2. The first patch set already had a test and a release note.\nTwo of the 4 counted comments are courtesy remarks (\"Thanks for the patch...\", \"lgtm, thanks a lot!\"). The other two are design review.\nThis supports H6: reviewers explained the intended behaviour to a newcomer.",
+   "saved_at": "2026-12-20 10:12:19"
+  },
+  "H7-against 978480": {
+   "label": "N",
+   "note": "Rebases outdated earlier Verified-2 and -1 votes, so CI had failed. The author (Artem Goncharov) gave himself +2 and Workflow+1 and merged. He never had an outside review, and the message is 10 words.\nThis points to a self-merge pattern in a project with essentially one maintainer. The maintainer approved and merged his own change, so no reviewer was involved.",
+   "saved_at": "2026-12-20 10:15:59"
+  },
+  "H7-fits 1008093": {
+   "label": "N",
+   "note": "Zuul failed several times: -1 on patch sets 1 and 2, -2 in the gate on patch set 4, then passed. The author handled the failures with rechecks (\"invalid language extensions\").\nThe 4 counted comments (checksum approach, two about a release note, \"This isn't just for CI\") are unrelated to the failures.\nThe report was open 7 weeks with 4 patch sets, and more patch sets mean more CI runs and more review rounds. That fits the final-patch-set flip, so this is exposure, not a failure effect.",
+   "saved_at": "2026-12-20 10:16:27"
   }
  },
  "ci_commands": {
