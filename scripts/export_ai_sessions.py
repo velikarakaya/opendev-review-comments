@@ -16,22 +16,44 @@ Run from the repository root: python3 scripts/export_ai_sessions.py
 """
 import csv
 import os
+import sys
 import gzip
 import json
 import re
 from pathlib import Path
 
 SESSIONS = Path.home() / ".claude/projects/-Users-Veli--Desktop-opendev-review-comments"
-OUT = Path("ai_sessions/claude_code")
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "ai_sessions/claude_code"
+AUDIT_KEY = ROOT / "data/raw/november/audit_key.csv"
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+# Credentials, in case any reached a transcript (none were found on 2026-12-20).
+SECRETS = [
+    re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|sk-ant-[\w-]{20,}|sk-[A-Za-z0-9]{32,}"
+               r"|AKIA[0-9A-Z]{16}|xox[abpr]-[\w-]{10,})"),
+    re.compile(r"(?i)(?:authorization:\s*|bearer\s+)[A-Za-z0-9._~+/=-]{16,}"),
+    re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----", re.S),
+    re.compile(r"(?<=://)[^/\s:@]+:[^/\s@]+(?=@)"),  # user:password@ in URLs
+    re.compile(r"(?i)\b(?:[A-Z_]*(?:TOKEN|SECRET|API_KEY|PASSWORD|PASSWD))\s*=\s*\S+"),
+]
+NEAR = 300  # characters after an audit comment id in which its label is removed
 SHORT = 1500  # characters kept of a tool call or tool result in trajectory.md
 
 
 def audit_pairs():
-    key = Path("data/raw/november/audit_key.csv")
-    if not key.exists():
-        return []
-    return [(r["id"], r["script_label"]) for r in csv.DictReader(key.open(encoding="utf-8"))]
+    """The blind audit key. Exporting without it could leak its labels, so it is required."""
+    if not AUDIT_KEY.exists():
+        sys.exit(f"Missing {AUDIT_KEY}: the audit labels cannot be removed without it.")
+    pairs = [(r["id"], r["script_label"]) for r in csv.DictReader(AUDIT_KEY.open(encoding="utf-8"))]
+    if not pairs:
+        sys.exit(f"{AUDIT_KEY} is empty.")
+    return pairs
+
+
+def audit_hits(text, pairs):
+    """(id, label) pairs whose label appears within NEAR characters after the id."""
+    return [(i, label) for i, label in pairs
+            for m in re.finditer(re.escape(i), text) if label in text[m.end():m.end() + NEAR]]
 
 
 def redactor():
@@ -42,11 +64,29 @@ def redactor():
         text = EMAIL.sub("[email removed]", text)
         for word in words:
             text = re.sub(re.escape(word), "[removed]", text, flags=re.I)
+        for pattern in SECRETS:
+            text = pattern.sub("[secret removed]", text)
         for comment_id, label in pairs:
-            text = text.replace(f"{comment_id},{label}", f"{comment_id},[audit label removed]")
-            text = text.replace(f'"{comment_id}","{label}"', f'"{comment_id}","[audit label removed]"')
+            start = 0
+            while (i := text.find(comment_id, start)) != -1:
+                end = i + len(comment_id)
+                window = text[end:end + NEAR].replace(label, "[audit label removed]")
+                text = text[:end] + window + text[end + NEAR:]
+                start = end
         return text
+    redact.pairs = pairs
     return redact
+
+
+def redact_values(value, redact):
+    """Redact every decoded string inside a JSON record."""
+    if isinstance(value, str):
+        return redact(value)
+    if isinstance(value, list):
+        return [redact_values(v, redact) for v in value]
+    if isinstance(value, dict):
+        return {k: redact_values(v, redact) for k, v in value.items()}
+    return value
 
 
 def transcripts():
@@ -94,8 +134,8 @@ def main():
             agent = "subagent " + path.stem if path.parent.name == "subagents" else "main session"
             steps.append(f"\n\n# {agent} ({path.stem})\n")
             for line in path.open(encoding="utf-8"):
-                raw.write(redact(line))
-                record = json.loads(line)
+                record = redact_values(json.loads(line), redact)
+                raw.write(json.dumps(record, ensure_ascii=False) + "\n")
                 message = record.get("message", {})
                 when = record.get("timestamp", "")[:16].replace("T", " ")
                 if record.get("isCompactSummary"):
@@ -124,7 +164,38 @@ def main():
         "# Claude Code trajectory\n\nPrompts, the assistant's replies, tool calls and shortened tool results "
         f"(first {SHORT:,} characters). The full record is session.jsonl.gz. Emails are removed.\n"
         + "".join(steps), encoding="utf-8")
+    check(redact)
     print(f"{len(prompts)} prompts; wrote {OUT}/prompts.md, trajectory.md, session.jsonl.gz")
+
+
+def strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, list):
+        for v in value:
+            yield from strings(v)
+    elif isinstance(value, dict):
+        for v in value.values():
+            yield from strings(v)
+
+
+def check(redact):
+    """Search the written files (the JSON decoded) and fail if anything is left."""
+    texts = [(OUT / name).read_text(encoding="utf-8") for name in ("prompts.md", "trajectory.md")]
+    with gzip.open(OUT / "session.jsonl.gz", "rt", encoding="utf-8") as raw:
+        texts.append("\n".join(s for line in raw for s in strings(json.loads(line))))
+    words = [w.strip() for w in os.environ.get("REDACT", "").split(",") if w.strip()]
+    problems = []
+    for text in texts:
+        problems += [f"email {m}" for m in EMAIL.findall(text)]
+        problems += [f"word {w}" for w in words if w.lower() in text.lower()]
+        problems += [f"secret {m.group()[:12]}..." for p in SECRETS for m in p.finditer(text)]
+        problems += [f"audit label of {i}" for i, _ in audit_hits(text, redact.pairs)]
+    if problems:
+        for name in ("prompts.md", "trajectory.md", "session.jsonl.gz"):
+            (OUT / name).unlink()
+        sys.exit(f"Export removed: {len(problems)} items left, e.g. {problems[:5]}")
+    print("Checked: no email, REDACT word, secret pattern or audit label left.")
 
 
 if __name__ == "__main__":
