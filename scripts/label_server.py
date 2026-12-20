@@ -164,7 +164,9 @@ def load_rows(task):
     if not path.exists():
         return []
     with path.open(newline="", encoding="utf-8") as handle:
-        return list(csv.DictReader(handle))
+        rows = list(csv.DictReader(handle))
+    # Cases: only those in the report (in_report), as decided 2026-12-20.
+    return [r for r in rows if r.get("in_report", "True") == "True"]
 
 
 def load_saved():

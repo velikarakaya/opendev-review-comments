@@ -268,7 +268,7 @@ def main():
     cases = pd.read_csv(DATA / "cases.csv")
     case_rows = [(f"<b>{esc(c.hypothesis)}</b>", esc(c.role), esc(c.rule),
                   f'<a href="{esc(c.url)}">{c.change}</a><br><small>{esc(c.subject)}</small>', c.comments)
-                 for c in cases.itertuples()]
+                 for c in cases[cases.in_report].itertuples()]
 
 
     decision_rows = [(f"<b>{esc(a)}</b>", esc(fill(b)), f"<small>{esc(c)}</small>") for a, b, c in DECISIONS]
@@ -372,8 +372,8 @@ significance):</p>
 not by hand and not at random. Among the reports in the situation the hypothesis describes, <b>fits</b> is
 the most typical report with 2 or more reviewer comments (comment count closest to that group's median),
 and <b>goes against</b> is the report in the same situation with no comments that is closest in size to
-it. For H5, “fits” means a person replied to a review bot's line comment, “goes against” that nobody
-did.</p>
+it. Case studies cover the five pre-registered confirmatory hypotheses (H1, H3a, H4, H6, H7); the
+exploratory ones (H2, H3b, H5, H8) are reported from the full data only.</p>
 {table(["", "", "Situation", "Report", "Review comments"], case_rows)}
 <p class="pending">Reading and discussion: not done yet.</p>"""),
         ("report", "8. Report", '<p class="pending">Not written yet.</p>'),

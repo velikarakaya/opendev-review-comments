@@ -226,7 +226,9 @@ Veli's words: "check 80 bot accounts, label first 50, one json.gz with CI logs".
 - **Bot accounts:** the bot label comes from the account for 31,590 of the 31,630 bot
   comments, so the accounts are checked instead of single bot comments. All 81 accounts
   with a bot comment are in `data/november/bot_accounts.csv` (81, not 80: two accounts
-  share one name), each checked by hand against its Gerrit account record.
+  share one name). Correction (2026-12-20): not every account was checked by hand. Only the
+  10 without an automated-looking name (`bot_accounts_check.csv`) were checked against their
+  Gerrit account record: 8 bots, 2 mixed (people who also post CI results).
 - **Human comments:** the first 50 rows of the shuffled 200-comment audit are labelled.
 - **Discussion per report:** `data/november/discussions.json.gz`, one entry per change
   with all comments and messages, CI results from bots included, emails removed.
@@ -765,3 +767,42 @@ REPORT.md review, Veli's choices:
 - "Remove unmeasured claims": explanations the data does not measure were taken out.
 - Recorded here: the other assistant's rule in hurdle() that a coefficient above 15 in
   absolute value marks a model as not fitted (quasi-complete separation).
+
+## Case studies cover the confirmatory hypotheses; report wording and citations (decided by Veli, 2026-12-20)
+
+Veli's words: "case studies cover the pre-registered confirmatory hypotheses".
+
+- Results table: all 8 hypotheses (H1-H8, with H3a and H3b) stay, tested on all 4,202
+  reports.
+- Case studies: section 5 of REPORT.md, section 7 of the page and tab 5 of the labelling page
+  show only the 10 cases of H1, H3a, H4, H6 and H7. The other 6 stay in cases.csv with
+  `in_report = False`. Both H3 cases are H3a cases (code, no test file). Sentence added:
+  "Case studies cover the five pre-registered confirmatory hypotheses (H1, H3a, H4, H6, H7);
+  the exploratory ones (H2, H3b, H5, H8) are reported from the full data only."
+- Exploratory wording: H2 not interpreted (comments per line rise almost on their own when
+  the line count is tiny; in plain counts small changes get fewer comments, 0.65 vs 1.50);
+  H5 not tested with numbers, future work; H8 exploratory (a report open longer has more time
+  to collect comments, and a contested change is both slow and much discussed); "associated
+  with" everywhere. H3b: Veli asked for "opposite, exploratory; the measure is weak (kappa
+  0.55)". Not applied yet: 0.55 is the 26-word cut-off; the 22-word cut-off in use gives 0.63
+  (see "Decision list checked"). Asked Veli.
+- Fixed from the review: the CI-command limitation sentence (89 multi-line commands searched
+  for review words, 12 read by hand); D05 (10 accounts checked by hand, not 81);
+  Thongtanunam et al. 2015 (risky files reviewed less rigorously).
+- Citations checked against the papers (full text unless noted):
+  - Kept: Bacchelli & Bird 2013 (knowledge transfer, team awareness, alternative solutions;
+    understanding the rationale of a change, for H3b); Rigby & Bird 2013 (review spreads
+    knowledge); Golzadeh et al. 2021 (analyses are biased when bots are not identified);
+    Zeileis et al. 2008 (hurdle models handle excess zeros and over-dispersion); Holm 1979
+    (the step-down procedure, a method citation); Mukadam et al. 2013 (abstract: Gerrit data
+    mining and cleaning; Thongtanunam et al. 2017 mark bots "as suggested by Mukadam et
+    al."); Cassee et al. 2020 (abstract only: less discussion on pull requests after CI).
+  - Changed: the opening sentence (no "comprehension" or "design alignment"); Golzadeh now
+    for bias from bots, not "confounded by CI logs and commands"; Mukadam only for bot
+    marking; Cassee now states what the abstract says.
+  - Removed: Baysal et al. 2016 (full text not reachable: author copy 404), Spadini et al.
+    2018 (finds test files are discussed less, not that changes without tests get more
+    comments), Wessel et al. 2018 (full text not reached; the abstract does not support the
+    claims), McIntosh et al. 2016 from H1 and the opening (it does not relate size to comment
+    counts), Rigby & Bird from H1 and H2, Bacchelli & Bird from E2, Thongtanunam et al. 2017
+    from H8 (it studies feedback delay as an outcome).

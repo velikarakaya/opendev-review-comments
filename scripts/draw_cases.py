@@ -48,6 +48,9 @@ SITUATIONS = [
     ("H8", "Waited longest for the first human review (top quarter)", "hours_to_first_review >= {long}", "primary"),
 ]
 SEVERAL = 2  # "several" = more than once (Veli's words); the top quarter of reports
+# Veli, 2026-12-20: "case studies cover the pre-registered confirmatory hypotheses". The other
+# cases stay in cases.csv with in_report = False. H3 cases are H3a cases (code, no test file).
+IN_REPORT = {"H1", "H3", "H4", "H6", "H7"}
 H5_ACCOUNTS = [("Archon [review agent]", 7), ("teim-ci", 7), ("Zuul", 6)]
 
 
@@ -189,6 +192,7 @@ def choose_cases(d):
             case = f"{hyp}-{'fits' if role == 'fits' else 'against'}"
             label = distribution_label(int(r[COUNT]), cutoffs)
             rows.append({"case": case, "case_id": f"{case} {int(r.change)}", "hypothesis": hyp,
+                         "in_report": hyp in IN_REPORT,
                          "hypothesis_text": CURRENT_HYPOTHESES[hyp], "hypothesis_result": results_text[hyp],
                          "role": role, "rule": f"{situation.split(';')[0]}; {word}",
                          "chosen_from": f"{len(pool):,} reports", "change": int(r.change), "project": r.project,
