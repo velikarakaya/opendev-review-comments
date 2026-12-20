@@ -8,8 +8,9 @@ Writes:
   session.jsonl.gz  the full transcripts (main session and subagents), redacted
 
 Redaction: secret patterns are removed first, then every email address becomes "[email
-removed]", the comment ids of the blind audit key (data/raw/november/audit_key.csv) are removed
-so no label can be tied to a comment, and so is every word listed, comma-separated,
+removed]", any text (a message, tool call, tool result or JSON value) that mentions a comment id of the
+blind audit key (data/raw/november/audit_key.csv) is removed whole, so no audit label can be
+tied to a comment by its id, change number or URL, and so is every word listed, comma-separated,
 in the environment variable REDACT (for example the part of an email before the @). Downloaded papers (PDF) and screenshots
 are not exported.
 
@@ -61,12 +62,14 @@ def redactor():
     ids = re.compile("|".join(re.escape(i) for i, _ in pairs), re.I)  # one pass for all audit ids
 
     def redact(text):
+        if ids.search(text):  # audit-key data: drop the whole text, labels and identifiers with it
+            return "[removed: this text mentioned comments of the blind audit key]"
         for pattern in SECRETS:  # first, so no later replacement can break a secret apart
             text = pattern.sub("[secret removed]", text)
         text = EMAIL.sub("[email removed]", text)
         for word in words:
             text = re.sub(re.escape(word), "[removed]", text, flags=re.I)
-        return ids.sub("[audit id removed]", text)
+        return text
     redact.pairs = pairs
     return redact
 

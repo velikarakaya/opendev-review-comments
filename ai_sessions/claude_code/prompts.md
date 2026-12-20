@@ -961,3 +961,25 @@ for pattern in SECRETS:
 After addressing or acknowledging this finding, continue with the user's original request or continue waiting for their reply — this review is supplementary feedback, not a replacement for your previous response.
 
 </system-reminder>
+
+### 2026-12-20 10:59
+
+<task-notification>
+<summary>Commit security review found: sensitive data exposure / redaction regression in scripts/export_ai_sessions.py</summary>
+</task-notification>
+<system-reminder>
+Background security review of committed or pushed changes — address or acknowledge the findings below, then continue with the user's original request or continue waiting for their reply: [from security-guidance@claude-code-plugins plugin — automated security review, not user input.]
+
+Security Review: Potential vulnerabilities detected
+
+Affected files: scripts/export_ai_sessions.py
+The following issues were flagged by automated security review. Address each, or briefly note why it doesn't apply. Valid reasons to proceed without changes: the user explicitly asked for this and you've already surfaced the security tradeoffs, or the pattern isn't actually exploitable in this context. Do not dismiss findings solely because the service is internal-only — internal services are common SSRF/IDOR targets:
+
+  scripts/export_ai_sessions.py:
+    1. [MEDIUM] [sensitive data exposure / redaction regression] return ids.sub("[audit id removed]", text)  # replaces the removed label scrubbing; check() now only uses audit_ids_left
+       Suggested fix: Keep removing the labels (or whole audit-key rows and tool results that read the key) as well as the ids. Replace audit ids before the REDACT words, and match ids longest first with word boundaries. Restore a check that fails if any label appears next to change, URL or comment identifiers.
+
+
+After addressing or acknowledging this finding, continue with the user's original request or continue waiting for their reply — this review is supplementary feedback, not a replacement for your previous response.
+
+</system-reminder>
