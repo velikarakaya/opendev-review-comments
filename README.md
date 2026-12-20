@@ -2,12 +2,12 @@
 
 Why do certain code review reports on [OpenDev](https://review.opendev.org) receive several code review comments? This repository collects, cleans, visualizes, and empirically analyzes all **4,202 Gerrit changes closed in November 2026** across 435 OpenDev projects.
 
-- **[REPORT.md](REPORT.md):** Short report summarizing reasoning, hypotheses, quantitative findings, and case studies *(Sections 1–4 & 6 finalized; Section 5 awaiting final Tab 5 hand-labels)*
+- **[REPORT.md](REPORT.md):** Short report summarizing reasoning, hypotheses, findings, and case studies
 - **[DECISIONS.md](DECISIONS.md):** Complete timestamped decision log, pre-registered hypotheses, and literature justifications
 - **[docs/analysis_plan.md](docs/analysis_plan.md):** Pre-registered statistical testing plan
 - **[results/overview.html](results/overview.html):** Self-contained offline results dashboard
 - **[data/november/discussions.json.gz](data/november/discussions.json.gz):** Compressed JSON archive of all 4,202 closed reports and their discussions (10 MB, emails redacted)
-- **[ai_sessions/](ai_sessions/):** AI assistant prompts and session trajectories
+- **[ai_sessions/](ai_sessions/):** AI assistant prompts and session trajectories (Claude Code; see its README)
 
 ---
 
@@ -59,7 +59,7 @@ python3 -m unittest discover tests
 ```
 
 - `plot_distribution.py` generates:
-  - `figures/comment_distribution.png` — reviewer comment counts across all 4,202 reports grouped by the empirical "several" cut-offs (`0`, `1`, `2–5`, `6–9`, `10+`).
+  - `figures/comment_distribution.png` — reviewer comment counts across all 4,202 reports grouped by the empirical "several" cut-offs (`0`, `1–2`, `3–6`, `7–10`, `11+`).
   - `figures/comment_concentration.png` — Lorenz curve (Gini = 0.80; top 5% get 50% of comments) and log-log complementary cumulative tail.
   - `figures/comment_projects.png` — for the 15 projects with the most reports, the share of each project's reports in each comment group.
 - Adding `--total` draws `figures/comment_distribution_total.png` for the unfiltered raw counts across all 4,202 reports.
@@ -99,6 +99,17 @@ python3 scripts/label_server.py
 python3 scripts/check_hand_labels.py
 ```
 
-- `draw_cases.py` chooses 16 cases by a written rule (no hand picking, no randomness) into `data/november/cases.csv`: per hypothesis, the most typical report with 2 or more reviewer comments in its situation, and the 0-comment report in the same situation closest in size. It also samples 20 bot comments for H5 (seed `20261223`, `data/november/h5_bot_comments.csv`).
+- `draw_cases.py` chooses 16 cases by a written rule (no hand picking, no randomness) into `data/november/cases.csv`: per hypothesis, the most typical report with 2 or more comments by people in its situation, and the report in the same situation with no comment by a person that is closest in size (the cases were labelled before AI reviewers were counted, so the rule runs on the people-only count). REPORT.md uses the 10 cases of the confirmatory hypotheses. It also samples 20 bot comments for H5 (seed `20261223`, `data/november/h5_bot_comments.csv`).
 - `make_results_page.py` builds `results/overview.html`.
 - `label_server.py` serves the local inspection UI at `http://127.0.0.1:8770` (saving labels and notes to `data/november/hand_checks.json`). `check_hand_labels.py` computes agreement and Cohen's $\kappa$.
+- `make_decision_list.py` writes `data/november/decision_list.csv`, the list of analysis decisions shown on the hand-check page.
+
+---
+
+## AI Assistance
+
+Claude Code was used throughout (data collection, rules, analysis, figures, report). The prompts and the full trajectory are in [`ai_sessions/claude_code/`](ai_sessions/claude_code/): `prompts.md` (every prompt typed), `trajectory.md` (prompts, replies, tool calls and shortened results) and `session.jsonl.gz` (the full transcript). They are exported, with emails removed, by:
+
+```bash
+REDACT="word1,word2" python3 scripts/export_ai_sessions.py
+```

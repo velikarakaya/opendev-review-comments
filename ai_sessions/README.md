@@ -1,20 +1,25 @@
 # AI Assistant Sessions
 
-AI assistants were used during this project. Per the submission guidelines, copies of the prompts and session trajectories are archived in this directory before publishing to GitHub.
+AI assistants were used in this project. As the submission guidelines ask, the prompts and trajectories are kept here.
 
-## Sessions to Include Before Pushing
+| Assistant | Used for | Files |
+|---|---|---|
+| **Claude Code** (Claude Opus) | Data collection, comment rules, analysis, figures, case selection, hand-check pages, report | [`claude_code/prompts.md`](claude_code/prompts.md): every prompt typed, in order<br>[`claude_code/trajectory.md`](claude_code/trajectory.md): prompts, replies, tool calls and shortened tool results<br>[`claude_code/session.jsonl.gz`](claude_code/session.jsonl.gz): the full transcript, main session and subagents |
+| **Antigravity** | A first draft of REPORT.md and README.md, and a comparison with an independent version of the study | *to be added* |
 
-| Assistant | Role in Project | Target Export File | Status |
-|---|---|---|---|
-| **Claude Code** | Primary data collection, rule auditing, statistical modeling, sensitivity checks, and hand-check server | `ai_sessions/claude_code_session.md` (or `.jsonl`) | Pending export & redaction check |
-| **Antigravity (Google DeepMind)** | Independent blind replication/comparison, `recheck` confounder & plot bug audit, case-study setup, and `REPORT.md` / `README.md` drafting | `ai_sessions/antigravity_session.md` (or `.jsonl`) | Pending export & redaction check |
+The Claude Code transcript includes the summaries written when the conversation was compacted to free context. Each summary is marked in `trajectory.md`.
 
-## Redaction Checklist (Verify Before Pushing)
+## How the export was made
 
-- [ ] Remove any personal email addresses, API tokens, or credentials if present.
-- [ ] Verify no private local paths outside this repository leak sensitive information (or note any redactions below).
-- [ ] Confirm file sizes stay well below GitHub's 100 MB file limit (compress large `.jsonl` logs with `gzip` if needed).
+```bash
+REDACT="word1,word2" python3 scripts/export_ai_sessions.py
+```
 
-## Redaction Notes
+The script reads the Claude Code transcripts of this project and writes the three files above.
 
-*(Record any redactions made during export here.)*
+## Redactions
+
+- Every email address is replaced by `[email removed]`. This covers the user's and OpenDev developers' addresses, which appeared in downloaded data.
+- Words given in `REDACT` (parts of the user's email) are replaced by `[removed]`.
+- The labels of the blind audit key (`data/raw/november/audit_key.csv`) are replaced by `[audit label removed]`. That audit was later dropped.
+- Downloaded papers (PDF) and browser screenshots are not exported.
