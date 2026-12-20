@@ -92,7 +92,9 @@ def details(r, dist_label):
         f"Core files: {core}",
         f"Short commit message without a bug link: {yes(r.short_no_rationale)}",
         "Hours from ready for review to the first human review: "
-        + ("never reviewed by a person" if pd.isna(r.hours_to_first_review) else f"{r.hours_to_first_review:.1f}"),
+        + (f"{r.hours_to_first_review:.1f}" if pd.notna(r.hours_to_first_review)
+           else "not measured: never marked ready for review (left out of H8)" if pd.notna(r.first_human_review_at)
+           else "never reviewed by a person"),
         f"Review-bot line comments (Archon, teim-ci, Zuul): {r.bot_line_comments}, "
         f"with a reply by a person: {r.bot_line_replies}",
     ])

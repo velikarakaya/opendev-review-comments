@@ -52,10 +52,30 @@
   }
  },
  "cases": {
+  "H1-against 1014391": {
+   "label": "N",
+   "note": "at the change log there exists only ci checks and two archon review agent actions, the report has new patch set uploaded and previous one's are rebased on new patch sets. the 3 files on first patch is affected and the report is not reviewed by human reviewer, only as action there is LGTM signal on code review, but there is no explicit argument or discussion about report itself. the 2 of 3 files changed is test files, which composes of large portion of report itself, for those running ci and checking results might be easy for reviewers so they might ignore when they see the change is mostly about test files.",
+   "saved_at": "2026-12-20 02:01:28"
+  },
   "H1-fits": {
    "label": "",
    "note": "my hypothesis supports this",
    "saved_at": "2026-12-19 15:07:46"
+  },
+  "H1-fits 1014153": {
+   "label": "Y",
+   "note": "the 7 comments are spread over 5 files in report, my hypothesis holds with this report. there are 4 reviewers who commented on this report and also one reviewer has several comments on questioning decisions and also questioning decisions after corrections which might be the reason why larger reports needs further explanation for reviewers.",
+   "saved_at": "2026-12-20 01:49:38"
+  },
+  "H2-against 942236": {
+   "label": "N",
+   "note": "the only changing line is comment line on py file. \"# All Rights Reserved.\" is removed in new version and reviewer can just look at it and pass it without paying much attention, it is not a design choice or implementation change. it is a basic decision so reviewer might choose to ignore discussing or giving their reasoning. these kind of reports might get 0 review comment as they do not require to think much on it.",
+   "saved_at": "2026-12-20 02:07:27"
+  },
+  "H3-fits 1008969": {
+   "label": "",
+   "note": "there is no mention about test files explicitly but there are mentions about API check which related to test files itself but since hypothesis relates it with test files it does not seem proper to relate this report with lack of test files. only one api check does not strengthen hypothesis ",
+   "saved_at": "2026-12-20 02:55:11"
   }
  },
  "ci_commands": {

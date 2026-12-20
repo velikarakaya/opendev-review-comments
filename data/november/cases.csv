@@ -77,7 +77,7 @@ Author is a newcomer to the project: no
 Zuul CI failed at least once: yes
 Core files: 100% of its 2 code files
 Short commit message without a bug link: no
-Hours from ready for review to the first human review: never reviewed by a person
+Hours from ready for review to the first human review: not measured: never marked ready for review (left out of H8)
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
 H3-against,H3-against 1013068,H3,"Code changes with no test files in the diff (H3a), or changes with a short commit message lacking rationale and no bug link (H3b, exploratory), get more reviewer comments.","OPPOSITE (not supported): H3a no-test Spearman rho = -0.076 (p_Holm = 5.1e-05; mean 1.66 without test vs 2.51 with test). Side note (exploratory): in the hurdle model holding size fixed, has_test_first RR = 0.68 in the count part only (p = 0.019, not corrected). H3b short message (exploratory): rho = -0.102 (p = 3.0e-11; mean 1.63 vs 2.15).",goes against,"No test file in a code change, or a short commit message without a bug link; 0 reviewer comments, closest in size","1,150 reports",1013068,openstack/neutron-fwaas,https://review.opendev.org/c/openstack/neutron-fwaas/+/1013068?tab=comments,Add type annotations for the OVS firewall flow rules,0,0 (no reviewer comments),"Add type annotations for the OVS firewall flow rules
 
