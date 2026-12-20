@@ -2,7 +2,7 @@
 
 **An Empirical Study of Closed Gerrit Changes on OpenDev (November 2026)**
 
-> **Draft Status:** Sections 1–4 and 6 are complete and verified against the final November 2026 dataset (`N = 4,202`). Section 5 contains the 6 deterministically drawn cases with verified metrics and Gerrit links, with qualitative takeaway slots marked `[PENDING TAB 5 LABELS]` to be completed after hand-inspection.
+> **Draft Status:** Sections 1–4 and 6 are checked against the November 2026 dataset (`N = 4,202`). Section 5 lists the 16 cases chosen by a written rule; their notes are marked `[PENDING TAB 5 LABELS]` until they are read by hand.
 
 ---
 
@@ -11,12 +11,12 @@
 Modern code review is widely adopted not only for defect detection, but also for code comprehension, knowledge sharing, and design alignment (Bacchelli & Bird, 2013; Rigby & Bird, 2013; McIntosh et al., 2016). Yet review discussion is distributed with extreme inequality. Analyzing all **4,202 code review reports** (Gerrit changes) closed on [review.opendev.org](https://review.opendev.org) in November 2026 (**3,554 merged**, **648 abandoned**, across **435 projects**), I find:
 
 - **Extreme inequality in human peer review:** Following Thongtanunam et al. (2017)—counting only comments written by **human reviewers** (excluding bots, author replies, CI build results, and CI commands such as `recheck`)—**56.9%** of reports (2,393) receive **0** reviewer comments (median = **0**, mean = **2.02**, max = **261**). The distribution has a **Gini coefficient of 0.84**: the **top 5% of reports** (`10+` comments, 192 changes) generate **56.0%** of all 8,479 reviewer comments, and the **top 1%** generate **26.5%**.
-- **Four robust drivers of higher reviewer comment counts:** Pre-registered non-parametric tests (Spearman's $\rho$ with Holm–Bonferroni correction; Holm, 1979) and multivariable two-part hurdle models (Zeileis et al., 2008) identify:
+- **Three factors associated with more reviewer comments:** Pre-registered non-parametric tests (Spearman's $\rho$ with Holm–Bonferroni correction; Holm, 1979) and multivariable two-part hurdle models (Zeileis et al., 2008) identify:
   1. **Newcomer authorship (H6 — strongest bivariate signal):** Following Kovalenko & Bacchelli's (2018) definition ($< 3$ prior project changes), newcomers average **3.95** reviewer comments vs. **1.67** for experienced authors ($\rho = +0.216$, $p_{\text{Holm}} = 1.4 \times 10^{-44}$; hurdle OR = `2.81`, count RR = `1.67`).
-  2. **Change size—specifically lines added (H1 & E1):** Larger initial diffs attract more reviewer comments ($\rho = +0.178$, $p_{\text{Holm}} = 1.1 \times 10^{-30}$; hurdle `log_lines` RR = `1.76`). Exploratory split E1 shows that **lines added** drive this relationship ($\rho = +0.185$), whereas **lines deleted** show no association ($\rho = -0.014, p = 0.37$).
+  2. **Change size—specifically lines added (H1 & E1):** Larger initial diffs attract more reviewer comments ($\rho = +0.178$, $p_{\text{Holm}} = 1.1 \times 10^{-30}$; hurdle `log_lines` RR = `1.76`). Exploratory split E1 shows that the association is with **lines added** ($\rho = +0.185$), whereas **lines deleted** show no association ($\rho = -0.014, p = 0.37$).
   3. **CI failures (H7):** Even after excluding 2,327 `recheck`/`run-*` CI commands (which would otherwise mechanically inflate H7), changes that failed Zuul CI at least once average **3.22** reviewer comments vs. **1.28** ($\rho = +0.134$, $p_{\text{Holm}} = 1.2 \times 10^{-17}$; hurdle count RR = `2.22`).
-  4. **Missing tests when controlling for size (H3a — Simpson's paradox):** Bivariately, code changes without tests receive *fewer* comments ($\rho = -0.076$; mean 1.66 vs. 2.51) because trivial 1–2 line fixes omit tests. However, **holding diff size constant in the hurdle model**, including a test file reduces reviewer comments by **~32%** (`has_test_first` RR = `0.683`, $p = 0.019$).
-- **Null result & exploratory tail driver:** Touching top-10% frequently changed ("core") code files (**H4**) shows no clear effect ($\rho = -0.016, p_{\text{Holm}} = 0.50$), echoing Thongtanunam et al. (2015), who found historically risky files do not receive more rigorous review. Exploratory analysis (**E2**) reveals that architectural **design specification repositories (`*-specs`, $n = 35$)** average **26.17** reviewer comments (median **9**) vs. **1.81** (median **0**) for all other projects—a **14.5×** gap.
+- **Opposite result (H3a):** code changes without a test file receive *fewer* reviewer comments, not more ($\rho = -0.076$, $p_{\text{Holm}} = 5.1 \times 10^{-5}$; mean 1.66 vs. 2.51), so H3a is not supported. In the hurdle model, which holds size fixed, only the count part points the other way (`has_test_first` RR = `0.683`, $p = 0.019$, not corrected); the any-comment part does not ($p = 0.40$). This is an exploratory side note.
+- **Null result & exploratory result:** Touching top-10% frequently changed ("core") code files (**H4**) shows no clear effect ($\rho = -0.016, p_{\text{Holm}} = 0.50$), echoing Thongtanunam et al. (2015), who found historically risky files do not receive more rigorous review. Exploratory analysis (**E2**) reveals that architectural **design specification repositories (`*-specs`, $n = 35$)** average **26.17** reviewer comments (median **9**) vs. **1.81** (median **0**) for all other projects—a **14.5×** gap.
 
 ---
 
@@ -46,7 +46,7 @@ I pre-registered all hypotheses (**H1–H8**) and confirmatory tests (**H1 lines
 
 ## 3. Distribution of Reviewer Comment Counts
 
-Because "several comments" is not fixed by the task prompt, I derived cut-offs directly from the empirical percentiles of all 4,202 reports: **above the median (`1+`)**, **top quarter (`2+`)**, **top tenth (`6+`)**, and **top 5% (`10+`)**.
+Because "several comments" is not fixed by the task prompt, I derived cut-offs directly from the empirical percentiles of all 4,202 reports: **above the median (`1+`)**, **top quarter (`2+`)**, **top tenth (`6+`)**, and **top 5% (`10+`)**. These cut-offs, like the H3b short-message cut-off (the shortest quarter of commit messages, now **22** words), follow the data and therefore moved after the first results, when the set of reports and the comment count were settled: when first set (on the earlier count and the 3,413 reports without bots, the AI agent and DNM) they were `2+ / 5+ / 12+ / 22+` and 26 words. The tests use the full count, so their verdicts do not depend on these cut-offs.
 
 | Distribution Group | Percentile Tier | Reports | % of Reports | Reviewer Comments | % of All Comments |
 |---|---|---:|---:|---:|---:|
@@ -59,7 +59,7 @@ Because "several comments" is not fixed by the task prompt, I derived cut-offs d
 
 ![Distribution of reviewer comments per report](figures/comment_distribution.png)
 
-Comparing raw vs. filtered counts confirms that the heavy tail reflects **human peer review**, not CI spam: raw comments have a moderate Gini of **0.54** (top 5% hold 33.5%) because nearly every report receives 4+ routine Zuul messages (CI status Gini = **0.45**). Removing CI noise exposes steep peer-review inequality (**Gini = 0.84**, top 5% holding **56.0%** of all reviewer comments, peaking at **261** human reviewer comments on `#1008081`, *"Add cross-cell-live-migration spec"*).
+Comparing raw and filtered counts: raw comments have a Gini of **0.54** (top 5% of reports hold 33.5%), CI build results alone **0.45** (75% of reports get 4 or more), and reviewer comments **0.84** (top 5% of reports by rank hold **56.0%**; the `10+` group of 192 reports in the table above holds 54.1%). The maximum is **261** reviewer comments on `#1008081`, *"Add cross-cell-live-migration spec"*.
 
 ![Concentration (Lorenz curve and log-log tail)](figures/comment_concentration.png)
 
@@ -74,15 +74,15 @@ Comparing raw vs. filtered counts confirms that the heavy tail reflects **human 
 | **H1 (lines)** | Larger initial diffs get more reviewer comments (Rigby & Bird, 2013; Baysal et al., 2016; McIntosh et al., 2016). | 4,202 | **+0.178** | $1.1 \times 10^{-30}$ *(Holm)* | — | **Supported** |
 | **H1 (files)** | Changes touching more files on PS1 get more reviewer comments. | 4,202 | **+0.111** | $1.8 \times 10^{-12}$ *(Holm)* | — | **Supported** *(weakens in model)* |
 | **H2** *(expl.)* | Very small changes (1–5 lines) have higher comment density (comments/line) than medium changes (6–127 lines; Rigby & Bird, 2013). | 2,970 | $r = +0.086$ *(MW)* | $1.0 \times 10^{-5}$ | **0.30** vs. **0.06** /line *(raw: 0.65 vs. 1.50)* | **Supported** *(density)* |
-| **H3a** | Code changes with **no test file** on PS1 get more reviewer comments (Spadini et al., 2018). | 3,041 | **−0.076** | $5.1 \times 10^{-5}$ *(Holm)* | **1.66** (no test) vs. **2.51** (with test) | **Opposite bivariate** *(flips in model!)* |
+| **H3a** | Code changes with **no test file** on PS1 get more reviewer comments (Spadini et al., 2018). | 3,041 | **−0.076** | $5.1 \times 10^{-5}$ *(Holm)* | **1.66** (no test) vs. **2.51** (with test) | **Opposite** |
 | **H3b** *(expl.)* | Short commit messages ($\le 22$ words) with no bug link get more comments (Bacchelli & Bird, 2013; Thongtanunam et al., 2017). | 4,202 | **−0.102** | $3.0 \times 10^{-11}$ | **1.63** vs. **2.15** *(subject-only: −0.042)* | **Opposite** *(exploratory)* |
 | **H4** | Touching top-10% 12-month frequently changed ("core") code files yields more reviewer comments (cf. Thongtanunam et al., 2015). | 1,741 | −0.016 | 0.499 *(Holm)* | — | **No clear difference** |
 | **H5** *(expl.)* | Ambiguous review-bot line comments trigger human follow-up questions (Wessel et al., 2018). | Case study | — | — | 20 sampled bot comments + case pair | **Qualitative** *(Section 5)* |
 | **H6** | Newcomers ($< 3$ earlier project changes; **Kovalenko & Bacchelli, 2018**; cf. Baysal et al., 2016) get more reviewer comments. | 4,202 | **+0.216** | $1.4 \times 10^{-44}$ *(Holm)* | **3.95** vs. **1.67** *(46% vs. 20% get 2+)* | **Supported** *(strongest bivariate)* |
 | **H7** | Failing Zuul `Verified -1/-2` votes associate with more reviewer comments (complementing Cassee et al., 2020). | 4,202 | **+0.134** | $1.2 \times 10^{-17}$ *(Holm)* | **3.22** vs. **1.28** *(33% vs. 19% get 2+)* | **Supported** |
 | **H8** *(expl.)* | Longer wait from ready-for-review to first human review correlates with more reviewer comments (Baysal et al., 2016; Thongtanunam et al., 2017). | 3,407 | **+0.189** | $1.1 \times 10^{-28}$ | — | **Supported** *(logit only in model)* |
-| **E1** *(expl.)* | Lines **added** vs. lines **deleted** on PS1. | 4,202 | **+0.185** / −0.014 | $1.4 \times 10^{-33}$ / 0.366 | — | **Added drives H1; deleted does not** |
-| **E2** *(expl.)* | Design specification repos (`*-specs`) get more reviewer comments (Bacchelli & Bird, 2013). | 4,202 | **+0.100** | $8.3 \times 10^{-11}$ | **26.17** (med 9) vs. **1.81** (med 0) | **Strong tail driver (14.5×)** |
+| **E1** *(expl.)* | Lines **added** vs. lines **deleted** on PS1. | 4,202 | **+0.185** / −0.014 | $1.4 \times 10^{-33}$ / 0.366 | — | **Added: associated; deleted: not** |
+| **E2** *(expl.)* | Design specification repos (`*-specs`) get more reviewer comments (Bacchelli & Bird, 2013). | 4,202 | **+0.100** | $8.3 \times 10^{-11}$ | **26.17** (med 9) vs. **1.81** (med 0) | **Supported (exploratory; 14.5× the mean)** |
 
 ### 4.2 Author Experience (H6) and Patch Size (H1, H2, E1)
 
@@ -90,27 +90,27 @@ Comparing raw vs. filtered counts confirms that the heavy tail reflects **human 
 
 ![H6 author experience](figures/h6.png)
 
-**Patch size (H1)** also rises monotonically across size quarters: the share of reports receiving 2+ reviewer comments climbs from **10%** in the smallest quarter (0–5 lines) to **35%** in the largest quarter (124+ lines; $\rho = +0.178, p_{\text{Holm}} = 1.1 \times 10^{-30}$). At the same time, **H2** confirms that very small changes (1–5 lines) have a higher *per-line* comment density (mean **0.30** vs. **0.06** comments/line; $r = +0.086, p = 1.0 \times 10^{-5}$), reflecting fixed per-patch review overhead even though raw counts remain smaller (mean 0.65 vs. 1.50).
+**Patch size (H1)** also rises monotonically across size quarters: the share of reports receiving 2+ reviewer comments climbs from **10%** in the smallest quarter (0–5 lines) to **35%** in the largest quarter (124+ lines; $\rho = +0.178, p_{\text{Holm}} = 1.1 \times 10^{-30}$). At the same time, **H2** confirms that very small changes (1–5 lines) have a higher *per-line* comment density (mean **0.30** vs. **0.06** comments/line; $r = +0.086, p = 1.0 \times 10^{-5}$); in raw counts very small changes get fewer comments (mean 0.65 vs. 1.50).
 
 ![H1 lines and files changed](figures/h1.png)
 
-Splitting diff size into insertions vs. deletions (**E1**) clarifies *why* size matters: **lines added** strongly predict reviewer comments (**10%** getting 2+ in 0–2 lines added vs. **36%** in 98+ lines added; $\rho = +0.185, p = 1.4 \times 10^{-33}$), whereas **lines deleted** show no monotonic relationship ($\rho = -0.014, p = 0.37$). Reviewers scrutinize new logic far more closely than mechanical dead-code removal.
+Splitting diff size into insertions vs. deletions (**E1**): **lines added** are associated with more reviewer comments (**10%** getting 2+ in 0–2 lines added vs. **36%** in 98+ lines added; $\rho = +0.185, p = 1.4 \times 10^{-33}$), whereas **lines deleted** show no monotonic relationship ($\rho = -0.014, p = 0.37$).
 
 ![E1 lines added vs deleted](figures/e1.png)
 
 ### 4.3 Verification Signals: CI Failures (H7) and Tests / Rationale (H3a, H3b)
 
-**CI failures (H7)** remain a clear positive predictor even after stripping out `recheck` commands: **33%** of reports with a failing Zuul vote receive 2+ reviewer comments (mean **3.22**) vs. **19%** without a failure (mean **1.28**; $\rho = +0.134, p_{\text{Holm}} = 1.2 \times 10^{-17}$). This complements Cassee et al. (2020), where passing CI acts as a *"silent helper"* absorbing routine checks, whereas failing CI surfaces defects or integration issues that draw human review. As the orange bars below show, counting non-author `recheck` commands would inflate H7 from $\rho = 0.134$ to $\rho = 0.235$ (**42%** vs. **19%**), confirming the importance of excluding CI triggers per Maipradit et al. (2023) and Brus et al. (2025).
+**CI failures (H7)** remain a clear positive predictor even after stripping out `recheck` commands: **33%** of reports with a failing Zuul vote receive 2+ reviewer comments (mean **3.22**) vs. **19%** without a failure (mean **1.28**; $\rho = +0.134, p_{\text{Holm}} = 1.2 \times 10^{-17}$). As the orange bars below show, counting non-author `recheck` commands would inflate H7 from $\rho = 0.134$ to $\rho = 0.235$ (**42%** vs. **19%**); CI commands are not counted, following Maipradit et al. (2023) and Brus et al. (2025).
 
 ![H7 CI failure with and without recheck](figures/h7.png)
 
-By contrast, **H3a (test files)** and **H3b (short commit messages)** run *opposite* to expectation in bivariate comparisons: code changes **with** a test file receive 2+ comments **30%** of the time (mean **2.51**) vs. **23%** without a test file (mean **1.66**; $\rho = -0.076$), and short messages receive 2+ comments **16%** of the time vs. **27%** for longer messages ($\rho = -0.102$). However, as Section 4.5 shows, this bivariate reversal is confounded by patch size: trivial 1–2 line fixes rarely include test files or multi-paragraph rationales, whereas once diff size is controlled in the hurdle model, **H3a flips direction** and supports my original hypothesis (cf. Spadini et al., 2018).
+By contrast, **H3a (test files)** and **H3b (short commit messages)** run *opposite* to expectation: code changes **with** a test file receive 2+ comments **30%** of the time (mean **2.51**) vs. **23%** without a test file (mean **1.66**; $\rho = -0.076$), and short messages receive 2+ comments **16%** of the time vs. **27%** for longer messages ($\rho = -0.102$). H3a is therefore not supported. As a side note (exploratory), in the hurdle model of Section 4.5, which holds size fixed, reports with a test file get fewer comments in the count part only ($p = 0.019$, not corrected); whether a report gets any comment does not differ ($p = 0.40$).
 
 ![H3 test files and commit message](figures/h3.png)
 
 ### 4.4 Architectural Design Specs (E2), Core Files (H4), and Review Latency (H8)
 
-Exploratory analysis (**E2**) highlights why raw line count alone cannot explain the extreme tail: across the **35 closed reports in design-specification repositories (`*-specs`)**, **66%** receive 2+ reviewer comments with a **median of 9** and **mean of 26.17** (compared to **24%**, median **0**, mean **1.81** in all other projects; $p = 8.3 \times 10^{-11}$). Consistent with Bacchelli & Bird's (2013) finding that modern code review functions heavily as a design-alignment forum, a single `.rst` spec file frequently triggers deep multi-reviewer negotiation before implementation begins.
+Exploratory analysis (**E2**): across the **35 closed reports in design-specification repositories (`*-specs`)**, **66%** receive 2+ reviewer comments with a **median of 9** and **mean of 26.17** (compared to **24%**, median **0**, mean **1.81** in all other projects; $p = 8.3 \times 10^{-11}$).
 
 ![E2 design specification projects](figures/e2.png)
 
@@ -122,56 +122,60 @@ Because predictors co-occur, I fit a **two-part hurdle model** (`results/models.
 
 | Predictor | Any Comment — Logit OR (95% CI) | $p$ | How Many — Truncated NB RR (95% CI) | $p$ | Interpretation |
 |---|---:|---:|---:|---:|---|
-| `log_lines` (H1) | **1.14** (1.02–1.29) | 0.028 | **1.76** (1.57–1.97) | $5.9 \times 10^{-22}$ | Strong driver of comment volume |
-| `log_files` (H1) | **0.77** (0.60–0.99) | 0.043 | 0.85 (0.66–1.10) | 0.227 | Holding total lines constant, spreading edits across many files does *not* add comments |
-| `has_test_first` (H3a) | 0.87 (0.63–1.20) | 0.400 | **0.68** (0.50–0.94) | **0.019** | **Simpson's paradox:** holding diff size constant, including tests *reduces* comments by ~32% |
+| `log_lines` (H1) | **1.14** (1.02–1.29) | 0.028 | **1.76** (1.57–1.97) | $5.9 \times 10^{-22}$ | Associated with more comments |
+| `log_files` (H1) | **0.77** (0.60–0.99) | 0.043 | 0.85 (0.66–1.10) | 0.227 | Holding lines fixed, more files is not associated with more comments |
+| `has_test_first` (H3a) | 0.87 (0.63–1.20) | 0.400 | **0.68** (0.50–0.94) | **0.019** | Count part only, not corrected; exploratory side note (Section 4.3) |
 | `short_no_rationale` (H3b) | 0.82 (0.58–1.16) | 0.264 | 0.97 (0.70–1.35) | 0.865 | Bivariate reversal vanishes once size is controlled |
-| `newcomer_project` (H6) | **2.81** (2.01–3.93) | $1.7 \times 10^{-9}$ | **1.67** (1.30–2.15) | $7.5 \times 10^{-5}$ | Robustly increases both review likelihood and volume (aligns with Kovalenko & Bacchelli, 2018) |
-| `zuul_failed_any` (H7) | **1.42** (1.18–1.71) | $1.6 \times 10^{-4}$ | **2.22** (1.69–2.91) | $8.9 \times 10^{-9}$ | Strong independent predictor even without `recheck` |
-| `branch_main` (control) | 1.35 (0.92–1.99) | 0.132 | **4.71** (3.32–6.66) | $2.4 \times 10^{-18}$ | Main-branch development gets far deeper review than stable backports |
+| `newcomer_project` (H6) | **2.81** (2.01–3.93) | $1.7 \times 10^{-9}$ | **1.67** (1.30–2.15) | $7.5 \times 10^{-5}$ | Associated with both getting a comment and getting more |
+| `zuul_failed_any` (H7) | **1.42** (1.18–1.71) | $1.6 \times 10^{-4}$ | **2.22** (1.69–2.91) | $8.9 \times 10^{-9}$ | Associated with both parts, with `recheck` not counted |
+| `branch_main` (control) | 1.35 (0.92–1.99) | 0.132 | **4.71** (3.32–6.66) | $2.4 \times 10^{-18}$ | Reports on the main branch get more comments than on other branches |
 | `core_share` (H4 model) | 0.93 (0.66–1.31) | 0.675 | 1.15 (0.84–1.57) | 0.389 | No significant effect (consistent with Thongtanunam et al., 2015) |
-| `log_hours` (H8 model) | **1.18** (1.10–1.26) | $3.6 \times 10^{-6}$ | 1.02 (0.96–1.08) | 0.506 | Longer waits associate with *receiving* a comment, not with *more* comments |
+| `log_hours` (H8 model) | **1.18** (1.10–1.26) | $3.6 \times 10^{-6}$ | 1.02 (0.96–1.08) | 0.506 | Associated with getting a comment, not with getting more |
 
-**Sensitivity & Robustness (`results/sensitivity.csv`):** All six confirmatory verdicts hold **6 of 6** across every major alternative specification:
-- **Excluding bots, AI agent (`Sword Nimi`), and `DNM` (`n = 3,413`):** 6/6 identical verdicts. Notably, H1 strengthens from $\rho = 0.178$ to $\rho = 0.246$ because Sword Nimi's 289 large AI-authored patches are reviewed mostly by the AI agent `Archon` and therefore have 0 human reviewer comments.
+**Sensitivity checks (`results/sensitivity.csv`):** every check that repeats all six main tests gives the same six verdicts. Checks of single hypotheses change H4 and H7 (below), and among subgroups, abandoned reports only keep 4 of 6 (H1 files and H3a differ), reports open 31–365 days 5 of 6 (H4) and reports open over a year 5 of 6 (H3a):
+- **Excluding bots, AI agent (`Sword Nimi`), and `DNM` (`n = 3,413`):** 6/6 identical verdicts. H1 is stronger without them ($\rho = 0.246$ vs. $0.178$); 92% of the AI agent's 289 reports get 0 reviewer comments, and they are large (median 308 lines vs. 28 overall).
 - **Including review bots & author replies (`D06` check):** 6/6 identical verdicts (H1 lines $\rho = 0.339$, H6 $\rho = 0.188$, H7 $\rho = 0.190$).
-- **Final patch set, inline-only comments, `master`/`main` only, YAML as code, OpenDev-wide newcomers:** all preserve the primary verdicts. Only two targeted sub-variants differ: **H4** turns weakly negative when non-code files are included ($\rho = -0.055, p = 0.005$), and **H7** turns slightly negative when restricted to CI failures on the *final* patch set ($\rho = -0.035, p = 0.022$, driven by abandoned patches that failed CI and were dropped without review).
+- **Final patch set, inline-only comments, `master`/`main` only, YAML as code, OpenDev-wide newcomers:** all preserve the primary verdicts. Only two targeted sub-variants differ: **H4** turns weakly negative when non-code files are included ($\rho = -0.055, p = 0.005$), and **H7** turns slightly negative when restricted to CI failures on the *final* patch set ($\rho = -0.035, p = 0.022$).
 
 ---
 
 ## 5. Qualitative Case-Study Evaluation *(Draft — Awaiting Tab 5 Labels)*
 
-To evaluate whether these statistical patterns reflect genuine review mechanisms—and to examine counter-examples—I deterministically drew (fixed seed `20261223`, avoiding cherry-picking) a focused **6-case inspection set** (`data/november/cases.csv`) spanning **4 high-comment reports** (`6–9` top tenth and `10+` top 5%) and **2 zero-comment counter-examples** (`0`), collectively covering **H1–H8, E1, and E2**:
+To see what lies behind the statistical patterns, I chose two reports per hypothesis **on purpose, by a written rule** (`scripts/draw_cases.py`), not by hand and not at random. Among the reports in the situation a hypothesis describes, the **fits** case is the most typical report with 2 or more reviewer comments (its comment count is closest to that group's median; ties go to the report closest to the group's median size, then the lowest report number). The **goes against** case is the report in the same situation with 0 reviewer comments that is closest in lines changed to the fits case, so the pair differs in comments but not much in size. For H5, "fits" means a person replied to a review bot's line comment, and "goes against" that nobody did.
 
-| Case | Change & Project | Status & Age | PS1 Size (Ins/Del, Files) | Reviewer Comments & Tier | Hypotheses Tested | Hand-Check Verdict & Takeaway |
+| Case | Change & Project | Status & Age | PS1 Size (Ins/Del, Files) | Reviewer Comments | Rule | Hand-Check Verdict & Takeaway |
 |---|---|---|---|---:|---|---|
-| **H1-fits** | [`#1014912`](https://review.opendev.org/c/openstack/glance_store/+/1014912?tab=comments) `openstack/glance_store` | MERGED (8d, 3 PS) | 273 (+269/−4, 10 files) | **8** (`6–9` top tenth) | H1, H3b, H6, H7, H8 | `[PENDING TAB 5 LABEL & NOTE]` |
-| **H2-fits** | [`#955456`](https://review.opendev.org/c/openstack/watcher/+/955456?tab=comments) `openstack/watcher` | ABANDONED (470d, 3 PS) | 3 (+0/−3, 1 file) | **9** (`6–9` top tenth) | H2 (3.0/line), H6, H7 | `[PENDING TAB 5 LABEL & NOTE]` |
-| **H4-fits** | [`#995001`](https://review.opendev.org/c/openstack/cinder/+/995001?tab=comments) `openstack/cinder` | MERGED (133d, 11 PS) | 15 (+9/−6, 1 core file) | **16** (`10+` top 5%) | H4 (100% core), H3a (no test), H6, H7, H8 | `[PENDING TAB 5 LABEL & NOTE]` |
-| **H5-fits** | [`#1005099`](https://review.opendev.org/c/openstack/watcher-specs/+/1005099?tab=comments) `openstack/watcher-specs` | MERGED (55d, 3 PS) | 987 (+987/−0, 1 file) | **29** (`10+` top 5%) | H5 (2 bot replies), H1, H8, **E2 (spec)** | `[PENDING TAB 5 LABEL & NOTE]` |
-| **H6-against** | [`#1015591`](https://review.opendev.org/c/starlingx/kernel/+/1015591?tab=comments) `starlingx/kernel` | MERGED (10d, 2 PS) | 1,020 (+1/−1,019, 2 files) | **0** (`0`) | Counter-example: H6, H1, H3a; **E1 deletion** | `[PENDING TAB 5 LABEL & NOTE]` |
-| **H8-against** | [`#1014759`](https://review.opendev.org/c/openstack/openstacksdk/+/1014759?tab=comments) `openstack/openstacksdk` | MERGED (7d, 2 PS) | 240 (+211/−29, 2 files) | **0** (`0`) | Counter-example: H8 (178h), H1, H7; H3a *(has tests)* | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H1-fits** | [`#1014153`](https://review.opendev.org/c/starlingx/stx-puppet/+/1014153?tab=comments) `starlingx/stx-puppet` | MERGED (21d, 6 PS) | 332 (+172/−160, 2 files) | **7** | Large report (lines in the top quarter); 2 or more reviewer comments, the most typical | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H1-against** | [`#1014391`](https://review.opendev.org/c/inaugust/gerrit-change-network/+/1014391?tab=comments) `inaugust/gerrit-change-network` | MERGED (0d, 3 PS) | 333 (+310/−23, 3 files) | **0** | Large report (lines in the top quarter); 0 reviewer comments, closest in size | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H2-fits** | [`#861001`](https://review.opendev.org/c/openstack/cinder/+/861001?tab=comments) `openstack/cinder` | ABANDONED (1503d, 1 PS) | 2 (+2/−0, 1 files) | **3** | Very small report (lines in the lowest quarter); 2 or more reviewer comments, the most typical | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H2-against** | [`#942236`](https://review.opendev.org/c/openstack/manila-tempest-plugin/+/942236?tab=comments) `openstack/manila-tempest-plugin` | ABANDONED (631d, 5 PS) | 2 (+1/−1, 1 files) | **0** | Very small report (lines in the lowest quarter); 0 reviewer comments, closest in size | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H3-fits** | [`#1008969`](https://review.opendev.org/c/starlingx/config/+/1008969?tab=comments) `starlingx/config` | ABANDONED (49d, 13 PS) | 46 (+41/−5, 2 files) | **4** | No test file in a code change, or a short commit message without a bug link; 2 or more reviewer comments, the most typical | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H3-against** | [`#1013068`](https://review.opendev.org/c/openstack/neutron-fwaas/+/1013068?tab=comments) `openstack/neutron-fwaas` | MERGED (13d, 3 PS) | 46 (+34/−12, 2 files) | **0** | No test file in a code change, or a short commit message without a bug link; 0 reviewer comments, closest in size | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H4-fits** | [`#1014152`](https://review.opendev.org/c/starlingx/config/+/1014152?tab=comments) `starlingx/config` | MERGED (21d, 3 PS) | 66 (+21/−45, 2 files) | **4** | All of the report's code files are core files; 2 or more reviewer comments, the most typical | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H4-against** | [`#1016013`](https://review.opendev.org/c/starlingx/stx-puppet/+/1016013?tab=comments) `starlingx/stx-puppet` | ABANDONED (1d, 1 PS) | 66 (+63/−3, 1 files) | **0** | All of the report's code files are core files; 0 reviewer comments, closest in size | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H5-fits** | [`#998603`](https://review.opendev.org/c/openstack/cyborg/+/998603?tab=comments) `openstack/cyborg` | MERGED (124d, 53 PS) | 373 (+361/−12, 10 files) | **15** | Review bots (Archon, teim-ci, Zuul) commented on lines; a person replied to a bot line comment | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H5-against** | [`#1015616`](https://review.opendev.org/c/openstack/swift/+/1015616?tab=comments) `openstack/swift` | MERGED (14d, 4 PS) | 379 (+184/−195, 5 files) | **10** | Review bots (Archon, teim-ci, Zuul) commented on lines; no person replied | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H6-fits** | [`#1006029`](https://review.opendev.org/c/openstack/ovsdbapp/+/1006029?tab=comments) `openstack/ovsdbapp` | MERGED (62d, 2 PS) | 61 (+61/−0, 3 files) | **4** | Author has fewer than 3 earlier changes in the project; 2 or more reviewer comments, the most typical | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H6-against** | [`#1014162`](https://review.opendev.org/c/openstack/aodh/+/1014162?tab=comments) `openstack/aodh` | MERGED (1d, 1 PS) | 61 (+61/−0, 3 files) | **0** | Author has fewer than 3 earlier changes in the project; 0 reviewer comments, closest in size | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H7-fits** | [`#1008093`](https://review.opendev.org/c/openstack/bifrost/+/1008093?tab=comments) `openstack/bifrost` | MERGED (51d, 4 PS) | 81 (+29/−52, 2 files) | **4** | Zuul CI failed at least once; 2 or more reviewer comments, the most typical | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H7-against** | [`#978480`](https://review.opendev.org/c/openstack/codegenerator/+/978480?tab=comments) `openstack/codegenerator` | MERGED (269d, 4 PS) | 81 (+0/−81, 2 files) | **0** | Zuul CI failed at least once; 0 reviewer comments, closest in size | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H8-fits** | [`#1003614`](https://review.opendev.org/c/starlingx/docs/+/1003614?tab=comments) `starlingx/docs` | MERGED (71d, 3 PS) | 92 (+91/−1, 3 files) | **4** | Waited longest for the first human review (top quarter); 2 or more reviewer comments, the most typical | `[PENDING TAB 5 LABEL & NOTE]` |
+| **H8-against** | [`#1012940`](https://review.opendev.org/c/openstack/ironic/+/1012940?tab=comments) `openstack/ironic` | MERGED (5d, 1 PS) | 93 (+69/−24, 5 files) | **0** | Waited longest for the first human review (top quarter); 0 reviewer comments, closest in size | `[PENDING TAB 5 LABEL & NOTE]` |
 
-### Qualitative Case Notes *(to be populated from `data/november/hand_checks.json`)*
-- **Case 1 — `#1014912` (`H1-fits`):** `[PENDING TAB 5 NOTE]`
-- **Case 2 — `#955456` (`H2-fits`):** `[PENDING TAB 5 NOTE]`
-- **Case 3 — `#995001` (`H4-fits`):** `[PENDING TAB 5 NOTE]`
-- **Case 4 — `#1005099` (`H5-fits` / `E2`):** `[PENDING TAB 5 NOTE]`
-- **Case 5 — `#1015591` (`H6-against` / `E1`):** `[PENDING TAB 5 NOTE]`
-- **Case 6 — `#1014759` (`H8-against`):** `[PENDING TAB 5 NOTE]`
-- **H5 Bot Clarity Summary (Tabs 6–7, optional):** `[PENDING OPTIONAL TAB 6–7 SUMMARY]`
+### Qualitative Case Notes *(to be filled in from `data/november/hand_checks.json`)*
+`[PENDING TAB 5 NOTES]`
 
 ---
 
 ## 6. Synthesis & Threats to Validity
 
 ### Why Do Some Reports Receive Several Code Review Comments?
-High reviewer comment counts on OpenDev arise from an interaction of **socio-technical and patch-level factors**: contributor unfamiliarity (**H6**, consistent with Kovalenko & Bacchelli, 2018; Baysal et al., 2016), **newly added code volume** (**H1 & E1**—not deletions or cross-file mechanical edits), **verification signals** (CI failures in **H7**, complementing Cassee et al., 2020; missing test coverage once diff size is controlled in **H3a**, cf. Spadini et al., 2018), and **high-leverage design alignment** in specification repositories (**E2**, consistent with Bacchelli & Bird, 2013). Conversely, 56.9% of closed reports pass with zero reviewer comments—mostly routine bot/release changes, straightforward backports, clean deletions, or small fixes by established maintainers.
+Reports with more reviewer comments on OpenDev tend to have: an author new to the project (**H6**, consistent with Kovalenko & Bacchelli, 2018; Baysal et al., 2016), **more added lines** (**H1 & E1**; lines deleted show no association), a CI failure (**H7**), or belong to a design specification project (**E2**, exploratory). Conversely, 56.9% of closed reports get no reviewer comment (52.6% of the 3,413 reports without bots, the AI agent and DNM).
 
 ### Threats to Validity
 - **Construct validity:** Off-Gerrit discussions (IRC, mailing lists, weekly team meetings) are unobserved, making Gerrit comment counts a lower bound on total debate. Following OpenStack's testing guide, Maipradit et al. (2023), and Brus et al. (2025), I exclude any comment starting with a CI command (`recheck`, `run-*`) whole; in a manual scan, only 1 of 2,127 primary CI commands mixed in substantive review text (`#1016366`). Conversely, at least 76 non-command comments still discuss CI failures, and 158 human-account comments carry AI-tool markers (`KIRO Comment:`, `Automated review (`). For H4, my top-10% 12-month change-frequency proxy for "core files" differs from Thongtanunam et al.'s (2015) prior-defect definition of "risky files".
-- **Internal validity:** Even with Patch Set 1 predictors and multivariable hurdle models, associations remain observational—for example, CI failures (H7) and reviewer comments can both reflect underlying patch complexity. Two small subgroup models (`open >365 days` H4 and H8) and the 45-project fixed-effects count model experienced quasi-complete separation and are reported transparently as `not fitted` rather than suppressed.
-- **External validity:** A single month (November 2026) overlaps OpenStack's 2027.1 specification review cycle (amplifying `*-specs` volume) and captures emerging 2026 AI coding/review agents (`Sword Nimi`, `Archon`, `teim-ci`) whose workflows may differ from non-Gerrit ecosystems.
+- **Internal validity:** Even with Patch Set 1 predictors and multivariable hurdle models, associations remain observational—for example, CI failures (H7) and reviewer comments can both reflect underlying patch complexity. Two small subgroup models (`open >365 days` H4 and H8) were flagged for quasi-complete separation (a coefficient above 15 in absolute value), and the count part of the 45-project fixed-effects model did not converge; all three are reported as `not fitted`.
+- **External validity:** A single month (November 2026) may not represent other months, and it captures emerging 2026 AI coding/review agents (`Sword Nimi`, `Archon`, `teim-ci`) whose workflows may differ from non-Gerrit ecosystems.
 
 ---
 

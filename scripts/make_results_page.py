@@ -270,9 +270,6 @@ def main():
                   f'<a href="{esc(c.url)}">{c.change}</a><br><small>{esc(c.subject)}</small>', c.comments)
                  for c in cases.itertuples()]
 
-    low = cases[(cases.role == "fits") & (cases.comments < 2)]
-    few_fits = (" On this count, “fits” " + ", ".join(f"{c.case} ({c.change}: {c.comments})" for c in low.itertuples())
-                + " has fewer than 2.") if len(low) else ""
 
     decision_rows = [(f"<b>{esc(a)}</b>", esc(fill(b)), f"<small>{esc(c)}</small>") for a, b, c in DECISIONS]
 
@@ -371,11 +368,12 @@ the table shows how many of the main tests give the same result (the same direct
 significance):</p>
 {table(["Fitted instead", "Terms unchanged"], model_rows)}"""),
         ("cases", "7. Cases", f"""
-<p>Two reports for each hypothesis, drawn at random by a fixed rule (<code>scripts/draw_cases.py</code>):
-one that <b>fits</b> it (the situation the hypothesis describes, with several comments) and one that
-<b>goes against</b> it (the same situation, no comments). They were drawn on the first count (review bots,
-author replies and “recheck” included, 5 or more for “fits”) and are kept fixed. The last column is the
-count used now, comments by reviewers.{few_fits}</p>
+<p>Two reports for each hypothesis, chosen on purpose by a written rule (<code>scripts/draw_cases.py</code>),
+not by hand and not at random. Among the reports in the situation the hypothesis describes, <b>fits</b> is
+the most typical report with 2 or more reviewer comments (comment count closest to that group's median),
+and <b>goes against</b> is the report in the same situation with no comments that is closest in size to
+it. For H5, “fits” means a person replied to a review bot's line comment, “goes against” that nobody
+did.</p>
 {table(["", "", "Situation", "Report", "Review comments"], case_rows)}
 <p class="pending">Reading and discussion: not done yet.</p>"""),
         ("report", "8. Report", '<p class="pending">Not written yet.</p>'),

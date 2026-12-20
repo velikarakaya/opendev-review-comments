@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
-"""Draw the case studies by fixed rules, so no case is chosen by hand.
+"""Choose the case studies on purpose, by a written rule, so no case is picked by hand.
+
+Rule (decided by Veli, 2026-12-20): for each hypothesis, among the reports in the situation
+it describes,
+  fits:          a report with several (2 or more) reviewer comments, the most typical one:
+                 its comment count is closest to the median of that group; ties go to the
+                 report whose lines changed are closest to the group's median, then to the
+                 lowest report number;
+  goes against:  a report in the same situation with 0 reviewer comments, the one closest
+                 in lines changed to the "fits" report (then the lowest report number), so
+                 the two differ in comments but not much in size.
+For H5, "fits" means a person replied to a review bot's line comment, "goes against" that
+nobody did. Nothing is random here.
 
 Writes, for the hand-check page (scripts/label_server.py):
-  data/november/cases.csv    16 reports, 2 per hypothesis: one that fits it (the
-                             situation it describes, several comments) and one that goes
-                             against it (the same situation, no comments)
+  data/november/cases.csv    16 reports, 2 per hypothesis
   data/november/h5_bot_comments.csv   20 bot review comments for H5 (7 Archon, 7 teim-ci,
-                             6 Zuul) from all reports, each with the replies by people in its thread
-
-"Several" is the top tenth on the current reviewer-only count: 6 or more comments
-(i.e. the 6–9 and 10+ distribution groups; several_cutoffs in analyse.py).
+                             6 Zuul), a random sample (seed below), each with the replies by
+                             people in its thread
 Run from the repository root: .venv/bin/python scripts/draw_cases.py
 """
 import gzip
@@ -20,7 +28,7 @@ import pandas as pd
 
 from analyse import CURRENT_HYPOTHESES, COUNT, DATA, OUT, hypotheses, load, several_cutoffs
 
-SEED = 20261223  # fixed before drawing
+SEED = 20261223  # for the H5 bot comment sample only
 
 # Two reports per hypothesis: one that fits it (the situation it describes, with several
 # comments) and one that goes against it (the same situation, no comments).
@@ -39,23 +47,8 @@ SITUATIONS = [
     ("H7", "Zuul CI failed at least once", "zuul_failed_any", "primary"),
     ("H8", "Waited longest for the first human review (top quarter)", "hours_to_first_review >= {long}", "primary"),
 ]
-# Drawn on the current main set (all 4,202 reports, D03) and human-reviewer-only count
-# (COUNT, D06), using the top-tenth cut-off (6+ comments: bins "6–9" and "10+").
-DRAWN_ON = COUNT
-ROLES = [("fits", f"and {COUNT} >= {{several}}", "with 6+ reviewer comments (top tenth)"),
-         ("goes against", f"and {COUNT} == 0", "with 0 reviewer comments")]
+SEVERAL = 2  # "several" = more than once (Veli's words); the top quarter of reports
 H5_ACCOUNTS = [("Archon [review agent]", 7), ("teim-ci", 7), ("Zuul", 6)]
-
-# Focused 6-case inspection set (drawn deterministically with SEED above, covering H1–H8 + E1/E2
-# with 4 high-comment cases in 6–9 / 10+ and 2 zero-comment counter-examples).
-SELECTED_CASES = {
-    "H1-fits": "H1 (+269/-4 lines, 10 files), H3b (short msg), H6 (newcomer), H7 (CI failed), H8 (137h wait)",
-    "H2-fits": "H2 (only 3 lines, 9 comments = 3.0/line), H6 (newcomer), H7 (CI failed), abandoned case",
-    "H4-fits": "H4 (100% core file), H3a (code with no test file in PS1), H6 (newcomer), H7 (CI failed), H8 (315h wait)",
-    "H5-fits": "H5 (2 bot comments with 2 human replies), H1 (+987 lines), H8 (450h wait), E2 (design spec)",
-    "H6-against": "Counter-example for H6 (newcomer), H1 (1,020 lines), H3a (no test); illustrates E1 (+1/-1,019 deletion)",
-    "H8-against": "Counter-example for H8 (178h wait), H1 (+211/-29), H7 (CI failed); H3a contrast (large patch WITH tests, 0 comments)",
-}
 
 
 def distribution_label(n, cutoffs):
@@ -146,9 +139,9 @@ def hypothesis_results():
                f"{h2d.mean_small:.2f} comments/line vs {h2d.mean_medium:.2f} for medium ({h2d.medium_lines} lines) "
                f"(rank-biserial r = {h2d.rank_biserial:+.3f}, p = {fmt_p(h2d.p)}); "
                f"in raw counts, small get fewer ({h2c.mean_small:.2f} vs {h2c.mean_medium:.2f})."),
-        "H3": (f"OPPOSITE bivariate, SUPPORTED when controlling for size (Simpson's paradox): "
-               f"H3a no-test Spearman rho = {h3a.rho:+.3f} (p_Holm = {fmt_p(h3a.p_holm)}; mean {h3a.mean_yes:.2f} without test vs {h3a.mean_no:.2f} with test), "
-               f"BUT in the hurdle count model controlling for size, has_test_first RR = {t_rr:.2f} (p = {fmt_p(t_p)}, ~32% fewer comments when tests are included). "
+        "H3": (f"OPPOSITE (not supported): H3a no-test Spearman rho = {h3a.rho:+.3f} (p_Holm = {fmt_p(h3a.p_holm)}; "
+               f"mean {h3a.mean_yes:.2f} without test vs {h3a.mean_no:.2f} with test). Side note (exploratory): in the "
+               f"hurdle model holding size fixed, has_test_first RR = {t_rr:.2f} in the count part only (p = {fmt_p(t_p)}, not corrected). "
                f"H3b short message (exploratory): rho = {h3b.rho:+.3f} (p = {fmt_p(h3b.p)}; mean {h3b.mean_yes:.2f} vs {h3b.mean_no:.2f})."),
         "H4": (f"NO CLEAR DIFFERENCE: Spearman rho = {h4.rho:+.3f} (p_Holm = {fmt_p(h4.p_holm)}, n = {int(h4.changes):,}). "
                f"Hurdle model: core_share OR = {c_or:.2f} (p = {fmt_p(c_p)}), RR = {c_rr:.2f} (p = {fmt_p(c_rp)})."),
@@ -166,35 +159,39 @@ def hypothesis_results():
     }
 
 
-def draw_cases(d, everything, rng):
-    cutoffs = dict(several_cutoffs(d[DRAWN_ON]))
-    several = cutoffs["top tenth"]
-    values = {"several": several, "large": d.lines_first.quantile(0.75),
+def most_typical(pool, by, target, size_target):
+    """The report closest to target in column `by`, then closest in lines to size_target,
+    then the lowest report number."""
+    order = pool.assign(_a=(pool[by] - target).abs(), _b=(pool.lines_first - size_target).abs())
+    return order.sort_values(["_a", "_b", "change"]).iloc[0]
+
+
+def choose_cases(d):
+    cutoffs = dict(several_cutoffs(d[COUNT]))
+    values = {"large": d.lines_first.quantile(0.75),
               "small": d[d.lines_first > 0].lines_first.quantile(0.25),
               "long": d.hours_to_first_review.quantile(0.75)}
-    stated = CURRENT_HYPOTHESES
     results_text = hypothesis_results()
     rows = []
-    for hyp, situation, query, which in SITUATIONS:
-        for role, extra, words in ROLES:
-            if hyp == "H5":  # fits: a person replied to a bot comment; against: nobody did
-                extra = "and bot_line_replies > 0" if role == "fits" else "and bot_line_replies == 0"
-                words = "a person replied" if role == "fits" else "no person replied"
-            data = d if which == "primary" else everything
-            pool = data.query(f"({query}) {extra}".format(**values)).sort_values("change")
+    for hyp, situation, query, _ in SITUATIONS:
+        group = d.query(query.format(**values))
+        if hyp == "H5":
+            fits_pool, against_pool = group[group.bot_line_replies > 0], group[group.bot_line_replies == 0]
+            words = ("a person replied to a bot line comment", "no person replied")
+        else:
+            fits_pool, against_pool = group[group[COUNT] >= SEVERAL], group[group[COUNT] == 0]
+            words = (f"{SEVERAL} or more reviewer comments, the most typical", "0 reviewer comments, closest in size")
+        fits = most_typical(fits_pool, COUNT, fits_pool[COUNT].median(), fits_pool.lines_first.median())
+        against = most_typical(against_pool, "lines_first", fits.lines_first, fits.lines_first)
+        for role, r, pool, word in (("fits", fits, fits_pool, words[0]), ("goes against", against, against_pool, words[1])):
             case = f"{hyp}-{'fits' if role == 'fits' else 'against'}"
-            r = pool.iloc[rng.randrange(len(pool))]
-            dist_lbl = distribution_label(int(r[COUNT]), cutoffs)
-            if case not in SELECTED_CASES:
-                continue
-            rows.append({"case": case, "hypothesis": hyp,
-                         "hypotheses_covered": SELECTED_CASES[case],
-                         "hypothesis_text": stated[hyp],
-                         "hypothesis_result": results_text[hyp],
-                         "role": role, "rule": f"{situation.split(';')[0]}, {words}",
-                         "drawn_from": f"{len(pool):,} reports", "change": int(r.change), "project": r.project,
+            label = distribution_label(int(r[COUNT]), cutoffs)
+            rows.append({"case": case, "case_id": f"{case} {int(r.change)}", "hypothesis": hyp,
+                         "hypothesis_text": CURRENT_HYPOTHESES[hyp], "hypothesis_result": results_text[hyp],
+                         "role": role, "rule": f"{situation.split(';')[0]}; {word}",
+                         "chosen_from": f"{len(pool):,} reports", "change": int(r.change), "project": r.project,
                          "url": r.url, "subject": r.subject, "comments": int(r[COUNT]),
-                         "distribution_label": dist_lbl, "details": details(r, dist_lbl)})
+                         "distribution_label": label, "details": details(r, label)})
     return pd.DataFrame(rows), values
 
 
@@ -245,15 +242,12 @@ def main():
     changes = pd.read_csv(DATA / "changes.csv", usecols=["change", "url", "subject", "status"])
     everything = (load().drop(columns=["status"]).merge(changes, on="change")
                   .merge(bot_line_flags(discussions), on="change"))
-    # Draw from all 4,202 reports (the current main set, D03) on the new reviewer-only count (D06).
-    d = everything.copy()
-    rng = random.Random(SEED)
-    cases, values = draw_cases(d, everything, rng)
+    cases, values = choose_cases(everything)  # all 4,202 reports (D03), reviewer comments (D06)
     cases.to_csv(DATA / "cases.csv", index=False)
     h5 = draw_h5(discussions, random.Random(SEED))  # its own draw, independent of the cases
     h5.to_csv(DATA / "h5_bot_comments.csv", index=False)
     print({k: round(v, 1) for k, v in values.items()})
-    print(cases[["case", "change", "comments", "distribution_label", "drawn_from"]].to_string(index=False))
+    print(cases[["case", "change", "comments", "distribution_label", "chosen_from"]].to_string(index=False))
 
 
 if __name__ == "__main__":

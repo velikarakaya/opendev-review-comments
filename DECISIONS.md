@@ -741,3 +741,27 @@ Consequences, all from the data:
 - Main tests (4,202): H1 lines 0.18, H1 files 0.11, H3a -0.08 (opposite), H4 -0.02 (no
   clear difference), H6 0.22, H7 0.13: the same verdicts as before. The check with review
   bots and author replies gives the same verdict on all 6.
+
+## Case studies chosen by a written rule; report review (decided by Veli, 2026-12-20)
+
+The other assistant's commit 805641f drew 16 cases at random and kept 6 by hand. Veli
+chose "Choose cases on purpose, not at random" and then "By a written rule". Rule, in
+`draw_cases.py`: for each hypothesis, among the reports in its situation, "fits" is the
+most typical report with 2 or more reviewer comments (count closest to the group's median;
+ties: closest to the group's median lines, then lowest report number); "goes against" is
+the 0-comment report in the same situation closest in lines to the "fits" report. For H5,
+fits = a person replied to a bot line comment. Nothing is random; the page and REPORT.md
+say how they were chosen. Labels are now keyed by "case + report number", so notes on the
+earlier cases are not shown on the new ones (they stay in hand_checks.json).
+
+REPORT.md review, Veli's choices:
+- H3a: "Opposite, model as a side note": not supported; the hurdle count part (p = 0.019,
+  not corrected) is an exploratory side note, not a "Simpson's paradox".
+- Hypotheses: "Keep the rewritten versions" (CURRENT_HYPOTHESES in analyse.py); the
+  originals stay in point 5.
+- Changes after the first results to list in the report: "Cut-offs moved with them" (the
+  several cut-offs and the H3b 22-word cut-off). Veli: "we eliminate rechecks, ci results
+  from code review comments so our hypothesis still valid, they are done before testing."
+- "Remove unmeasured claims": explanations the data does not measure were taken out.
+- Recorded here: the other assistant's rule in hurdle() that a coefficient above 15 in
+  absolute value marks a model as not fitted (quasi-complete separation).
