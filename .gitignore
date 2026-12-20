@@ -6,3 +6,5 @@ __pycache__/
 data/raw/
 # A second, independent version of the study, kept on this computer only
 antigravity-solution/
+# A third version (keyword coding of 6 cases), kept on this computer only
+antigravity-v2/
