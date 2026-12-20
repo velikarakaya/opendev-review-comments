@@ -94,12 +94,14 @@ PYTHONPATH=scripts .venv/bin/python scripts/plot_hypotheses.py
 
 ```bash
 .venv/bin/python scripts/draw_cases.py
+.venv/bin/python scripts/check_ci_commands.py
 .venv/bin/python scripts/make_results_page.py
 python3 scripts/label_server.py
 python3 scripts/check_hand_labels.py
 ```
 
 - `draw_cases.py` chooses 16 cases by a written rule (no hand picking, no randomness) into `data/november/cases.csv`: per hypothesis, the most typical report with 2 or more comments by people in its situation, and the report in the same situation with no comment by a person that is closest in size (the cases were labelled before AI reviewers were counted, so the rule runs on the people-only count). REPORT.md uses the 10 cases of the confirmatory hypotheses. It also samples 20 bot comments for H5 (seed `20261223`, `data/november/h5_bot_comments.csv`).
+- `check_ci_commands.py` lists the comments by people that start with a CI command but carry more text (left out of the count whole) in `data/november/ci_commands_check.csv`.
 - `make_results_page.py` builds `results/overview.html`.
 - `label_server.py` serves the local inspection UI at `http://127.0.0.1:8770` (saving labels and notes to `data/november/hand_checks.json`). `check_hand_labels.py` computes agreement and Cohen's $\kappa$.
 - `make_decision_list.py` writes `data/november/decision_list.csv`, the list of analysis decisions shown on the hand-check page.
