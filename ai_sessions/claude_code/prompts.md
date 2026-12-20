@@ -987,3 +987,262 @@ After addressing or acknowledging this finding, continue with the user's origina
 ### 2026-12-20 11:06
 
 merge into main and push both branches
+
+### 2026-12-20 11:21
+
+I have also pushed antigravity session
+
+### 2026-12-20 11:22
+
+push both branches
+
+### 2026-12-20 11:23
+
+review the repository once more before submission
+
+### 2026-12-20 12:06
+
+push both branches.
+
+### 2026-12-20 12:07
+
+update memory with project status
+
+### 2026-12-20 12:11
+
+Do not check decisions on this repository, your task is this. do research about decisions make valuable and remarkable reproducable empirical analysis. While giving decisions make statements at the end we will not push these to repository. I want to check what happens when you start from strach and beginning, at the end compare decisions and also results. Let me know if something in repo needed to be changed. This is my phd technical test also beware about that: Overview: In this activity, you will examine why certain reports contain several code review comments. You will (1) collect real-world software engineering data, (2) clean and visualize the data set, (3) propose hypotheses for why some reports have several comments, and (4) evaluate those hypotheses against empirical observations.
+
+Steps:
+Write a script to download code review comments from OpenDev (https://review.opendev.org). We will focus on closed reports in November 2026.
+Extract the code review comments of each of the reports and visualize the distribution of comment counts.
+Propose hypotheses to explain why some reports receive several code review comments.
+Evaluate those hypotheses by analyzing a few specific cases.
+Write a short report summarizing your reasoning, hypotheses, and findings.
+
+Submission Format: We would prefer it if you could host and share your submission on GitHub. In your repository, alongside your code, include the script execution instructions in the README.md file and a zip file containing the discussion per report or a compressed json file.
+
+### 2026-12-20 12:16
+
+<task-notification>
+<task-id>b59n1pst1</task-id>
+<summary>Monitor event: "fetch progress: comments and owners cached, or fetch exit"</summary>
+<event>list=      16 comments=       0 owners=       0</event>
+If this event is something the user would act on now, send a PushNotification. Routine or benign output doesn't need one.
+</task-notification>
+
+### 2026-12-20 12:16
+
+how long will the download take?
+
+### 2026-12-20 12:17
+
+ok, run the analysis when it finishes if same files will be used you can use it from this repo, if there is difference wait
+
+### 2026-12-20 12:19
+
+ok wait for it, then run the analysis how much will it take
+
+### 2026-12-20 12:20
+
+<task-notification>
+<task-id>b59n1pst1</task-id>
+<summary>Monitor event: "fetch progress: comments and owners cached, or fetch exit"</summary>
+<event>list=      35 comments=     230 owners=       0</event>
+If this event is something the user would act on now, send a PushNotification. Routine or benign output doesn't need one.
+</task-notification>
+
+### 2026-12-20 12:22
+
+if my internet connection lost or if ı change it will it stopped? or it contiunes
+
+### 2026-12-20 12:22
+
+ı HAVE CHANGED İT
+
+### 2026-12-20 12:24
+
+<task-notification>
+<task-id>b59n1pst1</task-id>
+<summary>Monitor event: "fetch progress: comments and owners cached, or fetch exit"</summary>
+<event>list=      35 comments=     931 owners=       0</event>
+If this event is something the user would act on now, send a PushNotification. Routine or benign output doesn't need one.
+</task-notification>
+
+### 2026-12-20 12:28
+
+<task-notification>
+<task-id>b59n1pst1</task-id>
+<summary>Monitor event: "fetch progress: comments and owners cached, or fetch exit"</summary>
+<event>list=      35 comments=    1936 owners=       0</event>
+If this event is something the user would act on now, send a PushNotification. Routine or benign output doesn't need one.
+</task-notification>
+
+### 2026-12-20 12:30
+
+ok tell me when analysis done
+
+### 2026-12-20 12:32
+
+<task-notification>
+<task-id>b59n1pst1</task-id>
+<summary>Monitor event: "fetch progress: comments and owners cached, or fetch exit"</summary>
+<event>list=      35 comments=    3118 owners=       0</event>
+If this event is something the user would act on now, send a PushNotification. Routine or benign output doesn't need one.
+</task-notification>
+
+### 2026-12-20 12:36
+
+<task-notification>
+<task-id>b59n1pst1</task-id>
+<summary>Monitor event: "fetch progress: comments and owners cached, or fetch exit"</summary>
+<event>list=      35 comments=    4202 owners=     101</event>
+If this event is something the user would act on now, send a PushNotification. Routine or benign output doesn't need one.
+</task-notification>
+
+### 2026-12-20 12:37
+
+<task-notification>
+<task-id>bj4wcwf3r</task-id>
+<tool-use-id>toolu_01M7GsQET4qj3E54QHK8NrBW</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-Veli--Desktop-opendev-review-comments/c60442cb-7b9e-4c32-9694-6ec2eeb2545e/tasks/bj4wcwf3r.output</output-file>
+<status>completed</status>
+<summary>Background command "Run the fetcher to download November 2026 closed changes" completed (exit code 0)</summary>
+</task-notification>
+
+### 2026-12-20 13:41
+
+add the design specs finding to the repo report. show me final version of report.md and readme.md. my supervisor will check my reasoning anaylses evaluation and results
+
+### 2026-12-20 13:45
+
+commit and push both branches
+
+### 2026-12-20 13:45
+
+is there anything that we can do better right now?
+
+### 2026-12-20 15:31
+
+what might be potential improvement, such as visualization ? design of report.md?
+
+### 2026-12-20 15:37
+
+<ide_opened_file>The user opened the file /Users/Veli-/Desktop/opendev-review-comments/figures/models.png in the IDE. This may or may not be related to the current task.</ide_opened_file>
+yes add the H3a sentence, then push both branches
+
+### 2026-12-20 15:39
+
+show me final version of report.md
+
+### 2026-12-20 15:43
+
+<ide_opened_file>The user opened the file /Users/Veli-/Desktop/opendev-review-comments/figures/comment_projects.png in the IDE. This may or may not be related to the current task.</ide_opened_file>
+
+
+<pasted_content id="dfcd">
+Remove the unverifiable replication claim. Delete the "independent download on 2026-12-20, with its own scripts" bullet from REPORT.md. Check README.md and DECISIONS.md for the same claim. Keep the ai_sessions/antigravity/ export, since that is the AI-usage record the assignment requires.
+Push. Run git push origin november-dataset, then merge into main and push main. The default branch is what the grader sees. Afterwards open the GitHub page and check that the latest commit shows.
+Check a fresh clone. Clone to a temp folder and run python3 -m unittest discover tests and the discussions.json.gz one-liner from the README. This confirms nothing needed is gitignored.
+
+Next 45 minutes (biggest score gain)
+4. Cut REPORT.md to about 1,000 words. Keep the data and counting rule, the distribution figure, and the confirmatory results. For each of H1, H3a, H4, H6 and H7, say supported, opposite or not robust in one sentence. Add 3 or 4 case findings. Move the sensitivity detail, E2 detail and the long limits list into an appendix file, or into results/overview.html, which you already have. Define OR and RR in one line each, or drop them.
+5. Reword "pre-registered." Use "documented before testing" and add one honest sentence: the outcome definition was refined after first results (CI commands excluded, AI reviewers added on 12-20).
+6. Add a limit you currently omit. Add one line to the limits: the data is a Dec 17 snapshot, so reports restored since are missing.
+</pasted_content id="dfcd">
+
+### 2026-12-20 15:47
+
+push both branches
+
+### 2026-12-20 15:48
+
+<pasted_content id="dfcd">
+We need to do this: 
+
+What is weak is the kind of evidence, not the hypotheses.
+All of them are proxies. Size, test files, CI failure, newcomer status and file churn are measured from metadata. They tell you what correlates with comment counts, not why reviewers commented. The assignment's step 4 says to evaluate hypotheses by analyzing specific cases, which means reading the discussions. Your cases were chosen by a rule and then mostly contradicted the hypotheses, because the proxies were noisy (a "no test" refactor, a DNM build and so on). Reading the most-discussed reports, as you are now doing, closes this gap.
+Some hypotheses are mismatched to the outcome.
+H3a and H3b (no tests, short commit message) predict that reviewers will ask for tests or reasons. That is a statement about comment content, which you never checked. You only checked comment counts.
+H7 (CI failure) is mostly about a report staying open longer, as your own control model showed. Reviewers are not necessarily reacting to the failure.
+H5 was never tested.
+You missed one obvious hypothesis class: design uncertainty. Your best finding, E2 (specs get a median of 9 comments against 0), was found after the results, not predicted. A hypothesis such as "changes that need design discussion get more comments" is the one the data most supports. It would have been stronger as a planned hypothesis. The top-reports reading is your chance to support it with evidence, and you can frame it as exploratory.
+</pasted_content id="dfcd">
+
+### 2026-12-20 15:59
+
+what did you do?, what are you going to check??, why my decisions and labels right now I did not understand
+
+### 2026-12-20 16:00
+
+I myself need to read reports you not, give me list of reports and tell what to check
+
+### 2026-12-20 16:10
+
+do not put your things for this I have already labeled earlier use them: #	Report	main_topic	asks_tests	asks_why	mentions_ci	note
+1	1009722	T	y	y	n	Asks to verify backup/restore on AIO-SX and AIO-DX; one design suggestion (extract a non-runtime class)
+2	1014858	P	n	y	n	Backport to Yoga, charm-guide release note, abandon a revert; asks why only >=zed
+3	1016103	B	n	n	n	Only the AI reviewer: wrong self-link on the opening slide, plus two approval summaries
+4	1010778	B	n	n	n	"Missing )?" and "Done"
+5	1008785	B	y	n	n	Abandoned. One comment each: Test Plan section missing (weak y), squash into another patch, silent-success bug
+6	1015252	P	n	n	y	AI reviewer: a clean-review summary, then triage of a gate failure (ruff drift)
+7	1014016	B	y	y	n	15 patch sets. Concurrency, error masking, 409 conflicts, helm hook vs thread. A repeated comment was "duplicated after rebase". Many "Done" replies
+8	1017618	P	n	n	y	All 4 comments are about waiting for and interpreting broken Ceph jobs and logs
+9	1012696	D	n	y	n	Spec on versioning audit parameters. 6 of 58 are AI (teim-ci) on APIImpact flag. A reviewer hints at a hash test for the implementation
+10	975635	D	n	y	n	gibi 108 of 173 comments. PCI group naming, exclusion rules. PTG discussion referenced
+11	993543	T	y	y	n	The patch itself adds functional tests. 17 of 46 are AI comments on duplicated test code and doc/test contradictions
+12	922610	S	y	y	y	pep8 failure, naming, type annotations, "make it a History resource". Change taken over by a new uploader
+13	1004604	D	n	y	n	One reviewer, 45 comments: uuid vs client_id, loosely phrased API docs. About a third are "Done"
+14	981400	D	y	y	n	CLI vs config for Prometheus output, plumbing. One blocker bug (multi-policy drops metrics)
+15	1016814	B	y	n	y	AI reviewer: SavedStateHandle bug, "cover ViewModel recreation" test, 3 dependency/POST_FAILURE triage notes
+16	970214	D	n	y	n	Spec on temp URLs. "Breaks the abstraction layer", API shape left [OPEN], link to a Nova spec
+17	1007018	D	n	y	n	One reviewer, 54 of 65. Partial bundle vs fail on timeout, simplify. First comment: Workflow -1 (release transition)
+18	1006205	D	n	y	n	BMC management spec. LDAP/OIDC scope, DoS risk from auth redirect, cleaning vs servicing step
+19	1010211	B	n	n	n	Suggestion to wrap the import in try/except, then "ack"
+20	968484	S	y	y	n	Config-option conventions, nits. Dmitry: unlocked shared object, ignored errors. JayF: "3000 lines, hard to review"
+21	997054	B	n	y	n	41 of 47 are AI. Same finding repeated across patch sets (lock double-unlock, CONFIG_VFIO_MDEV, commit message vs code). Human why-question is a style one (weak y)
+22	1013987	S	n	n	n	Four nits (s/Northbound), release note for new config option. One design concern settled in discussion
+23	1015268	B	n	n	n	AI reviewer: bounds edge case for open-ended flight, then approval
+24	1009463	T	y	n	n	"missing func test results", then LGTM
+25	1017439	B	y	n	n	"Additional coverage?" (weak y), checked_create_verifier question, thanks
+26	997050	B	y	n	n	AI: validation and wildcard bugs, "no unit test exercises this path". sean mooney 46: fatal errors, RP naming, JSON schema
+27	984562	B	y	y	n	Blocker: breaks DB auditor. Tests that pass even if the auditor fails. Where the option belongs ([DEFAULT]?)
+28	971174	B	y	y	y	Snapshot naming and cleanup on failure, tests. One reviewer's -1 doubted the code ("looks like it may be AI"). Third-party NetApp CI results discussed. Many LGTM/Ack
+29	1001123	S	n	y	y	Script location, logging, retries and timeouts. One mention of zuul/tox jobs enforcing file extensions (weak y)
+30	1008081	D	n	y	n	261 comments, 5 core reviewers. API shape, AZ parameter scope, microversions, rollout risk. Ends with a decision to merge and keep discussing in implementation
+
+E3, main_topic:
+Design (D) = 8, correctness (B) = 12, style (S) = 4, tests (T) = 3, process (P) = 3, docs (X) = 0.
+All 5 specs are design arguments. Among the 12 long code reports, only 3 are mainly design (13, 14, 17). Correctness (B) is the plurality, and the AI reviewers' contributions are mostly B.
+So "the most-discussed reports are design arguments" holds for specs only.
+H3a:
+Asked for tests: 5 of 16 reports without a test file (31%), against 8 of 14 with one (57%).
+This points the same way as our opposite result. Reviewers discuss tests that exist.
+H3b:
+Asked "why": 5 of 8 short-message reports (63%) against 13 of 22 others (59%). No difference, which agrees with our weak result.
+H7:
+Reviewers mention CI in only 5 of the 20 reports with a CI failure, against 1 of the 10 without.
+In 15 of 20 failed reports nobody talks about the failure. This supports our finding that failure marks longer reviews, not more discussion.
+
+
+
+a zip file containing the discussion per report or a compressed json file must be in our repository.
+
+### 2026-12-20 16:14
+
+push both branches, I labeled 30 of them remove 31-40
+
+### 2026-12-20 16:15
+
+final check on repository, check what to include and exclude at the final version of it.
+
+### 2026-12-20 16:17
+
+push both branches update ai session export
+
+### 2026-12-20 16:18
+
+what words?
+
+### 2026-12-20 16:18
+
+you do it
