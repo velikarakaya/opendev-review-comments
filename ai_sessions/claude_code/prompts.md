@@ -1375,3 +1375,44 @@ Fix or explicitly document double_post in comment_rules.py (7 human_review rows)
 ### 2026-12-20 16:33
 
 update ai session export and push both branches
+
+### 2026-12-20 16:42
+
+in report.md in main branch it is written as "
+
+<pasted_content id="dfcd">
+5. Case studies
+For each confirmatory hypothesis, a written rule chose two reports:
+
+one that fits: the most typical report with 2+ comments;
+one that goes against it: the 0-comment report closest in size.
+The ten reports were read by hand.
+
+Only 2 of 10 support their hypothesis. In #1014153 (H1, 332 lines) two reviewers find real problems. In #1006029 (H6) reviewers explain the intended behaviour to a newcomer.
+The comments are often about something else. #1008093 failed CI three times, but its comments are about a checksum and a release note. #1008969 has no test file, but its comments are about design.
+Some measures miss the idea. #1013068 counts as "code without tests" but only adds type annotations. The author of #1014162 is new to the project but not to OpenDev.
+Reports with no comment are often approved by votes alone or by one maintainer. In #978480 the author approved and merged their own change after a CI failure.
+Reading the discussions (exploratory, appendix A8). To check what reviewers actually write, 40 reports were drawn: the 20 most-discussed and 20 random reports with 2–10 comments. Veli read the first 30 of a shuffled list (17 and 13), in order, and labelled each report: its main topic, and whether reviewers ask for tests, ask why, or mention CI. Their full discussions are in reading_discussions.json.gz.
+
+Design drives the specs, not the code. All 5 specs are design arguments, but only 3 of the 12 long code reports are. Correctness is the most common main topic (12 of 30), and the AI reviewers' comments are mostly about correctness.
+H3a: among code reports, reviewers asked for tests in 5 of 11 without a test file and in 8 of 14 with one: the same direction as the opposite result, but a small gap on 25 reports.
+H3b: reviewers asked why in 5 of 8 reports with a short message and in 13 of 22 others: no difference.
+H7: reviewers mention CI in 5 of the 20 reports where CI failed (1 of 10 without). In 15 of 20, nobody talks about the failure: it marks longer reviews, not more discussion.
+</pasted_content id="dfcd">
+
+"
+
+we need to write it as proffesional way. for this report do not write as veli labeled veli did this ı did this. it must be professional
+
+### 2026-12-20 16:43
+
+show me final version
+
+### 2026-12-20 16:45
+
+<ide_opened_file>The user opened the file /Users/Veli-/Desktop/opendev-review-comments/figures/comment_distribution.png in the IDE. This may or may not be related to the current task.</ide_opened_file>
+rewrite the other sections professionally too, then push both branches
+
+### 2026-12-20 16:46
+
+update ai session export and push both branches

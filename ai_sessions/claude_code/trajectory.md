@@ -39526,3 +39526,661 @@ index f94389c..0a5b057 100644
  "timeout": 600000
 }
 ```
+
+*Tool result:*
+```
+Checked: no email, REDACT word, secret pattern or audit comment id left.
+149 prompts; wrote /Users/Veli-/Desktop/opendev-review-comments/ai_sessions/claude_code/prompts.md, trajectory.md, session.jsonl.gz
+ai_sessions/claude_code/prompts.md: 0
+ai_sessions/claude_code/trajectory.md: 2
+gz: 6
+emails:
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "grep -noiE '.{40}([removed]|veli[^a-z ]{1,6}karakaya|[removed]).{20}' ai_sessions/claude_code/trajectory.md; gunzip -c ai_sessions/claude_code/session.jsonl.gz | grep -oiE '.{30}([removed]|veli[^a-z ]{1,6}karakaya|[removed]).{10}' | sort -u",
+ "description": "Show what still matches"
+}
+```
+
+*Tool result:*
+```
+39445:sions.py 2>&1 | tail -2 && P='[removed]|veli.{0,3}karakaya|gmail|[removed]' &&
+39471:do echo \"== $f\"; grep -oiE '[removed]|veli.{0,3}karakaya|[a-z0-9.]*gmail[a-z
+39471:session.jsonl.gz | grep -oiE '[removed]|veli.{0,3}karakaya|[a-z0-9.]*gmail[a-z
+== $f\"; grep -oiE '[removed]|veli.{0,3}karakaya|[a-z0-9.]
+>&1 | tail -2 && P='[removed]|veli.{0,3}karakaya|gmail|[re
+onl.gz | grep -oiE '[removed]|veli.{0,3}karakaya|[a-z0-9.]
+```
+
+**Assistant** [2026-12-20 16:40]
+
+What's left is only my search pattern `veli.{0,3}karakaya`, a regex and not an address. The export is clean. Committing only the Claude Code export and pushing:
+
+*Tool call: Bash*
+```
+{
+ "command": "git add ai_sessions/claude_code && git commit -q -m \"AI sessions: re-export Claude Code sessions up to the review fixes (redacted)\n\nCo-Authored-By: Claude Opus 5.5 <[email removed]>\" && git push -q origin november-dataset && git checkout -q main && git merge -q --ff-only november-dataset && git push -q origin main && git checkout -q november-dataset && gh api repos/:owner/:repo/commits/main --jq '.sha[0:7]+\" \"+.commit.message' | head -1 && git status --short",
+ "description": "Commit the Claude Code export and push both branches"
+}
+```
+
+*Tool result:*
+```
+afc2424 AI sessions: re-export Claude Code sessions up to the review fixes (redacted)
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "git status --short; git log --oneline -3 --stat | head -30",
+ "description": "Check what the pushed commits contain"
+}
+```
+
+*Tool result:*
+```
+7d842a2 AI sessions: add redacted Antigravity review session export
+ ai_sessions/README.md                           |    5 +
+ ai_sessions/antigravity_review/prompts.md       |   46 +
+ ai_sessions/antigravity_review/session.jsonl.gz |  Bin 0 -> 103023 bytes
+ ai_sessions/antigravity_review/trajectory.md    | 3550 +++++++++++++++++++++++
+ scripts/export_antigravity_session.py           |   45 +-
+ 5 files changed, 3631 insertions(+), 15 deletions(-)
+56a26a7 Review points: H3a reading on code reports only; hurdle refits without bots/agent and people only; rows 1-30 read in order; teim-ci note; stale text fixed
+ APPENDIX.md                  | 16 +++++++-----
+ DECISIONS.md                 | 18 +++++++++++++
+ REPORT.md                    |  6 ++---
+ docs/reading_codebook.md     | 13 +++++-----
+ results/overview.html        |  2 +-
+ results/reading_reports.csv  | 62 ++++++++++++++++++++++----------------------
+ results/reading_summary.csv  |  2 +-
+ results/sensitivity.csv      | 32 +++++++++++++++++++++++
+ scripts/analyse.py           |  4 +--
+ scripts/analyse_reading.py   | 12 +++++----
+ scripts/comment_rules.py     |  3 ++-
+ scripts/make_results_page.py |  1 +
+ scripts/sensitivity.py       |  6 +++++
+ 13 files changed, 120 insertions(+), 57 deletions(-)
+f7921ac AI sessions: re-export Claude Code sessions up to the reading work and final check (redacted)
+ ai_sessions/claude_code/prompts.md       |  259 +
+ ai_sessions/claude_code/session.jsonl.gz |  Bin 18278935 -> 22664243 bytes
+ ai
+… [131 more characters]
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "git fetch -q origin && git log --oneline --graph --all -8 --format='%h %an %ad %s' --date=format:%H:%M:%S; git branch -vv; git reflog -8 --format='%h %gd %gs'",
+ "description": "Show branch graph and reflog"
+}
+```
+
+*Tool result:*
+```
+* afc2424 Veli Karakaya 19:40:43 AI sessions: re-export Claude Code sessions up to the review fixes (redacted)
+* 7d842a2 Veli Karakaya 19:38:59 AI sessions: add redacted Antigravity review session export
+* 56a26a7 Veli Karakaya 19:32:15 Review points: H3a reading on code reports only; hurdle refits without bots/agent and people only; rows 1-30 read in order; teim-ci note; stale text fixed
+* f7921ac Veli Karakaya 19:20:55 AI sessions: re-export Claude Code sessions up to the reading work and final check (redacted)
+* 2dc61d6 Veli Karakaya 19:16:30 Remove an uncompressed duplicate of reading_discussions.json.gz; ignore antigravity-v2/
+* 6b5b4e5 Veli Karakaya 19:15:05 Reading: remove the 10 unread reports (rows 31-40); discussions file holds the 30 read reports
+* 6759d95 Veli Karakaya 19:12:36 Reading: use Veli's labels of 30 reports; remove Claude's codes; save the 40 discussions as reading_discussions.json.gz
+* fdda100 Veli Karakaya 19:01:12 Reading: worksheet for Veli to read the 40 reports; decision recorded
+  main             afc2424 [origin/main] AI sessions: re-export Claude Code sessions up to the review fixes (redacted)
+* november-dataset 7d842a2 [origin/november-dataset] AI sessions: add redacted Antigravity review session export
+7d842a2 HEAD@{0} checkout: moving from main to november-dataset
+afc2424 HEAD@{1} checkout: moving from main to main
+afc2424 HEAD@{2} commit: AI sessions: re-export Claude Code sessions up to the review fixes (redacted)
+7d842a2 HEAD@{3} merge no
+… [421 more characters]
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "P='[removed]|veli[^a-z ]{1,6}karakaya|[removed]' && for f in ai_sessions/antigravity_review/prompts.md ai_sessions/antigravity_review/trajectory.md; do echo \"$f: ids $(grep -ciE \"$P\" $f), emails $(grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\\.[A-Za-z]{2,}' $f | grep -v noreply | sort -u | tr '\\n' ' ')\"; done; gunzip -c ai_sessions/antigravity_review/session.jsonl.gz > /private/tmp/claude-501/s/920501155773/scratchpad/agr.jsonl; echo \"gz: ids $(grep -ciE \"$P\" /private/tmp/claude-501/s/920501155773/scratchpad/agr.jsonl), emails $(grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\\.[A-Za-z]{2,}' /private/tmp/claude-501/s/920501155773/scratchpad/agr.jsonl | sort -u | head -5 | tr '\\n' ' ')\"; grep -oiE '(api[_-]?key|token|password|secret)[\"'\"'\"' :=]+[A-Za-z0-9_\\-]{16,}' /private/tmp/claude-501/s/920501155773/scratchpad/agr.jsonl | head -3; grep -c \"removed: list of other local\" /private/tmp/claude-501/s/920501155773/scratchpad/agr.jsonl; cat ai_sessions/antigravity_review/prompts.md | head -40",
+ "description": "Scan the Antigravity review export for private data"
+}
+```
+
+*Tool result:*
+```
+ai_sessions/antigravity_review/prompts.md: ids 0, emails 
+ai_sessions/antigravity_review/trajectory.md: ids 0, emails 
+gz: ids 0, emails 
+3
+# Prompts typed in Antigravity
+
+Every message the user typed in the main Antigravity session, in order (times in UTC). Emails are removed.
+
+### 2026-12-17 22:34
+
+Overview: In this activity, you will examine why certain reports contain several code review comments. You will (1) collect real-world software engineering data, (2) clean and visualize the data set, (3) propose hypotheses for why some reports have several comments, and (4) evaluate those hypotheses against empirical observations.
+
+Steps:
+Write a script to download code review comments from OpenDev (https://review.opendev.org). We will focus on closed reports in November 2026.
+Extract the code review comments of each of the reports and visualize the distribution of comment counts.
+Propose hypotheses to explain why some reports receive several code review comments.
+Evaluate those hypotheses by analyzing a few specific cases.
+Write a short report summarizing your reasoning, hypotheses, and findings.
+
+
+this is the ultimate goal of these repository evaluate and review my repository for now, make clear observation and make code review I want to be sure about everything is correct.
+
+### 2026-12-17 22:41
+
+what are the actionable things right now, what do we need to do as next step
+
+### 2026-12-17 22:42
+
+go through it
+
+### 2026-12-17 22:49
+
+what might be good definition for ambiguous?
+
+#
+… [402 more characters]
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "git branch --show-current && git merge -q --ff-only main && git push -q origin november-dataset && git fetch -q origin && git rev-parse --short origin/main origin/november-dataset HEAD && git status --short",
+ "description": "Fast-forward november-dataset to main and push"
+}
+```
+
+*Tool result:*
+```
+Exit code 128
+november-dataset
+fatal: Needed a single revision
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "for r in HEAD main origin/main origin/november-dataset; do echo \"$r $(git rev-parse --short $r)\"; done; git status --short",
+ "description": "Show where each branch points"
+}
+```
+
+*Tool result:*
+```
+HEAD afc2424
+main afc2424
+origin/main afc2424
+origin/november-dataset afc2424
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "cd /Users/Veli-/.claude/projects/-Users-Veli--Desktop-opendev-review-comments/memory && python3 - <<'EOF'\np='project-status.md'; s=open(p).read()\ns=s.replace(\"Committed locally as 56a26a7, not pushed; AI export not redone since.\",\"Pushed with a fresh AI export; both branches at afc2424, which also holds an Antigravity review export (7d842a2) committed by another tool working in the repo at the same time.\")\ns=s.replace('with REDACT=\"[removed],[removed]\", checked clean','with REDACT=\"[removed],[removed]\" (later runs also need the escaped forms [removed] and [removed] plus [removed], because check commands leave them in the transcript), checked clean')\nopen(p,'w').write(s)\nm='MEMORY.md'; t=open(m).read().replace(\"f7921ac pushed; review fixes 56a26a7 local only\",\"review fixes and AI export pushed (afc2424)\")\nopen(m,'w').write(t)\nEOF",
+ "description": "Update memory with the push and redaction note"
+}
+```
+
+*Tool result:*
+```
+Shell cwd was reset to /Users/Veli-/Desktop/opendev-review-comments
+```
+
+**Assistant** [2026-12-20 16:41]
+
+Both branches are pushed and identical at **afc2424** on GitHub. They include the review fixes and an updated Claude Code session export.
+
+**The export**
+- Rerunning it with only your two words wasn't enough. My own leak checks earlier had typed your university address part with backslashes (`[removed]`), and the plain word doesn't catch that form.
+- I added those forms and "[removed]" to the redaction list and exported again. All three files now have no email addresses and no pieces of them.
+- What remains is your public name, your GitHub username `velikarakaya` (part of the repo's address), and one search pattern I typed that contains no address.
+
+**Something else was committing at the same time.** Another tool, probably your Antigravity session, was working in this repo between 19:38 and 19:40:
+- It committed a new export of an earlier Antigravity review session, `ai_sessions/antigravity_review/`, plus a README entry and changes to its export script. That is commit 7d842a2.
+- It also switched the checkout to `main`, so my commit landed there. My push then sent both commits up.
+
+I checked that export after it had gone up. It has no email addresses and no secrets. It holds your prompts from 17–19 December, with a list of unrelated local conversations already removed. I then moved `november-dataset` forward to match `main`, so the two branches are the same again.
+
+If that other tool is still running, it may commit again. Stop it, or tell me before it commits more.
+
+**Still open, both your call:**
+1. **The GitHub repo is private.** Graders need access.
+2. **Old commit 54aa382 still has email addresses in its data files.** Removing them needs a history rewrite and a force-push of both branches.
+
+---
+**User** [2026-12-20 16:42]
+
+in report.md in main branch it is written as "
+
+<pasted_content id="dfcd">
+5. Case studies
+For each confirmatory hypothesis, a written rule chose two reports:
+
+one that fits: the most typical report with 2+ comments;
+one that goes against it: the 0-comment report closest in size.
+The ten reports were read by hand.
+
+Only 2 of 10 support their hypothesis. In #1014153 (H1, 332 lines) two reviewers find real problems. In #1006029 (H6) reviewers explain the intended behaviour to a newcomer.
+The comments are often about something else. #1008093 failed CI three times, but its comments are about a checksum and a release note. #1008969 has no test file, but its comments are about design.
+Some measures miss the idea. #1013068 counts as "code without tests" but only adds type annotations. The author of #1014162 is new to the project but not to OpenDev.
+Reports with no comment are often approved by votes alone or by one maintainer. In #978480 the author approved and merged their own change after a CI failure.
+Reading the discussions (exploratory, appendix A8). To check what reviewers actually write, 40 reports were drawn: the 20 most-discussed and 20 random reports with 2–10 comments. Veli read the first 30 of a shuffled list (17 and 13), in order, and labelled each report: its main topic, and whether reviewers ask for tests, ask why, or mention CI. Their full discussions are in reading_discussions.json.gz.
+
+Design drives the specs, not the code. All 5 specs are design arguments, but only 3 of the 12 long code reports are. Correctness is the most common main topic (12 of 30), and the AI reviewers' comments are mostly about correctness.
+H3a: among code reports, reviewers asked for tests in 5 of 11 without a test file and in 8 of 14 with one: the same direction as the opposite result, but a small gap on 25 reports.
+H3b: reviewers asked why in 5 of 8 reports with a short message and in 13 of 22 others: no difference.
+H7: reviewers mention CI in 5 of the 20 reports where CI failed (1 of 10 without). In 15 of 20, nobody talks about the failure: it marks longer reviews, not more discussion.
+</pasted_content id="dfcd">
+
+"
+
+we need to write it as proffesional way. for this report do not write as veli labeled veli did this ı did this. it must be professional
+
+*Tool call: Bash*
+```
+{
+ "command": "git status --short; git log --oneline -1; grep -n -E \"Veli|\\bI\\b|\\bwe\\b|\\bWe\\b|\\bour\\b|\\bmy\\b|Claude\" REPORT.md APPENDIX.md README.md | cut -c1-260",
+ "description": "Find names and first-person wording in the report files"
+}
+```
+
+*Tool result:*
+```
+afc2424 AI sessions: re-export Claude Code sessions up to the review fixes (redacted)
+REPORT.md:91:**Reading the discussions (exploratory, appendix A8).** To check what reviewers actually write, 40 reports were drawn: the 20 most-discussed and 20 random reports with 2–10 comments. Veli read the first 30 of a shuffled list (17 and 13), in order,
+APPENDIX.md:205:Decided by Veli on 2026-12-20, after the main results, to check what reviewers actually write about; see DECISIONS.md, "Reading discussions" and "Reading: Veli's own labels are used". The codebook ([`docs/reading_codebook.md`](docs/reading_code
+APPENDIX.md:211:- **Who read:** Veli read rows 1–30 of the shuffled list, in that order (17 top, 13 comparison), so where the reading stopped did not depend on the reports. The list was shuffled (seed 2026) and showed no group; and labelled each report once: i
+README.md:11:- **[ai_sessions/](ai_sessions/):** AI assistant prompts and session trajectories (Claude Code and Antigravity; see its README)
+README.md:114:- **Reading the discussions (exploratory, APPENDIX.md A8):** `draw_reading.py` draws the 20 most-discussed reports and 20 random reports with 2–10 comments (seed 2026) and writes the full discussions of the 30 reports Veli read to `data/november/
+README.md:120:Two AI assistants were used: Claude Code throughout (data collection, rules, analysis, figures, report) and Antigravity (an independent comparison, an audit of the analysis, and a first draft of REPORT.md and README
+… [31 more characters]
+```
+
+**Assistant** [2026-12-20 16:42]
+
+Only the reading paragraph and appendix A8 name you, but I'll make the whole of §5 read professionally. Let me see it in full:
+
+*Tool call: Bash*
+```
+{
+ "command": "sed -n '/^## 5/,/^## 6/p' REPORT.md; grep -n \"Reading:\\*\\*\" REPORT.md; sed -n 203,214p APPENDIX.md",
+ "description": "Read §5 of the report and the A8 opening"
+}
+```
+
+*Tool result:*
+```
+## 5. Case studies
+
+For each confirmatory hypothesis, a written rule chose two reports:
+- one that **fits**: the most typical report with 2+ comments;
+- one that **goes against** it: the 0-comment report closest in size.
+
+The ten reports were read by hand.
+
+1. **Only 2 of 10 support their hypothesis.** In [#1014153](https://review.opendev.org/c/starlingx/stx-puppet/+/1014153) (H1, 332 lines) two reviewers find real problems. In [#1006029](https://review.opendev.org/c/openstack/ovsdbapp/+/1006029) (H6) reviewers explain the intended behaviour to a newcomer.
+2. **The comments are often about something else.** [#1008093](https://review.opendev.org/c/openstack/bifrost/+/1008093) failed CI three times, but its comments are about a checksum and a release note. [#1008969](https://review.opendev.org/c/starlingx/config/+/1008969) has no test file, but its comments are about design.
+3. **Some measures miss the idea.** [#1013068](https://review.opendev.org/c/openstack/neutron-fwaas/+/1013068) counts as "code without tests" but only adds type annotations. The author of [#1014162](https://review.opendev.org/c/openstack/aodh/+/1014162) is new to the project but not to OpenDev.
+4. **Reports with no comment are often approved by votes alone or by one maintainer.** In [#978480](https://review.opendev.org/c/openstack/codegenerator/+/978480) the author approved and merged their own change after a CI failure.
+
+**Reading the discussions (exploratory, appendix A8).** To check what reviewers actual
+… [2,871 more characters]
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "git mv data/november/reading_by_veli.csv data/november/reading_labels.csv && grep -rl \"reading_by_veli\" --include='*.py' --include='*.md' . | grep -v -e '^./ai_sessions' -e '^./antigravity' -e DECISIONS.md",
+ "description": "Rename the labels file and find references to it"
+}
+```
+
+*Tool result:*
+```
+APPENDIX.md
+README.md
+ai_sessions/claude_code/trajectory.md
+docs/reading_codebook.md
+scripts/analyse_reading.py
+scripts/draw_reading.py
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "python3 - <<'EOF'\ndef sub(p, pairs):\n    s=open(p).read()\n    for a,b in pairs:\n        assert s.count(a)==1, (p,a[:60]); s=s.replace(a,b)\n    open(p,'w').write(s)\n\ns=open('REPORT.md').read()\na=s.index('## 5. Case studies'); b=s.index('## 6. Conclusion and limits')\ns=s[:a]+'''## 5. Case studies\n\nFor each confirmatory hypothesis, two reports were selected by a predefined rule:\n- a **supporting** case: the most typical report with two or more comments;\n- a **contrasting** case: the report without comments that is closest in size.\n\nAll ten reports were examined manually.\n\n1. **Only 2 of the 10 cases support their hypothesis.** In [#1014153](https://review.opendev.org/c/starlingx/stx-puppet/+/1014153) (H1, 332 lines), two reviewers identify substantive defects. In [#1006029](https://review.opendev.org/c/openstack/ovsdbapp/+/1006029) (H6), reviewers explain the intended behaviour to a newcomer.\n2. **The comments often concern other matters.** [#1008093](https://review.opendev.org/c/openstack/bifrost/+/1008093) failed CI three times, yet its comments address a checksum and a release note. [#1008969](https://review.opendev.org/c/starlingx/config/+/1008969) has no test file, yet its comments address the design.\n3. **Some measures do not capture the intended concept.** [#1013068](https://review.opendev.org/c/openstack/neutron-fwaas/+/1013068) is classified as \"code without tests\" but only adds type annotations. The author of [#1014162](https://revie
+… [4,437 more characters]
+```
+
+*Tool result:*
+```
+docs/reading_codebook.md:3:> **Change, 2026-12-20 (Veli's decision, DECISIONS.md "Reading: Veli's own labels are used"):**
+docs/reading_codebook.md:4:> Veli read the reports and labelled each **report** once (main topic; y/n for asks_tests,
+docs/reading_codebook.md:8:Decided by Veli on 2026-12-20, after the main results; see DECISIONS.md, "Reading discussions".
+docs/reading_codebook.md:15:- **Reading:** Veli read rows 1–30 of the shuffled list of the 40 reports, in order, and labelled each report once.
+docs/reading_codebook.md:60:With Veli's report-level labels (see the change note at the top), each comparison is instead the
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "python3 - <<'EOF'\np='docs/reading_codebook.md'; s=open(p).read()\nfor a,b in [\n (\"> **Change, 2026-12-20 (Veli's decision, DECISIONS.md \\\"Reading: Veli's own labels are used\\\"):**\\n> Veli read the reports and labelled each **report** once\",\n  \"> **Change, 2026-12-20 (DECISIONS.md, \\\"Reading: Veli's own labels are used\\\"):**\\n> The reports were read and each **report** was labelled once\"),\n (\"Decided by Veli on 2026-12-20, after the main results;\",\"Decided on 2026-12-20, after the main results;\"),\n (\"- **Reading:** Veli read rows 1–30 of the shuffled list of the 40 reports, in order, and labelled each report once.\",\"- **Reading:** rows 1–30 of the shuffled list of the 40 reports were read in order, and each report was labelled once.\"),\n (\"With Veli's report-level labels\",\"With report-level labels\")]:\n    assert a in s, a[:50]; s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF\nsed -n 1,8p docs/reading_codebook.md; .venv/bin/python scripts/analyse_reading.py | head -1 && python3 scripts/draw_reading.py && git status --short && python3 -m unittest discover tests 2>&1 | tail -1 && python3 - <<'EOF'\nimport re,os\nfor f in ['REPORT.md','APPENDIX.md','README.md','docs/reading_codebook.md']:\n    for l in re.findall(r'\\]\\(([^)#\\s]+)', open(f).read()):\n        if not l.startswith('http') and not os.path.exists(l): print('MISSING',f,l)\nprint('links ok')\nEOF",
+ "description": "Finish the codebook wording, rerun scripts, tests and link che
+… [5 more characters]
+```
+
+*Tool result:*
+```
+# Codebook for reading the discussions (exploratory)
+
+> **Change, 2026-12-20 (DECISIONS.md, "Reading: Veli's own labels are used"):**
+> The reports were read and each **report** was labelled once (main topic; y/n for asks_tests,
+> asks_why, mentions_ci, meaning at least one reviewer comment does so), using the definitions
+> below. Claude's comment-level coding and a blind 20% check were dropped.
+
+Decided on 2026-12-20, after the main results; see DECISIONS.md, "Reading discussions".
+30 labelled reports (17 top, 13 compare)
+40 drawn, 30 read (17 top, 13 compare), 3634 discussion items
+ M APPENDIX.md
+ M README.md
+ M REPORT.md
+R  data/november/reading_by_veli.csv -> data/november/reading_labels.csv
+ M docs/reading_codebook.md
+ M scripts/analyse_reading.py
+ M scripts/draw_reading.py
+OK
+links ok
+```
+
+**Assistant** [2026-12-20 16:43]
+
+Results are unchanged; only wording and a file name moved. Recording the decision and committing locally:
+
+*Tool call: Bash*
+```
+{
+ "command": "cat >> DECISIONS.md <<'EOF'\n\n## Professional wording in the report (decided by Veli, 2026-12-20)\n\nVeli's words: \"we need to write it as proffesional way. for this report do not write as veli\nlabeled veli did this ı did this. it must be professional\"\n\n- REPORT.md §5 is rewritten in an impersonal, formal style; no person is named as doing the\n  reading. The same applies to APPENDIX.md A8, README.md and the codebook.\n- `data/november/reading_by_veli.csv` is renamed `data/november/reading_labels.csv`.\n- DECISIONS.md keeps names and quotations, since it is the record of who decided what.\n- No number or result changes.\nEOF\ngit add -A && git commit -q -m \"REPORT: professional wording for case studies and the reading; reading_by_veli.csv renamed reading_labels.csv\n\nCo-Authored-By: Claude Opus 5.5 <[email removed]>\" && git log --oneline -1 && git branch --show-current",
+ "description": "Record the decision and commit locally"
+}
+```
+
+*Tool result:*
+```
+766b9ec REPORT: professional wording for case studies and the reading; reading_by_veli.csv renamed reading_labels.csv
+november-dataset
+```
+
+**Assistant** [2026-12-20 16:43]
+
+I rewrote §5 of REPORT.md in a formal, impersonal style, and nobody is named as doing the reading. It's committed on your machine as **766b9ec** and not pushed. No numbers or results changed.
+
+**The new reading paragraph in §5:**
+
+> **Reading of the discussions (exploratory; appendix A8).** To examine what reviewers actually write, 40 reports were drawn: the 20 most-discussed reports and 20 random reports with 2–10 comments. The first 30 reports of a shuffled list (17 most-discussed, 13 comparison) were read in order. Each report was labelled with its main topic and with whether reviewers request tests, ask for a rationale, or mention CI. …
+> - **Design drives the specifications, not the code.** All 5 specification reports are design discussions, compared with 3 of the 12 long code reports. …
+> - **H3a:** among code reports, reviewers requested tests in 5 of 11 reports without a test file and in 8 of 14 with one. The direction matches the opposite result in §4, but the difference is small (25 reports).
+> - **H3b:** … no difference is apparent.
+> - **H7:** … In 15 of the 20 failed reports the failure is not discussed, which suggests that CI failure marks longer reviews rather than additional discussion.
+
+**The case studies** now read the same way. "A written rule chose…" became "two reports were selected by a predefined rule", "fits / goes against" became "supporting / contrasting case", and "Some measures miss the idea" became "Some measures do not capture the intended concept".
+
+**Also changed so the deliverable matches:**
+- **Appendix A8:** your name is gone. The "Who read" item had a broken sentence, so I split it into two clear items: "Reading procedure" and "Labels".
+- **Labels file:** `reading_by_veli.csv` is now `reading_labels.csv`, since the report links to it. The scripts, README and codebook point to the new name.
+- **Limits line:** now reads "a single coder labelled 30 reports…".
+
+DECISIONS.md still names you and quotes your words, because it is the record of who decided what. I recorded this decision there too.
+
+Should I push both branches?
+
+---
+**User** [2026-12-20 16:43]
+
+show me final version
+
+*Tool call: Read*
+```
+{
+ "file_path": "/Users/Veli-/Desktop/opendev-review-comments/REPORT.md"
+}
+```
+
+*Tool result:*
+```
+1	# Why Do Some OpenDev Code Review Reports Get Several Comments?
+2	
+3	**Closed Gerrit changes on review.opendev.org, November 2026 (N = 4,202)**
+4	
+5	The detail behind every number is in [`APPENDIX.md`](APPENDIX.md): full tables, sensitivity checks, an exploratory finding on design specifications, all ten case studies and all limits. Every decision and its reason is in [`DECISIONS.md`](DECISIONS.md); the results page is [`results/overview.html`](results/overview.html).
+6	
+7	## 1. Data and what counts as a comment
+8	
+9	A **report** is a Gerrit change. **Closed** means merged or abandoned between 2026-11-01 and 2026-12-01 UTC. Each closing time was checked, because Gerrit's date search filters on the last update, not on the close.
+10	
+11	- **Scope:** 4,202 reports (3,554 merged, 648 abandoned) from 435 projects.
+12	- **Download:** via the Gerrit REST API on 2026-12-17/18. For every report, the number of downloaded comments matches Gerrit's own count.
+13	- **Archive:** all discussions are in [`data/november/discussions.json.gz`](data/november/discussions.json.gz).
+14	
+15	**Counting rule.** A **review comment** is a comment by a reviewer who is not the report's author: a person, as Thongtanunam et al. (2017) count review participation, or an AI code reviewer (Archon, teim-ci). Not counted:
+16	- the author's own replies;
+17	- Zuul linter lines;
+18	- CI commands such as `recheck`, which ask CI to run again and say nothing about the code (Maipradit et al., 2023);
+19	- CI build resu
+… [9,893 more characters]
+```
+
+**Assistant** [2026-12-20 16:44]
+
+Here is the current REPORT.md ([REPORT.md](REPORT.md)), committed as 766b9ec on your machine and not pushed yet:
+
+---
+
+# Why Do Some OpenDev Code Review Reports Get Several Comments?
+
+**Closed Gerrit changes on review.opendev.org, November 2026 (N = 4,202)**
+
+The detail behind every number is in [`APPENDIX.md`](APPENDIX.md): full tables, sensitivity checks, an exploratory finding on design specifications, all ten case studies and all limits. Every decision and its reason is in [`DECISIONS.md`](DECISIONS.md); the results page is [`results/overview.html`](results/overview.html).
+
+## 1. Data and what counts as a comment
+
+A **report** is a Gerrit change. **Closed** means merged or abandoned between 2026-11-01 and 2026-12-01 UTC. Each closing time was checked, because Gerrit's date search filters on the last update, not on the close.
+
+- **Scope:** 4,202 reports (3,554 merged, 648 abandoned) from 435 projects.
+- **Download:** via the Gerrit REST API on 2026-12-17/18. For every report, the number of downloaded comments matches Gerrit's own count.
+- **Archive:** all discussions are in [`data/november/discussions.json.gz`](data/november/discussions.json.gz).
+
+**Counting rule.** A **review comment** is a comment by a reviewer who is not the report's author: a person, as Thongtanunam et al. (2017) count review participation, or an AI code reviewer (Archon, teim-ci). Not counted:
+- the author's own replies;
+- Zuul linter lines;
+- CI commands such as `recheck`, which ask CI to run again and say nothing about the code (Maipradit et al., 2023);
+- CI build results.
+
+This leaves 10,024 of the 48,085 written items. Predictors such as size are measured on **patch set 1**, the version reviewers saw first, so they cannot be caused by the comments.
+
+## 2. How comments are distributed
+
+Half of the reports (**50.3%**) get **no** review comment (median 0, mean 2.39, maximum 261). Comments are very unequal: the **top 5% of reports get 50% of all comments** (Gini 0.80). The task does not define "several". The figures use 2 or more; the tests use the full count, so they do not depend on a cut-off.
+
+![Review comments per report](figures/comment_distribution.png)
+
+## 3. Hypotheses and method
+
+The hypotheses were **documented before testing**: committed to GitHub on 2026-12-18, before the first test that day. The outcome definition was refined after the first results:
+- CI commands were excluded (2026-12-19);
+- only reviewers other than the author were counted (2026-12-19);
+- AI code reviewers were added (2026-12-20).
+
+The earlier definitions are rerun as sensitivity checks.
+
+Five hypotheses are **confirmatory** (six tests, since H1 has two):
+- **H1:** bigger changes (more lines or more files) get more review comments.
+- **H3a:** code changes that do not add or change a test file get more.
+- **H4:** changes to a project's most frequently changed files (top 10% over 12 months) get more.
+- **H6:** authors new to the project (fewer than 3 earlier changes; Kovalenko & Bacchelli, 2018) get more.
+- **H7:** changes that fail CI get more.
+
+Four exploratory hypotheses (H2, H3b, H5, H8) are in the appendix.
+
+**Method.** Each test is a **Spearman rank correlation**, which suits a very skewed count, with a **Holm** (1979) correction over the six tests. A **hurdle model** (Zeileis et al., 2008) then holds all predictors fixed together:
+- **OR** (odds ratio): how the odds of getting *any* comment change. Above 1 means more likely.
+- **RR** (rate ratio): how the *number* of comments changes among reports with at least one. 1.5 means 50% more.
+
+## 4. Results
+
+| | Verdict | ρ | p_Holm | OR (95% CI) | RR (95% CI) |
+|---|---|---:|---:|---|---|
+| **H1** lines | Supported | +0.332 | 1 × 10⁻¹⁰⁷ | 1.24 (1.11–1.38) | 1.72 (1.54–1.91) |
+| **H1** files | Supported alone, not once lines are held fixed | +0.235 | 7 × 10⁻⁵³ | 0.90 (0.69–1.16) | 0.82 (0.67–1.01) |
+| **H3a** | Opposite | −0.192 | 4 × 10⁻²⁶ | 1.05 (0.76–1.44)¹ | 0.67 (0.51–0.90)¹ |
+| **H4** | Not robust | −0.055 | 0.022 | 0.84 (0.60–1.18)² | 1.08 (0.82–1.42)² |
+| **H6** | Supported | +0.169 | 1 × 10⁻²⁷ | 2.14 (1.55–2.95) | 1.71 (1.36–2.15) |
+| **H7** | Supported, but explained by review length | +0.151 | 1 × 10⁻²² | 1.24 (1.01–1.54) | 2.32 (1.83–2.93) |
+
+Size is per log unit. ¹ For "has a test file". ² The H4 model, on the 46 projects with a list of frequently changed files.
+
+- **H1 (supported):** 52% of the largest quarter of reports get 2+ comments, against 11% of the smallest. Lines changed stay associated with all predictors held fixed; the number of files adds nothing beyond lines.
+- **H3a (opposite):** reports *with* a test file get more comments (mean 3.22 vs 1.81), mostly because they are larger. With size held fixed the difference is not robust.
+- **H4 (not robust):** the weak opposite association disappears in the model and in 4 of the sensitivity checks.
+- **H6 (supported):** 47% of reports by project newcomers get 2+ comments, against 26%, and the association holds in the model.
+- **H7 (supported, but explained by review length):** 40% of reports that failed CI get 2+ comments, against 23%. With the number of patch sets and the time open also held fixed, the association disappears (RR 1.12, p = 0.30) or reverses (OR 0.74, p = 0.014). Both controls are partly caused by the comments, so this tests an explanation, not an effect.
+
+The verdicts for H1, H3a, H6 and H7 are the same in all seven sensitivity checks that repeat the tests, for example people's comments only, or with CI commands counted. Reports on the main branch get more comments than those on other branches (RR 4.28).
+
+![Hurdle model estimates, main model and H7 control](figures/models.png)
+
+Blue circles: main model. Orange squares: with patch sets and time open held fixed. A line that does not cross 1 is significant at the 5% level.
+
+**Exploratory.** Design specification projects (`*-specs`) are 0.8% of the reports but get 9.4% of all comments (median 9 vs 0). This was found after the first results and needs its own test (appendix A5).
+
+## 5. Case studies
+
+For each confirmatory hypothesis, two reports were selected by a predefined rule:
+- a **supporting** case: the most typical report with two or more comments;
+- a **contrasting** case: the report without comments that is closest in size.
+
+All ten reports were examined manually.
+
+1. **Only 2 of the 10 cases support their hypothesis.** In [#1014153](https://review.opendev.org/c/starlingx/stx-puppet/+/1014153) (H1, 332 lines), two reviewers identify substantive defects. In [#1006029](https://review.opendev.org/c/openstack/ovsdbapp/+/1006029) (H6), reviewers explain the intended behaviour to a newcomer.
+2. **The comments often concern other matters.** [#1008093](https://review.opendev.org/c/openstack/bifrost/+/1008093) failed CI three times, yet its comments address a checksum and a release note. [#1008969](https://review.opendev.org/c/starlingx/config/+/1008969) has no test file, yet its comments address the design.
+3. **Some measures do not capture the intended concept.** [#1013068](https://review.opendev.org/c/openstack/neutron-fwaas/+/1013068) is classified as "code without tests" but only adds type annotations. The author of [#1014162](https://review.opendev.org/c/openstack/aodh/+/1014162) is new to the project but not to OpenDev.
+4. **Reports without comments are frequently approved through votes alone or by a single maintainer.** In [#978480](https://review.opendev.org/c/openstack/codegenerator/+/978480), the author approved and merged their own change after a CI failure.
+
+**Reading of the discussions (exploratory; appendix A8).** To examine what reviewers actually write, 40 reports were drawn: the 20 most-discussed reports and 20 random reports with 2–10 comments. The first 30 reports of a shuffled list (17 most-discussed, 13 comparison) were read in order. Each report was labelled with its main topic and with whether reviewers request tests, ask for a rationale, or mention CI. The full discussions are provided in [`reading_discussions.json.gz`](data/november/reading_discussions.json.gz).
+- **Design drives the specifications, not the code.** All 5 specification reports are design discussions, compared with 3 of the 12 long code reports. Correctness is the most frequent main topic (12 of 30), and the AI reviewers' comments mostly concern correctness.
+- **H3a:** among code reports, reviewers requested tests in 5 of 11 reports without a test file and in 8 of 14 with one. The direction matches the opposite result in §4, but the difference is small (25 reports).
+- **H3b:** reviewers asked for a rationale in 5 of 8 reports with a short message and in 13 of 22 others; no difference is apparent.
+- **H7:** reviewers mention CI in 5 of the 20 reports where CI failed and in 1 of the 10 where it did not. In 15 of the 20 failed reports the failure is not discussed, which suggests that CI failure marks longer reviews rather than additional discussion.
+
+## 6. Conclusion and limits
+
+On OpenDev in November 2026, **larger changes** and **changes by authors new to the project** get more review comments, also with the other predictors held fixed. **CI failure** goes with more comments only because such reports stay open longer, over more patch sets. Missing tests and frequently changed files did not bring more comments. Changes with tests got more, mostly because they are larger. The case studies point the same way: the count often reflects how long a report stays open and who reviews it, more than the property each hypothesis names. Reading the discussions suggests **design uncertainty** drives the longest discussions of specs, while long code reviews are mostly about correctness. This was found after the results, so it should be tested as a hypothesis written down in advance (E3), on another month.
+
+**Limits** (all of them in appendix A7):
+- **Observational:** the associations do not show cause.
+- **Discussion outside Gerrit:** IRC, mailing lists and meetings are not seen.
+- **Snapshot:** the data is a snapshot from 17–18 December 2026. A report closed in November but reopened before then is missing, and later activity is not seen.
+- **Cut-offs:** some cut-offs, such as the "several" thresholds, were set from the data after the first results.
+- **Reading:** a single coder labelled 30 reports, with one label per report; the remaining 10 reports of the shuffled list were not reached.
+- **Scope:** one month of one ecosystem.
+
+## References
+
+- Holm, S. (1979). *A Simple Sequentially Rejective Multiple Test Procedure.* Scandinavian Journal of Statistics, 6(2), 65–70.
+- Kovalenko, V., & Bacchelli, A. (2018). *Code Review for Newcomers: Is It Different?* CHASE 2018.
+- Maipradit, R., Wang, D., Thongtanunam, P., Kula, R. G., Kamei, Y., & McIntosh, S. (2023). *Repeated Builds During Code Review: An Empirical Study of the OpenStack Community.* ASE 2023.
+- Thongtanunam, P., McIntosh, S., Hassan, A. E., & Iida, H. (2017). *Review Participation in Modern Code Review.* Empirical Software Engineering, 22(2), 768–817.
+- Zeileis, A., Kleiber, C., & Jackman, S. (2008). *Regression Models for Count Data in R.* Journal of Statistical Software, 27(8).
+
+---
+
+**Two notes:**
+- **Uneven style.** Only §5 has the new formal style. §1–4 and §6 still use plain phrasing such as "bigger changes … get more" and "the task does not define 'several'". If you want the whole report in one formal register, I can rewrite those sections the same way without changing any numbers.
+- **Not pushed.** `main` on GitHub still has the old §5 wording.
+
+Should I rewrite the other sections in the same formal style before pushing, or push this version to both branches now?
+
+---
+**User** [2026-12-20 16:45]
+
+<ide_opened_file>The user opened the file /Users/Veli-/Desktop/opendev-review-comments/figures/comment_distribution.png in the IDE. This may or may not be related to the current task.</ide_opened_file>
+rewrite the other sections professionally too, then push both branches
+
+*Tool call: Bash*
+```
+{
+ "command": "cp REPORT.md /private/tmp/claude-501/s/920501155773/scratchpad/REPORT_before.md && python3 - <<'EOF'\ns=open('REPORT.md').read()\na=s.index('The detail behind every number'); b=s.index('## 5. Case studies')\nnew_top='''This report is supported by [`APPENDIX.md`](APPENDIX.md), which contains the full tables, sensitivity checks, an exploratory finding on design specifications, all ten case studies and the complete list of limitations. Every analytical decision and its rationale is recorded in [`DECISIONS.md`](DECISIONS.md); a summary of all results is available in [`results/overview.html`](results/overview.html).\n\n## 1. Data and definition of a review comment\n\nA **report** is a Gerrit change. A report is **closed** if it was merged or abandoned between 2026-11-01 and 2026-12-01 UTC. Each closing time was verified individually, because Gerrit's date search filters on the time of the last update rather than on the time of closing.\n\n- **Scope:** 4,202 reports (3,554 merged, 648 abandoned) from 435 projects.\n- **Collection:** the Gerrit REST API, on 2026-12-17/18. For every report, the number of downloaded comments matches the count reported by Gerrit.\n- **Archive:** all discussions are provided in [`data/november/discussions.json.gz`](data/november/discussions.json.gz).\n\n**Counting rule.** A **review comment** is a comment written by a reviewer other than the report's author: either a person, following the measure of review participation used by Thongtanun
+… [8,342 more characters]
+```
+
+*Tool result:*
+```
+only before: Counter({'2': 4, '3': 1, '4': 1, '5,': 1})
+only after: Counter({'5': 1})
+```
+
+**Assistant** [2026-12-20 16:45]
+
+Every number is unchanged. The only differences are small numbers now written out in words ("2+" → "two or more", "3" → "three", "4" → "four"). Recording, committing and pushing:
+
+*Tool call: Bash*
+```
+{
+ "command": "cat >> DECISIONS.md <<'EOF'\n- Follow-up, Veli's words: \"rewrite the other sections professionally too, then push both\n  branches\". REPORT.md §1–4 and §6 are rewritten in the same formal style (title \"Receive\n  Several Comments\"; \"Conclusion and limitations\"). All numbers are unchanged; small numbers\n  are written out in words.\nEOF\ngit add -A && git commit -q -m \"REPORT: formal wording throughout (sections 1-4 and 6); numbers unchanged\n\nCo-Authored-By: Claude Opus 5.5 <[email removed]>\" && git branch --show-current && git push -q origin november-dataset && git checkout -q main && git merge -q --ff-only november-dataset && git push -q origin main && git checkout -q november-dataset && git fetch -q && for r in HEAD origin/main origin/november-dataset; do echo \"$r $(git rev-parse --short $r)\"; done; git status --short",
+ "description": "Record, commit and push both branches"
+}
+```
+
+*Tool result:*
+```
+november-dataset
+HEAD 266d8f3
+origin/main 266d8f3
+origin/november-dataset 266d8f3
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "cd /Users/Veli-/.claude/projects/-Users-Veli--Desktop-opendev-review-comments/memory && cat >> project-status.md <<'EOF'\n- 2026-12-20 (final): REPORT.md rewritten in a formal, impersonal style (no \"Veli did\"), numbers unchanged; reading_by_veli.csv renamed reading_labels.csv. Both branches at 266d8f3 on GitHub. AI export not redone after 766b9ec.\nEOF\nsed -i '' \"s/review fixes and AI export pushed (afc2424)/formal REPORT pushed, both branches at 266d8f3/\" MEMORY.md; cat >> decision-workflow.md <<'EOF'\n- Report text must be formal and impersonal: never \"Veli labelled\", \"I did\" (2026-12-20). DECISIONS.md may keep names and quotes.\nEOF",
+ "description": "Update memory with the push and style preference"
+}
+```
+
+*Tool result:*
+```
+Shell cwd was reset to /Users/Veli-/Desktop/opendev-review-comments
+```
+
+**Assistant** [2026-12-20 16:46]
+
+The whole of REPORT.md now reads in a formal, impersonal style, and both branches are pushed. GitHub shows `main` and `november-dataset` at **266d8f3**.
+
+I compared every number in the report before and after the rewrite, and none changed. The only differences are small numbers now written in words, such as "two or more" instead of "2+".
+
+What changed in the wording:
+- **Title:** "…Reports Receive Several Comments?"
+- **§1:** reads as a definition, for example "A report is closed if it was merged or abandoned…" and "the following items are excluded".
+- **§2–4:** "receive … compared with …" replaces "get … against …". Each hypothesis is now a full sentence, and the H3a verdict is "Opposite direction".
+- **§6:** retitled "Conclusion and limitations", with limits such as "Observational design: the associations do not establish causation".
+
+Your decision is recorded in DECISIONS.md.
+
+The AI session export on GitHub stops before these last wording changes. If you want them in it, I can rerun the export and push once more.
+
+---
+**User** [2026-12-20 16:46]
+
+update ai session export and push both branches
+
+*Tool call: Bash*
+```
+{
+ "command": "git status --short && git branch --show-current && REDACT='[removed],[removed],[removed],[removed],[removed],[removed]' python3 scripts/export_ai_sessions.py 2>&1 | tail -2 && P='[removed]|veli[^a-z ]{1,6}karakaya|[removed]' && for f in ai_sessions/claude_code/prompts.md ai_sessions/claude_code/trajectory.md; do echo \"$f: $(grep -oiE \"$P\" $f | sort | uniq -c | tr '\\n' ' ')\"; done; echo \"gz: $(gunzip -c ai_sessions/claude_code/session.jsonl.gz | grep -oiE \"$P\" | sort | uniq -c | tr '\\n' ' ')\"; echo \"emails: $(cat ai_sessions/claude_code/*.md <(gunzip -c ai_sessions/claude_code/session.jsonl.gz) | grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\\.[A-Za-z]{2,}' | grep -v noreply@anthropic | sort -u | tr '\\n' ' ')\"; grep -c \"rewrite the other sections professionally too\" ai_sessions/claude_code/prompts.md",
+ "description": "Re-export AI sessions and check for leftovers",
+ "timeout": 600000
+}
+```
