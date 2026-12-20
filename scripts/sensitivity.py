@@ -72,6 +72,12 @@ def model_rows(d):
     fe = big[mixed]
     dummies = pd.get_dummies(fe.project, prefix="p", drop_first=True, dtype=float)
     runs = [("plain negative binomial", "Q9", plain_nb(d, MODEL))]
+    # H7 control (decided 2026-12-20): hold the number of patch sets and the time open fixed.
+    # Both are partly caused by the comments themselves, so this asks whether the H7
+    # association is explained by longer reviews; it is not an estimate of a causal effect.
+    held = d.assign(log_patch_sets=np.log1p(d.patch_sets), log_days_open=np.log1p(d.days_open))
+    runs.append(("H7 control: patch sets and time open held fixed", "H7 control",
+                 hurdle(held, COUNT, MODEL + ["log_patch_sets", "log_days_open"])))
     rows = []
     name = f"project fixed effects, {fe.project.nunique()} of 46 projects"
     try:

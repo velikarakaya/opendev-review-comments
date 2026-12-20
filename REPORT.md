@@ -11,6 +11,7 @@ A **report** is a Gerrit change. **Closed** means merged or abandoned between 20
 - **Scope:** 4,202 reports (3,554 merged, 648 abandoned) from 435 projects.
 - **Download:** via the Gerrit REST API on 2026-12-17/18 ([`data/november/collection.json`](data/november/collection.json)).
 - **Completeness:** for every report, the number of downloaded comments matches Gerrit's own count.
+- **Reproducibility:** an independent download on 2026-12-20, with its own scripts, selected the same 4,202 reports and the same 17,437 comment IDs.
 - **Archive:** all discussions are in [`data/november/discussions.json.gz`](data/november/discussions.json.gz).
 
 **What counts.** Most written items on a report are not review, so the reasoning was to count only what a reviewer says about the code. A **review comment** is a comment by a reviewer who is not the report's author: a person, as Thongtanunam et al. (2017) count review participation, or an AI code reviewer (Archon, teim-ci), whose text is code review, not a CI check. The table shows what that leaves.
@@ -84,7 +85,7 @@ Every confirmatory test is repeated under other assumptions (sensitivity checks)
 | **H4** | **Opposite but not robust**: significant here (p_Holm = 0.022), not in 4 of the checks or in the model | −0.055 | — |
 | H5 | Not tested: needs its own hand labelling (future work) | — | — |
 | **H6** | **Supported** | +0.169 | 4.07 vs 2.08 |
-| **H7** | **Supported** | +0.151 | 3.80 vs 1.52 |
+| **H7** | **Supported**, but not once review length is held fixed (see below) | +0.151 | 3.80 vs 1.52 |
 | H8 | **Weak**: with size fixed, associated with how many comments (RR 1.07, p = 0.044), not with getting any | +0.079 | — |
 
 All confirmatory results except H4 have p_Holm < 10⁻²¹.
@@ -98,7 +99,12 @@ All confirmatory results except H4 have p_Holm < 10⁻²¹.
 **What does not hold up.**
 - **H3a:** the opposite result for test files is partly size. With size held fixed, reports with a test file get fewer comments once commented (RR 0.67). With project fixed effects even that disappears.
 - **H4:** the result depends on choices. Counting only people's comments gives no association at all (ρ = −0.016).
-- **H7:** a CI failure on the final patch set alone goes the other way (ρ = −0.051). The H7 association may therefore come from reports that stay open longer, with more patch sets, more CI runs and more review rounds.
+- **H7:** a CI failure on the final patch set alone goes the other way (ρ = −0.051).
+  - A control model adds the number of patch sets and the time open to the hurdle model.
+  - With those held fixed, a CI failure no longer goes with more comments: OR 0.74 (p = 0.014) for getting any comment, RR 1.12 (p = 0.30) for how many.
+  - So the H7 association comes from reports that stay open longer, with more patch sets, more CI runs and more review rounds.
+  - Both controls are partly caused by the comments themselves, so the model tests an explanation; it does not estimate an effect.
+  - Size, newcomer and main branch stay associated under the same control (RR 1.37, OR 1.65, RR 2.61).
 
 **Sensitivity.** H1, H3a, H6 and H7 give the same result in every check that repeats all six tests:
 - without bots, the AI agent and DNM;
@@ -179,7 +185,7 @@ The 10 reports were read by hand.
 
 ## 6. Conclusion and limits
 
-On OpenDev in November 2026, **larger changes, changes by newcomers to the project, and changes that failed CI** are associated with more review comments. These associations hold across the sensitivity checks and with the other predictors held fixed. The expected effects of missing tests, short commit messages and frequently changed files were not found, or ran the other way.
+On OpenDev in November 2026, **larger changes, changes by newcomers to the project, and changes that failed CI** are associated with more review comments. These associations hold across the sensitivity checks and with the other predictors held fixed. The exception is CI failure: it no longer goes with more comments once the number of patch sets and the time open are held fixed, so it marks longer reviews rather than drawing comments itself. The expected effects of missing tests, short commit messages and frequently changed files were not found, or ran the other way.
 
 The case studies suggest the counts often reflect how long a report stays open and who reviews it, more than the specific property each hypothesis names.
 
@@ -192,6 +198,7 @@ The exploratory E2 result points the same way. The most-discussed reports are of
 - **AI review concentration:** 80% of AI review comments are on reports by the AI coding agent.
 - **Core files:** the measure (change frequency) differs from the defect-based "risky files" of Thongtanunam et al. (2015).
 - **Cut-offs:** the "several" cut-offs and the 22-word cut-off come from the data and were set again on all 4,202 reports after the first results.
+- **Earlier changes (H6 OpenDev-wide):** Gerrit's `mergedbefore:` search misses some old merges. When merge times are checked one by one, 2 of the 176 OpenDev-newcomer reports (#306078, #996170) had 3 or more earlier merged changes.
 - **Scope:** one month of one ecosystem.
 
 ## References

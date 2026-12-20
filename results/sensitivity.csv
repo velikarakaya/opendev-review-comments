@@ -60,6 +60,22 @@ plain negative binomial,Q9,model,short_no_rationale (count (plain NB)),4202,0.93
 plain negative binomial,Q9,model,newcomer_project (count (plain NB)),4202,1.911,1.0403702570246574e-11,1.709,True,True,True
 plain negative binomial,Q9,model,zuul_failed_any (count (plain NB)),4202,1.853,7.022344630027091e-12,2.316,True,True,True
 plain negative binomial,Q9,model,branch_main (count (plain NB)),4202,2.546,1.5631550266964366e-11,4.281,True,True,True
+H7 control: patch sets and time open held fixed,H7 control,model,log_lines (any comment (logit)),4202,1.087,0.15459462751579245,1.235,True,False,True
+H7 control: patch sets and time open held fixed,H7 control,model,log_files (any comment (logit)),4202,0.945,0.6930789000005287,0.895,True,False,False
+H7 control: patch sets and time open held fixed,H7 control,model,has_test_first (any comment (logit)),4202,1.349,0.04382935643955615,1.047,True,True,False
+H7 control: patch sets and time open held fixed,H7 control,model,no_code_first (any comment (logit)),4202,0.914,0.6518746846010668,0.844,True,False,False
+H7 control: patch sets and time open held fixed,H7 control,model,short_no_rationale (any comment (logit)),4202,0.658,0.037841062477426905,0.722,True,True,False
+H7 control: patch sets and time open held fixed,H7 control,model,newcomer_project (any comment (logit)),4202,1.65,0.000607606260277727,2.14,True,True,True
+H7 control: patch sets and time open held fixed,H7 control,model,zuul_failed_any (any comment (logit)),4202,0.741,0.0144214059976527,1.243,False,True,True
+H7 control: patch sets and time open held fixed,H7 control,model,branch_main (any comment (logit)),4202,1.358,0.1506517540392455,1.795,True,False,True
+H7 control: patch sets and time open held fixed,H7 control,model,log_lines (how many (truncated NB)),2088,1.371,5.7147437506423776e-11,1.719,True,True,True
+H7 control: patch sets and time open held fixed,H7 control,model,log_files (how many (truncated NB)),2088,0.894,0.17658836870058425,0.824,True,False,False
+H7 control: patch sets and time open held fixed,H7 control,model,has_test_first (how many (truncated NB)),2088,1.151,0.19241949363149213,0.674,False,False,True
+H7 control: patch sets and time open held fixed,H7 control,model,no_code_first (how many (truncated NB)),2088,1.344,0.0135331222414438,0.999,False,True,False
+H7 control: patch sets and time open held fixed,H7 control,model,short_no_rationale (how many (truncated NB)),2088,0.89,0.3068771635334009,1.026,False,False,False
+H7 control: patch sets and time open held fixed,H7 control,model,newcomer_project (how many (truncated NB)),2088,1.185,0.039189152502081506,1.709,True,True,True
+H7 control: patch sets and time open held fixed,H7 control,model,zuul_failed_any (how many (truncated NB)),2088,1.122,0.3028809654148342,2.316,True,False,True
+H7 control: patch sets and time open held fixed,H7 control,model,branch_main (how many (truncated NB)),2088,2.61,1.8547226183524994e-12,4.281,True,True,True
 "project fixed effects, 43 of 46 projects",Q7,model,log_lines (any comment (logit)),2441,1.114,0.01825752566951158,1.235,True,True,True
 "project fixed effects, 43 of 46 projects",Q7,model,log_files (any comment (logit)),2441,1.094,0.41907045409557186,0.895,False,False,False
 "project fixed effects, 43 of 46 projects",Q7,model,has_test_first (any comment (logit)),2441,1.431,0.011705050928149786,1.047,True,True,False

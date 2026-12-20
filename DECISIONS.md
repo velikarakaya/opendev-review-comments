@@ -891,3 +891,24 @@ and readme.md. my supervisor will check my reasoning anaylses evaluation and res
 - Claude's calls, open to change: placed as its own part of section 4 after Sensitivity; shows
   the subgroup by time open because it is the one subgroup where the difference is not
   significant (open <=30 days, p = 0.089); one sentence added to the conclusion.
+
+## Quick fixes and an H7 control model (decided by Veli, 2026-12-20)
+
+Asked with options ("is there anything that we can do better right now?"), Veli chose:
+"1+2+4 quick fixes (Recommended), 3: H7 control model". Not chosen: rewriting history to
+remove emails from commit 54aa382.
+
+- 1: re-export the AI sessions (Veli runs the export with the REDACT words).
+- 2: one line in REPORT §1: an independent download on 2026-12-20 gave the same 4,202 changes
+  and the same 17,437 comment IDs as this one (17–18 Dec).
+- 4: one line in the limits: `mergedbefore:` misses some old merges; 2 of 176 OpenDev-newcomer
+  reports have 3 or more earlier merged changes when merge times are checked one by one.
+- 3: a sensitivity model for H7 that holds the number of patch sets and the time open fixed.
+- Result of 3 (`results/sensitivity.csv`, variant "H7 control: patch sets and time open held
+  fixed", 4,202 reports): CI failure OR 0.74 (p = 0.014) for any comment, RR 1.12 (p = 0.30)
+  for how many; size (RR 1.37), newcomer (OR 1.65, RR 1.19) and main branch (RR 2.61) hold.
+  The other 77 rows of sensitivity.csv are unchanged.
+- Claude's calls, open to change: H7 keeps "Supported" in the findings table (the
+  pre-registered Spearman test is unchanged), with "but not once review length is held fixed";
+  the conclusion names CI failure as the exception; the overview page labels the new row
+  "Number of patch sets and time open held fixed (H7 control)".

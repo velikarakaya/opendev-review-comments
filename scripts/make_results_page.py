@@ -310,6 +310,7 @@ def main():
             continue
         kept = (part.same_direction & (part.significant == part.primary_significant)).sum()
         label = ("One count model instead of the two-part model" if name.startswith("plain") else
+                 "Number of patch sets and time open held fixed (H7 control)" if name.startswith("H7 control") else
                  "Reports compared only within their own project (" + name.split(", ", 1)[1] + ")")
         model_rows.append((esc(label), f"{kept} of {len(part)}"))
 
