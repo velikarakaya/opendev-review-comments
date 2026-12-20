@@ -949,3 +949,18 @@ a Dec 17 snapshot".
   scripts are not in this repository, so a reader cannot check it. README.md did not contain
   it. The entry "Quick fixes and an H7 control model" above is kept as the record of what was
   done, but its item 2 no longer stands.
+- REPORT.md is cut from 3,084 to about 1,190 words of prose: data and counting rule, the
+  distribution figure, the confirmatory results (one sentence per hypothesis), the model figure,
+  four case findings, the conclusion and five limits. OR and RR are defined in one line each.
+- Everything cut is in the new APPENDIX.md (A1–A7), built from the previous REPORT.md text.
+- "Pre-registered" is replaced by "documented before testing" in REPORT.md, APPENDIX.md,
+  README.md and the results page. Quotes of Veli's words in this log and code comments keep
+  the old word. The added sentence (checked against git history): the hypotheses were committed
+  on 2026-12-18 (01:19) before the first test (15:44); after the first results CI commands
+  were excluded (2026-12-19), only reviewers other than the author were counted (D06,
+  2026-12-19) and AI code reviewers were added (2026-12-20).
+- New limit: the data is a snapshot from 17–18 December; Veli wrote "Dec 17", but the download
+  ran over 17 and 18 December, so both days are given.
+- Claude's calls, open to change: the appendix is a Markdown file (not overview.html); the model
+  figure stays in the report; short commit messages (H3b, exploratory) are left out of the
+  report's conclusion.

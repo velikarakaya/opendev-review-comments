@@ -386,7 +386,7 @@ significance):</p>
 not by hand and not at random. Among the reports in the situation the hypothesis describes, <b>fits</b> is
 the most typical report with 2 or more reviewer comments (comment count closest to that group's median),
 and <b>goes against</b> is the report in the same situation with no comments that is closest in size to
-it. Case studies cover the five pre-registered confirmatory hypotheses (H1, H3a, H4, H6, H7); the
+it. Case studies cover the five confirmatory hypotheses (H1, H3a, H4, H6, H7); the
 exploratory ones (H2, H3b, H5, H8) are reported from the full data only.</p>
 {table(["", "", "Situation", "Report", "Review comments"], case_rows)}
 <p class="pending">Reading and discussion: not done yet.</p>"""),

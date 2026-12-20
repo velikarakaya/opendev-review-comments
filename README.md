@@ -2,9 +2,10 @@
 
 Why do certain code review reports on [OpenDev](https://review.opendev.org) receive several code review comments? This repository collects, cleans, visualizes, and empirically analyzes all **4,202 Gerrit changes closed in November 2026** across 435 OpenDev projects.
 
-- **[REPORT.md](REPORT.md):** Short report summarizing reasoning, hypotheses, findings (including the exploratory design-specification result E2), and case studies
-- **[DECISIONS.md](DECISIONS.md):** Complete timestamped decision log, pre-registered hypotheses, and literature justifications
-- **[docs/analysis_plan.md](docs/analysis_plan.md):** Pre-registered statistical testing plan
+- **[REPORT.md](REPORT.md):** Short report (about 1,000 words): data, counting rule, distribution, confirmatory results and case studies
+- **[APPENDIX.md](APPENDIX.md):** The detail behind the report: all hypotheses, the full findings table, sensitivity checks, the H7 control, the exploratory design-specification result (E2), all ten cases and all limits
+- **[DECISIONS.md](DECISIONS.md):** Complete timestamped decision log, hypotheses documented before testing, and literature justifications
+- **[docs/analysis_plan.md](docs/analysis_plan.md):** Statistical testing plan, documented before testing
 - **[results/overview.html](results/overview.html):** Self-contained offline results dashboard
 - **[data/november/discussions.json.gz](data/november/discussions.json.gz):** Compressed JSON archive of all 4,202 closed reports and their discussions (10 MB, emails redacted)
 - **[ai_sessions/](ai_sessions/):** AI assistant prompts and session trajectories (Claude Code and Antigravity; see its README)
