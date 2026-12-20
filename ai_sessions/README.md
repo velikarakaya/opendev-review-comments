@@ -5,17 +5,18 @@ AI assistants were used in this project. As the submission guidelines ask, the p
 | Assistant | Used for | Files |
 |---|---|---|
 | **Claude Code** (Claude Opus) | Data collection, comment rules, analysis, figures, case selection, hand-check pages, report | [`claude_code/prompts.md`](claude_code/prompts.md): every prompt typed, in order<br>[`claude_code/trajectory.md`](claude_code/trajectory.md): prompts, replies, tool calls and shortened tool results<br>[`claude_code/session.jsonl.gz`](claude_code/session.jsonl.gz): the full transcript, main session and subagents |
-| **Antigravity** | A first draft of REPORT.md and README.md, and a comparison with an independent version of the study | *to be added* |
+| **Antigravity** (Google DeepMind) | Independent blind replication & comparison, `recheck` confounder & plot/model audit, 6-case setup, and `REPORT.md` / `README.md` drafting | [`antigravity/prompts.md`](antigravity/prompts.md): every prompt typed, in order<br>[`antigravity/trajectory.md`](antigravity/trajectory.md): prompts, replies, tool calls and shortened tool results<br>[`antigravity/session.jsonl.gz`](antigravity/session.jsonl.gz): the full redacted transcript |
 
 The Claude Code transcript includes the summaries written when the conversation was compacted to free context. Each summary is marked in `trajectory.md`.
 
-## How the export was made
+## How the exports were made
 
 ```bash
 REDACT="word1,word2" python3 scripts/export_ai_sessions.py
+PYTHONPATH=scripts python3 scripts/export_antigravity_session.py
 ```
 
-The script reads the Claude Code transcripts of this project and writes the three files above.
+`scripts/export_ai_sessions.py` reads the Claude Code transcripts of this project and writes `claude_code/`; `scripts/export_antigravity_session.py` reads the Antigravity transcript (`transcript_full.jsonl`) and writes `antigravity/` using the exact same redaction and verification checks.
 
 ## Redactions
 
