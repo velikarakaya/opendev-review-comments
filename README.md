@@ -2,7 +2,7 @@
 
 Why do certain code review reports on [OpenDev](https://review.opendev.org) receive several code review comments? This repository collects, cleans, visualizes, and empirically analyzes all **4,202 Gerrit changes closed in November 2026** across 435 OpenDev projects.
 
-- **[REPORT.md](REPORT.md):** Short report summarizing reasoning, hypotheses, findings, and case studies
+- **[REPORT.md](REPORT.md):** Short report summarizing reasoning, hypotheses, findings (including the exploratory design-specification result E2), and case studies
 - **[DECISIONS.md](DECISIONS.md):** Complete timestamped decision log, pre-registered hypotheses, and literature justifications
 - **[docs/analysis_plan.md](docs/analysis_plan.md):** Pre-registered statistical testing plan
 - **[results/overview.html](results/overview.html):** Self-contained offline results dashboard
@@ -96,6 +96,7 @@ PYTHONPATH=scripts .venv/bin/python scripts/plot_hypotheses.py
 .venv/bin/python scripts/draw_cases.py
 .venv/bin/python scripts/check_ci_commands.py
 .venv/bin/python scripts/make_results_page.py
+python3 scripts/make_decision_list.py
 python3 scripts/label_server.py
 python3 scripts/check_hand_labels.py
 ```

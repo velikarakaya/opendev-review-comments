@@ -113,6 +113,40 @@ In addition:
 - **Project fixed effects:** the model with fixed effects gives the same associations for size, newcomers, CI failure and main branch.
 - **People only:** counting only people's comments gives the same verdicts as the main count except H4, with weaker H1 (ρ = 0.178) and H3a (ρ = −0.076).
 
+### Exploratory finding: design specifications (E2)
+
+E2 was found after the first results, so it is **exploratory**, not a test of a hypothesis written down beforehand.
+
+Some OpenDev projects hold design documents rather than code. Their names end in `-specs`, for example `openstack/nova-specs`. A spec proposes how a feature should work before it is built, so reviewers debate the design itself.
+
+| | Spec reports | Other reports |
+|---|---:|---:|
+| Reports | 35 (0.8%) | 4,167 |
+| Median comments | **9** | 0 |
+| Mean comments | 27.1 | 2.2 |
+| Share with 2+ comments | 66% | 29% |
+| Share of all review comments | **9.4%** | 90.6% |
+
+Spearman ρ = +0.09 (p = 5 × 10⁻⁹). The ρ is small because only 35 of 4,202 reports are specs. The medians show the size of the difference.
+
+**Where it holds:**
+- **merged and abandoned:** ρ +0.074 and +0.177;
+- **open 31–365 days:** median 27 vs 1;
+- **open more than a year:** median 6 vs 1.
+- **Not significant for reports open 30 days or less** (ρ +0.029, p = 0.089; median 1 vs 0, 15 specs).
+
+So specs get many comments when they stay in discussion over weeks or months.
+
+**Examples:**
+- `nova-specs` #1008081 (cross-cell live migration): 261 comments;
+- `nova-specs` #975635 (PCI passthrough groups): 173;
+- `glance-specs` #970214: 60;
+- `ironic-specs` #1006205: 59.
+
+All of these come from people; none are from the AI reviewers.
+
+![E2: design specifications](figures/e2.png)
+
 ## 5. Case studies
 
 For each confirmatory hypothesis, two reports were chosen **by a written rule**, not by hand:
@@ -148,6 +182,8 @@ The 10 reports were read by hand.
 On OpenDev in November 2026, **larger changes, changes by newcomers to the project, and changes that failed CI** are associated with more review comments. These associations hold across the sensitivity checks and with the other predictors held fixed. The expected effects of missing tests, short commit messages and frequently changed files were not found, or ran the other way.
 
 The case studies suggest the counts often reflect how long a report stays open and who reviews it, more than the specific property each hypothesis names.
+
+The exploratory E2 result points the same way. The most-discussed reports are often design documents, where there is more to decide than to check. That should be tested as a hypothesis written down in advance, on a different month.
 
 **Limits.**
 - **Observational:** the associations do not show cause.

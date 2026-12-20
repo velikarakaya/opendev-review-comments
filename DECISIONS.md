@@ -878,3 +878,16 @@ understandable way. we need to write a short report summarizing your reasoning, 
 and findings." REPORT.md is now short (about 2,300 words with tables). The hypotheses are reworded in
 plain language with the same meaning, each with its reasoning. Full tables stay in
 results/overview.html; the long version is in git history (ef79959).
+
+## E2 design specifications in REPORT.md (decided by Veli, 2026-12-20)
+
+Veli: "add the design specs finding to the repo report. show me final version of report.md
+and readme.md. my supervisor will check my reasoning anaylses evaluation and results".
+
+- E2 stays **exploratory** (found after the first results, from another version of the
+  study); it is not a new hypothesis and no test was added or rerun.
+- All numbers come from the existing outputs: `results/tests.csv` (rows `E2 spec project`)
+  and `figures/e2.png`, on the primary count (people + AI code reviewers).
+- Claude's calls, open to change: placed as its own part of section 4 after Sensitivity; shows
+  the subgroup by time open because it is the one subgroup where the difference is not
+  significant (open <=30 days, p = 0.089); one sentence added to the conclusion.
