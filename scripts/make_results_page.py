@@ -81,10 +81,11 @@ LEFT_OUT = [
 DECISIONS = [
     ("Which reports", "Closed (merged or abandoned) from 2026-11-01 to 2026-12-01 UTC. The closing time "
      "is checked for each report: the submit time, or the last “Abandoned” message.", "Scope"),
-    ("What is counted", "Comments by reviewers who are people, not the report's author (as Thongtanunam et "
-     "al., EMSE 2017). Not counted: review bots, the author's replies, CI build results, and CI commands such "
-     "as “recheck” that ask CI to run again. With review bots and author replies is a check.",
-     "Decision list checked; Recheck not counted"),
+    ("What is counted", "Comments by reviewers who are not the report's author: people (as Thongtanunam et "
+     "al., EMSE 2017) and AI code reviewers (Archon, teim-ci). Not counted: linters, the author's replies, "
+     "CI build results, and CI commands such as “recheck” that ask CI to run again. People only, and with "
+     "linters and author replies, are checks.",
+     "Decision list checked; Recheck not counted; AI code reviewers counted"),
     ("“Several”", "Not defined by the task, so taken from the data: more comments than the median report "
      "({above the median} or more), the top quarter ({top quarter}+), the top tenth ({top tenth}+) and the top 5% "
      "({top 5%}+). Decided after the first "
@@ -114,8 +115,10 @@ DECISIONS = [
 # Each sensitivity run: the assumption it checks and the alternative.
 ASSUMPTIONS = {
     "without bots, AI agent and DNM (3,413)": ("All 4,202 reports", "Leave out reports by bots, the AI agent and DNM"),
-    "with review bots and author replies": ("Only comments by reviewers who are people",
-                                            "Also count review bots and the author's replies"),
+    "people only, no AI reviewers": ("People and AI code reviewers are counted",
+                                     "Count only reviewers who are people"),
+    "with linters and author replies": ("Linters and the author's replies are not counted",
+                                        "Also count linters and the author's replies"),
     "final patch set": ("Size and test files are measured on the first patch set", "Use the final patch set"),
     "inline comments only": ("All reviewer comments count", "Only comments on lines of code"),
     "including CI commands": ("“recheck” and other CI commands are not counted", "Count them as comments"),
@@ -197,8 +200,9 @@ def main():
     # 1. Data
     merged = (changes.status == "MERGED").sum()
     left_out = variables.excluded.value_counts()
-    kinds = [("Comments by reviewers (people, not the author)", primary[COUNT].sum(), "counted"),
-             ("Comments by review bots (code review agents, linters)", primary.automated_review.sum(), "not counted"),
+    kinds = [("Comments by reviewers who are people (not the author)", primary.comments_people.sum(), "counted"),
+             ("Comments by AI code reviewers (Archon, teim-ci)", primary.ai_review.sum(), "counted"),
+             ("Comments by linters (Zuul line comments such as “pep8: …”)", primary.automated_review.sum(), "not counted"),
              ("Replies by the report's author", primary.author_replies.sum(), "not counted"),
              ("CI commands typed by people (“recheck”, “run-…”)", primary.ci_commands.sum(), "not counted"),
              ("CI build results (bots reporting test runs)", primary.ci_status.sum(), "not counted")]

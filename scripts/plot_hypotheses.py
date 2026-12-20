@@ -6,6 +6,7 @@ sides of a yes/no question, or quarters of the reports for a number (size, waiti
 Writes figures/h1.png ... figures/h8.png (no H5: it is read by hand).
 Run from the repository root: .venv/bin/python scripts/plot_hypotheses.py
 """
+import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -68,8 +69,12 @@ def by_quarter(axis, d, column, title, xlabel):
 
 
 def save(figure, name, note):
+    # Wrap the note to the figure's width (about 11 characters per inch at this size).
+    width = int(figure.get_figwidth() * 11)
+    note = textwrap.fill(note, width)
+    lines = note.count("\n") + 1
     figure.text(0.01, 0.015, note, color=MUTED, fontsize=11.5)
-    figure.tight_layout(rect=(0, 0.07, 1, 1), w_pad=3)
+    figure.tight_layout(rect=(0, 0.04 + 0.035 * lines, 1, 1), w_pad=3)
     figure.savefig(OUT / name, dpi=150, facecolor="white")
     plt.close(figure)
 

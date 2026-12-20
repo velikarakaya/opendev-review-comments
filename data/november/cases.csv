@@ -1,8 +1,8 @@
 case,case_id,hypothesis,in_report,hypothesis_text,hypothesis_result,role,rule,chosen_from,change,project,url,subject,comments,distribution_label,details
-H1-fits,H1-fits 1014153,H1,True,Changes with more lines changed and more files changed get more reviewer comments.,"SUPPORTED (lines): Spearman rho = +0.178 (p_Holm = 1.1e-30), files rho = +0.111 (p_Holm = 1.8e-12). Hurdle model: log_lines RR = 1.76 (p = 5.9e-22); controlling for lines, log_files OR = 0.77 (p = 0.043), RR = 0.85 (p = 0.227).",fits,"Large report (lines in the top quarter); 2 or more reviewer comments, the most typical",369 reports,1014153,starlingx/stx-puppet,https://review.opendev.org/c/starlingx/stx-puppet/+/1014153?tab=comments,Unify lvm-csi runtime and lock/unlock operations,7,6–9 (top tenth),"Unify lvm-csi runtime and lock/unlock operations
+H1-fits,H1-fits 1014153,H1,True,Changes with more lines changed and more files changed get more reviewer comments.,"SUPPORTED (lines): Spearman rho = +0.332 (p_Holm = 1.0e-107), files rho = +0.235 (p_Holm = 6.5e-53). Hurdle model: log_lines RR = 1.72 (p = 4.6e-23); controlling for lines, log_files OR = 0.90 (p = 0.397), RR = 0.82 (p = 0.063).",fits,"Large report (lines in the top quarter); 2 or more reviewer comments, the most typical",369 reports,1014153,starlingx/stx-puppet,https://review.opendev.org/c/starlingx/stx-puppet/+/1014153?tab=comments,Unify lvm-csi runtime and lock/unlock operations,7,7–10 (top tenth),"Unify lvm-csi runtime and lock/unlock operations
 
-Review comments (human reviewers only): 7  [6–9 (top tenth)]
-Not counted: 0 CI commands (""recheck"", ""run-...""), 8 CI results, 7 review-bot/author comments
+Review comments: 7  [7–10 (top tenth)]  (7 by people, 0 by AI code reviewers)
+Not counted: 0 CI commands (""recheck"", ""run-...""), 8 CI results, 7 linter/author comments
 Status: MERGED, open 21 days
 Size: 332 lines changed (172 added, 160 deleted) in 2 files, on patch set 1 of 6
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -15,10 +15,10 @@ Core files: 100% of its 2 code files
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 146.3
 Review-bot line comments (Archon, teim-ci, Zuul): 1, with a reply by a person: 0"
-H1-against,H1-against 1014391,H1,True,Changes with more lines changed and more files changed get more reviewer comments.,"SUPPORTED (lines): Spearman rho = +0.178 (p_Holm = 1.1e-30), files rho = +0.111 (p_Holm = 1.8e-12). Hurdle model: log_lines RR = 1.76 (p = 5.9e-22); controlling for lines, log_files OR = 0.77 (p = 0.043), RR = 0.85 (p = 0.227).",goes against,"Large report (lines in the top quarter); 0 reviewer comments, closest in size",555 reports,1014391,inaugust/gerrit-change-network,https://review.opendev.org/c/inaugust/gerrit-change-network/+/1014391?tab=comments,Quarantine upstream reviews with unavailable patch-set commits,0,0 (no reviewer comments),"Quarantine upstream reviews with unavailable patch-set commits
+H1-against,H1-against 1014391,H1,True,Changes with more lines changed and more files changed get more reviewer comments.,"SUPPORTED (lines): Spearman rho = +0.332 (p_Holm = 1.0e-107), files rho = +0.235 (p_Holm = 6.5e-53). Hurdle model: log_lines RR = 1.72 (p = 4.6e-23); controlling for lines, log_files OR = 0.90 (p = 0.397), RR = 0.82 (p = 0.063).",goes against,"Large report (lines in the top quarter); 0 reviewer comments, closest in size",555 reports,1014391,inaugust/gerrit-change-network,https://review.opendev.org/c/inaugust/gerrit-change-network/+/1014391?tab=comments,Quarantine upstream reviews with unavailable patch-set commits,2,1 (above median),"Quarantine upstream reviews with unavailable patch-set commits
 
-Review comments (human reviewers only): 0  [0 (no reviewer comments)]
-Not counted: 0 CI commands (""recheck"", ""run-...""), 5 CI results, 2 review-bot/author comments
+Review comments: 2  [1 (above median)]  (0 by people, 2 by AI code reviewers)
+Not counted: 0 CI commands (""recheck"", ""run-...""), 5 CI results, 0 linter/author comments
 Status: MERGED, open 0 days
 Size: 333 lines changed (310 added, 23 deleted) in 3 files, on patch set 1 of 3
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -31,10 +31,10 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 4.3
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H2-fits,H2-fits 861001,H2,False,Very small changes (1–5 lines) have a higher comment density (reviewer comments per changed line) than medium-sized changes (6–127 lines).,"SUPPORTED (exploratory density): very small (1-5 lines) average 0.30 comments/line vs 0.06 for medium (6-127 lines) (rank-biserial r = +0.086, p = 1.0e-05); in raw counts, small get fewer (0.65 vs 1.50).",fits,"Very small report (lines in the lowest quarter); 2 or more reviewer comments, the most typical",115 reports,861001,openstack/cinder,https://review.opendev.org/c/openstack/cinder/+/861001?tab=comments,HPE 3PAR: test - please ignore,3,2–5 (top quarter),"HPE 3PAR: test - please ignore
+H2-fits,H2-fits 861001,H2,False,Very small changes (1–5 lines) have a higher comment density (reviewer comments per changed line) than medium-sized changes (6–127 lines).,"SUPPORTED (exploratory density): very small (1-5 lines) average 0.31 comments/line vs 0.06 for medium (6-127 lines) (rank-biserial r = +0.081, p = 3.9e-05); in raw counts, small get fewer (0.67 vs 1.62).",fits,"Very small report (lines in the lowest quarter); 2 or more reviewer comments, the most typical",115 reports,861001,openstack/cinder,https://review.opendev.org/c/openstack/cinder/+/861001?tab=comments,HPE 3PAR: test - please ignore,3,3–6 (top quarter),"HPE 3PAR: test - please ignore
 
-Review comments (human reviewers only): 3  [2–5 (top quarter)]
-Not counted: 0 CI commands (""recheck"", ""run-...""), 23 CI results, 0 review-bot/author comments
+Review comments: 3  [3–6 (top quarter)]  (3 by people, 0 by AI code reviewers)
+Not counted: 0 CI commands (""recheck"", ""run-...""), 23 CI results, 0 linter/author comments
 Status: ABANDONED, open 1503 days
 Size: 2 lines changed (2 added, 0 deleted) in 1 files, on patch set 1 of 1
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -47,10 +47,10 @@ Core files: 0% of its 1 code files
 Short commit message without a bug link: yes
 Hours from ready for review to the first human review: 1544.0
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H2-against,H2-against 942236,H2,False,Very small changes (1–5 lines) have a higher comment density (reviewer comments per changed line) than medium-sized changes (6–127 lines).,"SUPPORTED (exploratory density): very small (1-5 lines) average 0.30 comments/line vs 0.06 for medium (6-127 lines) (rank-biserial r = +0.086, p = 1.0e-05); in raw counts, small get fewer (0.65 vs 1.50).",goes against,"Very small report (lines in the lowest quarter); 0 reviewer comments, closest in size",674 reports,942236,openstack/manila-tempest-plugin,https://review.opendev.org/c/openstack/manila-tempest-plugin/+/942236?tab=comments,[DNM] Check security service scope changes,0,0 (no reviewer comments),"[DNM] Check security service scope changes
+H2-against,H2-against 942236,H2,False,Very small changes (1–5 lines) have a higher comment density (reviewer comments per changed line) than medium-sized changes (6–127 lines).,"SUPPORTED (exploratory density): very small (1-5 lines) average 0.31 comments/line vs 0.06 for medium (6-127 lines) (rank-biserial r = +0.081, p = 3.9e-05); in raw counts, small get fewer (0.67 vs 1.62).",goes against,"Very small report (lines in the lowest quarter); 0 reviewer comments, closest in size",674 reports,942236,openstack/manila-tempest-plugin,https://review.opendev.org/c/openstack/manila-tempest-plugin/+/942236?tab=comments,[DNM] Check security service scope changes,0,0 (no reviewer comments),"[DNM] Check security service scope changes
 
-Review comments (human reviewers only): 0  [0 (no reviewer comments)]
-Not counted: 0 CI commands (""recheck"", ""run-...""), 5 CI results, 0 review-bot/author comments
+Review comments: 0  [0 (no reviewer comments)]  (0 by people, 0 by AI code reviewers)
+Not counted: 0 CI commands (""recheck"", ""run-...""), 5 CI results, 0 linter/author comments
 Status: ABANDONED, open 631 days
 Size: 2 lines changed (1 added, 1 deleted) in 1 files, on patch set 1 of 5
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -63,10 +63,10 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: yes
 Hours from ready for review to the first human review: never reviewed by a person
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H3-fits,H3-fits 1008969,H3,True,"Code changes with no test files in the diff (H3a), or changes with a short commit message lacking rationale and no bug link (H3b, exploratory), get more reviewer comments.","OPPOSITE (not supported): H3a no-test Spearman rho = -0.076 (p_Holm = 5.1e-05; mean 1.66 without test vs 2.51 with test). Side note (exploratory): in the hurdle model holding size fixed, has_test_first RR = 0.68 in the count part only (p = 0.019, not corrected). H3b short message (exploratory): rho = -0.102 (p = 3.0e-11; mean 1.63 vs 2.15).",fits,"No test file in a code change, or a short commit message without a bug link; 2 or more reviewer comments, the most typical",435 reports,1008969,starlingx/config,https://review.opendev.org/c/starlingx/config/+/1008969?tab=comments,sysinv: add the multiplex Ceph monitor counts,4,2–5 (top quarter),"sysinv: add the multiplex Ceph monitor counts
+H3-fits,H3-fits 1008969,H3,True,"Code changes with no test files in the diff (H3a), or changes with a short commit message lacking rationale and no bug link (H3b, exploratory), get more reviewer comments.","OPPOSITE (not supported): H3a no-test Spearman rho = -0.192 (p_Holm = 4.0e-26; mean 1.81 without test vs 3.22 with test). Side note (exploratory): in the hurdle model holding size fixed, has_test_first RR = 0.67 in the count part only (p = 0.007, not corrected). H3b short message (exploratory): rho = -0.169 (p = 2.7e-28; mean 1.67 vs 2.62).",fits,"No test file in a code change, or a short commit message without a bug link; 2 or more reviewer comments, the most typical",435 reports,1008969,starlingx/config,https://review.opendev.org/c/starlingx/config/+/1008969?tab=comments,sysinv: add the multiplex Ceph monitor counts,4,3–6 (top quarter),"sysinv: add the multiplex Ceph monitor counts
 
-Review comments (human reviewers only): 4  [2–5 (top quarter)]
-Not counted: 0 CI commands (""recheck"", ""run-...""), 10 CI results, 7 review-bot/author comments
+Review comments: 4  [3–6 (top quarter)]  (4 by people, 0 by AI code reviewers)
+Not counted: 0 CI commands (""recheck"", ""run-...""), 10 CI results, 7 linter/author comments
 Status: ABANDONED, open 49 days
 Size: 46 lines changed (41 added, 5 deleted) in 2 files, on patch set 1 of 13
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -79,10 +79,10 @@ Core files: 100% of its 2 code files
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: not measured: never marked ready for review (left out of H8)
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H3-against,H3-against 1013068,H3,True,"Code changes with no test files in the diff (H3a), or changes with a short commit message lacking rationale and no bug link (H3b, exploratory), get more reviewer comments.","OPPOSITE (not supported): H3a no-test Spearman rho = -0.076 (p_Holm = 5.1e-05; mean 1.66 without test vs 2.51 with test). Side note (exploratory): in the hurdle model holding size fixed, has_test_first RR = 0.68 in the count part only (p = 0.019, not corrected). H3b short message (exploratory): rho = -0.102 (p = 3.0e-11; mean 1.63 vs 2.15).",goes against,"No test file in a code change, or a short commit message without a bug link; 0 reviewer comments, closest in size","1,150 reports",1013068,openstack/neutron-fwaas,https://review.opendev.org/c/openstack/neutron-fwaas/+/1013068?tab=comments,Add type annotations for the OVS firewall flow rules,0,0 (no reviewer comments),"Add type annotations for the OVS firewall flow rules
+H3-against,H3-against 1013068,H3,True,"Code changes with no test files in the diff (H3a), or changes with a short commit message lacking rationale and no bug link (H3b, exploratory), get more reviewer comments.","OPPOSITE (not supported): H3a no-test Spearman rho = -0.192 (p_Holm = 4.0e-26; mean 1.81 without test vs 3.22 with test). Side note (exploratory): in the hurdle model holding size fixed, has_test_first RR = 0.67 in the count part only (p = 0.007, not corrected). H3b short message (exploratory): rho = -0.169 (p = 2.7e-28; mean 1.67 vs 2.62).",goes against,"No test file in a code change, or a short commit message without a bug link; 0 reviewer comments, closest in size","1,150 reports",1013068,openstack/neutron-fwaas,https://review.opendev.org/c/openstack/neutron-fwaas/+/1013068?tab=comments,Add type annotations for the OVS firewall flow rules,0,0 (no reviewer comments),"Add type annotations for the OVS firewall flow rules
 
-Review comments (human reviewers only): 0  [0 (no reviewer comments)]
-Not counted: 1 CI commands (""recheck"", ""run-...""), 6 CI results, 0 review-bot/author comments
+Review comments: 0  [0 (no reviewer comments)]  (0 by people, 0 by AI code reviewers)
+Not counted: 1 CI commands (""recheck"", ""run-...""), 6 CI results, 0 linter/author comments
 Status: MERGED, open 13 days
 Size: 46 lines changed (34 added, 12 deleted) in 2 files, on patch set 1 of 3
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -95,10 +95,10 @@ Core files: 0% of its 2 code files
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 163.8
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H4-fits,H4-fits 1014152,H4,True,Changes touching files in the top 10% of 12-month change frequency in their project get more reviewer comments.,"NO CLEAR DIFFERENCE: Spearman rho = -0.016 (p_Holm = 0.499, n = 1,741). Hurdle model: core_share OR = 0.93 (p = 0.675), RR = 1.15 (p = 0.389).",fits,"All of the report's code files are core files; 2 or more reviewer comments, the most typical",171 reports,1014152,starlingx/config,https://review.opendev.org/c/starlingx/config/+/1014152?tab=comments,Unify lvm-csi runtime and lock/unlock operations,4,2–5 (top quarter),"Unify lvm-csi runtime and lock/unlock operations
+H4-fits,H4-fits 1014152,H4,True,Changes touching files in the top 10% of 12-month change frequency in their project get more reviewer comments.,"OPPOSITE (not supported): Spearman rho = -0.055 (p_Holm = 0.022, n = 1,741). Hurdle model: core_share OR = 0.84 (p = 0.325), RR = 1.08 (p = 0.586).",fits,"All of the report's code files are core files; 2 or more reviewer comments, the most typical",171 reports,1014152,starlingx/config,https://review.opendev.org/c/starlingx/config/+/1014152?tab=comments,Unify lvm-csi runtime and lock/unlock operations,4,3–6 (top quarter),"Unify lvm-csi runtime and lock/unlock operations
 
-Review comments (human reviewers only): 4  [2–5 (top quarter)]
-Not counted: 0 CI commands (""recheck"", ""run-...""), 6 CI results, 2 review-bot/author comments
+Review comments: 4  [3–6 (top quarter)]  (4 by people, 0 by AI code reviewers)
+Not counted: 0 CI commands (""recheck"", ""run-...""), 6 CI results, 2 linter/author comments
 Status: MERGED, open 21 days
 Size: 66 lines changed (21 added, 45 deleted) in 2 files, on patch set 1 of 3
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -111,10 +111,10 @@ Core files: 100% of its 2 code files
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 214.2
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H4-against,H4-against 1016013,H4,True,Changes touching files in the top 10% of 12-month change frequency in their project get more reviewer comments.,"NO CLEAR DIFFERENCE: Spearman rho = -0.016 (p_Holm = 0.499, n = 1,741). Hurdle model: core_share OR = 0.93 (p = 0.675), RR = 1.15 (p = 0.389).",goes against,"All of the report's code files are core files; 0 reviewer comments, closest in size",320 reports,1016013,starlingx/stx-puppet,https://review.opendev.org/c/starlingx/stx-puppet/+/1016013?tab=comments,etcd: do not copy a loopback peer URL into the member list,0,0 (no reviewer comments),"etcd: do not copy a loopback peer URL into the member list
+H4-against,H4-against 1016013,H4,True,Changes touching files in the top 10% of 12-month change frequency in their project get more reviewer comments.,"OPPOSITE (not supported): Spearman rho = -0.055 (p_Holm = 0.022, n = 1,741). Hurdle model: core_share OR = 0.84 (p = 0.325), RR = 1.08 (p = 0.586).",goes against,"All of the report's code files are core files; 0 reviewer comments, closest in size",320 reports,1016013,starlingx/stx-puppet,https://review.opendev.org/c/starlingx/stx-puppet/+/1016013?tab=comments,etcd: do not copy a loopback peer URL into the member list,0,0 (no reviewer comments),"etcd: do not copy a loopback peer URL into the member list
 
-Review comments (human reviewers only): 0  [0 (no reviewer comments)]
-Not counted: 0 CI commands (""recheck"", ""run-...""), 1 CI results, 1 review-bot/author comments
+Review comments: 0  [0 (no reviewer comments)]  (0 by people, 0 by AI code reviewers)
+Not counted: 0 CI commands (""recheck"", ""run-...""), 1 CI results, 1 linter/author comments
 Status: ABANDONED, open 1 days
 Size: 66 lines changed (63 added, 3 deleted) in 1 files, on patch set 1 of 1
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -127,10 +127,10 @@ Core files: 100% of its 1 code files
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: never reviewed by a person
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H5-fits,H5-fits 998603,H5,False,"In sampled case studies, ambiguous review-bot line comments are followed by human follow-up questions.",EXPLORATORY (qualitative case study): evaluated by hand via Tabs 6 & 7 (20 sampled Archon / teim-ci / Zuul line comments) and this fits/against pair.,fits,"Review bots (Archon, teim-ci, Zuul) commented on lines; a person replied to a bot line comment",17 reports,998603,openstack/cyborg,https://review.opendev.org/c/openstack/cyborg/+/998603?tab=comments,Add per-PF vf_personality sysfs interface,15,10+ (top 5%),"Add per-PF vf_personality sysfs interface
+H5-fits,H5-fits 998603,H5,False,"In sampled case studies, ambiguous review-bot line comments are followed by human follow-up questions.",EXPLORATORY (qualitative case study): evaluated by hand via Tabs 6 & 7 (20 sampled Archon / teim-ci / Zuul line comments) and this fits/against pair.,fits,"Review bots (Archon, teim-ci, Zuul) commented on lines; a person replied to a bot line comment",17 reports,998603,openstack/cyborg,https://review.opendev.org/c/openstack/cyborg/+/998603?tab=comments,Add per-PF vf_personality sysfs interface,52,11+ (top 5%),"Add per-PF vf_personality sysfs interface
 
-Review comments (human reviewers only): 15  [10+ (top 5%)]
-Not counted: 3 CI commands (""recheck"", ""run-...""), 138 CI results, 47 review-bot/author comments
+Review comments: 52  [11+ (top 5%)]  (15 by people, 37 by AI code reviewers)
+Not counted: 3 CI commands (""recheck"", ""run-...""), 138 CI results, 10 linter/author comments
 Status: MERGED, open 124 days
 Size: 373 lines changed (361 added, 12 deleted) in 10 files, on patch set 1 of 53
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -143,10 +143,10 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 122.3
 Review-bot line comments (Archon, teim-ci, Zuul): 37, with a reply by a person: 2"
-H5-against,H5-against 1015616,H5,False,"In sampled case studies, ambiguous review-bot line comments are followed by human follow-up questions.",EXPLORATORY (qualitative case study): evaluated by hand via Tabs 6 & 7 (20 sampled Archon / teim-ci / Zuul line comments) and this fits/against pair.,goes against,"Review bots (Archon, teim-ci, Zuul) commented on lines; no person replied",293 reports,1015616,openstack/swift,https://review.opendev.org/c/openstack/swift/+/1015616?tab=comments,proxy: refactor backend response handling,10,10+ (top 5%),"proxy: refactor backend response handling
+H5-against,H5-against 1015616,H5,False,"In sampled case studies, ambiguous review-bot line comments are followed by human follow-up questions.",EXPLORATORY (qualitative case study): evaluated by hand via Tabs 6 & 7 (20 sampled Archon / teim-ci / Zuul line comments) and this fits/against pair.,goes against,"Review bots (Archon, teim-ci, Zuul) commented on lines; no person replied",293 reports,1015616,openstack/swift,https://review.opendev.org/c/openstack/swift/+/1015616?tab=comments,proxy: refactor backend response handling,10,7–10 (top tenth),"proxy: refactor backend response handling
 
-Review comments (human reviewers only): 10  [10+ (top 5%)]
-Not counted: 1 CI commands (""recheck"", ""run-...""), 14 CI results, 1 review-bot/author comments
+Review comments: 10  [7–10 (top tenth)]  (10 by people, 0 by AI code reviewers)
+Not counted: 1 CI commands (""recheck"", ""run-...""), 14 CI results, 1 linter/author comments
 Status: MERGED, open 14 days
 Size: 379 lines changed (184 added, 195 deleted) in 5 files, on patch set 1 of 4
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -159,10 +159,10 @@ Core files: 0% of its 2 code files
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 89.2
 Review-bot line comments (Archon, teim-ci, Zuul): 1, with a reply by a person: 0"
-H6-fits,H6-fits 1006029,H6,True,Authors with fewer than 3 earlier changes in the project get more reviewer comments.,"SUPPORTED (strongest bivariate effect): Spearman rho = +0.216 (p_Holm = 1.4e-44; mean 3.95 for newcomers vs 1.67 for other authors). Hurdle model: OR = 2.81 (p = 1.7e-09), RR = 1.67 (p = 7.5e-05).",fits,"Author has fewer than 3 earlier changes in the project; 2 or more reviewer comments, the most typical",292 reports,1006029,openstack/ovsdbapp,https://review.opendev.org/c/openstack/ovsdbapp/+/1006029?tab=comments,Use a single deadline per transaction and report its cause,4,2–5 (top quarter),"Use a single deadline per transaction and report its cause
+H6-fits,H6-fits 1006029,H6,True,Authors with fewer than 3 earlier changes in the project get more reviewer comments.,"SUPPORTED: Spearman rho = +0.169 (p_Holm = 1.1e-27; mean 4.07 for newcomers vs 2.08 for other authors). Hurdle model: OR = 2.14 (p = 3.8e-06), RR = 1.71 (p = 5.6e-06).",fits,"Author has fewer than 3 earlier changes in the project; 2 or more reviewer comments, the most typical",292 reports,1006029,openstack/ovsdbapp,https://review.opendev.org/c/openstack/ovsdbapp/+/1006029?tab=comments,Use a single deadline per transaction and report its cause,4,3–6 (top quarter),"Use a single deadline per transaction and report its cause
 
-Review comments (human reviewers only): 4  [2–5 (top quarter)]
-Not counted: 0 CI commands (""recheck"", ""run-...""), 5 CI results, 3 review-bot/author comments
+Review comments: 4  [3–6 (top quarter)]  (4 by people, 0 by AI code reviewers)
+Not counted: 0 CI commands (""recheck"", ""run-...""), 5 CI results, 3 linter/author comments
 Status: MERGED, open 62 days
 Size: 61 lines changed (61 added, 0 deleted) in 3 files, on patch set 1 of 2
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -175,10 +175,10 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 189.0
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H6-against,H6-against 1014162,H6,True,Authors with fewer than 3 earlier changes in the project get more reviewer comments.,"SUPPORTED (strongest bivariate effect): Spearman rho = +0.216 (p_Holm = 1.4e-44; mean 3.95 for newcomers vs 1.67 for other authors). Hurdle model: OR = 2.81 (p = 1.7e-09), RR = 1.67 (p = 7.5e-05).",goes against,"Author has fewer than 3 earlier changes in the project; 0 reviewer comments, closest in size",227 reports,1014162,openstack/aodh,https://review.opendev.org/c/openstack/aodh/+/1014162?tab=comments,Fix duplicate project_id query filter bypassing project scope,0,0 (no reviewer comments),"Fix duplicate project_id query filter bypassing project scope
+H6-against,H6-against 1014162,H6,True,Authors with fewer than 3 earlier changes in the project get more reviewer comments.,"SUPPORTED: Spearman rho = +0.169 (p_Holm = 1.1e-27; mean 4.07 for newcomers vs 2.08 for other authors). Hurdle model: OR = 2.14 (p = 3.8e-06), RR = 1.71 (p = 5.6e-06).",goes against,"Author has fewer than 3 earlier changes in the project; 0 reviewer comments, closest in size",227 reports,1014162,openstack/aodh,https://review.opendev.org/c/openstack/aodh/+/1014162?tab=comments,Fix duplicate project_id query filter bypassing project scope,0,0 (no reviewer comments),"Fix duplicate project_id query filter bypassing project scope
 
-Review comments (human reviewers only): 0  [0 (no reviewer comments)]
-Not counted: 1 CI commands (""recheck"", ""run-...""), 5 CI results, 0 review-bot/author comments
+Review comments: 0  [0 (no reviewer comments)]  (0 by people, 0 by AI code reviewers)
+Not counted: 1 CI commands (""recheck"", ""run-...""), 5 CI results, 0 linter/author comments
 Status: MERGED, open 1 days
 Size: 61 lines changed (61 added, 0 deleted) in 3 files, on patch set 1 of 1
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -191,10 +191,10 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 0.1
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H7-fits,H7-fits 1008093,H7,True,Changes with a failing Verified/Zuul result get more reviewer comments (excluding CI commands such as 'recheck').,"SUPPORTED: Spearman rho = +0.134 (p_Holm = 1.2e-17; mean 3.22 when Zuul failed vs 1.28 when not, excluding recheck). Hurdle model: OR = 1.42 (p = 1.6e-04), RR = 2.22 (p = 8.9e-09).",fits,"Zuul CI failed at least once; 2 or more reviewer comments, the most typical",520 reports,1008093,openstack/bifrost,https://review.opendev.org/c/openstack/bifrost/+/1008093?tab=comments,Add support for authentication when downloading deployment images,4,2–5 (top quarter),"Add support for authentication when downloading deployment images
+H7-fits,H7-fits 1008093,H7,True,Changes with a failing Verified/Zuul result get more reviewer comments (excluding CI commands such as 'recheck').,"SUPPORTED: Spearman rho = +0.151 (p_Holm = 1.5e-22; mean 3.80 when Zuul failed vs 1.52 when not, excluding recheck). Hurdle model: OR = 1.24 (p = 0.044), RR = 2.32 (p = 3.0e-12).",fits,"Zuul CI failed at least once; 2 or more reviewer comments, the most typical",520 reports,1008093,openstack/bifrost,https://review.opendev.org/c/openstack/bifrost/+/1008093?tab=comments,Add support for authentication when downloading deployment images,4,3–6 (top quarter),"Add support for authentication when downloading deployment images
 
-Review comments (human reviewers only): 4  [2–5 (top quarter)]
-Not counted: 5 CI commands (""recheck"", ""run-...""), 12 CI results, 3 review-bot/author comments
+Review comments: 4  [3–6 (top quarter)]  (4 by people, 0 by AI code reviewers)
+Not counted: 5 CI commands (""recheck"", ""run-...""), 12 CI results, 3 linter/author comments
 Status: MERGED, open 51 days
 Size: 81 lines changed (29 added, 52 deleted) in 2 files, on patch set 1 of 4
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -207,10 +207,10 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 0.0
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H7-against,H7-against 978480,H7,True,Changes with a failing Verified/Zuul result get more reviewer comments (excluding CI commands such as 'recheck').,"SUPPORTED: Spearman rho = +0.134 (p_Holm = 1.2e-17; mean 3.22 when Zuul failed vs 1.28 when not, excluding recheck). Hurdle model: OR = 1.42 (p = 1.6e-04), RR = 2.22 (p = 8.9e-09).",goes against,"Zuul CI failed at least once; 0 reviewer comments, closest in size",811 reports,978480,openstack/codegenerator,https://review.opendev.org/c/openstack/codegenerator/+/978480?tab=comments,Unvendor nova.volume_attachment schema,0,0 (no reviewer comments),"Unvendor nova.volume_attachment schema
+H7-against,H7-against 978480,H7,True,Changes with a failing Verified/Zuul result get more reviewer comments (excluding CI commands such as 'recheck').,"SUPPORTED: Spearman rho = +0.151 (p_Holm = 1.5e-22; mean 3.80 when Zuul failed vs 1.52 when not, excluding recheck). Hurdle model: OR = 1.24 (p = 0.044), RR = 2.32 (p = 3.0e-12).",goes against,"Zuul CI failed at least once; 0 reviewer comments, closest in size",811 reports,978480,openstack/codegenerator,https://review.opendev.org/c/openstack/codegenerator/+/978480?tab=comments,Unvendor nova.volume_attachment schema,0,0 (no reviewer comments),"Unvendor nova.volume_attachment schema
 
-Review comments (human reviewers only): 0  [0 (no reviewer comments)]
-Not counted: 1 CI commands (""recheck"", ""run-...""), 10 CI results, 1 review-bot/author comments
+Review comments: 0  [0 (no reviewer comments)]  (0 by people, 0 by AI code reviewers)
+Not counted: 1 CI commands (""recheck"", ""run-...""), 10 CI results, 1 linter/author comments
 Status: MERGED, open 269 days
 Size: 81 lines changed (0 added, 81 deleted) in 2 files, on patch set 1 of 4
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -223,10 +223,10 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: yes
 Hours from ready for review to the first human review: never reviewed by a person
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H8-fits,H8-fits 1003614,H8,False,"Longer time from ready-for-review to first human review is associated with more reviewer comments, controlling for size.","SUPPORTED for getting any comment (exploratory): Spearman rho = +0.189 (p = 1.1e-28, n = 3,407). Hurdle model controlling for size: log_hours OR = 1.18 (p = 3.6e-06), count RR = 1.02 (p = 0.506, ns).",fits,"Waited longest for the first human review (top quarter); 2 or more reviewer comments, the most typical",333 reports,1003614,starlingx/docs,https://review.opendev.org/c/starlingx/docs/+/1003614?tab=comments,"Add doc to Reinstall Rook Host (r12, r11, r10, dsr12, dsr11, dsr10)",4,2–5 (top quarter),"Add doc to Reinstall Rook Host (r12, r11, r10, dsr12, dsr11, dsr10)
+H8-fits,H8-fits 1003614,H8,False,"Longer time from ready-for-review to first human review is associated with more reviewer comments, controlling for size.","SUPPORTED for getting any comment (exploratory): Spearman rho = +0.079 (p = 4.4e-06, n = 3,407). Hurdle model controlling for size: log_hours OR = 1.05 (p = 0.085), count RR = 1.07 (p = 0.044, ns).",fits,"Waited longest for the first human review (top quarter); 2 or more reviewer comments, the most typical",333 reports,1003614,starlingx/docs,https://review.opendev.org/c/starlingx/docs/+/1003614?tab=comments,"Add doc to Reinstall Rook Host (r12, r11, r10, dsr12, dsr11, dsr10)",4,3–6 (top quarter),"Add doc to Reinstall Rook Host (r12, r11, r10, dsr12, dsr11, dsr10)
 
-Review comments (human reviewers only): 4  [2–5 (top quarter)]
-Not counted: 1 CI commands (""recheck"", ""run-...""), 6 CI results, 1 review-bot/author comments
+Review comments: 4  [3–6 (top quarter)]  (4 by people, 0 by AI code reviewers)
+Not counted: 1 CI commands (""recheck"", ""run-...""), 6 CI results, 1 linter/author comments
 Status: MERGED, open 71 days
 Size: 92 lines changed (91 added, 1 deleted) in 3 files, on patch set 1 of 3
   (one report is one commit; each new version of it is a patch set. Size is measured on
@@ -239,10 +239,10 @@ Core files: not measured (project not among the 46 with 20+ reports, or no code 
 Short commit message without a bug link: no
 Hours from ready for review to the first human review: 1317.7
 Review-bot line comments (Archon, teim-ci, Zuul): 0, with a reply by a person: 0"
-H8-against,H8-against 1012940,H8,False,"Longer time from ready-for-review to first human review is associated with more reviewer comments, controlling for size.","SUPPORTED for getting any comment (exploratory): Spearman rho = +0.189 (p = 1.1e-28, n = 3,407). Hurdle model controlling for size: log_hours OR = 1.18 (p = 3.6e-06), count RR = 1.02 (p = 0.506, ns).",goes against,"Waited longest for the first human review (top quarter); 0 reviewer comments, closest in size",306 reports,1012940,openstack/ironic,https://review.opendev.org/c/openstack/ironic/+/1012940?tab=comments,Improve compatibility between IPA and Redfish inspection,0,0 (no reviewer comments),"Improve compatibility between IPA and Redfish inspection
+H8-against,H8-against 1012940,H8,False,"Longer time from ready-for-review to first human review is associated with more reviewer comments, controlling for size.","SUPPORTED for getting any comment (exploratory): Spearman rho = +0.079 (p = 4.4e-06, n = 3,407). Hurdle model controlling for size: log_hours OR = 1.05 (p = 0.085), count RR = 1.07 (p = 0.044, ns).",goes against,"Waited longest for the first human review (top quarter); 0 reviewer comments, closest in size",306 reports,1012940,openstack/ironic,https://review.opendev.org/c/openstack/ironic/+/1012940?tab=comments,Improve compatibility between IPA and Redfish inspection,0,0 (no reviewer comments),"Improve compatibility between IPA and Redfish inspection
 
-Review comments (human reviewers only): 0  [0 (no reviewer comments)]
-Not counted: 0 CI commands (""recheck"", ""run-...""), 4 CI results, 0 review-bot/author comments
+Review comments: 0  [0 (no reviewer comments)]  (0 by people, 0 by AI code reviewers)
+Not counted: 0 CI commands (""recheck"", ""run-...""), 4 CI results, 0 linter/author comments
 Status: MERGED, open 5 days
 Size: 93 lines changed (69 added, 24 deleted) in 5 files, on patch set 1 of 1
   (one report is one commit; each new version of it is a patch set. Size is measured on

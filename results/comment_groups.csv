@@ -1,25 +1,31 @@
 group,comments,total,changes_with_any,changes
 primary,review comments by people (counted),8479,1809,4202
-primary,review bots and author replies (not counted),8222,1585,4202
+primary,review comments by AI code reviewers (counted),1545,329,4202
+primary,linters and author replies (not counted),6677,1418,4202
 primary,CI commands typed by people (not counted),2327,1016,4202
 primary,CI build results (not counted),29057,4136,4202
 merged,review comments by people (counted),7485,1579,3554
-merged,review bots and author replies (not counted),7448,1377,3554
+merged,review comments by AI code reviewers (counted),1445,303,3554
+merged,linters and author replies (not counted),6003,1229,3554
 merged,CI commands typed by people (not counted),1965,917,3554
 merged,CI build results (not counted),25601,3554,3554
 abandoned,review comments by people (counted),994,230,648
-abandoned,review bots and author replies (not counted),774,208,648
+abandoned,review comments by AI code reviewers (counted),100,26,648
+abandoned,linters and author replies (not counted),674,189,648
 abandoned,CI commands typed by people (not counted),362,99,648
 abandoned,CI build results (not counted),3456,582,648
 open <=30 days,review comments by people (counted),4562,1377,3499
-open <=30 days,review bots and author replies (not counted),4740,1220,3499
+open <=30 days,review comments by AI code reviewers (counted),1284,304,3499
+open <=30 days,linters and author replies (not counted),3456,1058,3499
 open <=30 days,CI commands typed by people (not counted),1412,750,3499
 open <=30 days,CI build results (not counted),19275,3434,3499
 open 31-365 days,review comments by people (counted),3271,341,553
-open 31-365 days,review bots and author replies (not counted),3029,295,553
+open 31-365 days,review comments by AI code reviewers (counted),261,25,553
+open 31-365 days,linters and author replies (not counted),2768,290,553
 open 31-365 days,CI commands typed by people (not counted),771,208,553
 open 31-365 days,CI build results (not counted),7582,552,553
 open >365 days,review comments by people (counted),646,91,150
-open >365 days,review bots and author replies (not counted),453,70,150
+open >365 days,review comments by AI code reviewers (counted),0,0,150
+open >365 days,linters and author replies (not counted),453,70,150
 open >365 days,CI commands typed by people (not counted),144,58,150
 open >365 days,CI build results (not counted),2200,150,150

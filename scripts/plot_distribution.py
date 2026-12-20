@@ -248,7 +248,7 @@ def main():
     figure.text(0.02, 0.02, color=MUTED, fontsize=10, s=(
         f"Reports closed on OpenDev in November 2026. {sum(counts):,} comments; median "
         f"{median(counts):g}, mean {mean(counts):.1f}, maximum {max(counts)}.\n"
-        "Counted: comments by reviewers who are people, not the author. Not counted: bots, author replies, CI.\n"
+        "Counted: comments by reviewers who are not the author, people and AI code reviewers. Not counted: linters, author replies, CI.\n"
         f"Cut-offs of \"several\": {cutoff_note}."))
     figure.tight_layout(rect=(0.01, 0.11, 1, 1))
     out.parent.mkdir(exist_ok=True)

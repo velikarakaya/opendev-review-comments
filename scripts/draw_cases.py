@@ -11,7 +11,7 @@ it describes,
                  in lines changed to the "fits" report (then the lowest report number), so
                  the two differ in comments but not much in size.
 For H5, "fits" means a person replied to a review bot's line comment, "goes against" that
-nobody did. Nothing is random here.
+nobody did. Nothing is random here. The rule runs on comments by people (CHOSEN_ON below).
 
 Writes, for the hand-check page (scripts/label_server.py):
   data/november/cases.csv    16 reports, 2 per hypothesis
@@ -51,6 +51,10 @@ SEVERAL = 2  # "several" = more than once (Veli's words); the top quarter of rep
 # Veli, 2026-12-20: "case studies cover the pre-registered confirmatory hypotheses". The other
 # cases stay in cases.csv with in_report = False. H3 cases are H3a cases (code, no test file).
 IN_REPORT = {"H1", "H3", "H4", "H6", "H7"}
+# The cases were chosen and labelled on the count of comments by people. When AI code reviewers
+# were added to the count (2026-12-20), Veli kept the same cases ("Keep my 10 cases"), so the
+# rule still runs on that count; the pages show the current count.
+CHOSEN_ON = "comments_people"
 H5_ACCOUNTS = [("Archon [review agent]", 7), ("teim-ci", 7), ("Zuul", 6)]
 
 
@@ -80,9 +84,10 @@ def details(r, dist_label):
     return "\n".join([
         f"{r.subject}",
         "",
-        f"Review comments (human reviewers only): {int(r[COUNT])}  [{dist_label}]",
+        f"Review comments: {int(r[COUNT])}  [{dist_label}]  ({int(r.comments_people)} by people, "
+        f"{int(r.ai_review)} by AI code reviewers)",
         f"Not counted: {int(r.ci_commands)} CI commands (\"recheck\", \"run-...\"), "
-        f"{int(r.ci_status)} CI results, {int(r.comments_bots_author - r[COUNT])} review-bot/author comments",
+        f"{int(r.ci_status)} CI results, {int(r.comments_bots_author - r[COUNT])} linter/author comments",
         f"Status: {r.status}, open {r.days_open:.0f} days",
         f"Size: {r.lines_first} lines changed ({r.added_first} added, {r.deleted_first} deleted) in "
         f"{r.files_first} files, on patch set 1 of {r.patch_sets}",
@@ -148,11 +153,11 @@ def hypothesis_results():
                f"mean {h3a.mean_yes:.2f} without test vs {h3a.mean_no:.2f} with test). Side note (exploratory): in the "
                f"hurdle model holding size fixed, has_test_first RR = {t_rr:.2f} in the count part only (p = {fmt_p(t_p)}, not corrected). "
                f"H3b short message (exploratory): rho = {h3b.rho:+.3f} (p = {fmt_p(h3b.p)}; mean {h3b.mean_yes:.2f} vs {h3b.mean_no:.2f})."),
-        "H4": (f"NO CLEAR DIFFERENCE: Spearman rho = {h4.rho:+.3f} (p_Holm = {fmt_p(h4.p_holm)}, n = {int(h4.changes):,}). "
+        "H4": (f"{'OPPOSITE (not supported)' if h4.p_holm < 0.05 and h4.rho < 0 else 'NO CLEAR DIFFERENCE'}: Spearman rho = {h4.rho:+.3f} (p_Holm = {fmt_p(h4.p_holm)}, n = {int(h4.changes):,}). "
                f"Hurdle model: core_share OR = {c_or:.2f} (p = {fmt_p(c_p)}), RR = {c_rr:.2f} (p = {fmt_p(c_rp)})."),
         "H5": ("EXPLORATORY (qualitative case study): evaluated by hand via Tabs 6 & 7 "
                "(20 sampled Archon / teim-ci / Zuul line comments) and this fits/against pair."),
-        "H6": (f"SUPPORTED (strongest bivariate effect): Spearman rho = {h6.rho:+.3f} (p_Holm = {fmt_p(h6.p_holm)}; "
+        "H6": (f"SUPPORTED: Spearman rho = {h6.rho:+.3f} (p_Holm = {fmt_p(h6.p_holm)}; "
                f"mean {h6.mean_yes:.2f} for newcomers vs {h6.mean_no:.2f} for other authors). "
                f"Hurdle model: OR = {n_or:.2f} (p = {fmt_p(n_p)}), RR = {n_rr:.2f} (p = {fmt_p(n_rp)})."),
         "H7": (f"SUPPORTED: Spearman rho = {h7.rho:+.3f} (p_Holm = {fmt_p(h7.p_holm)}; "
@@ -184,9 +189,9 @@ def choose_cases(d):
             fits_pool, against_pool = group[group.bot_line_replies > 0], group[group.bot_line_replies == 0]
             words = ("a person replied to a bot line comment", "no person replied")
         else:
-            fits_pool, against_pool = group[group[COUNT] >= SEVERAL], group[group[COUNT] == 0]
+            fits_pool, against_pool = group[group[CHOSEN_ON] >= SEVERAL], group[group[CHOSEN_ON] == 0]
             words = (f"{SEVERAL} or more reviewer comments, the most typical", "0 reviewer comments, closest in size")
-        fits = most_typical(fits_pool, COUNT, fits_pool[COUNT].median(), fits_pool.lines_first.median())
+        fits = most_typical(fits_pool, CHOSEN_ON, fits_pool[CHOSEN_ON].median(), fits_pool.lines_first.median())
         against = most_typical(against_pool, "lines_first", fits.lines_first, fits.lines_first)
         for role, r, pool, word in (("fits", fits, fits_pool, words[0]), ("goes against", against, against_pool, words[1])):
             case = f"{hyp}-{'fits' if role == 'fits' else 'against'}"

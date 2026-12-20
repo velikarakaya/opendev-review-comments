@@ -823,3 +823,35 @@ figure and record the collection time".
   share with 2 or more comments; each bar labelled with its number of reports and mean. Only
   descriptive: no test per project. Added to REPORT.md §3, section 2 of the results page and
   README.
+
+## AI code reviewers counted; case notes checked (2026-12-20)
+
+Veli: "I noticed that we do not count ai review comments, do we add this as sensivity
+analysis or what?" Asked with options, Veli chose "Count in main". Asked again because it
+reverses D06 (people only, 2026-12-19): "ai reviewers comments are still code review
+comments, we must add them if they are not basic ci checks".
+
+- Which comments (Veli: "All AI review text"): every comment by the two AI code reviewers,
+  Archon [review agent] (account 38903: 364 line comments, 887 change messages) and teim-ci
+  (28006: 294 line comments), 1,545 in all on 329 reports. Their review text is not a CI
+  check; Archon's messages that explain CI failures count too. teim-ci's change messages are
+  build results and stay CI status. Zuul's linter lines ("pep8: E501 ...") are not counted.
+  158 of Archon's 162 reports with line comments are by the AI coding agent (Sword Nimi).
+- New kind `ai_review` in `comment_rules.py`; the count is human_review + ai_review.
+  `comments_people` keeps the people-only count as a sensitivity check ("people only, no AI
+  reviewers"); "with linters and author replies" replaces "with review bots and author replies".
+- Cases (Veli: "Keep my 10 cases"): the case rule still runs on the people-only count, so the
+  same reports are kept; the pages show the new count. H1-against 1014391 now has 2 counted
+  comments (Archon), so it is no longer a 0-comment report.
+- Effect, all 4,202 reports: 10,024 comments (8,479 by people + 1,545 by AI reviewers); 50.3%
+  of reports have none; Gini 0.80; top 5% get 50%. "Several" cut-offs from the data become 1+,
+  3+, 7+, 11+. H1 lines rho 0.332, H1 files 0.235, H3a -0.192, H4 -0.055 (p_Holm 0.022, now
+  significant, in the opposite direction), H6 0.169, H7 0.151.
+- Veli's case notes checked against the data. Not changed (they are Veli's). Two facts differ:
+  1014153 had 2 reviewers who commented (Ítalo Vieira 2, Gustavo Ornaghi Antunes 5), on patch
+  sets 1-2, not 3 reviewers; 1014152 has no topic, 1014153 has topic lvm-csi-support-bnr.
+- REPORT.md (Veli): section 5 as "Table + themes"; final results only ("you will put our final
+  results to report.md do no need to walkthrough process"), with one line in Threats to
+  Validity that the cut-offs were set again after first results ("One line in limits"). DNM
+  in the commit message body only (1016013): "Limitation only".
+- Figures: the hypothesis figures wrap their notes so they are not cut off.

@@ -33,6 +33,10 @@ DNM = re.compile(r"DNM|do not merge", re.I)
 
 # Automated accounts whose change messages are review text, not CI status (R1).
 REVIEW_AGENTS = {38903: "Archon [review agent]"}
+# AI code reviewers. Their review text counts like a person's (Veli, 2026-12-20: "ai reviewers
+# comments are still code review comments, we must add them if they are not basic ci checks").
+# teim-ci's change messages are build results, so they stay CI status.
+AI_REVIEWERS = {38903: "Archon [review agent]", 28006: "teim-ci"}
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 # Accounts that say they are automated. Whole words only: "bot" is part of real surnames.
@@ -164,8 +168,8 @@ def is_human_review(row):
 
 
 def comment_kind(row, account):
-    """One of five kinds: human_review, automated_review, author_reply (counted), and
-    ci_status, ci_command (not counted).
+    """One of six kinds: human_review and ai_review (counted), automated_review (linters),
+    author_reply, ci_status and ci_command (not counted).
 
     ci_command (decided 2026-12-19, after the first results): "recheck" and "run-..." typed
     by a person or the author. They ask CI to run again and say nothing about the code."""
@@ -178,15 +182,19 @@ def comment_kind(row, account):
     # Automated line or change-level comments are review (R2: linter findings too), except
     # "run-..." triggers. Change messages are CI status, except from review agents.
     if row["kind"] == "message":
-        return "automated_review" if account in REVIEW_AGENTS else "ci_status"
-    return "ci_status" if row["not_review"] == "ci_command" else "automated_review"
+        if account not in REVIEW_AGENTS:
+            return "ci_status"
+    elif row["not_review"] == "ci_command":
+        return "ci_status"
+    return "ai_review" if account in AI_REVIEWERS else "automated_review"
 
 
-# D06 (decided 2026-12-19): only comments by reviewers who are people, as in Thongtanunam et
-# al. (EMSE 2017), who remove messages by automated tools and by the patch author.
-COUNTED = ("human_review",)
-# The earlier count (review bots and the author's replies too), kept as a sensitivity check.
-WITH_BOTS_AND_AUTHOR = ("human_review", "automated_review", "author_reply")
+# D06: comments by reviewers who are not the author: people (2026-12-19, as Thongtanunam et
+# al. EMSE 2017) and AI code reviewers (2026-12-20). Not linters, CI results or CI commands.
+COUNTED = ("human_review", "ai_review")
+# Sensitivity checks: people only (D06 as of 2026-12-19), and linters and author replies too.
+PEOPLE_ONLY = ("human_review",)
+WITH_BOTS_AND_AUTHOR = ("human_review", "ai_review", "automated_review", "author_reply")
 
 
 def excluded_because(change):
@@ -213,12 +221,13 @@ def summarise(record, rows):
         "all_comments": len(rows),
         "bot_comments": sum(r["is_bot"] for r in rows),
         "human_comments": sum(human.values()),
-        # The main count: human review + automated review + the author's replies. Not
-        # counted: CI status and CI commands ("recheck", decided 2026-12-19).
+        # The main count (D06): people and AI code reviewers, not the author.
         "comments": sum(r["comment_kind"] in COUNTED for r in rows),
+        "comments_people": sum(r["comment_kind"] in PEOPLE_ONLY for r in rows),
+        "ai_review": sum(r["comment_kind"] == "ai_review" for r in rows),
         "comments_bots_author": sum(r["comment_kind"] in WITH_BOTS_AND_AUTHOR for r in rows),
         # R1 and R3: review_comments = human review + automated review.
-        "review_comments": sum(r["comment_kind"] in ("human_review", "automated_review")
+        "review_comments": sum(r["comment_kind"] in ("human_review", "ai_review", "automated_review")
                                for r in rows),
         "automated_review": sum(r["comment_kind"] == "automated_review" for r in rows),
         "ci_status": sum(r["comment_kind"] == "ci_status" for r in rows),

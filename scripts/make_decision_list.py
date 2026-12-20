@@ -28,9 +28,10 @@ ROWS = [
      "(8 bots, 2 mixed).", B, V, "2, Hand checks"),
     ("D06", "What a comment is", "The author is the change's owner or whoever uploaded the patch set commented "
      "on. Their comments are 'author replies' and are not counted, as Thongtanunam et al. (EMSE 2017).", "before tests; changed after", V, "2; Decision list checked"),
-    ("D07", "What is counted", "One count: comments by reviewers who are people, not the author (Thongtanunam et al., EMSE "
-     "2017). With review bots (Archon, linters) and author replies is a sensitivity check.", A, V,
-     "One count for all hypotheses; Decision list checked"),
+    ("D07", "What is counted", "One count: comments by reviewers who are not the author: people (Thongtanunam et al., EMSE "
+     "2017) and, from 2026-12-20, AI code reviewers (Archon, teim-ci), whose review text is not a CI check. "
+     "People only, and with linters and author replies, are sensitivity checks.", A, V,
+     "One count for all hypotheses; Decision list checked; AI code reviewers counted"),
     ("D08", "What is counted", "Short replies count: 'Done', 'LGTM', 'Thanks', emoji, pings, links, process "
      "notes (C1-C12). Double posts count (3 comments).", B, V, "6"),
     ("D09", "What is counted", "Comments marked as AI-written ('KIRO Comment:', 'Automated review (', 158) "
