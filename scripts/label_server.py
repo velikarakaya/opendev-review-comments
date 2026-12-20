@@ -156,45 +156,6 @@ TASKS = [
             ["?", "Can't tell"],
         ],
     },
-    {
-        "key": "reading_topic",
-        "csv": "reading_check.csv",
-        "title": "9. Reading: topic",
-        "question": "What is this review comment mostly about? (docs/reading_codebook.md; if "
-                    "several, the one that takes most of the text, else the first in this list)",
-        "id": "comment",
-        "show": ["change", "project", "where"],
-        "text": "text",
-        "links": ["url"],
-        "labels": [
-            ["D", "Design: approach, scope, alternatives, interfaces/APIs/config names, behaviour"],
-            ["B", "Correctness: bugs, edge cases, error handling, security, performance"],
-            ["T", "Tests or test coverage"],
-            ["X", "Documentation and wording: docs, release notes, commit message, typos"],
-            ["S", "Style: naming in code, formatting, small clean-ups"],
-            ["P", "Process: rebase, dependencies, backports, CI jobs, rechecks, who reviews"],
-            ["A", "Acknowledgement only: LGTM, thanks, done"],
-            ["O", "Other or cannot tell"],
-        ],
-    },
-    {
-        "key": "reading_content",
-        "csv": "reading_check.csv",
-        "title": "10. Reading: content",
-        "question": "Does the comment ask for tests, ask the author why, or mention CI? "
-                    "If more than one, choose M and name them in the note.",
-        "id": "comment",
-        "show": ["change", "project", "where"],
-        "text": "text",
-        "links": ["url"],
-        "labels": [
-            ["N", "None of these"],
-            ["T", "Asks to add, change or run tests, or whether a test covers it"],
-            ["W", "Asks the author to justify the change or the way it is done"],
-            ["C", "Mentions a CI job, CI result or failure, CI log or recheck"],
-            ["M", "More than one (name them in the note: T, W, C)"],
-        ],
-    },
 ]
 
 

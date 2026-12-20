@@ -1,5 +1,10 @@
 # Codebook for reading the discussions (exploratory)
 
+> **Change, 2026-12-20 (Veli's decision, DECISIONS.md "Reading: Veli's own labels are used"):**
+> Veli read the reports and labelled each **report** once (main topic; y/n for asks_tests,
+> asks_why, mentions_ci, meaning at least one reviewer comment does so), using the definitions
+> below. Claude's comment-level coding and the blind 20% check below were dropped.
+
 Decided by Veli on 2026-12-20, after the main results; see DECISIONS.md, "Reading discussions".
 This codebook was fixed and committed **before any comment was coded**.
 

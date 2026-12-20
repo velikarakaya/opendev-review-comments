@@ -1,34 +1,34 @@
 n,change,project,review_comments,url,main_topic,asks_tests,asks_why,mentions_ci,note
-1,1009722,starlingx/stx-puppet,5,https://review.opendev.org/c/starlingx/stx-puppet/+/1009722,,,,,
-2,1014858,openstack/charm-nova-compute,7,https://review.opendev.org/c/openstack/charm-nova-compute/+/1014858,,,,,
-3,1016103,inaugust/inaugust.com,3,https://review.opendev.org/c/inaugust/inaugust.com/+/1016103,,,,,
-4,1010778,zuul/zuul,2,https://review.opendev.org/c/zuul/zuul/+/1010778,,,,,
-5,1008785,starlingx/update,3,https://review.opendev.org/c/starlingx/update/+/1008785,,,,,
-6,1015252,wandertracks/wandertracks,2,https://review.opendev.org/c/wandertracks/wandertracks/+/1015252,,,,,
-7,1014016,starlingx/openstack-armada-app,81,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014016,,,,,
-8,1017618,openstack/manila,4,https://review.opendev.org/c/openstack/manila/+/1017618,,,,,
-9,1012696,openstack/watcher-specs,58,https://review.opendev.org/c/openstack/watcher-specs/+/1012696,,,,,
-10,975635,openstack/nova-specs,173,https://review.opendev.org/c/openstack/nova-specs/+/975635,,,,,
-11,993543,openstack/watcher,46,https://review.opendev.org/c/openstack/watcher/+/993543,,,,,
-12,922610,openstack/openstacksdk,44,https://review.opendev.org/c/openstack/openstacksdk/+/922610,,,,,
-13,1004604,openstack/freezer-api,45,https://review.opendev.org/c/openstack/freezer-api/+/1004604,,,,,
-14,981400,openstack/swift,77,https://review.opendev.org/c/openstack/swift/+/981400,,,,,
-15,1016814,wandertracks/wandertracks-android,7,https://review.opendev.org/c/wandertracks/wandertracks-android/+/1016814,,,,,
-16,970214,openstack/glance-specs,60,https://review.opendev.org/c/openstack/glance-specs/+/970214,,,,,
-17,1007018,starlingx/utilities,65,https://review.opendev.org/c/starlingx/utilities/+/1007018,,,,,
-18,1006205,openstack/ironic-specs,59,https://review.opendev.org/c/openstack/ironic-specs/+/1006205,,,,,
-19,1010211,openstack/os-ken,2,https://review.opendev.org/c/openstack/os-ken/+/1010211,,,,,
-20,968484,openstack/networking-generic-switch,60,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484,,,,,
-21,997054,openstack/cyborg,47,https://review.opendev.org/c/openstack/cyborg/+/997054,,,,,
-22,1013987,openstack/neutron,7,https://review.opendev.org/c/openstack/neutron/+/1013987,,,,,
-23,1015268,wandertracks/wandertracks-web,3,https://review.opendev.org/c/wandertracks/wandertracks-web/+/1015268,,,,,
-24,1009463,openstack/charm-magnum,2,https://review.opendev.org/c/openstack/charm-magnum/+/1009463,,,,,
-25,1017439,openstack/cursive,3,https://review.opendev.org/c/openstack/cursive/+/1017439,,,,,
-26,997050,openstack/cyborg,64,https://review.opendev.org/c/openstack/cyborg/+/997050,,,,,
-27,984562,openstack/swift,85,https://review.opendev.org/c/openstack/swift/+/984562,,,,,
-28,971174,openstack/cinder,152,https://review.opendev.org/c/openstack/cinder/+/971174,,,,,
-29,1001123,starlingx/stx-puppet,42,https://review.opendev.org/c/starlingx/stx-puppet/+/1001123,,,,,
-30,1008081,openstack/nova-specs,261,https://review.opendev.org/c/openstack/nova-specs/+/1008081,,,,,
+1,1009722,starlingx/stx-puppet,5,https://review.opendev.org/c/starlingx/stx-puppet/+/1009722,T,y,y,n,Asks to verify backup/restore on AIO-SX and AIO-DX; one design suggestion (extract a non-runtime class)
+2,1014858,openstack/charm-nova-compute,7,https://review.opendev.org/c/openstack/charm-nova-compute/+/1014858,P,n,y,n,"Backport to Yoga, charm-guide release note, abandon a revert; asks why only >=zed"
+3,1016103,inaugust/inaugust.com,3,https://review.opendev.org/c/inaugust/inaugust.com/+/1016103,B,n,n,n,"Only the AI reviewer: wrong self-link on the opening slide, plus two approval summaries"
+4,1010778,zuul/zuul,2,https://review.opendev.org/c/zuul/zuul/+/1010778,B,n,n,n,"""Missing )?"" and ""Done"""
+5,1008785,starlingx/update,3,https://review.opendev.org/c/starlingx/update/+/1008785,B,y,n,n,"Abandoned. One comment each: Test Plan section missing (weak y), squash into another patch, silent-success bug"
+6,1015252,wandertracks/wandertracks,2,https://review.opendev.org/c/wandertracks/wandertracks/+/1015252,P,n,n,y,"AI reviewer: a clean-review summary, then triage of a gate failure (ruff drift)"
+7,1014016,starlingx/openstack-armada-app,81,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014016,B,y,y,n,"15 patch sets. Concurrency, error masking, 409 conflicts, helm hook vs thread. A repeated comment was ""duplicated after rebase"". Many ""Done"" replies"
+8,1017618,openstack/manila,4,https://review.opendev.org/c/openstack/manila/+/1017618,P,n,n,y,All 4 comments are about waiting for and interpreting broken Ceph jobs and logs
+9,1012696,openstack/watcher-specs,58,https://review.opendev.org/c/openstack/watcher-specs/+/1012696,D,n,y,n,Spec on versioning audit parameters. 6 of 58 are AI (teim-ci) on APIImpact flag. A reviewer hints at a hash test for the implementation
+10,975635,openstack/nova-specs,173,https://review.opendev.org/c/openstack/nova-specs/+/975635,D,n,y,n,"gibi 108 of 173 comments. PCI group naming, exclusion rules. PTG discussion referenced"
+11,993543,openstack/watcher,46,https://review.opendev.org/c/openstack/watcher/+/993543,T,y,y,n,The patch itself adds functional tests. 17 of 46 are AI comments on duplicated test code and doc/test contradictions
+12,922610,openstack/openstacksdk,44,https://review.opendev.org/c/openstack/openstacksdk/+/922610,S,y,y,y,"pep8 failure, naming, type annotations, ""make it a History resource"". Change taken over by a new uploader"
+13,1004604,openstack/freezer-api,45,https://review.opendev.org/c/openstack/freezer-api/+/1004604,D,n,y,n,"One reviewer, 45 comments: uuid vs client_id, loosely phrased API docs. About a third are ""Done"""
+14,981400,openstack/swift,77,https://review.opendev.org/c/openstack/swift/+/981400,D,y,y,n,"CLI vs config for Prometheus output, plumbing. One blocker bug (multi-policy drops metrics)"
+15,1016814,wandertracks/wandertracks-android,7,https://review.opendev.org/c/wandertracks/wandertracks-android/+/1016814,B,y,n,y,"AI reviewer: SavedStateHandle bug, ""cover ViewModel recreation"" test, 3 dependency/POST_FAILURE triage notes"
+16,970214,openstack/glance-specs,60,https://review.opendev.org/c/openstack/glance-specs/+/970214,D,n,y,n,"Spec on temp URLs. ""Breaks the abstraction layer"", API shape left [OPEN], link to a Nova spec"
+17,1007018,starlingx/utilities,65,https://review.opendev.org/c/starlingx/utilities/+/1007018,D,n,y,n,"One reviewer, 54 of 65. Partial bundle vs fail on timeout, simplify. First comment: Workflow -1 (release transition)"
+18,1006205,openstack/ironic-specs,59,https://review.opendev.org/c/openstack/ironic-specs/+/1006205,D,n,y,n,"BMC management spec. LDAP/OIDC scope, DoS risk from auth redirect, cleaning vs servicing step"
+19,1010211,openstack/os-ken,2,https://review.opendev.org/c/openstack/os-ken/+/1010211,B,n,n,n,"Suggestion to wrap the import in try/except, then ""ack"""
+20,968484,openstack/networking-generic-switch,60,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484,S,y,y,n,"Config-option conventions, nits. Dmitry: unlocked shared object, ignored errors. JayF: ""3000 lines, hard to review"""
+21,997054,openstack/cyborg,47,https://review.opendev.org/c/openstack/cyborg/+/997054,B,n,y,n,"41 of 47 are AI. Same finding repeated across patch sets (lock double-unlock, CONFIG_VFIO_MDEV, commit message vs code). Human why-question is a style one (weak y)"
+22,1013987,openstack/neutron,7,https://review.opendev.org/c/openstack/neutron/+/1013987,S,n,n,n,"Four nits (s/Northbound), release note for new config option. One design concern settled in discussion"
+23,1015268,wandertracks/wandertracks-web,3,https://review.opendev.org/c/wandertracks/wandertracks-web/+/1015268,B,n,n,n,"AI reviewer: bounds edge case for open-ended flight, then approval"
+24,1009463,openstack/charm-magnum,2,https://review.opendev.org/c/openstack/charm-magnum/+/1009463,T,y,n,n,"""missing func test results"", then LGTM"
+25,1017439,openstack/cursive,3,https://review.opendev.org/c/openstack/cursive/+/1017439,B,y,n,n,"""Additional coverage?"" (weak y), checked_create_verifier question, thanks"
+26,997050,openstack/cyborg,64,https://review.opendev.org/c/openstack/cyborg/+/997050,B,y,n,n,"AI: validation and wildcard bugs, ""no unit test exercises this path"". sean mooney 46: fatal errors, RP naming, JSON schema"
+27,984562,openstack/swift,85,https://review.opendev.org/c/openstack/swift/+/984562,B,y,y,n,Blocker: breaks DB auditor. Tests that pass even if the auditor fails. Where the option belongs ([DEFAULT]?)
+28,971174,openstack/cinder,152,https://review.opendev.org/c/openstack/cinder/+/971174,B,y,y,y,"Snapshot naming and cleanup on failure, tests. One reviewer's -1 doubted the code (""looks like it may be AI""). Third-party NetApp CI results discussed. Many LGTM/Ack"
+29,1001123,starlingx/stx-puppet,42,https://review.opendev.org/c/starlingx/stx-puppet/+/1001123,S,n,y,y,"Script location, logging, retries and timeouts. One mention of zuul/tox jobs enforcing file extensions (weak y)"
+30,1008081,openstack/nova-specs,261,https://review.opendev.org/c/openstack/nova-specs/+/1008081,D,n,y,n,"261 comments, 5 core reviewers. API shape, AZ parameter scope, microversions, rollout risk. Ends with a decision to merge and keep discussing in implementation"
 31,1016514,openstack/manila,2,https://review.opendev.org/c/openstack/manila/+/1016514,,,,,
 32,1014200,openstack/releases,3,https://review.opendev.org/c/openstack/releases/+/1014200,,,,,
 33,1016866,wandertracks/system-config,3,https://review.opendev.org/c/wandertracks/system-config/+/1016866,,,,,

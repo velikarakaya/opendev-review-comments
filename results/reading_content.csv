@@ -1,7 +1,0 @@
-comparison,group_value,reports,comments,comments_with_code,share_of_comments,reports_with_code
-H3a: asks for tests,False,16,353,23,0.065,9
-H3a: asks for tests,True,14,635,29,0.046,7
-H3b: asks why,False,31,1147,40,0.035,16
-H3b: asks why,True,9,529,22,0.042,5
-H7: mentions CI,False,13,160,7,0.044,2
-H7: mentions CI,True,27,1516,16,0.011,5

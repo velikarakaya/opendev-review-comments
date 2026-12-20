@@ -1,0 +1,31 @@
+question,subset,value,reports,of
+E3 main topic,top,D,8,17
+E3 main topic,top,B,5,17
+E3 main topic,top,T,1,17
+E3 main topic,top,X,0,17
+E3 main topic,top,S,3,17
+E3 main topic,top,P,0,17
+E3 main topic,top spec,D,5,5
+E3 main topic,top spec,B,0,5
+E3 main topic,top spec,T,0,5
+E3 main topic,top spec,X,0,5
+E3 main topic,top spec,S,0,5
+E3 main topic,top spec,P,0,5
+E3 main topic,top code,D,3,12
+E3 main topic,top code,B,5,12
+E3 main topic,top code,T,1,12
+E3 main topic,top code,X,0,12
+E3 main topic,top code,S,3,12
+E3 main topic,top code,P,0,12
+E3 main topic,compare,D,0,13
+E3 main topic,compare,B,7,13
+E3 main topic,compare,T,2,13
+E3 main topic,compare,X,0,13
+E3 main topic,compare,S,1,13
+E3 main topic,compare,P,3,13
+H3a asks for tests,has_test_first=False,y,5,16
+H3a asks for tests,has_test_first=True,y,8,14
+H3b asks why,short_no_rationale=False,y,13,22
+H3b asks why,short_no_rationale=True,y,5,8
+H7 mentions CI,zuul_failed_any=False,y,1,10
+H7 mentions CI,zuul_failed_any=True,y,5,20

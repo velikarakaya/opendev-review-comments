@@ -1009,3 +1009,21 @@ Veli's words: "I myself need to read reports you not, give me list of reports an
 - The worksheet lists the 40 reports in shuffled order (seed 2026), without the group (top or
   comparison) or Claude's codes, so the reading is blind to them.
 - Open: what happens to Claude's comment-level codes (keep as a second coder, or remove).
+
+## Reading: Veli's own labels are used; Claude's codes removed (decided by Veli, 2026-12-20)
+
+Veli's words: "do not put your things for this I have already labeled earlier use them" and
+"a zip file containing the discussion per report or a compressed json file must be in our
+repository."
+
+- Veli's report-level labels (30 reports, rows 1-30 of the worksheet) go into
+  `data/november/reading_by_veli.csv`, with Veli's notes word for word. Rows 31-40 are not labelled.
+- Claude's comment-level codes and everything built on them are removed: `reading_codes.csv`,
+  `scripts/reading_agreement.py`, the blind-check sample `reading_check.csv`, labelling tabs 9-10,
+  and the old `results/reading_*.csv`. They stay in git history (b88da1a).
+- The discussions of the 40 drawn reports (every item, all kinds) are saved as
+  `data/november/reading_discussions.json.gz`, one record per report.
+- Veli's reading of the results (E3 holds for specs only; H3a points the same way as the opposite
+  result; H3b no difference; H7: nobody talks about the failure in 15 of 20 failed reports) is
+  what REPORT.md and APPENDIX.md A8 now say. Claude's script recomputes Veli's counts from the
+  labels and the report variables.

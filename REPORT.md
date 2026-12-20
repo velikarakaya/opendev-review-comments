@@ -88,21 +88,22 @@ The ten reports were read by hand.
 3. **Some measures miss the idea.** [#1013068](https://review.opendev.org/c/openstack/neutron-fwaas/+/1013068) counts as "code without tests" but only adds type annotations. The author of [#1014162](https://review.opendev.org/c/openstack/aodh/+/1014162) is new to the project but not to OpenDev.
 4. **Reports with no comment are often approved by votes alone or by one maintainer.** In [#978480](https://review.opendev.org/c/openstack/codegenerator/+/978480) the author approved and merged their own change after a CI failure.
 
-**Reading 40 discussions (exploratory, appendix A8).** To check what reviewers actually write, all 1,676 review comments on the 20 most-discussed reports and on 20 random reports with 2–10 comments were coded by topic. The codebook was committed before coding. Claude coded them; a blind check of 20% by a person is pending.
-- **Design drives half of the most-discussed reports:** it is the main topic in 10 of the top 20 (all 5 specs and 5 code changes), against 1 of the comparison 20. Design is 39% of substantive comments in the top 20 and 15% in the comparison.
-- **The rest** are mostly long correctness reviews of large changes. On two reports, 78 of 99 comments are an AI reviewer repeating findings on each patch set.
-- **The proxies' mechanisms are not visible.** Comments asking for tests are rare even where tests are missing (6.5% vs 4.6% of comments), asking why is as rare after short messages (4.2% vs 3.5%), and where CI failed only 1.1% of comments mention CI.
+**Reading the discussions (exploratory, appendix A8).** To check what reviewers actually write, 40 reports were drawn: the 20 most-discussed and 20 random reports with 2–10 comments. Their full discussions are in [`reading_discussions.json.gz`](data/november/reading_discussions.json.gz). Veli read 30 of them (17 and 13) and labelled each report: its main topic, and whether reviewers ask for tests, ask why, or mention CI.
+- **Design drives the specs, not the code.** All 5 specs are design arguments, but only 3 of the 12 long code reports are. Correctness is the most common main topic (12 of 30), and the AI reviewers' comments are mostly about correctness.
+- **H3a:** reviewers asked for tests in 5 of 16 reports without a test file and in 8 of 14 with one. This points the same way as the opposite result: reviewers discuss tests that exist.
+- **H3b:** reviewers asked why in 5 of 8 reports with a short message and in 13 of 22 others: no difference.
+- **H7:** reviewers mention CI in 5 of the 20 reports where CI failed (1 of 10 without). In 15 of 20, nobody talks about the failure: it marks longer reviews, not more discussion.
 
 ## 6. Conclusion and limits
 
-On OpenDev in November 2026, **larger changes** and **changes by authors new to the project** get more review comments, also with the other predictors held fixed. **CI failure** goes with more comments only because such reports stay open longer, over more patch sets. Missing tests and frequently changed files did not bring more comments. Changes with tests got more, mostly because they are larger. The case studies point the same way: the count often reflects how long a report stays open and who reviews it, more than the property each hypothesis names. Reading the most-discussed reports suggests the clearest driver is **design uncertainty**: reports that need design decisions, specs above all, collect the longest discussions. This was found after the results, so it should be tested as a hypothesis written down in advance (E3), on another month.
+On OpenDev in November 2026, **larger changes** and **changes by authors new to the project** get more review comments, also with the other predictors held fixed. **CI failure** goes with more comments only because such reports stay open longer, over more patch sets. Missing tests and frequently changed files did not bring more comments. Changes with tests got more, mostly because they are larger. The case studies point the same way: the count often reflects how long a report stays open and who reviews it, more than the property each hypothesis names. Reading the discussions suggests **design uncertainty** drives the longest discussions of specs, while long code reviews are mostly about correctness. This was found after the results, so it should be tested as a hypothesis written down in advance (E3), on another month.
 
 **Limits** (all of them in appendix A7):
 - **Observational:** the associations do not show cause.
 - **Discussion outside Gerrit:** IRC, mailing lists and meetings are not seen.
 - **Snapshot:** the data is a snapshot from 17–18 December 2026. A report closed in November but reopened before then is missing, and later activity is not seen.
 - **Cut-offs:** some cut-offs, such as the "several" thresholds, were set from the data after the first results.
-- **Reading:** the content results come from 40 reports coded by one coder; the blind check is pending.
+- **Reading:** one reader labelled 30 reports, one label per report; 10 of the 40 drawn reports are not read.
 - **Scope:** one month of one ecosystem.
 
 ## References

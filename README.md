@@ -104,7 +104,6 @@ python3 scripts/label_server.py
 python3 scripts/check_hand_labels.py
 python3 scripts/draw_reading.py
 .venv/bin/python scripts/analyse_reading.py
-PYTHONPATH=scripts python3 scripts/reading_agreement.py
 ```
 
 - `draw_cases.py` chooses 16 cases by a written rule (no hand picking, no randomness) into `data/november/cases.csv`: per hypothesis, the most typical report with 2 or more comments by people in its situation, and the report in the same situation with no comment by a person that is closest in size (the cases were labelled before AI reviewers were counted, so the rule runs on the people-only count). REPORT.md uses the 10 cases of the confirmatory hypotheses. It also samples 20 bot comments for H5 (seed `20261223`, `data/november/h5_bot_comments.csv`).
@@ -112,7 +111,7 @@ PYTHONPATH=scripts python3 scripts/reading_agreement.py
 - `make_results_page.py` builds `results/overview.html`.
 - `label_server.py` serves the local inspection UI at `http://127.0.0.1:8770` (saving labels and notes to `data/november/hand_checks.json`). `check_hand_labels.py` computes agreement and Cohen's $\kappa$.
 - `make_decision_list.py` writes `data/november/decision_list.csv`, the list of analysis decisions shown on the hand-check page.
-- **Reading 40 discussions (exploratory, APPENDIX.md A8):** `draw_reading.py` draws the 20 most-discussed reports and 20 random reports with 2–10 comments (seed 2026) and writes their 1,676 review comments to `data/november/reading_comments.csv`, plus a blind 20% (`reading_check.csv`, tabs 9 and 10 of the hand-check page). The hand codes, made with [docs/reading_codebook.md](docs/reading_codebook.md), are in `data/november/reading_codes.csv`. `analyse_reading.py` writes `results/reading_topics.csv`, `reading_reports.csv` and `reading_content.csv`; `reading_agreement.py` computes Cohen's $\kappa$ against the blind labels.
+- **Reading the discussions (exploratory, APPENDIX.md A8):** `draw_reading.py` draws the 20 most-discussed reports and 20 random reports with 2–10 comments (seed 2026) and writes their full discussions to `data/november/reading_discussions.json.gz`. Veli's labels per report, made with [docs/reading_codebook.md](docs/reading_codebook.md), are in `data/november/reading_by_veli.csv`. `analyse_reading.py` writes `results/reading_reports.csv` and `results/reading_summary.csv`.
 
 ---
 
