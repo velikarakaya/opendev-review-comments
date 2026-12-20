@@ -998,3 +998,14 @@ hypothesis. Asked with options, Veli chose:
   section 5; a sentence in the conclusion naming design uncertainty as an exploratory
   hypothesis (E3) to test on another month; a limit line on the reading. REPORT.md grows to
   about 1,425 words.
+
+## Reading: Veli reads the reports (decided by Veli, 2026-12-20)
+
+Veli's words: "I myself need to read reports you not, give me list of reports and tell what to check"
+
+- This changes the earlier choice "Claude codes, you check 20%". Veli reads the 40 drawn reports
+  and fills `data/november/reading_by_veli.csv`, one row per report: main topic, and yes/no for
+  asks_tests, asks_why and mentions_ci, using `docs/reading_codebook.md`.
+- The worksheet lists the 40 reports in shuffled order (seed 2026), without the group (top or
+  comparison) or Claude's codes, so the reading is blind to them.
+- Open: what happens to Claude's comment-level codes (keep as a second coder, or remove).
