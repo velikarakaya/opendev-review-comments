@@ -2,7 +2,7 @@
 """Draw the 40 reports to read by hand (exploratory, see docs/reading_codebook.md).
 
 Top 20: the 20 reports with the most review comments. Comparison 20: drawn at random (seed 2026)
-from reports with 2-10 review comments. Veli read 30 of these 40 (data/november/reading_by_veli.csv,
+from reports with 2-10 review comments. 30 of these 40 were read (data/november/reading_labels.csv,
 shuffled order, seed 2026, without the group); the 10 unread were removed. Writes the full
 discussion of each read report (every item, all kinds, as in discussions.json.gz) to
 data/november/reading_discussions.json.gz, one record per report with its group added.
@@ -27,7 +27,7 @@ def main():
     pool = sorted((r for r in reports if 2 <= r["comment_count"] <= 10), key=lambda r: r["change"])
     compare = random.Random(SEED).sample(pool, 20)
 
-    read = {int(r["change"]) for r in csv.DictReader(open(DATA / "reading_by_veli.csv", encoding="utf-8"))}
+    read = {int(r["change"]) for r in csv.DictReader(open(DATA / "reading_labels.csv", encoding="utf-8"))}
     drawn = [dict(r, group=group) for group, rs in (("top", top), ("compare", compare)) for r in rs]
     assert read <= {r["change"] for r in drawn}, "a labelled report was not drawn"
     chosen = [r for r in drawn if r["change"] in read]

@@ -111,7 +111,7 @@ python3 scripts/draw_reading.py
 - `make_results_page.py` builds `results/overview.html`.
 - `label_server.py` serves the local inspection UI at `http://127.0.0.1:8770` (saving labels and notes to `data/november/hand_checks.json`). `check_hand_labels.py` computes agreement and Cohen's $\kappa$.
 - `make_decision_list.py` writes `data/november/decision_list.csv`, the list of analysis decisions shown on the hand-check page.
-- **Reading the discussions (exploratory, APPENDIX.md A8):** `draw_reading.py` draws the 20 most-discussed reports and 20 random reports with 2–10 comments (seed 2026) and writes the full discussions of the 30 reports Veli read to `data/november/reading_discussions.json.gz`. Veli's labels per report, made with [docs/reading_codebook.md](docs/reading_codebook.md), are in `data/november/reading_by_veli.csv`. `analyse_reading.py` writes `results/reading_reports.csv` and `results/reading_summary.csv`.
+- **Reading the discussions (exploratory, APPENDIX.md A8):** `draw_reading.py` draws the 20 most-discussed reports and 20 random reports with 2–10 comments (seed 2026) and writes the full discussions of the 30 read reports to `data/november/reading_discussions.json.gz`. The labels per report, made with [docs/reading_codebook.md](docs/reading_codebook.md), are in `data/november/reading_labels.csv`. `analyse_reading.py` writes `results/reading_reports.csv` and `results/reading_summary.csv`.
 
 ---
 

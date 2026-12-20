@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Summarise Veli's reading of the drawn reports (exploratory, docs/reading_codebook.md).
+"""Summarise the reading of the drawn reports (exploratory, docs/reading_codebook.md).
 
-Reads Veli's labels per report (data/november/reading_by_veli.csv: main topic, and y/n for
+Reads The labels per report (data/november/reading_labels.csv: main topic, and y/n for
 asks_tests, asks_why, mentions_ci) with the group from reading_discussions.json.gz and the report
 variables. Only labelled rows are used. Writes results/reading_reports.csv (one row per report)
 and results/reading_summary.csv (the E3, H3a, H3b and H7 counts), and prints them.
@@ -18,7 +18,7 @@ TOPICS = ["D", "B", "T", "X", "S", "P"]
 
 
 def main():
-    labels = pd.read_csv(DATA / "reading_by_veli.csv", dtype={"change": int})
+    labels = pd.read_csv(DATA / "reading_labels.csv", dtype={"change": int})
     labels = labels[labels.main_topic.notna()]
     drawn = json.load(gzip.open(DATA / "reading_discussions.json.gz", "rt", encoding="utf-8"))
     group = pd.DataFrame([{"change": r["change"], "group": r["group"]} for r in drawn])

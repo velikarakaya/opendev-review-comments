@@ -1053,3 +1053,14 @@ Veli chose:
   project name (wandertracks/wandertracks-android), and the case table's comment column.
 - **Not changed:** double posts stay counted (R1, 2026-12-18); the review called it a bug, but
   it is a recorded decision.
+
+## Professional wording in the report (decided by Veli, 2026-12-20)
+
+Veli's words: "we need to write it as proffesional way. for this report do not write as veli
+labeled veli did this ı did this. it must be professional"
+
+- REPORT.md §5 is rewritten in an impersonal, formal style; no person is named as doing the
+  reading. The same applies to APPENDIX.md A8, README.md and the codebook.
+- `data/november/reading_by_veli.csv` is renamed `data/november/reading_labels.csv`.
+- DECISIONS.md keeps names and quotations, since it is the record of who decided what.
+- No number or result changes.

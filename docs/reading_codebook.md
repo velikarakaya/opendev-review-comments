@@ -1,20 +1,20 @@
 # Codebook for reading the discussions (exploratory)
 
-> **Change, 2026-12-20 (Veli's decision, DECISIONS.md "Reading: Veli's own labels are used"):**
-> Veli read the reports and labelled each **report** once (main topic; y/n for asks_tests,
+> **Change, 2026-12-20 (DECISIONS.md, "Reading: Veli's own labels are used"):**
+> The reports were read and each **report** was labelled once (main topic; y/n for asks_tests,
 > asks_why, mentions_ci, meaning at least one reviewer comment does so), using the definitions
 > below. Claude's comment-level coding and a blind 20% check were dropped.
 
-Decided by Veli on 2026-12-20, after the main results; see DECISIONS.md, "Reading discussions".
+Decided on 2026-12-20, after the main results; see DECISIONS.md, "Reading discussions".
 This codebook was fixed and committed **before any comment was coded**.
 
 ## Which reports and comments
 
 - **Top 20:** the 20 reports with the most review comments (`comment_count`).
 - **Comparison 20:** 20 reports drawn at random (seed 2026) from those with 2–10 review comments.
-- **Reading:** Veli read rows 1–30 of the shuffled list of the 40 reports, in order, and labelled each report once.
+- **Reading:** rows 1–30 of the shuffled list of the 40 reports were read in order, and each report was labelled once.
 
-Selection: `scripts/draw_reading.py`. Labels: `data/november/reading_by_veli.csv`.
+Selection: `scripts/draw_reading.py`. Labels: `data/november/reading_labels.csv`.
 
 ## Topic: what the comment is about (one per comment)
 
@@ -57,6 +57,6 @@ All of this is **exploratory**, on 40 reports; it describes, it does not test.
 Shares are given per group with the number of comments and of reports, since comments from one
 report are not independent.
 
-With Veli's report-level labels (see the change note at the top), each comparison is instead the
+With report-level labels (see the change note at the top), each comparison is instead the
 number of reports where it happens at least once, and E3 uses the main topic per report
 (APPENDIX.md A8).

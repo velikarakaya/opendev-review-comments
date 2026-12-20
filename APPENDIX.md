@@ -202,13 +202,14 @@ The cases were drawn on the people-only count, before AI reviewers were counted,
 
 ## A8. Reading the discussions (exploratory)
 
-Decided by Veli on 2026-12-20, after the main results, to check what reviewers actually write about; see DECISIONS.md, "Reading discussions" and "Reading: Veli's own labels are used". The codebook ([`docs/reading_codebook.md`](docs/reading_codebook.md)) and the draw ([`scripts/draw_reading.py`](scripts/draw_reading.py)) were committed before any reading.
+This reading was added on 2026-12-20, after the main results, to examine what reviewers actually write; see DECISIONS.md, "Reading discussions". The codebook ([`docs/reading_codebook.md`](docs/reading_codebook.md)) and the draw ([`scripts/draw_reading.py`](scripts/draw_reading.py)) were committed before any reading.
 
 **What was read.**
 - **Top 20:** the 20 reports with the most review comments (42 to 261 each).
 - **Comparison 20:** drawn at random (seed 2026) from reports with 2–10 review comments.
 - **Discussions:** the full discussion of each of the 30 read reports (3,634 items of all kinds, one record per report) is in [`data/november/reading_discussions.json.gz`](data/november/reading_discussions.json.gz).
-- **Who read:** Veli read rows 1–30 of the shuffled list, in that order (17 top, 13 comparison), so where the reading stopped did not depend on the reports. The list was shuffled (seed 2026) and showed no group; and labelled each report once: its main topic (codebook topics D, B, T, X, S, P), and y/n for whether any reviewer asks for tests, asks why, or mentions CI. Labels and notes: [`data/november/reading_by_veli.csv`](data/november/reading_by_veli.csv). Rows 31–40 (3 top, 7 comparison) were not reached and were removed.
+- **Reading procedure:** the 40 reports were listed in shuffled order (seed 2026) without their group. Rows 1–30 were read in that order (17 top, 13 comparison), so the point at which reading stopped did not depend on the reports. Rows 31–40 (3 top, 7 comparison) were not reached and were removed.
+- **Labels:** each report received one label: its main topic (codebook topics D, B, T, X, S, P), and yes/no for whether any reviewer requests tests, asks for a rationale, or mentions CI. Labels and notes: [`data/november/reading_labels.csv`](data/november/reading_labels.csv).
 - **Counts:** [`scripts/analyse_reading.py`](scripts/analyse_reading.py) joins the labels with the group and the report variables and writes [`results/reading_summary.csv`](results/reading_summary.csv) and [`results/reading_reports.csv`](results/reading_reports.csv).
 
 **E3, main topic per report:**

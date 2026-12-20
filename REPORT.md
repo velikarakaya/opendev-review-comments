@@ -77,22 +77,22 @@ Blue circles: main model. Orange squares: with patch sets and time open held fix
 
 ## 5. Case studies
 
-For each confirmatory hypothesis, a written rule chose two reports:
-- one that **fits**: the most typical report with 2+ comments;
-- one that **goes against** it: the 0-comment report closest in size.
+For each confirmatory hypothesis, two reports were selected by a predefined rule:
+- a **supporting** case: the most typical report with two or more comments;
+- a **contrasting** case: the report without comments that is closest in size.
 
-The ten reports were read by hand.
+All ten reports were examined manually.
 
-1. **Only 2 of 10 support their hypothesis.** In [#1014153](https://review.opendev.org/c/starlingx/stx-puppet/+/1014153) (H1, 332 lines) two reviewers find real problems. In [#1006029](https://review.opendev.org/c/openstack/ovsdbapp/+/1006029) (H6) reviewers explain the intended behaviour to a newcomer.
-2. **The comments are often about something else.** [#1008093](https://review.opendev.org/c/openstack/bifrost/+/1008093) failed CI three times, but its comments are about a checksum and a release note. [#1008969](https://review.opendev.org/c/starlingx/config/+/1008969) has no test file, but its comments are about design.
-3. **Some measures miss the idea.** [#1013068](https://review.opendev.org/c/openstack/neutron-fwaas/+/1013068) counts as "code without tests" but only adds type annotations. The author of [#1014162](https://review.opendev.org/c/openstack/aodh/+/1014162) is new to the project but not to OpenDev.
-4. **Reports with no comment are often approved by votes alone or by one maintainer.** In [#978480](https://review.opendev.org/c/openstack/codegenerator/+/978480) the author approved and merged their own change after a CI failure.
+1. **Only 2 of the 10 cases support their hypothesis.** In [#1014153](https://review.opendev.org/c/starlingx/stx-puppet/+/1014153) (H1, 332 lines), two reviewers identify substantive defects. In [#1006029](https://review.opendev.org/c/openstack/ovsdbapp/+/1006029) (H6), reviewers explain the intended behaviour to a newcomer.
+2. **The comments often concern other matters.** [#1008093](https://review.opendev.org/c/openstack/bifrost/+/1008093) failed CI three times, yet its comments address a checksum and a release note. [#1008969](https://review.opendev.org/c/starlingx/config/+/1008969) has no test file, yet its comments address the design.
+3. **Some measures do not capture the intended concept.** [#1013068](https://review.opendev.org/c/openstack/neutron-fwaas/+/1013068) is classified as "code without tests" but only adds type annotations. The author of [#1014162](https://review.opendev.org/c/openstack/aodh/+/1014162) is new to the project but not to OpenDev.
+4. **Reports without comments are frequently approved through votes alone or by a single maintainer.** In [#978480](https://review.opendev.org/c/openstack/codegenerator/+/978480), the author approved and merged their own change after a CI failure.
 
-**Reading the discussions (exploratory, appendix A8).** To check what reviewers actually write, 40 reports were drawn: the 20 most-discussed and 20 random reports with 2–10 comments. Veli read the first 30 of a shuffled list (17 and 13), in order, and labelled each report: its main topic, and whether reviewers ask for tests, ask why, or mention CI. Their full discussions are in [`reading_discussions.json.gz`](data/november/reading_discussions.json.gz).
-- **Design drives the specs, not the code.** All 5 specs are design arguments, but only 3 of the 12 long code reports are. Correctness is the most common main topic (12 of 30), and the AI reviewers' comments are mostly about correctness.
-- **H3a:** among code reports, reviewers asked for tests in 5 of 11 without a test file and in 8 of 14 with one: the same direction as the opposite result, but a small gap on 25 reports.
-- **H3b:** reviewers asked why in 5 of 8 reports with a short message and in 13 of 22 others: no difference.
-- **H7:** reviewers mention CI in 5 of the 20 reports where CI failed (1 of 10 without). In 15 of 20, nobody talks about the failure: it marks longer reviews, not more discussion.
+**Reading of the discussions (exploratory; appendix A8).** To examine what reviewers actually write, 40 reports were drawn: the 20 most-discussed reports and 20 random reports with 2–10 comments. The first 30 reports of a shuffled list (17 most-discussed, 13 comparison) were read in order. Each report was labelled with its main topic and with whether reviewers request tests, ask for a rationale, or mention CI. The full discussions are provided in [`reading_discussions.json.gz`](data/november/reading_discussions.json.gz).
+- **Design drives the specifications, not the code.** All 5 specification reports are design discussions, compared with 3 of the 12 long code reports. Correctness is the most frequent main topic (12 of 30), and the AI reviewers' comments mostly concern correctness.
+- **H3a:** among code reports, reviewers requested tests in 5 of 11 reports without a test file and in 8 of 14 with one. The direction matches the opposite result in §4, but the difference is small (25 reports).
+- **H3b:** reviewers asked for a rationale in 5 of 8 reports with a short message and in 13 of 22 others; no difference is apparent.
+- **H7:** reviewers mention CI in 5 of the 20 reports where CI failed and in 1 of the 10 where it did not. In 15 of the 20 failed reports the failure is not discussed, which suggests that CI failure marks longer reviews rather than additional discussion.
 
 ## 6. Conclusion and limits
 
@@ -103,7 +103,7 @@ On OpenDev in November 2026, **larger changes** and **changes by authors new to 
 - **Discussion outside Gerrit:** IRC, mailing lists and meetings are not seen.
 - **Snapshot:** the data is a snapshot from 17–18 December 2026. A report closed in November but reopened before then is missing, and later activity is not seen.
 - **Cut-offs:** some cut-offs, such as the "several" thresholds, were set from the data after the first results.
-- **Reading:** one reader labelled 30 reports, one label per report; the last 10 of the shuffled list were not reached.
+- **Reading:** a single coder labelled 30 reports, with one label per report; the remaining 10 reports of the shuffled list were not reached.
 - **Scope:** one month of one ecosystem.
 
 ## References
