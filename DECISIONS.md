@@ -964,3 +964,22 @@ a Dec 17 snapshot".
 - Claude's calls, open to change: the appendix is a Markdown file (not overview.html); the model
   figure stays in the report; short commit messages (H3b, exploratory) are left out of the
   report's conclusion.
+
+## Reading discussions: top reports and comment content (decided by Veli, 2026-12-20)
+
+Veli pasted a critique: the hypotheses are tested with metadata proxies, not by reading
+discussions; H3a and H3b predict comment content that was never checked; H7 is mostly about
+reports staying open longer; H5 was never tested; design uncertainty was not a planned
+hypothesis. Asked with options, Veli chose:
+- Reports: "Top 20 + 20 compare (Recommended)": the 20 reports with the most review comments,
+  plus 20 drawn at random (fixed seed) from reports with 2–10 review comments.
+- Coding: "Claude codes, you check 20% (Recommended)": Claude codes from a codebook fixed before
+  reading; Veli labels a random 20% blind on the labelling page; agreement (kappa) is reported.
+- Content: "Yes, in the same reading (Recommended)": per comment, whether it asks for tests,
+  asks why, or mentions the CI failure; rates compared between yes and no groups.
+- H5: "Leave untested (Recommended)": it stays untested, with the reason.
+- All of this is **exploratory** (decided after the results) and is reported as such.
+- Codebook (`docs/reading_codebook.md`) and the draw (`scripts/draw_reading.py`) committed
+  before any comment is coded. Draw: 1,676 review comments (1,603 on the top 20, 73 on the
+  comparison 20); 335 (20%) for Veli's blind check. Claude's calls, open to change: the topic
+  list (D, B, T, X, S, P, A, O), the tie rule, and seed 2026.

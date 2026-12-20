@@ -1,0 +1,1127 @@
+comment,change,project,where,url,text
+8f0fdf38_ab57bb01,922610,openstack/openstacksdk,releasenotes/notes/add-node-history-8ba46d8370b10d36.yaml,https://review.opendev.org/c/openstack/openstacksdk/+/922610/comment/8f0fdf38_ab57bb01/,"""bare-metal node"" (otherwise it may not be clear in the context of the whole OpenStack)"
+8cfe2b05_1ece9447,922610,openstack/openstacksdk,openstack/baremetal/v1/node.py,https://review.opendev.org/c/openstack/openstacksdk/+/922610/comment/8cfe2b05_1ece9447/,Done
+d0817d86_f65252a1,922610,openstack/openstacksdk,openstack/baremetal/v1/history.py,https://review.opendev.org/c/openstack/openstacksdk/+/922610/comment/d0817d86_f65252a1/,Done
+ef6a537c_242e0025,922610,openstack/openstacksdk,openstack/baremetal/v1/_proxy.py,https://review.opendev.org/c/openstack/openstacksdk/+/922610/comment/ef6a537c_242e0025/,Done
+96d0e3a0_d3fda2d7,922610,openstack/openstacksdk,openstack/tests/unit/baremetal/v1/test_history.py,https://review.opendev.org/c/openstack/openstacksdk/+/922610/comment/96d0e3a0_d3fda2d7/,"This doesn't seems like the output we get when doing a request
+Here you have the examples
+https://paste.opendev.org/show/bInLYZmjavhQV5OtnVU2/"
+130305c7_0873dc27,922610,openstack/openstacksdk,openstack/tests/unit/baremetal/v1/test_history.py,https://review.opendev.org/c/openstack/openstacksdk/+/922610/comment/130305c7_0873dc27/,"I was going to say can we call this `test_make_it` like the other tests, but it seems baremetal (and clustering) use `test_instantiate` across the board."
+c17fcd44_477d04d0,922610,openstack/openstacksdk,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/openstacksdk/+/922610/comment/c17fcd44_477d04d0/,Just a couple of TODOs
+610916bd_5ec13e38,926042,openstack/trove,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/trove/+/926042/comment/610916bd_5ec13e38/,Could not perform action: not Signed-off-by author/committer/uploader in message footer
+14dcfd34_a3b0e0a7,968484,openstack/networking-generic-switch,networking_generic_switch/devices/ndfc_devices/cisco.py,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/14dcfd34_a3b0e0a7/,Here we access `ip` after the above extract to `ndfc_host` - proving super does not strip these.
+5a1325e2_95a77678,968484,openstack/networking-generic-switch,networking_generic_switch/tests/unit/ndfc/test_cisco_ndfc.py,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/5a1325e2_95a77678/,"We could remove quite a bit of repetition by setting up the _get_switch_serial and _ndfc_request patches in setUp, and a common BASE_DEVICE_CFG with the common config keys pre-set."
+c269dd02_90d51926,968484,openstack/networking-generic-switch,networking_generic_switch/tests/unit/ndfc/test_cisco_ndfc.py,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/c269dd02_90d51926/,"unsure about test name, is it really testing idempotency? It just verfies the same calls happen at each invocation."
+77e67fb4_cafffee8,968484,openstack/networking-generic-switch,networking_generic_switch/devices/ndfc_devices/cisco.py,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/77e67fb4_cafffee8/,"This is 99% the same as `add_network()` above, just the additional `_set_vlan_vni_mapping` and `_do_vlan_management`? I think a shared helper function to do the the bulk of this would be good. Just pass different `networkId`?"
+45e2eab9_9535a3ee,968484,openstack/networking-generic-switch,networking_generic_switch/devices/ndfc_devices/cisco.py,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/45e2eab9_9535a3ee/,"nit: the ""instead of ..."" part can be dropped."
+e6aa7916_81ba33a5,968484,openstack/networking-generic-switch,networking_generic_switch/devices/ndfc_devices/cisco.py,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/e6aa7916_81ba33a5/,"If we do an iteration, may want to move these out to some utils/lib package to re-use with future netmiko implementation of ""trunk_vlans_converge"" introduces in Change-Id: I1432ace9142feb1a405f9573d29222b03d290b4e."
+b36d4c09_bdea6e61,968484,openstack/networking-generic-switch,networking_generic_switch/devices/ndfc_devices/cisco.py,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/b36d4c09_bdea6e61/,"We only need the second condition? - Or we ignore the option, since segmentation_id is the only choice?"
+78eb4742_f8db5f73,968484,openstack/networking-generic-switch,networking_generic_switch/devices/ndfc_devices/__init__.py,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/78eb4742_f8db5f73/,nit: I think our linter used to object to files that only have a license..
+5322b93f_b9a8e519,968484,openstack/networking-generic-switch,networking_generic_switch/devices/ndfc_devices/cisco.py,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/5322b93f_b9a8e519/,It looks like a lot of false negatives here..
+2a6dfb26_2cb11ef3,968484,openstack/networking-generic-switch,networking_generic_switch/devices/__init__.py,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/2a6dfb26_2cb11ef3/,nit: s/ssl/tls/
+b4d6e18d_224cd283,968484,openstack/networking-generic-switch,doc/source/configuration.rst,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/b4d6e18d_224cd283/,Are you changing the restconf implementation too? It doesn't seem to me from reading the patch.
+a4801202_68d9eb48,968484,openstack/networking-generic-switch,networking_generic_switch/devices/ndfc_devices/cisco.py,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/a4801202_68d9eb48/,Acknowledged
+b14f5589_c3c75207,968484,openstack/networking-generic-switch,networking_generic_switch/devices/ndfc_devices/cisco.py,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/b14f5589_c3c75207/,Acknowledged
+ce08daf4_45f4527d,968484,openstack/networking-generic-switch,networking_generic_switch/devices/ndfc_devices/cisco.py,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/ce08daf4_45f4527d/,Acknowledged
+fa0b2ff7_b436486d,968484,openstack/networking-generic-switch,networking_generic_switch/devices/ndfc_devices/cisco.py,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/fa0b2ff7_b436486d/,Acknowledged
+f3b1230a_2d42516c,968484,openstack/networking-generic-switch,networking_generic_switch/devices/ndfc_devices/cisco.py,https://review.opendev.org/c/openstack/networking-generic-switch/+/968484/comment/f3b1230a_2d42516c/,Done
+34423b87_73cf324d,970214,openstack/glance-specs,specs/2026.1/approved/glance/temp-url-generation.rst,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/34423b87_73cf324d/,"In addition to the new API, I think you'll need to change the stores discovery API responses.  The /v2/info/stores/detail (admin-only) should definitely indicate whether tempurl is enabled or not on each store.  As far as ""regular"" end users, we could add something to the store object for each store that has it enabled (like we do for read-only), or do nothing and let the end user figure it out by always receiving 501s (which doesn't sound nice)."
+c76eb590_104983a0,970214,openstack/glance-specs,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/c76eb590_104983a0/,Thanks for proposing the spec.  A few questions noted inline.
+1b4414c3_e3abad7c,970214,openstack/glance-specs,specs/2026.1/approved/glance/temp-url-generation.rst,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/1b4414c3_e3abad7c/,"Do you know why they use this?  What I mean is, if you have glance caching enabled, the download by glance itself is tee'd into the cache on the first download, so it shouldn't be much slower than direct download from swift, and then subsequent requests for that image should be served from the cache, which should be faster than getting it out of swift.  It would be helpful to know whether the tempurls address a real problem or are left over from the early days of the Rackspace nextgen cloud."
+ed79b7f2_421a0adb,970214,openstack/glance-specs,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/ed79b7f2_421a0adb/,"Please remove the tempurl:// location from the image-locations response. This feature should be exposed through a dedicated temp-URL API and store-capability metadata, not by extending the location model. That avoids reintroducing show_multiple_locations-style discovery and keeps backend locations separate from Glance-generated access capabilities.
+
+Also are you still interested to work on this on priority, kindly let me know. I am willing to take this over on priority.
+
+Thank you for working on this."
+16d940bd_1d2e4ecf,970214,openstack/glance-specs,specs/2026.2/approved/glance/temp-url-generation.rst,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/16d940bd_1d2e4ecf/,"The response should include temp_url, expires_at, and ideally store_id and image_id"
+fece5298_9734fcd8,970214,openstack/glance-specs,specs/2026.2/approved/glance/temp-url-generation.rst,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/fece5298_9734fcd8/,In addition to this I think we also need to include Cache-Control: no-store response header so that no proxy/cache between Nova and Glance retains the secret URL.
+4a2a111c_9c3595ad,970214,openstack/glance-specs,specs/2027.1/approved/glance/temp-url-generation.rst,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/4a2a111c_9c3595ad/,also mention cinder?
+1c1549a6_f994af65,970214,openstack/glance-specs,specs/2027.1/approved/glance/temp-url-generation.rst,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/1c1549a6_f994af65/,"Use download_from_store, or explain why download_image is correct for a store-scoped route."
+ba97bc49_80740832,970214,openstack/glance-specs,specs/2027.1/approved/glance/temp-url-generation.rst,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/ba97bc49_80740832/,Yes this will need minor version bump
+3ac2bf25_41c7f46a,970214,openstack/glance-specs,specs/2026.2/approved/glance/temp-url-generation.rst,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/3ac2bf25_41c7f46a/,Acknowledged
+3bbd3572_51c58e97,970214,openstack/glance-specs,specs/2027.1/approved/glance/temp-url-generation.rst,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/3bbd3572_51c58e97/,I think this will make glance depend on internal build state of nova and will not work well for other consumers of glance like cinder and ironic.
+471fccab_abc008d0,970214,openstack/glance-specs,specs/2026.1/approved/glance/temp-url-generation.rst,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/471fccab_abc008d0/,"preferably this will only be used by nova/cinder/ironic; but indeed, in case of host compromise that would heavily assist data exfiltration -- hence this is disabled by default. I don't yet see a mechanism that would cleanly remove this possibility, that also doesn't depend on glance knowing resource state from other services."
+5d204a40_384520fa,970214,openstack/glance-specs,specs/2027.1/approved/glance/temp-url-generation.rst,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/5d204a40_384520fa/,This also needs to be removed
+82b7d801_e0254b75,970214,openstack/glance-specs,specs/2027.1/approved/glance/temp-url-generation.rst,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/82b7d801_e0254b75/,"This decision must be taken before approval. Please either commit to the
+per-store route only, or define the store-less route now. An approved spec
+cannot leave the API shape as [OPEN]."
+42cfed67_ce486c9e,970214,openstack/glance-specs,specs/2027.1/approved/glance/temp-url-generation.rst,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/42cfed67_ce486c9e/,"1. The primary token must pass ``download_from_store``.
+2. ``generate_image_temp_url`` defaults to ``rule:service_api (ie. `role:admin or role:service` and is
+   evaluated with the union of primary-token and service-token roles.
+
+The service role permits the optimized path; it does not authorize image
+data by itself."
+591822cc_503753f2,970214,openstack/glance-specs,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/glance-specs/+/970214/comment/591822cc_503753f2/,"Looks better to me, keeping default to 300 is good move I would say. We need others views as well. Thank you for working on this."
+df73002b_3ddd688d,971174,openstack/cinder,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/cinder/+/971174/comment/df73002b_3ddd688d/,Problem with the release note formatting; see comment inline.
+f76b3d03_3c750cc0,971174,openstack/cinder,releasenotes/notes/asar2-snapshot-and-cache-acceleration-support-68f74f24c89ee6c5.yaml,https://review.opendev.org/c/openstack/cinder/+/971174/comment/f76b3d03_3c750cc0/,"Need a blank line after line 9 or else sphinx doesn't turn lines 10-17 into a list:
+https://storage.bhs.cloud.ovh.net/v1/AUTH_dcaab5e32b234d56b626f72581e3644c/zuul_opendev_logs_024/openstack/024a1c642be84775afdab166c80ceda6/docs/unreleased.html#new-features"
+5267c51e_2e2898bb,971174,openstack/cinder,cinder/volume/drivers/netapp/dataontap/nvme_library.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/5267c51e_2e2898bb/,Might be worthwhile to share some of this code with the other places it is used.
+4917203d_fb9bb3c1,971174,openstack/cinder,cinder/volume/drivers/netapp/dataontap/nvme_library.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/4917203d_fb9bb3c1/,I assume modifying the source here won't affect the non-disaggregated code?
+e898be43_a386276b,971174,openstack/cinder,cinder/volume/drivers/netapp/dataontap/block_cmode.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/e898be43_a386276b/,"Migration not supported, I assume?  What happened previously if netapp_disaggregated_platform was True?  An exception?"
+e695f9e9_dee54aeb,971174,openstack/cinder,cinder/tests/unit/volume/drivers/netapp/dataontap/client/test_client_cmode_rest_asar2.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/e695f9e9_dee54aeb/,"In the actual code, is it possible for a split to complete before it is checked, thus raising an exception despite actually working?"
+d51b35f4_7dcc4080,971174,openstack/cinder,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/cinder/+/971174/comment/d51b35f4_7dcc4080/,"have made some nitpicks and suggestions.
+
+The -1 is for the following:
+
+1. I have some serious doubts about some of the code presented here, particularly in ```client_cmode_rest_asar2.py```, which looks like it may be AI.
+2. I think you need to use ```override_config``` in the unit tests to avoid issues with threading.
+3. I do wonder if the checks for split initiation can be the victim of a race condition."
+e0e84bd9_397703b5,971174,openstack/cinder,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/cinder/+/971174/comment/e0e84bd9_397703b5/,"Please explain the NetApp CI situation.  Is the ASAr2 covered by the existing jobs, or does it require a new job (and how can we as reviewers tell?).  Thank you."
+7ff82d80_d7c205b1,971174,openstack/cinder,cinder/volume/drivers/netapp/dataontap/client/client_cmode_rest_asar2.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/7ff82d80_d7c205b1/,s/Cound/Could
+aa047549_beda9e1b,971174,openstack/cinder,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/cinder/+/971174/comment/aa047549_beda9e1b/,"https://netappopenstacklogserver.s3-us-west-1.amazonaws.com/logs/74/971174/22/upstream-check-cinder-ASAr2/cinder-tempest-plugin-ontap-iscsi-asar2/2186c9e/controller/logs/screen-c-vol.txt
+
+and
+
+https://netappopenstacklogserver.s3-us-west-1.amazonaws.com/logs/74/971174/22/upstream-check-cinder-ASAr2/cinder-tempest-plugin-ontap-iscsi-asar2/2186c9e/testr_results.html
+
+
+ seems to show errors related to snapshots?"
+d6414737_74dc84c6,971174,openstack/cinder,cinder/volume/drivers/netapp/dataontap/nvme_library.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/d6414737_74dc84c6/,"with `disaggregated_platform=False` this will re-raise `""Revert snapshot failed.` and original ""doesn't support""  will be lost or ignored.
+
+with ASAr2 mode and if real restore_snapshot fails
+restore_snapshot will throw some error, this broad Exception will catch it and re-re-raise ""revert snapshot failed"" masking original error msg.
+
+---
+move the non supported checks outside the try-block so its never caught.
+and have
+```
+except Exception as e:
+    raise exception.VolumeBackendAPIException(
+        f""Revert snapshot failed: {str(e)}"")
+```
+
+----
+I think I had commented on this earlier, but cant find my comment anymore"
+21db4ea5_b0d14152,971174,openstack/cinder,cinder/volume/drivers/netapp/dataontap/client/client_cmode_rest.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/21db4ea5_b0d14152/,"this is not a mandatory property returned in case of ASAR2?
+What I'm interested in is where this was used and will this have any user facing impact?"
+d5964350_66da1e76,971174,openstack/cinder,cinder/volume/drivers/netapp/options.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/d5964350_66da1e76/,other config options don't have any spacing so I would prefer using the same format i.e. remove empty line on L#331
+2c5e2db2_80c2194d,971174,openstack/cinder,cinder/volume/drivers/netapp/dataontap/block_cmode.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/2c5e2db2_80c2194d/,nit: the naming could have been consistent (revert_to_snapshot) but this is a driver specific detail so not a big deal
+6ae99c40_04e6f552,971174,openstack/cinder,releasenotes/notes/asar2-snapshot-and-cache-acceleration-support-68f74f24c89ee6c5.yaml,https://review.opendev.org/c/openstack/cinder/+/971174/comment/6ae99c40_04e6f552/,"this doesn't look like the right operation for operators.
+should this be,
+
+    create clone from volume
+
+(that uses using snapshot interim for the cloning)"
+3c078537_3aa929e6,971174,openstack/cinder,cinder/volume/drivers/netapp/dataontap/block_base.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/3c078537_3aa929e6/,"this looks very ambiguous, we are calling the method for ASAR2 which uses REST but referencing ZAPI here?"
+055e7324_ed9d56bb,971174,openstack/cinder,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/cinder/+/971174/comment/055e7324_ed9d56bb/,"Thanks for the clarification. One thing I still have doubt about is if what we are calling ""split"" here is a flattening operation that flattens the dependent volume and enables deletion of the parent snapshot?
+
+The case I'm referring to here involves image-volume cache where each clone operation will trigger the following resource creation
+
+    image-volume-cache -> new_snap -> new volume
+
+I'm assuming it doesn't re-use the existing snap since that snap could be outdated.
+Now after 100 volume creation, there will be 100 snapshots and 100 new volumes.
+Now the operator wants to clear out all resources in this project so they delete all the resources which start by triggering 100 snapshot deletion and then 100 clone volume deletion, this might put too much load on the c-vol service since we will spawn multiple threads waiting for each split to complete."
+b61ccfd0_62fc78b0,971174,openstack/cinder,cinder/volume/drivers/netapp/dataontap/client/client_cmode_rest_asar2.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/b61ccfd0_62fc78b0/,"Ack, so from your respose, what i gather is, raising an exception is reasonable if the request fails here?
+
+    destroy_lun -> split_and_wait_for_all_clone_split_to_complete -> _split_and_wait -> volume_clone_split_start
+    
+this is the workflow where we call this method so basically whatever exception that happens here will be visible for the delete volume (destroy_lun) operation so I feel we should at least provide a proper message for the operator to debug if the request fails here. If you feel there is a low probablity of this failing (which is never 0), we can probably skip this one."
+7cac38b1_28fe91b8,971174,openstack/cinder,cinder/volume/drivers/netapp/dataontap/client/client_cmode_rest_asar2.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/7cac38b1_28fe91b8/,"Let's clarify few things,
+firstly we call it cache volume but it's actually cache snapshot right?
+secondly, the cache snapshot isn't visible from OpenStack perspective, so if we are triggering deletion of cache snapshot, it is probably triggered via deletion of parent volume?
+we also keep mentioning ONTAP but it's actually a new platform and the following cases only apply to ASAR2 correct?
+So, from openstack perspective, I created volA -> cache-snap -> volB
+If i delete volA that triggers deletion of cache-snap which causes split for volB (flattening), even if the split fails, we will be putting the volA in error state?
+What about having a periodic job that checks if all the splits have happened and retry the ones that failed? similar to a garbage collector to check removal of resources at certain intervals and perform the needful to make it successful."
+b1ff306b_13d033c5,971174,openstack/cinder,cinder/volume/drivers/netapp/dataontap/block_base.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/b1ff306b_13d033c5/,"> You cannot create a duplicate snapshot, so create_snapshot() ignores the “snapshot already exists” error. As a result, all clones from the same source reuse a single snapshot instead of creating a new one each time.
+
+So If i create a clone of a volume A, the first time it creates a snapshot named openstack-cache-snapshot and create a new volume B from it.
+What happens if i write new data into the volume A and then try to create the clone again? doesn't the clone operation create a new snapshot since the data in the old snapshot is outdated to be used for the clone operation now?"
+939540c6_28363baa,971174,openstack/cinder,cinder/volume/drivers/netapp/dataontap/client/client_cmode_rest_asar2.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/939540c6_28363baa/,"Any message indicating a destroy operation for volume/snapshot occurred is useful, right now with a failure, we won't even know what operation caused the exception but anyways I don't have strong opinions on this one."
+4d3e50e3_bb02b886,971174,openstack/cinder,cinder/volume/drivers/netapp/dataontap/client/client_cmode_rest.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/4d3e50e3_bb02b886/,Acknowledged
+288d3952_8042c08d,971174,openstack/cinder,cinder/volume/drivers/netapp/dataontap/client/client_cmode_rest_asar2.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/288d3952_8042c08d/,"So my concern on the previous approach was that we are waiting/halting the active thread until the split is completed hence suggested to move this into a periodic cleanup.
+Since the periodic cleanup is implemented, I don't think we really need the logic to wait for the split to happen since that can happen async, we just mark the resource for deletion and complete the operation.
+So the code workflow should be,
+delete volume/snapshot operation -> initiate split -> mark volume/snapshot for deletion -> return"
+c4443ac8_abdae755,971174,openstack/cinder,cinder/volume/drivers/netapp/options.py,https://review.opendev.org/c/openstack/cinder/+/971174/comment/c4443ac8_abdae755/,currently it's 30 minutes but can be changed if puts too much load on the system so should be good
+c814e806_5bbc367b,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/c814e806_5bbc367b/,We need special care when we reconfigure nova in a way that a PCI device is moved to a group or devices from group moved out to be individual devices
+781e92fb_866861df,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/781e92fb_866861df/,sure but depending on capacity/priority/scheduling
+7e9e5d2d_e5b1425d,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/7e9e5d2d_e5b1425d/,"And presumably devices here can only be specified by address and not vendor,model right?I assume that means we also have to make sure that we list all other device_spec devices (even those by vendor,model) and make sure that none of the devices here are grouped into those, right? I assume this also means that if you have four of the same device, and only two of the four share a link, then the two non-linked ones must be specified by address to avoid including the linked/grouped ones?"
+e124e37d_27fab5f4,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/e124e37d_27fab5f4/,"@[email removed] originally I failed to spot the connection but I see it now.
+
+@[email removed] thanks sounds good"
+d5751e84_89997b83,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/d5751e84_89997b83/,Acknowledged
+327edfae_466c5b8e,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/327edfae_466c5b8e/,"I think it worth mentioning that live migration of a VM with multiple PCI devices means a mapping of source PCI device - dest PCI device needs to be calculated. As we support such thing without the groups already we assume that devices in groups will be handled similarly when need to map. 
+
+But this also points to the fact that two group from the same group_type needs to have the same number of device otherwise the mapping during live migration will not work."
+70b7908e_48511825,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/70b7908e_48511825/,"""preferred"" I guess"
+a6449ab0_8527bff7,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/a6449ab0_8527bff7/,There is some blob and regex related code in the PoC but first we need to settle what we support.
+50d42a85_f4e0c3f7,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/50d42a85_f4e0c3f7/,if we allow any RC to be used in the group definition in the device_spec then that group is only requestable in the alias if we allow resource_class in the alias too. So we need to decide the device_spec suport case first then that will inform what we need to support in the alias
+6ebf8c96_d84189d1,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/6ebf8c96_d84189d1/,"Why are we uppercasing the group_name? The hostname is kept as is, and the ""group"" specifier is lowercase."
+94887c50_254096a4,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/94887c50_254096a4/,As discussed on the PTG we support both group_type and resource_class override in the [pci]alias. I've updated the spec accordingly.
+cb466607_d76358af,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/cb466607_d76358af/,Updated the spec accordigly.
+0405494d_9a04bd62,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/0405494d_9a04bd62/,"We did not touched on this during the PTG. But lets discuss it in the spec now if needed. This design comes from the original 2023.1 spec. 
+
+An alternative could be keeping the device_spec as is and adding a separate config that defines a grouping of the devices. But then we would somehow re-identify the devices when defining the group in a similar way how we identify device in the device_spec. So that would not be easier.
+
+@[email removed] do you have some specific direction we should investigate about a better configuration model for the groups?
+
+The minimum req of any config model is:
+* A way to define what can be requested from the pci alias, i.e. a group_type
+* A way to define instances of the group_type (to support multiple groups of the same group_type on the same compute)
+* A way to assign devices to a group
+* A way to assign extra properties to a group like traits
+* A way to assign extra properties to a group_type like the resource_class to override the default one if needed."
+d9302e16_937672a1,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/d9302e16_937672a1/,Plan are in flux. I was asked to discuss this feature on the PTG and hinted towards taking it over entirely. So after the PTG took the liberty and updated the spec with the discussion points from the PTG. At the same time I'm tentatively flipping Primary assignee and Feature liaison here. As soon as my employer decided the resource allocation firmly I will finalized these assignments as well in the spec.
+41eb974b_c91d9e9a,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/41eb974b_c91d9e9a/,"I just want to say that I re-read this set of bullets, even after previously studying to understand the mechanism here, and it still took me quite a while to re-grok how this is supposed to work. I think part of the problem is that we're really stretching the already over-stretched representation of things here. Some ideas:
+
+1. I wonder if it would be simpler (less flexible, but simpler) to make `device_spec` take a list of addresses to form a group. I feel like by-address is the only sane way you could make this work anyway, so I don't think we need to consider `device_spec` by vendor or product matching. Doing this would eliminate the confusing (to me) overlap between `group_name` and `group` and would maybe allow us to renamethe latter to just `group`. The example below would then look like:
+
+```
+# GPU-audio1
+device_spec = {""address"": [""0000:4a:00.0"", ""0000:4b:00.0""], group=""nvidia-gpu-2x""}
+# GPU-audio2
+device_spec = {""address"": [""0000:4e:00.0"", ""0000:4f:00.0""], group=""nvidia-gpu-2x""}
+alias = {""name"": ""gpu-2x"", ""group"": ""nvidia-gpu-2x""}
+```
+
+(alternately ""address"" could take a single string, with comma-separated addresses if it makes people happier about the duck typing)
+
+2. Changing all the ""group_*"" naming to make them more distinct. Something like `grouping_key` or just 'key' instead of `group_name` would help I think, as it helps convey that the purpose of it is purely to link multiple `device_spec` lines together. I don't have a very good suggestion for `group_type` but I wonder if we would consider just making the writer specify the `resource_class` for groups and using that to link it to a given alias?
+
+3. Maybe it would be more clear to do the grouping in `alias` itself? Instead of multiple `device_spec` lines grouped by a key, which each need an additional seemingly-duplicative-but-different key to link it to an alias, maybe we do some or all of that in `alias` itself?
+
+On option:
+```
+# GPU-audio1
+device_spec = {""address"": ""0000:4a:00.0"", ""group"": ""group1""}
+device_spec = {""address"": ""0000:4b:00.0"", ""group"": ""group1""}
+# GPU-audio2
+device_spec = {""address"": ""0000:4e:00.0"", ""group"": ""group2""}
+device_spec = {""address"": ""0000:4f:00.0"", ""group"": ""group2""}
+ ...
+alias = {""name"": ""gpu-2x"", ""groups"": [""group1"", ""group2""]}
+```
+I imagine the reason not to do this is because it becomes more verbose or not flexible enough at some point of real-world complexity, but I don't immediately see it.
+
+Any of these would be easier to understand to me. Just some ideas. I think a lot of this stems from the fact that when I read this, ""group_name"" and ""group_type"" don't convey to me the differences between these two things in their name."
+664b6007_f40cebcc,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/664b6007_f40cebcc/,"I think it might be good to have this example be a little more representative of a real-world scenario (i.e. more than just a single group, as my examples above). It will get pretty long if you have eight cards of two subdevices each."
+724bfd5c_049b0297,975635,openstack/nova-specs,specs/2026.2/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/724bfd5c_049b0297/,But why? Why not just make it required for groups? Or are you maybe pointing out that you can already do this (insanely obscure) thing and that it has to work for groups as well? le sigh.
+66132b76_cd36b6bb,975635,openstack/nova-specs,specs/2027.1/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/66132b76_cd36b6bb/,"1. Can we define the problem we want to solve with this? What is the configuration that cannot (or hard to) be expressed with the existing inclusion only syntax?
+
+2. Can exclusion be define without grouping? I feel yes. Do we want to make that as a separate step before we introduce grouping? I assume that would simplify some of the initial discussion about the exclusion syntax and semantic."
+5ca2dd75_6d8bdd26,975635,openstack/nova-specs,specs/2027.1/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/5ca2dd75_6d8bdd26/,"The term feels strange to me but I'm not native so this might be a limit on my side. For me singleton means something that is singular, have one piece of it. But consider
+```
+  group_spec = {""addresses"": [""0000:b4:00.0""], ""type"": ""nvidia-gpu-1x"", ""key"": ""gpu11""}
+  group_spec = {""addresses"": [""0000:b6:00.0""], ""type"": ""nvidia-gpu-1x"", ""key"": ""gpu12""}
+```
+This is a valid config if we allow single device per group. But here we have two instances of the group type `nvidia-gpu-1x`. I would not say `nvidia-gpu-1x` is a singleton. I know that you probably mean gpu11 has as singleton device. But given the *possible* confusion. I rather just use: ""Nova will not automatically convert ordinary devices into groups of single devices"""
+16b0ed37_e93d482d,975635,openstack/nova-specs,specs/2027.1/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/16b0ed37_e93d482d/,"Can we all do this with {address=.. excluded=true} entries instead? Mixing address and vendor/product and exclude creates hard to interpret situations. Wondering if there is a case that is hard to express with the simple format.
+
+// later
+
+Looking more at the examples this might be the case, we only use {address=.. excluded=true} exclude entries never a {vendor= product= address=.. excluded=true}
+
+So it is likely a wording issue in this paragraph"
+11154150_70613af2,975635,openstack/nova-specs,specs/2027.1/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/11154150_70613af2/,"The first sentence seems to conflict with the second, and further statements below. What you mean here is that ""exclusion always takes priority"" right? to me that means we evaluate inclusion first and exclusion last (i.e. exclusion always wins)."
+31d56b37_af8a3b10,975635,openstack/nova-specs,specs/2027.1/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/31d56b37_af8a3b10/,This is because the `resource_class` from/for a group is determined by the group's `type` itself I guess? Can we just remove the need for `group_type` in alias and ask people to use `resource_class` instead?
+34cfcb8a_9f03ba63,975635,openstack/nova-specs,specs/2027.1/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/34cfcb8a_9f03ba63/,"Could you please extend this use case to "" connected set of CPUs and SMART nics in a multi-root PCIe topology bound to NUMA nodes "" as well?"
+130bfcab_39d812f3,975635,openstack/nova-specs,specs/2027.1/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/130bfcab_39d812f3/,"There is also no Placement tags for numa aligned groups or pcie root complexes yet, however, could those be covered by Cyborg ARQ/handle and 'accel' tags by a chance? Then Placement would only do physical overlay/topology unaware bookkeeping tasks. My point is should we restrict design to things not yet supported by Placement? I am sorry if that comment is naive and makes a little sense"
+c19a14b9_1e6b913b,975635,openstack/nova-specs,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/c19a14b9_1e6b913b/,"I am not going to insist on adding the PCIe multi-root complex topologies into that spec scope though. It seems there are feasible alternatives to that gap, like building multi-rooted VMs with rigid isolation configured in Nova, that should convince the NCCL/RCCL layer to use inter-node and inter-devices RDMA routing policies"
+e995cd2a_ad7faf12,975635,openstack/nova-specs,specs/2027.1/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/e995cd2a_ad7faf12/,I'm OK to be soft here if this keep the implementation simpler. Here I would be OK to fail nova-compute startup as these are not allocated devices so the config for the dead device could be removed to allow nova-compute to start without effecting the manageability of running VMs.
+ef4b03bf_6973f3c4,975635,openstack/nova-specs,specs/2027.1/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/ef4b03bf_6973f3c4/,thanks
+6bcde75a_868de040,975635,openstack/nova-specs,specs/2027.1/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/6bcde75a_868de040/,"yepp, nova heals PCI state into Placemenet today, so an out of band change in Placement will be reverted by nova. This healing does not need to be there forever but we need to keep it at least until pci_in_placement becomes default True for a while."
+91967f38_0fb45f97,975635,openstack/nova-specs,specs/2027.1/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/91967f38_0fb45f97/,what is core grouping here?
+7ec3a22b_7397b48e,975635,openstack/nova-specs,specs/2027.1/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/7ec3a22b_7397b48e/,"nit: It might make sense to clarify that well formatted address in the exlude_list that points to a not (yet) existing device on the host is an accepted configuration. 
+
+I'm fine to add a warning log if nova detects an excluded but non-existing device."
+40a39a35_15d19b4d,975635,openstack/nova-specs,specs/2027.1/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/40a39a35_15d19b4d/,cool that aligns with my feelings that this is more of an extra caution than real case.
+cbcdea5b_59fa0baa,975635,openstack/nova-specs,specs/2027.1/approved/pci-passthrough-groups.rst,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/cbcdea5b_59fa0baa/,"+1
+
+It is unfortunate that our standard resource classes lib cannot handle prefix definitions but that is what we have today."
+88a7ba74_fe3275f7,975635,openstack/nova-specs,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/nova-specs/+/975635/comment/88a7ba74_fe3275f7/,"This looks OK to me and gibi and Bogdan are +2/+1 from the SME perspective, so approving.
+
+IIUC we will look further at the failure modes in the implementation and hopefully agree on something friendly to cloud operators. And I realize my experience might not be universal, so if you are a cloud operator (Arnaud?) please lend your opinion 🙂"
+0d077f37_111915d6,981400,openstack/swift,/COMMIT_MSG,https://review.opendev.org/c/openstack/swift/+/981400/comment/0d077f37_111915d6/,"I think it's useful to describe the scope of the change, what metrics are being emitted and why."
+22811627_8417e04c,981400,openstack/swift,swift/cli/dispersion_report.py,https://review.opendev.org/c/openstack/swift/+/981400/comment/22811627_8417e04c/,Seems like a redundant stream. Can be derived from the first two metrics.
+588b41fd_6426d0ec,981400,openstack/swift,swift/cli/dispersion_report.py,https://review.opendev.org/c/openstack/swift/+/981400/comment/588b41fd_6426d0ec/,it'd be nice if we could some instrumentation counters on the observed errors by status label
+3c0bcc13_7de751bf,981400,openstack/swift,test/unit/cli/test_dispersion_report.py,https://review.opendev.org/c/openstack/swift/+/981400/comment/3c0bcc13_7de751bf/,these probably don't belong in the test_dispersion_report module
+10a6f3fd_12b84606,981400,openstack/swift,test/unit/cli/test_dispersion_report.py,https://review.opendev.org/c/openstack/swift/+/981400/comment/10a6f3fd_12b84606/,i guess you could also just not configure a metrics_file and then `write_all_stats` *returns* the metrics dict directly
+61d0dd76_838bc695,981400,openstack/swift,test/unit/cli/test_dispersion_report.py,https://review.opendev.org/c/openstack/swift/+/981400/comment/61d0dd76_838bc695/,"should this test name include ""object"" in it somewhere?"
+295983e4_d08ee864,981400,openstack/swift,swift/cli/dispersion_report.py,https://review.opendev.org/c/openstack/swift/+/981400/comment/295983e4_d08ee864/,"I wonder if the signature should be
+
+`get_error_log(prefix, client, labels)` to support additional label axis extensions
+
+FWIW in practice ""prefix"" here is `node_to_string(node)`"
+79bb367f_5f9f6d9a,981400,openstack/swift,swift/cli/dispersion_report.py,https://review.opendev.org/c/openstack/swift/+/981400/comment/79bb367f_5f9f6d9a/,"I think this line is not needed at all, it's a duplicate - the state is already known from the line before.
+
+Please also see Clays comment from PS31 - timeouts and refused connections are not counted and not showing up in the metrics.
+
+There is another issue: if a node returns a 500/503, all retries are counted. So swift_dispersion_container_errors and/or swift_dispersion_object_errors might show up to 6 errors due to retries of a single request, which is wrong (it's also logged 6 times, but that's just noisy)."
+9abdaf9a_86ff4aaa,981400,openstack/swift,swift/cli/dispersion_report.py,https://review.opendev.org/c/openstack/swift/+/981400/comment/9abdaf9a_86ff4aaa/,"I agree - not throwing an error is correct if the filename isn't provided.
+
+But we should not add a list to a dict of dict, at least not in this patch. It will break operators tools that are built around iterating on dicts. Simple example that could be used in a script to check if the dispersion is >= 99%:
+
+```
+$ swift-dispersion-report -j 2>/dev/null | jq -e 'all(.[]; .pct_found >= 99)'
+true
+
+With this patch, it currently breaks with this message:
+```
+jq: error (at <stdin>:1): Cannot index array with string ""pct_found""
+```
+
+That's because the JSON now includes `metrics`, which is a list, not a dict.
+
+Even worse, it only includes `metrics` if no `metric_filename` is set, so it differes based on the configuration."
+bb0fdc42_24fc5d21,981400,openstack/swift,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/swift/+/981400/comment/bb0fdc42_24fc5d21/,"I think we're getting close - a few comments inline.
+
+I put my ideas into 1012540: sq? add prom metrics to dispersion report | https://review.opendev.org/c/openstack/swift/+/1012540"
+27c40d12_1743adff,981400,openstack/swift,swift/cli/dispersion_report.py,https://review.opendev.org/c/openstack/swift/+/981400/comment/27c40d12_1743adff/,These globals are not needed?
+f3998dbc_f84b86a5,981400,openstack/swift,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/swift/+/981400/comment/f3998dbc_f84b86a5/,"@[email removed] I'm so sorry, my last sq-patch introduced a new issue and broke my own change from 2017 (https://review.opendev.org/c/openstack/swift/+/476953).
+
+New sq-patch: 1013056: sq? Add Prometheus metrics to dispersion report | https://review.opendev.org/c/openstack/swift/+/1013056"
+6ecda05e_b3211219,984562,openstack/swift,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/swift/+/984562/comment/6ecda05e_b3211219/,I found an issue which might be irritating for operators. Please have a look at my inline comment
+85976684_a846cf73,984562,openstack/swift,swift/obj/diskfile.py,https://review.opendev.org/c/openstack/swift/+/984562/comment/85976684_a846cf73/,"This changes behavior a bit - before it was ""raise self._quarantine"", but now the returned exception is discarded and DiskFileHashLocationMismatch is raised below.
+
+On rename failure this suppresses the OSError from quarantine_renamer and falls through to raise DiskFileHashLocationMismatch - the auditor then logs ""failed audit and was quarantined"" and bumps self.quarantines even though the file is still on disk.
+
+Suggestion: narrow the catch to (OSError, IOError) and re-raise, so the existing handler logs and increments self.errors."
+1eba6496_4cdff376,984562,openstack/swift,swift/container/auditor.py,https://review.opendev.org/c/openstack/swift/+/984562/comment/1eba6496_4cdff376/,"Oh, also: the closing "")"" is missing as well."
+74f2058f_c9ff84a0,984562,openstack/swift,swift/common/db_auditor.py,https://review.opendev.org/c/openstack/swift/+/984562/comment/74f2058f_c9ff84a0/,"I do worry a little about adding thing quarantining to DBs. Not that I don't think its a good idea. But it never used to really quarantine anything  and if someone sets `quarantine_when_hash_location_mismatch=true` then if the prefix changes then every account and container will start quarantining... I know thats the point, but it also feels like a footgun.
+And feels like this is the situation the patch is trying to solve. 
+I wonder if instead we should reframe the DB half to ""add optional log-only detection"" and reconsider if dbs should ever quarantine at all on location mismatch given the possible blast radius."
+52715067_8f59b758,984562,openstack/swift,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/swift/+/984562/comment/52715067_8f59b758/,hmm gertty didn't send the score
+2c6239d5_9493de15,984562,openstack/swift,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/swift/+/984562/comment/2c6239d5_9493de15/,"The commit msg needs some updates, and it looks to me like there is some dead code - please have a look at my inline comments"
+a1f9e676_84fa909b,984562,openstack/swift,etc/object-server.conf-sample,https://review.opendev.org/c/openstack/swift/+/984562/comment/a1f9e676_84fa909b/,"This is the wrong section - it must be in `[object-auditor]`, not in `[object-auditor:watcher:swift#dark_data]`"
+003f04de_f5122cb5,984562,openstack/swift,swift/obj/server.py,https://review.opendev.org/c/openstack/swift/+/984562/comment/003f04de_f5122cb5/,Still/again dead code
+5f0eca21_5447541e,984562,openstack/swift,test/probe/test_object_hash_location_mismatch.py,https://review.opendev.org/c/openstack/swift/+/984562/comment/5f0eca21_5447541e/,"If this fails the whole test passes), even if the auditor failed. This does not verify that the change itself works. You need to ensure it run successfully, otherwise the quarantine count would never change. For example:
+
+```
+status = Manager(['object-auditor']).once()
+# ...
+# Later
+# ...
+self.assertEqual(0, status, 'object-auditor pass failed (status %s)' % status)
+```"
+2ee41aca_dda1c365,984562,openstack/swift,swift/obj/ssync_sender.py,https://review.opendev.org/c/openstack/swift/+/984562/comment/2ee41aca_dda1c365/,Done
+4d829c4d_a85c5468,984562,openstack/swift,swift/obj/reconstructor.py,https://review.opendev.org/c/openstack/swift/+/984562/comment/4d829c4d_a85c5468/,Done
+a0049a1c_99205d05,984562,openstack/swift,test/probe/test_object_hash_location_mismatch.py,https://review.opendev.org/c/openstack/swift/+/984562/comment/a0049a1c_99205d05/,"with change reveted:
+
+```
+>       self.assertEqual(quarantine_count_after, quarantine_count_before,                                                                                                                                                                               
+                         ""Objects should NOT be quarantined when ""                                                                                                                                                                                      
+                         ""quarantine_when_hash_location_mismatch=false"")                                                                                                                                                                                
+E       AssertionError: 3 != 0 : Objects should NOT be quarantined when quarantine_when_hash_location_mismatch=false                                                                                                                                    
+```"
+7c9f6526_00cbfba9,984562,openstack/swift,swift/obj/diskfile.py,https://review.opendev.org/c/openstack/swift/+/984562/comment/7c9f6526_00cbfba9/,"generally this style of ""over defensiveness"" is not the preference for the repo:
+
+```
+DIFF STAT:
+ swift/obj/diskfile.py | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+DIFF:
+diff --git a/swift/obj/diskfile.py b/swift/obj/diskfile.py
+index b5c73974f..0f124dec0 100644
+--- a/swift/obj/diskfile.py
++++ b/swift/obj/diskfile.py
+@@ -2172,7 +2172,9 @@ class BaseDiskFileReader(object):
+         return self._diskfile.manager
+ 
+     def _init_checks(self):
+-        if self._fp is not None and self._fp.tell() == 0:
++        if self._fp is None:
++            raise AssertionError(""review sentinel: _init_checks reached with _fp=None"")
++        if self._fp.tell() == 0:
+             self._started_at_0 = True
+             if random.random() < self._etag_validate_frac:
+                 self._iter_etag = md5(usedforsecurity=False)
+
+COMMAND:
+cd /vagrant/swift
+pytest test/unit/account/test_auditor.py test/unit/container/test_auditor.py test/unit/obj/test_auditor.py test/unit/obj/test_diskfile.py -q
+
+OUTPUT:
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0
+rootdir: /vagrant/swift
+configfile: tox.ini
+plugins: cov-7.1.0
+collected 618 items
+
+test/unit/account/test_auditor.py .....                                  [  0%]
+test/unit/container/test_auditor.py ....                                 [  1%]
+test/unit/obj/test_auditor.py .......................................... [  8%]
+......                                                                   [  9%]
+test/unit/obj/test_diskfile.py ......................................... [ 15%]
+........................................................................ [ 27%]
+........................................................................ [ 39%]
+........................................................................ [ 50%]
+........................................................................ [ 62%]
+........................................................................ [ 74%]
+........................................................................ [ 85%]
+........................................................................ [ 97%]
+................                                                         [100%]
+
+============================= 618 passed in 8.90s ==============================
+
+EXITCODE:
+0
+```
+
+ideally this part of the diff, if necessary would include reasonble regression coverage - if it turns out there's no good way to reach the `self._fp = None` branch the preference should be to leave the existing code alone."
+5464865c_57120cc3,984562,openstack/swift,/COMMIT_MSG,https://review.opendev.org/c/openstack/swift/+/984562/comment/5464865c_57120cc3/,"the precedeing paragraph does a decent enough job explaining why the current behavior may not be desirable in all cases ""operational mistake requires significant operational recovery effort""
+
+however, I don't think this paragraph does a sufficient job of calling out *a change in default behavior* (i.e. ""defaults to false"" typically evokes ""opt-in"" as opposed to ""opt-out"")
+
+The necessary change may just be:
+
+1) s/When set to false/By default,/ i.e. ""the object auditor will NOW ...""
+2) UpgradeImpact commit tag"
+8122beef_750b8d43,984562,openstack/swift,test/probe/test_object_hash_location_mismatch.py,https://review.opendev.org/c/openstack/swift/+/984562/comment/8122beef_750b8d43/,worth noting here that the change is NOT modifying the existing config.
+7d74bb52_b0697395,984562,openstack/swift,swift/obj/auditor.py,https://review.opendev.org/c/openstack/swift/+/984562/comment/7d74bb52_b0697395/,"Ok, this is *tricky* - I think it would be a lot clearer if a DiskFileHashLocationMismatch error either always DID NOT quarantine - or AT LEAST said explicitly what the quarantined result was.
+
+i.e.
+
+```
+except DiskFileHashLocationMismatch as err:
+   if err.quarantined:
+       log.error(quarantined)
+   else:
+       log.error('do nothing mismatch')
+```
+
+trying to ""infer"" the outcome of the exception based on our config feels like a needlessly transparent abstraction.
+
+A better option might be for the mis-match to just raise Quarantined when that's what has happened and let it fall through to the behavior below with the understanidng that DiskFileHashLocationMismatch is explicitly NOT a subclass/sibling of DiskFileQuarantined."
+a54e121a_0df68e7e,984562,openstack/swift,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/swift/+/984562/comment/a54e121a_0df68e7e/,Great! Nice work Andressa! Let's get this in!
+9caa17ea_4919965c,993543,openstack/watcher,watcher/tests/local_fixtures/prometheus_api_emulator.py,https://review.opendev.org/c/openstack/watcher/+/993543/comment/9caa17ea_4919965c/,"The query handler uses four independent 'if kind ==' blocks (lines 221-247) each returning, rather than elif chains. The instance_cpu block is reachable after instance_ram already matched but returned None key, which is harmless but makes the control flow harder to reason about.
+
+**Severity**: WARNING | **Confidence**: 0.7
+
+**Impact**: Independent ifs with returns are correct here, but a future edit that removes an early return could accidentally fall through to a later branch, producing the wrong metric. An elif chain or a dispatch dict makes the mutual exclusivity explicit and self-documenting.
+
+**Suggestion**:
+Convert the sequential 'if kind ==' blocks into an elif chain, or refactor to a dispatch dictionary mapping kind to a (lookup_dict, value_key, labels) tuple. This documents that exactly one branch fires per query."
+c5c52f1a_1b98c7b4,993543,openstack/watcher,watcher/tests/functional/test_workload_stabilization.py,https://review.opendev.org/c/openstack/watcher/+/993543/comment/c5c52f1a_1b98c7b4/,"test_workload_stabilization.py duplicates the audit/action-fetch/efficacy-assertion sequence nearly verbatim across test_threshold_impact_on_migrations, _with_both_metrics, _weight_impact, and the three aggregate_scope subTests (13 admin_api.post sites, 5 copies of the migrate_actions loop).
+
+**Severity**: WARNING | **Confidence**: 0.9
+
+**Impact**: Duplicated assertion logic means a change to how actions are fetched or validated must be applied in many places; copy-paste drift will cause some copies to diverge and mask bugs. The file is 1787 lines where a handful of shared helpers could cut it substantially.
+
+**Suggestion**:
+Extract a shared helper such as _run_audit_and_collect_migrations(parameters, topology, metrics, scope) returning (migrate_actions, action_plan, indicators), and a _assert_migrations(migrate_actions, expected) helper. The existing _create_audit_and_get_actions already does part of this but the parametrized tests bypass it and re-implement the flow inline."
+bd9d273b_78bb5ae1,993543,openstack/watcher,doc/source/contributor/testing.rst,https://review.opendev.org/c/openstack/watcher/+/993543/comment/bd9d273b_78bb5ae1/,zone_migration doesn't rely on metrics https://docs.openstack.org/watcher/latest/strategies/zone_migration.html#metrics
+3dfa0b22_9733d89a,993543,openstack/watcher,watcher/tests/functional/test_workload_stabilization.py,https://review.opendev.org/c/openstack/watcher/+/993543/comment/3dfa0b22_9733d89a/,"Mixed feelings about these tests with scope. You could build different topologies without using scope, and have scope related tests in another place. All strategies should see the  scoped compute model when using the audit scope and we don't need to validate that in all of them. So we need to discuss about having tests for scope in another place I think. I would not block because of this because we don't have the proper scope tests somewhere, but something to discuss."
+a6afd22a_9484af36,993543,openstack/watcher,watcher/tests/functional/topology.py,https://review.opendev.org/c/openstack/watcher/+/993543/comment/a6afd22a_9484af36/,"Yeah, I think that would be a sanity check yes.
+
+We also discussed about having a method to automatically update the compute node metrics, which can be useful when migrating instances. I think that we may identify better the requirements while adding more test cases."
+5a397af1_9d6fe900,993543,openstack/watcher,watcher/tests/local_fixtures/prometheus_api_emulator.py,https://review.opendev.org/c/openstack/watcher/+/993543/comment/5a397af1_9d6fe900/,Done
+be53784a_346553a6,993543,openstack/watcher,watcher/tests/functional/test_workload_stabilization.py,https://review.opendev.org/c/openstack/watcher/+/993543/comment/be53784a_346553a6/,same point applies
+219b7e5e_b28311fe,993543,openstack/watcher,watcher/tests/functional/test_workload_stabilization.py,https://review.opendev.org/c/openstack/watcher/+/993543/comment/219b7e5e_b28311fe/,Done
+69042142_a58c0d99,993543,openstack/watcher,watcher/tests/functional/test_workload_stabilization.py,https://review.opendev.org/c/openstack/watcher/+/993543/comment/69042142_a58c0d99/,Done
+51b164a3_ff561d45,993543,openstack/watcher,watcher/tests/functional/test_workload_stabilization.py,https://review.opendev.org/c/openstack/watcher/+/993543/comment/51b164a3_ff561d45/,"Ack, yes, make sense to have one or another that contains tolopogy with scope. And yes, the exclude instances is a corner case tha we still depend on the strategy to properly implemented it."
+bd264fa1_5b90a65d,997050,openstack/cyborg,cyborg/accelerator/drivers/mdev/driver.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/bd264fa1_5b90a65d/,"In _generate_deployable, max_instances from the config spec is cast to int but not validated as non-negative. A negative value (e.g. -1) causes num_accelerators = min(num_accelerators, -1) to become negative. This results in a DriverDeployable with a negative num_accelerators value and zero attac...
+
+**Severity**: WARNING | **Confidence**: 0.9
+
+**Impact**: A negative max_instances config value would cause the driver to report a deployable with a negative num_accelerators to Placement, which is semantically invalid and could cause downstream issues in resource tracking and scheduling.
+
+**Suggestion**:
+After the int conversion, validate that max_inst is non-negative: max_inst = int(max_inst) if max_inst < 0: LOG.warning('Invalid negative max_instances value %d for mdev type %s, ignoring cap', max_inst, type_name) else: num_accelerators = min(num_accelerators, max_inst)"
+a4fbe380_88a0b6f2,997050,openstack/cyborg,cyborg/accelerator/drivers/mdev/driver.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/a4fbe380_88a0b6f2/,"The _parse_device_specs method includes a guard that raises PciConfigInvalidWhitelist when a JSON entry parses to a non-dict type (e.g., a list or number), but no unit test exercises this code path. Tests exist for invalid JSON strings and for dicts missing required keys, but not for valid JSON t...
+
+**Severity**: SUGGESTION | **Confidence**: 0.8
+
+**Benefit**: An untested code path could harbor regressions if the guard logic changes. Currently the guard is simple and likely correct, but a test would provide confidence and documentation of the expected behavior.
+
+**Recommendation**:
+Add a test in test_driver.py that sets device_spec to a JSON array or number string (e.g., '[1, 2, 3]') and asserts that PciConfigInvalidWhitelist is raised, mirroring the existing test_invalid_json_device_spec_raises pattern."
+58af3fd6_6dd14a9a,997050,openstack/cyborg,cyborg/accelerator/drivers/mdev/devspec.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/58af3fd6_6dd14a9a/,"The _parse_traits method validates that each trait is a string via isinstance(trait, str) but does not check for empty strings. An empty string passes validation and is stored. Later, _get_traits calls os_traits.normalize_name on it, which produces 'CUSTOM_' — an invalid Placement trait name that...
+
+**Severity**: SUGGESTION | **Confidence**: 0.8
+
+**Benefit**: An operator who accidentally includes an empty string in the traits list (e.g., {""traits"": [""CUSTOM_FAST"", """"]}) would get an invalid CUSTOM_ trait sent to Placement during resource reporting, causing a Placement API error. The error would surface during agent discovery/reporting, potentially blo...
+
+**Recommendation**:
+Add an emptiness check alongside the isinstance check in _parse_traits. For example: 'if not isinstance(trait, str) or not trait: LOG.warning(...); continue'. This is consistent with the validation already applied to address/mdev_type (checked for falsiness in _validate_required_fields) and max_instances (checked for negativity)."
+ed4c5799_c7bc539b,997050,openstack/cyborg,cyborg/accelerator/drivers/mdev/devspec.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/ed4c5799_c7bc539b/,so we proably shoudl to the os traits normalsistion here.
+5c5ade30_ac5cd4b6,997050,openstack/cyborg,cyborg/accelerator/drivers/mdev/devspec.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/5c5ade30_ac5cd4b6/,"this shoudl be a class method
+
+its a constructor function"
+566af22f_a7bdd0eb,997050,openstack/cyborg,cyborg/tests/unit/accelerator/drivers/mdev/test_driver.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/566af22f_a7bdd0eb/,"you should be using self.flags here
+
+https://github.com/openstack/cyborg/blob/master/cyborg/tests/base.py#L65-L69
+
+the both do mostly the same thing bug mucell memory makes me want to use flags instead
+
+https://github.com/openstack/cyborg/blob/65c76dc8188a2c0d6c838751c92395b0e660c8b2/cyborg/tests/unit/accelerator/drivers/pci/pci/test_sysinfo.py#L152
+
+and 
+https://github.com/openstack/cyborg/blob/65c76dc8188a2c0d6c838751c92395b0e660c8b2/cyborg/tests/base.py#L54
+are the only curren usage of self.config and i would prefer to remove it in the future and only keep self.flags
+
+
+set_defaults alslo shoudl be replaced with self.flags
+
+we shoudl be using set_override rather then change the default or direcly overriding the config option"
+21362433_29b617d5,997050,openstack/cyborg,pyproject.toml,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/21362433_29b617d5/,"The commit registers the 'mdev_driver' entry point in pyproject.toml, but doc/source/configuration/drivers.rst, the operator-facing reference that lists every available driver with its entry-point name and hardware description, is not updated. The doc explicitly states 'The driver names correspond to entry points defined in the Cyborg package' and lists all drivers including the recently added 'pci_driver'; the agent's enabled_drivers help also steers users to this naming. Without an entry, operators cannot discover that mdev_driver exists or how to enable it with [agent] enabled_drivers.
+
+**Severity**: WARNING | **Confidence**: 0.85
+
+**Impact**: Operators reading the configuration guide will not know the driver exists or how to enable it, limiting adoption of the new feature; support questions and misconfiguration are the likely outcome.
+
+**Suggestion**:
+Add a 'mdev_driver' row to the table in doc/source/configuration/drivers.rst (name, 'Generic mediated device (mdev) driver', hardware 'mdev-capable PCI devices') and a short section with an example enabled_drivers and [mdev] device_spec configuration, matching the style used for pci_driver."
+9404187b_c80d8673,997050,openstack/cyborg,cyborg/accelerator/drivers/mdev/devspec.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/9404187b_c80d8673/,"from_config_list()'s docstring promises specs are 'sorted by specificity', but the code returns them in insertion order (specs = list(seen.values())), and find_spec() returns the first matching spec. With a wildcard-address spec listed before a spec for a concrete address (a pattern the config help encourages by mixing 'address': '*' entries with specific ones), the wildcard spec wins and the specific spec's max_instances, resource_class, and traits overrides are silently ignored for that device. The unit test test_exact_match_preferred currently passes only vacuously: its first spec uses mdev_type '*', which never matches because of CF-001, so ordering is never actually exercised; once CF-001 is fixed that test will fail, proving the ordering contract is not implemented.
+
+**Severity**: WARNING | **Confidence**: 0.88
+
+**Impact**: Specific overrides (instance caps, custom resource classes, traits) are silently dropped when a wildcard spec precedes a specific one, causing incorrect inventory and trait reporting to Placement; the existing test gives false confidence that the behavior is covered.
+
+**Suggestion**:
+Implement the documented ordering: sort specs so exact-address specs precede wildcard-address specs (and exact types precede wildcard types once CF-001 is fixed), e.g. key=(spec.address == WILDCARD, spec.mdev_type == WILDCARD), before returning them in from_config_list(). After fixing CF-001, test_exact_match_preferred will then genuinely validate the preference."
+5bbf8acf_f5927282,997050,openstack/cyborg,cyborg/common/exception.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/5bbf8acf_f5927282/,"The commit adds both InvalidDevSpecConfig and InvalidMdevDevSpecConfig to cyborg/common/exception.py, but only InvalidMdevDevSpecConfig is ever raised (from devspec.py); InvalidDevSpecConfig has no producer or consumer anywhere in the tree, including tests.
+
+**Severity**: SUGGESTION | **Confidence**: 0.85
+
+**Impact**: A dead public exception in the shared exception module suggests a supported config-validation path that does not exist and must be kept consistent by future refactors that will never exercise it.
+
+**Recommendation**:
+Either drop InvalidDevSpecConfig from this change, or make InvalidMdevDevSpecConfig subclass it so the base is the real, used parent of the mdev-specific error."
+8be77dd0_4d7688f7,997050,openstack/cyborg,cyborg/accelerator/drivers/mdev/devspec.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/8be77dd0_4d7688f7/,"MdevDeviceSpec.match() honours the '*' wildcard only for address; mdev_type is compared for exact equality, so a spec with mdev_type='*' can never match a real sysfs type name. Meanwhile build_filters() still emits a ['*'] type filter that MdevBusManager.get_mdev_types() interprets as 'return all types', the [mdev] device_spec help example still shows device_spec = {""address"": ""*"", ""mdev_type"": ""*"", ""max_instances"": 8}, and test_wildcard_type asserts the ['*'] filter is produced. discover() then discards every discovered type via find_spec(), so an operator copying the documented example gets zero reported resources with no warning or error.
+
+**Severity**: HIGH | **Confidence**: 0.85
+
+**Impact**: A configuration shown in the shipped option help produces no accelerator inventory in Placement and no log output indicating that no spec matched; operators get silent no-op reporting and must debug from scratch.
+
+**Priority**: Before merge
+**Recommendation**:
+Pick one semantics and make code, help, and tests agree: either implement wildcard mdev_type in match() (self.mdev_type == WILDCARD or self.mdev_type == type_name) and restore the help line, or remove wildcard-type support by dropping the '*' example from the [mdev] device_spec help and collapsing '*' out of the type filter in build_filters(). Add an end-to-end discover() test using mdev_type='*' asserting the chosen outcome."
+f9083eeb_36d833f0,997050,openstack/cyborg,cyborg/accelerator/drivers/mdev/devspec.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/f9083eeb_36d833f0/,"mainly the fact it wqas a static method
+although duplciate mdev_type specification for the same device shoudl really be an error"
+ad771605_474d4297,997050,openstack/cyborg,cyborg/accelerator/drivers/mdev/devspec.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/ad771605_474d4297/,"and this shoudl be validated with a __post_init__ method on the dataclass
+
+https://review.opendev.org/c/openstack/cyborg/+/999937/17/cyborg/accelerator/drivers/nvme/devspec.py#39
+
+like we are going to do for the nvme driver"
+dcc7b216_16147997,997050,openstack/cyborg,cyborg/accelerator/drivers/mdev/devspec.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/dcc7b216_16147997/,"its thecnially never a dict
+
+the config option is a multi opt strign of json objects.
+
+to parse it we shoudl be calling jsonutils.loads
+
+ideally this woudl be a dataclass with a class method to consturct it form a string.
+
+i.e. MdevDeviceSpec.form_configvalue)
+
+like https://review.opendev.org/c/openstack/cyborg/+/999937/17/cyborg/accelerator/drivers/nvme/devspec.py#77"
+23c5ce3c_ca093faa,997050,openstack/cyborg,cyborg/tests/unit/accelerator/drivers/mdev/test_devspec.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/23c5ce3c_ca093faa/,and here
+4ff98afc_3e823109,997050,openstack/cyborg,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/4ff98afc_3e823109/,"can you put a patch before this ot fix all the imports related to the already merged code fro the mdev feature
+
+i obviously missed it before but we shoudl not continue that pattern"
+ab69ab7b_3c23e650,997050,openstack/cyborg,cyborg/tests/unit/accelerator/drivers/mdev/test_devspec.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/ab69ab7b_3c23e650/,"so this is a thing that nova suppprot and we likely should supprot it as well
+
+isntead of using the ablity to repate an option an have them merged into a list it aslo allwos the value to be json list of object which can then be merged
+
+that makes it simpler to write the config wotih jinga or gotemplates ectra.
+
+i dont think we have that for the pci deriver yet but ill eventully get around to adding that myself wehn i get back to working on it
+
+so we could fixt the supprot here later when we add it to that."
+ed1b789d_e765e821,997050,openstack/cyborg,cyborg/accelerator/drivers/mdev/driver.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/ed1b789d_e765e821/,"this should be reltive to 
+filesystem.SYS
+https://github.com/openstack/cyborg/blob/master/cyborg/common/filesystem.py#L31
+
+so that if we are mocking that vai a fixutre in the future we only havee to mock the fak sys tempdir in one place
+
+
+
+```suggestion
+PCI_DEVICES_SYSFS_PATH = filesystem.SYS / 'bus/pci/devices/'
+```"
+6bd777f8_660d4730,997050,openstack/cyborg,cyborg/accelerator/drivers/mdev/driver.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/6bd777f8_660d4730/,"melaine is fixing this more generally https://review.opendev.org/c/openstack/cyborg/+/1015965 so ill resovle this thread.
+
+with the directionof that patch this will become CONF.agent.resource_provider_name
+
+and a new service_host will have conf.Host we will need to align all the driver to that convetnion once that is merged  ill reoslve this for now"
+3c621d29_a1a92841,997050,openstack/cyborg,cyborg/accelerator/drivers/mdev/devspec.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/3c621d29_a1a92841/,Acknowledged
+9ab2b968_d2cd0194,997050,openstack/cyborg,cyborg/accelerator/drivers/mdev/driver.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/9ab2b968_d2cd0194/,Acknowledged
+ebba9815_a338a7bc,997050,openstack/cyborg,cyborg/accelerator/bus_managers/mdev.py,https://review.opendev.org/c/openstack/cyborg/+/997050/comment/ebba9815_a338a7bc/,Acknowledged
+0a41f78e_bf0957fa,997054,openstack/cyborg,doc/source/contributor/pci-sim/developer-guide.rst,https://review.opendev.org/c/openstack/cyborg/+/997054/comment/0a41f78e_bf0957fa/,"The Module load order and Module unload order sections in the developer guide do not mention the mdev parent registration and unregistration steps that were added to the init and exit code in this patch.
+
+**Severity**: SUGGESTION | **Confidence**: 0.9
+
+**Benefit**: A contributor extending the module init path would not know about the mdev registration step and could add new init steps in the wrong position relative to mdev parent registration, breaking the mdev lifecycle.
+
+**Recommendation**:
+Add a step after pci_host_probe in the load order for conditional mdev driver and parent registration when enable_mdev=1. Add a step before host bridge removal in the unload order for mdev parent and driver unregistration."
+608b87c7_28bdf580,997054,openstack/cyborg,pci-sim/fake_pci_sriov_core.c,https://review.opendev.org/c/openstack/cyborg/+/997054/comment/608b87c7_28bdf580/,"The err_mdev: label is defined in the module init error-unwind chain but is never the target of any goto statement. When pci_sim_mdev_register_driver() fails the code jumps directly to err_hosts, which is correct (no need to unregister a driver that was never registered). However, the err_mdev la...
+
+**Severity**: WARNING | **Confidence**: 0.9
+
+**Impact**: Dead code in the error path that will trigger a -Wunused-label compiler warning under W=1/-Wall, potentially failing the lint-build-warnings check. It also creates confusion for future maintainers who may assume the label is reachable.
+
+**Suggestion**:
+Remove the err_mdev label and its pci_sim_mdev_unregister_driver() call since no code path reaches it. The existing goto err_hosts on mdev registration failure already handles the case correctly."
+40cb01cc_44603858,997054,openstack/cyborg,pci-sim/fake_pci_sriov.h,https://review.opendev.org/c/openstack/cyborg/+/997054/comment/40cb01cc_44603858/,"The enum pci_sim_vf_personality was extended with PCI_SIM_VF_PERS_MDEV (PCI_SIM_VF_PERS_COUNT went from 2 to 3), but pci_sim_personality_names in fake_pci_sriov_cfg.c was not updated. Index 2 is implicitly NULL. vf_personality_store calls sysfs_streq(buf, NULL) when searching for 'mdev', causing...
+
+**Severity**: CRITICAL | **Confidence**: 0.9
+
+**Risk**: Writing 'echo mdev > .../vf_personality' either crashes the kernel (NULL deref in sysfs_streq) or returns -EINVAL. Reading vf_personality_available shows '(null)' for the mdev slot. All three smoke test scripts fail because they depend on setting the mdev personality.
+
+**Priority**: Immediate
+**Why This Matters**: Writing 'echo mdev > .../vf_personality' either crashes the kernel (NULL deref in sysfs_streq) or returns -EINVAL. Reading vf_personality_available shows '(null)' for the mdev slot. All three smoke test scripts fail because they depend on setting the mdev personality.
+
+**Recommendation**:
+Add [PCI_SIM_VF_PERS_MDEV] = ""mdev"" to the pci_sim_personality_names array in fake_pci_sriov_cfg.c, matching the pattern used for the other two entries."
+2e7f5f3d_c70d0e7a,997054,openstack/cyborg,doc/source/contributor/pci-sim/developer-guide.rst,https://review.opendev.org/c/openstack/cyborg/+/997054/comment/2e7f5f3d_c70d0e7a/,"The maintenance section 'Keep ownership local' lists file-to-subsystem ownership for all source files but does not include the new fake_pci_sriov_mdev.c file added by this patch.
+
+**Severity**: SUGGESTION | **Confidence**: 0.8
+
+**Benefit**: A maintainer following the ownership guide may not know where mdev-related changes should go. Minor maintenance friction.
+
+**Recommendation**:
+Add an entry such as: '* mdev support in ``fake_pci_sriov_mdev.c``,' to the bullet list in the 'Keep ownership local' section."
+221980c4_702a59c8,997054,openstack/cyborg,pci-sim/fake_pci_sriov_cfg.c,https://review.opendev.org/c/openstack/cyborg/+/997054/comment/221980c4_702a59c8/,"The rewritten store callback releases host->lock at line 577 and then performs pci_sim_mdev_unregister_parent/register_parent and assigns host->personality (lines 579-589) without any lock. sriov_configure holds host->lock precisely so a concurrent vf_personality_store cannot change the personality between its check and VF creation (comment at lines 490-493). With the lock dropped early, a concurrent sriov_numvfs write that still sees personality==uart can enable VFs while the personality store proceeds to register the mdev parent, producing a PF with both SR-IOV VFs enabled and an active mdev parent - the exact state both write paths guard against with -EBUSY/-ENODEV. Two concurrent 'mdev' writes can also both pass the old_pers check and both call pci_sim_mdev_register_parent; the second registration on the same PF fails (or an interleaved unregister clears a parent set by the other writer), leaving inconsistent state.
+
+**Severity**: WARNING | **Confidence**: 0.8
+
+**Impact**: Concurrent sysfs writes to sriov_numvfs and vf_personality can leave a PF with VFs enabled while registered as an mdev parent, defeating the module's mode-isolation guards and producing confusing results for the Cyborg discovery testing this fixture exists to support; concurrent personality writes can yield a failed/duplicate parent registration or personality state inconsistent with the registered parent.
+
+**Suggestion**:
+Keep host->lock held across the unregister/register transition and the personality assignment. mdev registration only takes mdev-core locks and no mdev callback path takes host->lock, so holding it introduces no deadlock; this also restores the serialization sriov_configure's comment documents. Alternatively, guard the transition with a compare-and-set on personality so racing writers cannot interleave."
+eb2925c4_d63b6a3b,997054,openstack/cyborg,pci-sim/fake_pci_sriov_cfg.c,https://review.opendev.org/c/openstack/cyborg/+/997054/comment/eb2925c4_d63b6a3b/,"The rewritten vf_personality_store() drops host->lock at fake_pci_sriov_cfg.c:577 and then unregisters/registers the mdev parent (lines 579-586) and writes host->personality = new_pers at line 589 completely unlocked. sriov_configure() in the same file reads host->personality under host->lock and carries an explicit comment (lines 489-492) that the lock is held 'so that a concurrent vf_personality_store cannot change the personality between the check and VF creation'. This change violates that documented invariant: the personality value and mdev registration state are now mutated with no synchronization against sriov_configure() or a second concurrent vf_personality_store on the same PF.
+
+**Severity**: HIGH | **Confidence**: 0.85
+
+**Impact**: Concurrent sysfs operations can enable SR-IOV VFs on a PF that is simultaneously becoming (or already is) an mdev parent, producing the exact mixed state the -EBUSY/-ENODEV guards exist to prevent, and can leak the mdev parent allocation, leaving inconsistent kernel state and sysfs visibility for the test fixture.
+
+**Priority**: Before merge
+**Recommendation**:
+Keep host->lock held across the mdev unregister/register calls and the host->personality assignment (the commit message already asserts this is safe because mdev registration locks do not overlap pci-sim internal locks), or introduce a dedicated transition mutex and re-validate personality and num_vfs_enabled state under it before committing the new value."
+dacb22ef_c9cb025a,997054,openstack/cyborg,pci-sim/fake_pci_sriov_compat.h,https://review.opendev.org/c/openstack/cyborg/+/997054/comment/dacb22ef_c9cb025a/,"fake_pci_sriov_compat.h enables mdev support when IS_ENABLED(CONFIG_VFIO), but mdev_register_driver()/mdev_register_parent() and <linux/mdev.h> come from the separate CONFIG_MDEV tristate (named CONFIG_VFIO_MDEV before kernel 6.2), which merely depends on VFIO. On kernels with VFIO enabled and the mdev framework disabled, PCI_SIM_HAS_MDEV is 1 and the module fails at build/modpost with undefined mdev symbols. Conversely, because the sample Kconfig already depends on VFIO_PCI_CORE (which implies VFIO), the #else no-mdev fallback can never be reached in any configuration where the module builds at all.
+
+**Severity**: WARNING | **Confidence**: 0.82
+
+**Impact**: Building the test module on a kernel with VFIO present but CONFIG_MDEV unset (lean CI or custom kernels that only want vfio-pci) fails with confusing modpost errors even though the module's SR-IOV/uart features need no mdev; the graceful no-mdev build path the guard was written for never activates.
+
+**Suggestion**:
+Gate on the mdev framework itself, e.g. '#if IS_REACHABLE(CONFIG_MDEV)', so the module builds without mdev support when the framework is absent. Also handle the now-reachable PCI_SIM_HAS_MDEV=0 build: pci_sim_personality_names unconditionally advertises 'mdev', so vf_personality would silently accept it and set PCI_SIM_VF_PERS_MDEV without registering anything; reject or hide that name when mdev support is not compiled in."
+932c7dd2_28ce80d2,997054,openstack/cyborg,/COMMIT_MSG,https://review.opendev.org/c/openstack/cyborg/+/997054/comment/932c7dd2_28ce80d2/,"The commit message states 'The store holds host->lock across the transition, which is safe because mdev registration locks do not overlap with pci-sim internal locks.' The implementation does the opposite: vf_personality_store() unlocks host->lock before unregistering/registering the mdev parent and writes host->personality after the lock has been dropped, so the message permanently documents a locking contract that the code does not implement.
+
+**Severity**: WARNING | **Confidence**: 0.95
+
+**Impact**: Future readers of the change history, and anyone debugging locking against the recorded message, will assume the personality transition is serialized by host->lock. That masks the real race window left by this patch (see CF-001) and makes the concurrency defect harder to diagnose later.
+
+**Suggestion**:
+Make the message and code agree: preferably hold host->lock across the mdev parent transition as the message describes (which also fixes the CF-001 race), or amend the commit message to state that the lock is dropped across the transition and describe what serializes personality changes instead."
+b6524576_ec4c450d,997054,openstack/cyborg,/COMMIT_MSG,https://review.opendev.org/c/openstack/cyborg/+/997054/comment/b6524576_ec4c450d/,"The change message states: ""The store holds host->lock across the transition, which is safe because mdev registration locks do not overlap with pci-sim internal locks."" The implementation does the opposite: vf_personality_store releases host->lock before calling pci_sim_mdev_register_parent()/pci_sim_mdev_unregister_parent() and before assigning the new personality (pci-sim/fake_pci_sriov_cfg.c:577, :589). The safety argument in the permanent history therefore describes locking that was not implemented, and it hides the unlocked window identified in CF-001, which is exactly the information a future maintainer needs to understand the concurrency behavior of this attribute.
+
+**Severity**: WARNING | **Confidence**: 0.95
+
+**Impact**: The permanent change history misdescribes the locking discipline for a concurrency-sensitive sysfs callback. Reviewers and future contributors reading the message would assume the personality transition is serialized against fake_pci_sriov_configure, which it is not, increasing the chance the unlocked window is preserved or extended in later patches.
+
+**Suggestion**:
+Correct the paragraph to match the code, e.g. ""the store releases host->lock around mdev registration and assigns the personality after registration succeeds"", or change the implementation to hold host->lock across the transition (which also restores the sriov_configure contract documented at pci-sim/fake_pci_sriov_cfg.c:489-493) so message and code agree."
+c0f41a0e_2a4d72d2,998603,openstack/cyborg,devstack/lib/pci_sim,https://review.opendev.org/c/openstack/cyborg/+/998603/comment/c0f41a0e_2a4d72d2/,"The condition inside the sriov PF branch redundantly re-checks pci_sim_pf_mode when non-sriov PFs are already skipped by the continue guard at the top of the loop.
+
+**Severity**: SUGGESTION | **Confidence**: 0.9
+
+**Benefit**: The redundant condition adds noise and could confuse maintainers into thinking the guard is necessary. No functional impact since the check is always true at that point.
+
+**Recommendation**:
+Remove the '&& $(pci_sim_pf_mode ""$index"") == sriov' clause from the condition since the continue guard above already ensures only sriov PFs reach this code."
+d039bb5d_7dcfa53c,998603,openstack/cyborg,devstack/lib/pci_sim,https://review.opendev.org/c/openstack/cyborg/+/998603/comment/d039bb5d_7dcfa53c/,"The regex used to detect whether all PFs are sriov (so pf_mode can be omitted from modprobe) does not account for the comma separators that pci_sim_build_pf_mode_string produces. As a result, the optimization never fires when there are 2+ PFs, including the default configuration.
+
+**Severity**: WARNING | **Confidence**: 0.9
+
+**Impact**: The all-sriov short-circuit never fires for multi-PF configurations (the default is 2 PFs). The module receives pf_mode=sriov,sriov which is functionally harmless since the kernel defaults to sriov, but the intended optimization is silently broken and the logic is misleading to future maintainers.
+
+**Suggestion**:
+Change the regex to account for commas, e.g. '^(sriov,)*sriov$' or use a simpler check such as verifying that every element of PCI_SIM_PF_MODES equals 'sriov' in a loop."
+b08af7cd_9d5da9ad,998603,openstack/cyborg,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/cyborg/+/998603/comment/b08af7cd_9d5da9ad/,"Looks solid, verified the locking and the failure rollback. One small test-coverage suggestion inline."
+0c566464_174156d2,998603,openstack/cyborg,pci-sim/fake_pci_sriov_cfg.c,https://review.opendev.org/c/openstack/cyborg/+/998603/comment/0c566464_174156d2/,"Three lines added by this patch are longer than the Linux kernel 80-column limit: the forward declaration (86 cols) and definition (85 cols) of locked_handle_sriov_numvfs_write, and the pci_info rejection message string (85 cols).
+
+**Severity**: SUGGESTION | **Confidence**: 0.9
+
+**Benefit**: checkpatch.pl reports 'WARNING: line over 80 characters' for the module, inconsistent with the rest of the file which is clean; minor readability and CI/checkpatch noise.
+
+**Recommendation**:
+Wrap the locked_handle_sriov_numvfs_write declaration/definition arguments onto continuation lines and split the pci_info format string, keeping every line at or under 80 columns."
+f1f77aa9_ec105c09,998603,openstack/cyborg,pci-sim/fake_pci_sriov_cfg.c,https://review.opendev.org/c/openstack/cyborg/+/998603/comment/f1f77aa9_ec105c09/,"fake_pci_sriov_configure() now rejects any sriov_numvfs write > 0 with -ENODEV unless host->personality == PCI_SIM_VF_PERS_UART, and every host is initialized to PCI_SIM_VF_PERS_UNSET. The change only updates the DevStack plugin to assign personalities; the four pre-existing helper scripts that insmod the module and immediately enable VFs never write vf_personality, so their sriov_numvfs writes now fail and zero VFs are created.
+
+**Severity**: HIGH | **Confidence**: 0.9
+
+**Impact**: All documented host-side VF tests except the newly added personality smoke test regress: contributors rebuilding the module and running the multi-PF, QEMU/VFIO, or CirrOS guest loopback tests get VF-count or VFIO-bind failures, so those validation paths can no longer be used to verify the module.
+
+**Priority**: Before merge
+**Recommendation**:
+After insmod and PF discovery in each affected script (or in a small shared helper), write 'uart' to /sys/bus/pci/devices/$pf/vf_personality for every PF before writing sriov_numvfs, mirroring pci_sim_configure_personalities in devstack/lib/pci_sim. Also consider noting the new prerequisite in the 'Local helpers' section of pci-sim/README.rst."
+3f8b1062_09fbcbba,998603,openstack/cyborg,pci-sim/fake_pci_sriov_cfg.c,https://review.opendev.org/c/openstack/cyborg/+/998603/comment/3f8b1062_09fbcbba/,"PFs now initialize to PCI_SIM_VF_PERS_UNSET and fake_pci_sriov_configure returns -ENODEV unless the personality is uart. Only the DevStack plugin path assigns personalities after module load. Three pre-existing, documented workflows enable VFs directly via sriov_numvfs without ever writing vf_personality, so their VF-enable step now fails and each script/test aborts.
+
+**Severity**: HIGH | **Confidence**: 0.9
+
+**Impact**: After a plain module load, the multi-PF smoke test, the QEMU/VFIO smoke test, and the documented host loopback test all fail at their first sriov_numvfs write with -ENODEV. Contributors following testing.rst or README.rst hit immediate failures in workflows the change's own docs still present as working.
+
+**Priority**: Before merge
+**Recommendation**:
+Assign the uart personality in the affected entry points before enabling VFs: have test_pci_sim_loopback.py, run_fake_pci_multi_pf_smoke.sh, and run_fake_pci_qemu_vfio_smoke.sh write 'uart' to /sys/bus/pci/devices/<PF>/vf_personality (ideally via a shared helper mirroring the new smoke script), or provide a module parameter that selects the default personality so standalone workflows keep working. Update testing.rst/README.rst to match."
+e832bf60_8d5f9437,998603,openstack/cyborg,pci-sim/run_fake_pci_personality_smoke.sh,https://review.opendev.org/c/openstack/cyborg/+/998603/comment/e832bf60_8d5f9437/,"that is a good observation
+
+if this is respon then yes we can add that. i agree its not blocking but it does not hurt."
+e6d2b62a_15082361,998603,openstack/cyborg,doc/source/contributor/pci-sim/developer-guide.rst,https://review.opendev.org/c/openstack/cyborg/+/998603/comment/e6d2b62a_15082361/,"The change adds a 'VF personality' section to developer-guide.rst but leaves the guide's earlier, unmodified instructions describing VF creation as a single sriov_numvfs write: the high-level flow diagram (line 102), 'The normal user-visible operation is: $ echo 4 | sudo tee /sys/bus/pci/devices/<PF>/sriov_numvfs' (lines 224-234), the 'Local load and host smoke test' workflow that says the loopback test writes sriov_numvfs (lines 500-517), and the 'Writing sriov_numvfs fails' troubleshooting recipe (lines 1048-1065). Following any of them against the new module yields -ENODEV, and the troubleshooting section names only the non-zero-to-non-zero transition as a rejection reason.
+
+**Severity**: WARNING | **Confidence**: 0.9
+
+**Impact**: Contributors and operators following the guide's quickstart, smoke-test workflow, or troubleshooting instructions get an unexplained -ENODEV failure and do not learn that vf_personality must be set first.
+
+**Suggestion**:
+Add the personality assignment step (or a pointer to the new VF personality section) to the flow diagram, the 'normal user-visible operation' example, the local load/host smoke test workflow, and the 'Writing sriov_numvfs fails' troubleshooting entry, including the unset-personality rejection reason."
+eaa95374_68cb5f26,998603,openstack/cyborg,pci-sim/fake_pci_sriov_cfg.c,https://review.opendev.org/c/openstack/cyborg/+/998603/comment/eaa95374_68cb5f26/,"The change gates fake_pci_sriov_configure on personality == PCI_SIM_VF_PERS_UART and defaults every PF to PCI_SIM_VF_PERS_UNSET, but it does not update the repository's own consumers that enable VFs. Every existing flow that writes a non-zero count to sriov_numvfs on a freshly loaded module now fails with -ENODEV: run_fake_pci_multi_pf_smoke.sh:111, run_fake_pci_qemu_vfio_smoke.sh:105, run_cirros_vfio_guest_probe.sh:124 and run_cirros_vfio_userdata_echo.sh:144 (all scripts run under 'set -euo pipefail', so the failed write aborts them), and test_pci_sim_loopback.py:278 raises OSError on the sysfs write (the preceding set_numvfs(pf, 0) at line 276 succeeds because a zero write bypasses the gate). pci-sim/Makefile's test-host target (line 77) wires two of these broken tests as the component's host-side test entry point.
+
+**Severity**: HIGH | **Confidence**: 0.85
+
+**Impact**: make test-host and the four shipped smoke scripts plus the host loopback test fail with -ENODEV for anyone validating this module; a contributor following the developer guide's quickstart ('echo 4 | sudo tee .../sriov_numvfs') hits a rejection the current instructions do not explain.
+
+**Priority**: Before merge
+**Recommendation**:
+Update the in-repo consumers to assign the uart personality after module load (a shared helper or a per-script step before the first sriov_numvfs write) and update the documented quickstart; alternatively keep uart as the built-in default so existing flows keep working and treat unset as explicit opt-in for future non-SR-IOV personalities."
+40c4fd92_23a91a14,998603,openstack/cyborg,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/cyborg/+/998603/comment/40c4fd92_23a91a14/,can you quickly update this to fix the oehre pci-sim tests scripts
+f94edd04_a1d2017e,1000897,starlingx/ansible-playbooks,/COMMIT_MSG,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/f94edd04_a1d2017e/,need to have Platform Services and networking team review this since you are modifying low level config.
+fb006320_d0c309e6,1000897,starlingx/ansible-playbooks,playbookconfig/src/playbooks/roles/common/files/place_unit_addresses.py,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/fb006320_d0c309e6/,"This ID would be the DB's address table entry ID, there is no guarantee that the one you need would stop at 30"
+fc0c99b56e34fbf2f52cb299a02061b60af78d2c,1000897,starlingx/ansible-playbooks,message,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897#message-fc0c99b56e34fbf2f52cb299a02061b60af78d2c,"Three more suggested edits: stack-aware unit-address args, the alias label naming (Andre's two points), and leaving the floating etcd member a learner."
+fc5d8555_275dcadf,1000897,starlingx/ansible-playbooks,/COMMIT_MSG,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/fc5d8555_275dcadf/,What item has been raised? Please add the info in the commit message
+a9b3e0d8_0eedd237,1000897,starlingx/ansible-playbooks,playbookconfig/src/playbooks/roles/common/files/place_unit_addresses.py,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/a9b3e0d8_0eedd237/,there was a requirement/section that the migration can be done manually in the docs
+27554ea0_5580ad71,1000897,starlingx/ansible-playbooks,/COMMIT_MSG,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/27554ea0_5580ad71/,A TODO of test w/o any actual blocker is not acceptable for code to be merged
+b514fec7_5ff2ef00,1000897,starlingx/ansible-playbooks,/PATCHSET_LEVEL,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/b514fec7_5ff2ef00/,I would block this commit unless it avoids breaking an existing/released documented design
+98ea4a4b_83fac36b,1000897,starlingx/ansible-playbooks,/PATCHSET_LEVEL,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/98ea4a4b_83fac36b/,"another reason to block this commit: this change cannot support N-1/N-2 release subcloud(central cloud with this change, while subclouds don't)"
+4f4f6915_63cf5f8a,1000897,starlingx/ansible-playbooks,/PATCHSET_LEVEL,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/4f4f6915_63cf5f8a/,Done
+9f58bb68_f8b23890,1000897,starlingx/ansible-playbooks,playbookconfig/src/playbooks/migrate_sx_to_dx.yml,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/9f58bb68_f8b23890/,Why need to keep those two tasks as the playbook is for trixie only?
+826e1951_3c908c49,1000897,starlingx/ansible-playbooks,/COMMIT_MSG,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/826e1951_3c908c49/,remove this line
+dd31fc0e_811868b8,1000897,starlingx/ansible-playbooks,playbookconfig/src/playbooks/migrate_sx_to_dx.yml,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/dd31fc0e_811868b8/,"If not failure, why to have the previous task to wait?"
+ff6de0a2_543e7319,1000897,starlingx/ansible-playbooks,playbookconfig/src/playbooks/migrate_sx_to_dx.yml,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/ff6de0a2_543e7319/,Why IPv4 only?
+03cd3403_f1c1eecc,1000897,starlingx/ansible-playbooks,playbookconfig/src/playbooks/roles/common/files/place_unit_addresses.py,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/03cd3403_f1c1eecc/,"This file doesn't shared to other roles, please create a new role for sx-dx-migration: migrate-sx-to-dx/place_unit_addresses, and introduce the new role in the playbook"
+16a86513_0b81898c,1000897,starlingx/ansible-playbooks,playbookconfig/src/playbooks/migrate_sx_to_dx.yml,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/16a86513_0b81898c/,The you need to invoke the ipsec in right place to avoid the race condition
+4ab4e59f_f57aec5b,1000897,starlingx/ansible-playbooks,playbookconfig/src/playbooks/migrate_sx_to_dx.yml,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/4ab4e59f_f57aec5b/,Remove the failed_when: false
+67ae1dea_22236bbc,1000897,starlingx/ansible-playbooks,playbookconfig/src/playbooks/migrate_sx_to_dx.yml,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/67ae1dea_22236bbc/,NOTE: issue a crictl stop for kube-apiserver this should restart faster after the manifest; as we have done in other scripts. can that be leveraged here?
+ab7fff09_197c9138,1000897,starlingx/ansible-playbooks,/COMMIT_MSG,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897/comment/ab7fff09_197c9138/,"after migration to DX, perform host-swact host-lock/unlock to verify whether config is persisted and check no fm alarm-list"
+9873afe5_2bb14cad,1001123,starlingx/stx-puppet,puppet-manifests/debian/trixie/src/modules/platform/files/etcd_duplex_migration.py,https://review.opendev.org/c/starlingx/stx-puppet/+/1001123/comment/9873afe5_2bb14cad/,"should LOG.error
+
+On my VM which was behaving poorly, I get this:
+system addrpool-list         
+QueuePool limit of size 1 overflow 5 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"
+ea3ad402_3499f46a,1001123,starlingx/stx-puppet,puppet-manifests/debian/trixie/src/modules/platform/files/etcd_duplex_migration.py,https://review.opendev.org/c/starlingx/stx-puppet/+/1001123/comment/ea3ad402_3499f46a/,"any reason for io.open() versus modern python open()? code is fine but i'm wondering. You could also do:
+```
+with open(path, ""w"", encoding=""utf-8"") as f:
+    print(*out, sep=""\n"", file=f)
+```"
+9ba2d535_ee6a6673,1001123,starlingx/stx-puppet,puppet-manifests/debian/trixie/src/Makefile,https://review.opendev.org/c/starlingx/stx-puppet/+/1001123/comment/9ba2d535_ee6a6673/,"There was convention for scripts to use their extensions like .sh or .py, put it back. There are also zuul/tox jobs that are strict in some repo to enforce that."
+b22e92e1_f8c919ba,1001123,starlingx/stx-puppet,puppet-manifests/debian/trixie/src/bin/etcd_duplex_migration,https://review.opendev.org/c/starlingx/stx-puppet/+/1001123/comment/b22e92e1_f8c919ba/,"where do the logs go? to daemon.log?
+there are customizations possible: facility, and change the log location.
+I think daemon.log is fine, unless this is chatty."
+6bab84de_69cf727d,1001123,starlingx/stx-puppet,puppet-manifests/debian/trixie/src/bin/etcd_duplex_migration,https://review.opendev.org/c/starlingx/stx-puppet/+/1001123/comment/6bab84de_69cf727d/,i think remove this; just use LOG.info() directly throughout
+c123ca63_e62acc19,1001123,starlingx/stx-puppet,/COMMIT_MSG,https://review.opendev.org/c/starlingx/stx-puppet/+/1001123/comment/c123ca63_e62acc19/,Incorrect format. Should be actual reviewboard URL.
+134a9796_a787ebc5,1001123,starlingx/stx-puppet,puppet-manifests/debian/trixie/src/bin/etcd_duplex_migration.py,https://review.opendev.org/c/starlingx/stx-puppet/+/1001123/comment/134a9796_a787ebc5/,"Y, i think the sysinv review and this should align, and use the command/dial options"
+cda2aab4_687c3648,1001123,starlingx/stx-puppet,puppet-manifests/debian/trixie/src/bin/etcd_duplex_migration.py,https://review.opendev.org/c/starlingx/stx-puppet/+/1001123/comment/cda2aab4_687c3648/,ETCD_DIR first gives an impression that it is an ETCD_DATA_DIR. Can we rather make it something less ambiguous like ETC_ETCD_DIR or ETCD_CERTS_DIR etc.?
+e5130996_4a4a4d30,1001123,starlingx/stx-puppet,puppet-manifests/debian/trixie/src/bin/etcd_duplex_migration.py,https://review.opendev.org/c/starlingx/stx-puppet/+/1001123/comment/e5130996_4a4a4d30/,"nit:
+you want traceback here?
+
+Otherwise, this may be fine:
+```
+LOG.error(""%s: %s"", type(exc).__name__, exc)
+```"
+0d41c67d_fdae3808,1004604,openstack/freezer-api,api-ref/source/v2/clients-v2.inc,https://review.opendev.org/c/openstack/freezer-api/+/1004604/comment/0d41c67d_fdae3808/,client
+307129d2_050781a5,1004604,openstack/freezer-api,api-ref/source/v2/clients-v2.inc,https://review.opendev.org/c/openstack/freezer-api/+/1004604/comment/307129d2_050781a5/,let's use `uuid` here?
+80a4fe54_a510b320,1004604,openstack/freezer-api,api-ref/source/v2/clients-v2.inc,https://review.opendev.org/c/openstack/freezer-api/+/1004604/comment/80a4fe54_a510b320/,Done
+c678eaf6_e3d69653,1004604,openstack/freezer-api,api-ref/source/v2/clients-v2.inc,https://review.opendev.org/c/openstack/freezer-api/+/1004604/comment/c678eaf6_e3d69653/,Done
+37c1873b_f88494de,1004604,openstack/freezer-api,freezer_api/api/v2/clients.py,https://review.opendev.org/c/openstack/freezer-api/+/1004604/comment/37c1873b_f88494de/,Done
+aeccc12d_df07aa92,1006205,openstack/ironic-specs,specs/approved/bmc-enrollment.rst,https://review.opendev.org/c/openstack/ironic-specs/+/1006205/comment/aeccc12d_df07aa92/,So this is really specific. My use case uses OIDC. Any reason not to have some generic parameter settings like the BIOS.
+07c5cba3_9d7f4554,1006205,openstack/ironic-specs,specs/approved/bmc-enrollment.rst,https://review.opendev.org/c/openstack/ironic-specs/+/1006205/comment/07c5cba3_9d7f4554/,There is an action on the surface in redfish to do ldap config? Could you point us to this? Thanks!
+dec9652f_2b9d7dd8,1006205,openstack/ironic-specs,specs/approved/bmc-enrollment.rst,https://review.opendev.org/c/openstack/ironic-specs/+/1006205/comment/dec9652f_2b9d7dd8/,..I'm wondering how?
+335fd645_db921466,1006205,openstack/ironic-specs,specs/approved/bmc-enrollment.rst,https://review.opendev.org/c/openstack/ironic-specs/+/1006205/comment/335fd645_db921466/,update_account
+0ee68353_eb7df08c,1006205,openstack/ironic-specs,specs/approved/bmc-enrollment.rst,https://review.opendev.org/c/openstack/ironic-specs/+/1006205/comment/0ee68353_eb7df08c/,I guess we're including subnetmask and gateway in the copy
+085d5c6d_377152a0,1006205,openstack/ironic-specs,specs/approved/bmc-enrollment.rst,https://review.opendev.org/c/openstack/ironic-specs/+/1006205/comment/085d5c6d_377152a0/,"probably more an implementation detail, but @clean_step defaults requires_ramdisk to True, which would boot an agent just to change a BMC password, so we need to set that to False. The Ramdisk impact section already says these steps are out of band, and manual cleaning with disable_ramdisk skips any step that leaves the default."
+c6724d55_be073f27,1006205,openstack/ironic-specs,specs/approved/bmc-workflows.rst,https://review.opendev.org/c/openstack/ironic-specs/+/1006205/comment/c6724d55_be073f27/,"Even without rollback, what about something for retry behavior if interrupted somehow? E.g. try redfish_new_password if present, then previous, and then give up?"
+dc4e1926_4a7ee6a1,1006205,openstack/ironic-specs,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/ironic-specs/+/1006205/comment/dc4e1926_4a7ee6a1/,"Overall, I'm borderline +2 on this, but we have one misleading statement and we're creating an operational hurdle and potential failure risk through one safeguard we're trying to sneak in. I'm going to advocate to *not* try and guard the change against the redfish_address value because we're basically making a tool which can't be realistically used."
+7fa90843_5a0e84de,1006205,openstack/ironic-specs,specs/approved/bmc-workflows.rst,https://review.opendev.org/c/openstack/ironic-specs/+/1006205/comment/7fa90843_5a0e84de/,Was there an action to take here?
+9739eb12_bc03d2f3,1007018,starlingx/utilities,tools/collector/debian-scripts/collect,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/9739eb12_bc03d2f3/,Unclear why this check is needed ? Any user can use the --name option to name the collect regardless of it being a system controller or subcloud collect.
+08bfcb9e_2e2b89be,1007018,starlingx/utilities,/PATCHSET_LEVEL,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/08bfcb9e_2e2b89be/,Should put this in WorkFlow -1 for now. Don't want it to merge in the middle of a release transition.
+8543bcda_d32b69fd,1007018,starlingx/utilities,tools/collector/debian-scripts/collect_timeouts,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/8543bcda_d32b69fd/,"default client timeout is 60s ; normally longer timeouts are reserved for POST operations, rather than GET performed by collect.
+
+Comments in review suggest also grouping the commands into a utility so the group can be timeout, rather than individual overhead of timeout per command.  Though individually, 60s is more than sufficient since the client should timeout by then as well."
+65c052d4_e7871097,1007018,starlingx/utilities,tools/collector/debian-scripts/collect,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/65c052d4_e7871097/,I like the idea of simply using the lighter weight method (using platform.conf) to learn the DC role ? See my reply comment at the top of the file.
+ae9a0de7_f1ff4a94,1007018,starlingx/utilities,tools/collector/debian-scripts/collect,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/ae9a0de7_f1ff4a94/,"I think we have the same issue stated as a Bug in an above comment.
+
+Seems this failure handling being added is causing more dcmanager (system commands) to be run. If one command fails I suggest just printing an error and exiting. Possibly suggest the user manually log into the subcloud and run collect from there."
+81b201a7_48c68838,1007018,starlingx/utilities,tools/collector/debian-scripts/collect,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/81b201a7_48c68838/,Suggest using new unique code: FAIL_SYSTEM_CMD_TIMEOUT
+02da0519_c0351e85,1007018,starlingx/utilities,tools/collector/debian-scripts/collect_utils,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/02da0519_c0351e85/,I don't think this is needed.
+28972fee_a4a7b68c,1007018,starlingx/utilities,/COMMIT_MSG,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/28972fee_a4a7b68c/,"suggest something like: ""A collect has been seen to block indefinitely ..."""
+de540d14_f8845ded,1007018,starlingx/utilities,tools/collector/debian-scripts/collect_sysinv.sh,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/de540d14_f8845ded/,suggest removing this. Feels largely duplicate from above comment. Would require the writer to update both places for the numbers if new commands were added.
+055160b8_203949b4,1007018,starlingx/utilities,/COMMIT_MSG,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/055160b8_203949b4/,these words are not needed
+df2d74e5_1b7414d9,1007018,starlingx/utilities,/COMMIT_MSG,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/df2d74e5_1b7414d9/,use the new name
+b369fd80_c0875272,1007018,starlingx/utilities,/COMMIT_MSG,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/b369fd80_c0875272/,Is this still true based on the latest feedback to proceed on remote host or subcloud collect timeouts rather than exit. Don't fail the full collect for a remote collect timeout
+cb276bf4_79fb01d8,1007018,starlingx/utilities,tools/collector/debian-scripts/collect,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/cb276bf4_79fb01d8/,"Since this is the full inventory, which can be large for at-scale systems 9100+ hosts) I suggest doubling or possibly tripling this timeout in this case with a comment.
+
+Be interesting to see what John Kung thinks."
+093e28b5_816d6277,1007018,starlingx/utilities,tools/collector/debian-scripts/collect_sysinv.sh,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/093e28b5_816d6277/,"Xavier, Can you look into how the host light might be shared with the sysinv plugin ?"
+c74e042d_869e86fa,1007018,starlingx/utilities,tools/collector/debian-scripts/collect,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/c74e042d_869e86fa/,"it's not necessary to have a separate timeout as client timeout is about 60s, already large, for both"
+d9338493_29916f83,1007018,starlingx/utilities,tools/collector/debian-scripts/collect_sysinv.sh,https://review.opendev.org/c/starlingx/utilities/+/1007018/comment/d9338493_29916f83/,"Its ok if the hosts are not reachable. These commands are not making accesses to the hosts themselves, they are only querying the active controller's database for that host's config values"
+fefec958_023fe9c8,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/fefec958_023fe9c8/,"so this shoudl probly be its own small spec since it a generic improemtn that is unrelated to the core of this feature.
+
+as you know as well as i do cells and AZs are two completly ortoganal ways to slice a nova deployemtn.
+
+so i think adding a new microversion just for destination az in its won spec woudl make sesne also if we do add it i asked previous when we added it for unhslve that in the futre we add it for cold-migrate/resize if we add it for live migrate
+
+ideally with the same pining/unpinnng bevhiro as docuemtned in 
+https://specs.openstack.org/openstack/nova-specs/specs/zed/implemented/unshelve-to-host.html#proposed-change
+
+so that all our move operation are consitent."
+d0892b99_9072639e,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/d0892b99_9072639e/,"we also gate it behind a seperate pai rule that defautl to not allowing anyone including admins to use cross cell cold migrations / resize
+
+
+i think if we are to extend live migration to suprpot cross cell opertions we shoudl be adding a new policy rule for it and i think we shoudl be allowign it for `project-admin or service`
+
+if we are confident enough in the core mecahnics of cross cell resize to extend it to live migration i think we shoudl also promote it to genreal admin aviableity and allow service like watcher to leverage this by default.
+
+i have some more tought on that but if the goal is to reduce the feature delta between deployment choices i think its imporant to normalise the policy so the oepration is allowed by anyone or anything that can normally triger a live migration."
+fd87c2bf_c2f03027,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/fd87c2bf_c2f03027/,"im not really a fan of that.
+
+we cant consier the live migration to be complete until teh cell mapping are updated so why not just use the migrtion recored to know which cell its in and atomicly update it it when completing the migration
+
+i dont think we need to change the db for this, if we wanted too change the db for this i would prefer to model this more like the multiple port bindign in neutron where we have the concept of an active mapping and inactive
+
+we would relax the constrait on having only one mapping per isntance to only 1 active mapping per instance
+
+on migration finalisation we woudl either delete the inactive mapping (pointing at the destination cell) or activate it and delete the old mapping in single atopic write transaction.
+
+as with neutron we can have the condutor create the inactive mapping prior to calling the sourece node to start the migration after check_can_live_migrate_souce has returne true and before live_migrate is called on teh souce node.
+
+https://docs.openstack.org/nova/2025.1/reference/live-migration.html"
+bf513ec3_648ddc82,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/bf513ec3_648ddc82/,"While I agree this part could be split out from this spec to reduce the overall scope, I can also see that given this is version 0 of a brand new API, this parameter is just part of version 0."
+8e06ddbb_810a1ed1,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/8e06ddbb_810a1ed1/,This became apparent to me as I read through the spec 🙂 Not sure it needs to be renamed though.
+c0865b48_bd8dfe3d,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/c0865b48_bd8dfe3d/,"I'm honestly very reluctant from creating another API endpoint which would be a fork of another endpoint, which would mean that we would carry on *two* branches for live-migration, but if *at the same time* we call out os-liveMigrate as DEPRECATED, I think I'm OK with it.
+
+Time to bikeshed about the name ?"
+87e52289_acb27eb3,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/87e52289_acb27eb3/,"so just on 1, osc negociates the latest micorverion for nova if you dont sett anything now
+
+it has for a couple of release although our i think it came in bobcat so downstream it missed that change.
+
+so if we use the exsiting api it would opt everyone into the new semantics
+
+but just setting that asisde for the moment on the osc side even if its a new api endpoint we can just teach it to use it preferencally as addign that endpoint will need a microverion bump regardless so we have the means to push folks to the behvior we like either way.
+
+what i dont wnat to have to do is make the endpoitn we call configurable in watcher as something that watcher or the oeperator need to care about.
+
+so if watcher or horizon can unconditonly call the new api (modulo bugs) that mostly ok with me.
+
+we effectivly are using 2.34 sematics already we actully pin the minversion we use in watcher to 2.56 and max to 2.96, because we were using python-novaclient
+but we can remove that now that we moved ot the sdk, that was just the pin in ci not the code, the code does depend on and enfoce 2.56 however.
+
+2.56 is 
+
+```
+Updates the POST request body for the migrate action to include the optional host string field defaulted to null. If host is set the migrate action verifies the provided host with the nova scheduler and uses it as the destination for the migration.
+```
+which is basiclaly queens era nova.
+
+i have not checked horizon but i would expect it to use something contemporary or newer then that."
+27f9602d_8784305d,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/27f9602d_8784305d/,femtonit: why does my brain wants to write migrated to instead of migrated with?
+1e9bb8ac_6194d972,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/1e9bb8ac_6194d972/,"femtonit: that ""and"" there confuses me. Is this what you mean?:
+
+the conductor will be responsible for collecting information from the compute nodes (the check phases) as it can talk to both."
+78bd4a1f_04330c40,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/78bd4a1f_04330c40/,"+1 on stating libvirt-libvirt network connectivity as a requirement but do nothing else than error handling (as today). If somebody raises the ""but network isolation"" card, then we can point at site to site vpn (as Sean mentioned) or any fancy dynamic pinhole firewall implementation in telco :)"
+ecbb5108_006b37bc,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/ecbb5108_006b37bc/,"is there an issue with doc formatting? I don't see this subtitle or any other in the Proposed Change section in the html doc 
+
+https://e5b34c37098a9ff04ce7-c2c178731190b96d718ae1e4710dfab3.ssl.cf5.rackcdn.com/openstack/3826b504b07449a0b6206fc86808f069/docs/specs/2027.1/approved/cross-cell-live-migration.html#proposed-change"
+a5d8ca1a_068d9a8d,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/a5d8ca1a_068d9a8d/,"in general i am not ok with introducing it unless its production ready with 100% parity with the exciting api as of the most recent change that altered live migratoin semantics.
+
+if its not ready this cycle why woudl we merge the api change.
+we do not supprot experimatl api in nova today and removed api exstions so this would not really feel compatible with how wever have been evolving the api.
+
+some service like manila i believe do have experimental apis but with my watcher hat on i woudl not support using an experimental api adn i doubt horizon or heat woudl want to do that either.
+
+
+we technically have the ablity to declare an edpoint as experimental in keystoen
+
+https://opendev.org/openstack/api-sig/src/branch/master/guidelines/discoverability.rst?display=source#L288
+
+but to do that we would need to start a new nova v4 or v3 api not just this one action/route.
+
+if we wanted to start a v3/4 api taking the latest sematiocs of the current 2.104 microversion  i woudl be ok with that but i dont like this half mesure."
+2215db6c_fa65e393,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/2215db6c_fa65e393/,"we do not need any api change to supprot cross cell live migration
+
+that does nto need to be visable at the api level at all and in fact we curenly have an unwitten rule that tcells shoudl never be expsed at the api.
+
+as such i would see a cells specific mivration api woudl directly go againce that."
+e9fe1010_2951f2fb,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/e9fe1010_2951f2fb/,yes that is why i asked for the addtion of teh AZ filed to be in its own spec and done seperatly first but if we have a v2 api then i woudl obviously want that to be incldued form day 0.
+c6055f47_e4f697bb,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/c6055f47_e4f697bb/,"I'm fine with this wording, which clearly states that we will eventually deprecate the legacy API endpoint. Let's defer at implementation stage how we communicate it (one open thought is that it could be reflected on the API docs at least)"
+aff78aac_ff68d75b,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/aff78aac_ff68d75b/,+100
+a3703331_ee1a3211,1008081,openstack/nova-specs,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/a3703331_ee1a3211/,PS
+879093a6_a16e4bb6,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/879093a6_a16e4bb6/,"admin may be but driect api access is not the only way this is perceived to be used
+
+for better or worse outsdie fo teh nova and tempst core team very few people actuly knwo how to use microverion properly. i.e. that software system shoudl use the epxpclity microverion they desire to get the bevhior they expect when talkign to the api.
+
+heat, watcher and horizon i belview all use a single microverion for every call to nova.
+
+so there is no possibelity to choose if you get teh old or new semantics. on a per request basis its a hard cut over to the old or new api semantics.
+
+while we could and will eventully fix that in watcher i do not want to expose this choice to end user even admin in horizon or watchre.
+
+that is why im so instentn that if we have the v2 api it must be production ready for all v1 usescase because the choice for heat,horzon and watcher will be use one of v1 or v2 that it.
+
+by the way im fine wiht haveing a RPC/object level flag and new methods to carry if we want the old or new code path or other internal chagnes so that we can keep the old path fucntional internally but what i do not want to see is that exposed to an admin via a microverson or new api endpoint.
+
+i stongly belive that we shoudl be deiciend the code path we take in the condugre based on the configre policy, existing api veriosn/parmanters and source/destination hosts.
+
+in its current state if we have either a new microverson or api which need a new micrvion anyway we will have to make watcehr use 2.105 for every api call to nova
+same in heat.
+
+this is one of the reason i really realy dont want to have any api change reqruied to opt into or out of the new flow
+
+https://github.com/openstack/watcher/blob/master/watcher/conf/nova.py#L96-L110
+
+we have started to unpick that in watcher and i was talking to stephen about posisble levgeraging the sdk to help with that but sayign the caller of the service should now is very problematic.
+
+heat has also made some progress here. ti still uses the max verion by default limived via its cofnig
+
+https://opendev.org/openstack/heat/src/commit/1a8e5dabf30b0b0ce56d1310701d49ffefaa42db/heat/engine/clients/microversion_mixin.py#L22-L34
+
+https://opendev.org/openstack/heat/src/commit/1a8e5dabf30b0b0ce56d1310701d49ffefaa42db/heat/engine/resources/openstack/nova/keypair.py#L157-L161
+
+so im find with add a live_migrate_v2 rpc method.
+leaking that to the rest api much less so"
+ac8abb06_8f5526cd,1008081,openstack/nova-specs,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/ac8abb06_8f5526cd/,I responded in some of the threads will continue adding my responses later...
+e551df26_2deed3cd,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/e551df26_2deed3cd/,"i think that is an argument to not accpte the impletion until we are sure that risk is not presence.
+
+any argumetn based on ""we dont think this is safe to use"" to me is a reason to not accpte the proposl for this cycle.
+
+if we need to have a way for the implementation to be selected i do not think that should be exposed at the API, that would be more appropriate to expose vai a config opiton.
+
+This is not the same as the console API or the certificate/file injection cases.
+file injection was a sub parmatier of the server create not a separate  api endpoint and it was a featrue that only some virt driver supproted.
+
+the console api is still a pain point for our operators and users
+the fact you have to know what console type that a admin choose to supprot to use it is a failure of desing
+
+it shoudl have just been a single server action to get the servier consoles connection info like  os-getConsoleOutput is."
+7016303d_2d37336d,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/7016303d_2d37336d/,"ideally we woudl do this before the rest of this work not after.
+i do see this and the intoduction of the new policy rules to prevent admins form delting allcoations with the `MIGRATION` type as an impornat safey mechanisum that we shoudl land in the same cycle ideally before we buidl on top of it.
+
+im not really happy with merging this code without that in place so its an indepented effor tbut i diagree that is not a direct depency.
+
+we could also address my main objection to useing placmenet allcoation to orhstrat nova internal state machine by making the deletion of all allocation require the service role by default but im not sure if that is a bigger change.
+
+my suggestion to start seting consumer types was so we coudl make the plocy chagne more targets to only migrations since that was the operation that need protecting."
+93ce6181_dca09701,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/93ce6181_dca09701/,"> > im not ok with adding AZ to live migration without adding it to cold migrate in the same microverions.
+> 
+> Sorry this will not fly for me. If we cannot do iterative development and limit the scope of the spec then I'm pretty sure this will not be done at all as we will simply alienate our developer base by asking too much from them. Why we need everything in a single step? Is this some kind of gatekeeping?
+
+Yeah, these seem like separate (if related) efforts. API microversions allow us to tackle this separately.
+
+I do still think the `dest_` prefix is superfluous though (I've discussed that with Dan already in another thread)."
+7b3793fe_161a6d10,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/7b3793fe_161a6d10/,"config-driven APIs are not good, which is hard for users(admin) to switch between.
+
+From the console API example, I mean to say that we have done such API design (introducing a new API for the same operation) for other reasons, and here the reason might be different, but it follows an acceptable pattern. When I say 'acceptable', I am confident that it is acceptable by users also (because I have not seen any bug about why you introduced a new API for the console and deprecated the old one).
+
+Thinking from the admin perspective also, to gain the cross-cell migration, I do not think they want to take risk of breaking their current live migration. Going with safest path is smart design even that is not best."
+26d18bc6_5b016a64,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/26d18bc6_5b016a64/,"Tried to capture things in a follow-up:
+
+https://review.opendev.org/c/openstack/nova-specs/+/1013025"
+d9b20d30_e6c423de,1008081,openstack/nova-specs,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/d9b20d30_e6c423de/,"FWIW, given there is a very large discussion, I will just provide a summary for PS3 by reproviding my +1 for the existing proposal.
+
+ * I'm OK with a new API action as it will propose some experimental feature branch until we can deprecate the legacy API action
+ * I don't want support for floating-AZ move operation as a dependency before this spec as I personally believe this new API action is more important first for testing
+ * I like the idea to continue to have support for the existing legacy API action"
+d44b4866_83621ea1,1008081,openstack/nova-specs,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/d44b4866_83621ea1/,"We had a discussion among nova-core about this yesterday evening. We didn't reach a consensus on a direction for this. I share Sean’s view that the strong feedback suggests we might need further refinement. However, I also acknowledge that I am in the minority here. As such, I'm sticking a -1 down but won't block this. We have majority in favour and I’m personally comfortable with moving forward on that basis."
+c8c44c98_2804ec96,1008081,openstack/nova-specs,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/c8c44c98_2804ec96/,"Thanks all for the nova-core discussion yesterday. I will add my vote to express my support on the general direction.
+
+In my mind and given my acquaintance with quotas, this endeavor has some parallels with unified limits where we were targeting total replacement of a major component in the codebase, except live migration is another order or magnitude or two. Unified limits was developed side-by-side with a borderline experimental initial status (the config option literally used the word ""experimental"" in that case).
+
+I think this effort needs similar treatment. And it is a bit different in that we should not go with a config option in this case because we need to have both paths available at the same time. Instead, we present a new API action.
+
+I think the points about API versioning are valid if I think about the picture in the strictest way ... but with this I think there is a major tradeoff to consider with regard to operability. I think we really don't want to paint ourselves into any corners on this and I think drawing a line with a microversion or major version is too risky vs what is potentially gained by doing so.
+
+I would prefer for us to give ourselves wiggle room here to course correct if needed. And as I have mentioned before, as an admin-only API I have confidence in API users to be able to navigate the major leap we would be making with a new live migration design."
+e2edf9c9_960a67de,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/e2edf9c9_960a67de/,I'll resolve this thread as we have https://review.opendev.org/c/openstack/nova/+/1012083 Please reopen it if you think I'm wrong.
+bc3ff41f_e17c9b85,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/bc3ff41f_e17c9b85/,we'll discuss about how to make sure that both of the compute nodes abort the migration and delete their instances within the etherpad https://etherpad.opendev.org/p/nova-cclm
+d418741e_b9b0e749,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/d418741e_b9b0e749/,++
+766f21d5_70d4e7a5,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/766f21d5_70d4e7a5/,I'm wondering what happens with the action/events that are created on the dest cell DB during the migration when the migration is aborted / failed? Will we backfill the source records based on the dest records? Probably not possible as the dest will hard delete them. Also we cannot actively copy them to both DB as some of them is created on the compute level. The conductor level events can be recorded to both DB the compute level ones are lost and we should document that at the end.
+38e8b0ae_60ce9940,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/38e8b0ae_60ce9940/,"femtonit: ""...by a separate API request.""
+(only fix it if you need to respin for other reasons)"
+4304fe51_bb8b2239,1008081,openstack/nova-specs,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/4304fe51_bb8b2239/,Looks OK to me. The remaining comments from me are editorial that can be handled in a followup if agreed. Also I see that the discussion from the videocalls this week are reflected in the spec. So I'm +2 now.
+da00b881_3ae31e20,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/da00b881_3ae31e20/,"i tried to explain my prefered approch of using an internal-events api in the ptg and in other comments.
+
+istill think that woudl be better then the current direction of the spec however we agreed that seicne its possible to evolve away form using placement as a sginaling mechnime we can expore that in in future cycles.
+
+given that i will resolve this however i dont see my prefered http api alternitive recoreded in the spec so i may write a followup patch to capture that."
+a7554ba6_c182b629,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/a7554ba6_c182b629/,"resolving this,
+the spec now makes it clear that we will preserve both paths for an unspecfied period and then evenrtully converge to the new impeleiont, with a api driven way to opt in to the new flow."
+02391009_e10351b8,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/02391009_e10351b8/,"this thread has wantered across a few topics startingon from my assertion that i think the drawback outweight the benifits when you condier the clinet and testing impact of needing to duplicate all the tempsts tests and cleint integration but with the stipulation that any feature we add the the old path in the furue must be added to the new action at the same time i can live with this until we reconverge on a single flow. as such ill resolve this thread, ill leave a note on the action name specificly wehre relevent."
+3c606dba_ff9f39a3,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/3c606dba_ff9f39a3/,"a refinment based on stephen's feed back that i made in my az move opertaion spec
+
+is i made host and az a optional mutally exlcisve group
+
+i alos made host optional isntead of having the specify it explcity as host=null to opt into the schduler choosing.
+
+i think both woudl be an impovment ot detail here.
+
+idelay with the mew api microverion you coudl just pass 
+```
+{""liveMigrate"":{}}
+```
+and have that be a vaild requerst where the schuler woudl select the host isntead of requiring
+```
+{""liveMigrate"":{
+   host: null
+}}
+```
+
+our schema and existing api bevhiro forced you to pass 
+'block_migration', 'disk_over_commit', 'host' even before we added the openapi schema validation as these were never optional fields
+ 
+https://github.com/openstack/nova/blob/master/nova/api/openstack/compute/schemas/migrate_server.py#L38-L54
+
+i am fixing that in my spec https://review.opendev.org/c/openstack/nova-specs/+/1013094 so we can handel the details ther eif you like but the nova and openstack clinet hide the fact that they hade to pass host:null and block_migration:""auto"" ectra for you."
+3e0e01c9_4d997b00,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/3e0e01c9_4d997b00/,"that was my understadning, currently we wait on the souce and explcity skip waitng when we plug on the dest in pre live mgirate
+
+this is changign the flow so that we wait on teh destination i belve and stop wating on the souce
+
+that can be singled usign the existign field we ahve for that in teh migrate data object.
+
+not we dont wait when pluging the vifs on the dest becuase fo the existign routing but if they are now mirrored we shoudl fix htat.
+
+
+all of this will now be moved before teh inital call to the souce node to start the live migation (the call to the compute manger for live migration) as a side effect of moving the pre-live migration validation on the dest to be run by the conductor
+
+
+if you use the old live migration fow sicne the mirrorign is goign to alwasy be done we will recive unexpect events on the destioant but we already handel and log that in the comptue agent so that shoudl not break anything.
+
+
+that ambiguitiy however is why i had prevsioulsy ask for a sequence diagream or phases to be added to this spec so that its clear when each of these changes take effect vs the current flow we are famialr with."
+7e75166c_77688274,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/7e75166c_77688274/,"as a general comment this sdpec still defer detail ike this that shoudl be defiend in the spec concreately as somethign to figure out later.
+
+that is not how specs should be written in general so it would've been better to dro pthis and just commit to `old_cell_id`
+
+
+this causes ambiguriton for now reason and a change that impact the db schema si not one that shoudl only be deceied in the implementation review.
+
+this spec shoudl not only name the filed but also its type as we do in other spec that have db changes."
+5d632220_125281f4,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/5d632220_125281f4/,++
+7af78b9c_accaa554,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/7af78b9c_accaa554/,"my initial inclination was to make allocation creation post and put always require the service role, failing that we would do the same but only when the consume type is set to a non default/empty value.
+
+anyway i agree that just tracking what the consumer is is a masive leap forward just that my orgional suggestion was to add a polcy rule for create update adn delete of allcoation and apply it to the allction endpoint including swaping allcotion and also to reshape."
+01d86a98_84594dbb,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/01d86a98_84594dbb/,"the lattr 2 should proably be a 409 conflict becasue it not that the request is invlid it because the reqest is invalid do to the curernt state of the vm,host,az combineition.
+
+a 400 or 404 is more correct then a 409 for non existent az or host but i woudl favor 400 as we do not wnat to confuse that with the instance does not exist"
+111547e2_cc176862,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/111547e2_cc176862/,"I agree last is a 409, the request can be valid but you need to remove the pin first.
+The second to last 400 as a grey area as it is not the server state that is creating the conflict but the host state (i.e being in the AZ) that can still change later, making the same request valid. Given the cclm operation is admin only as adding a host to an AZ, I can accept 409 for this as well.
+
+What does the legacy live migration returns in this case? We might only want to deviate from that with a good reason, like fixing a misunderstanding."
+cc26b493_0dcab5d2,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/cc26b493_0dcab5d2/,I consider the placement impact as something we do eventually and that will need a separate placement spec anyhow.
+9c245b10_e4e34a8f,1008081,openstack/nova-specs,specs/2027.1/approved/cross-cell-live-migration.rst,https://review.opendev.org/c/openstack/nova-specs/+/1008081/comment/9c245b10_e4e34a8f/,"yeah what we learn during the implementation effecting the the content of the spec we add that to the spec later. We did that many times like in the PCI in Placement spec. 
+
+I suggest to have the discovered / known limitations eventually listed as we go in our reference doc. e.g. here https://docs.openstack.org/nova/latest/admin/live-migration-usage.html or in a similar doc created for cclm. I think the spec does not need to carry known limitations that would be a duplicate."
+3080a1ed_df783241,1008785,starlingx/update,software/upgrade-scripts/205-scst-iscsi-gateway-teardown.py,https://review.opendev.org/c/starlingx/update/+/1008785/comment/3080a1ed_df783241/,"since these changes are part of newly introduced 205- script that has not yet been merged, consider squashing this with https://review.opendev.org/c/starlingx/update/+/1006911/8/software/upgrade-scripts/205-scst-iscsi-gateway-teardown.py"
+c8453435_95831568,1009463,openstack/charm-magnum,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/charm-magnum/+/1009463/comment/c8453435_95831568/,missing func test results
+b143d96f_2aa0edec,1010211,openstack/os-ken,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/os-ken/+/1010211/comment/b143d96f_2aa0edec/,"if I read it correctly the neutron usage is not affected.
+Wouldnt it be good to cover the import in a try/except block so to print a meaningful warning instead of an importError?
+I am not a distro guy, does this affect the life of the ones who pull in os-ken from deb or rpm?"
+5a7aa718_1707f109,1010778,zuul/zuul,zuul/lib/re2util.py,https://review.opendev.org/c/zuul/zuul/+/1010778/comment/5a7aa718_1707f109/,Done
+8973c1d9_478030dd,1012696,openstack/watcher-specs,specs/2027.1/approved/update-goals-and-strategies-in-place.rst,https://review.opendev.org/c/openstack/watcher-specs/+/1012696/comment/8973c1d9_478030dd/,"I think that we can better define this:
+1. if the parameters change is additive only, it will require at least a default value to be set. No migration hook is required, but a version bump is.
+2. if the parameters change is not backward compatible, a migration hook must be provided.
+
+is that it?"
+23b21eb9_3b8c4c67,1012696,openstack/watcher-specs,specs/2027.1/approved/update-goals-and-strategies-in-place.rst,https://review.opendev.org/c/openstack/watcher-specs/+/1012696/comment/23b21eb9_3b8c4c67/,"I would say that we need to think about Audit Scope too, something that is more likely to be changed."
+86f11082_741fbc1f,1012696,openstack/watcher-specs,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/watcher-specs/+/1012696/comment/86f11082_741fbc1f/,"I think that I agree with the general approach. Not sure about the migration process in the end, if we have a more detailed proposal on how to implement it."
+80778b33_0c4634ef,1012696,openstack/watcher-specs,specs/2027.1/approved/update-goals-and-strategies-in-place.rst,https://review.opendev.org/c/openstack/watcher-specs/+/1012696/comment/80778b33_0c4634ef/,Makes sense to have a workable example? like Dummy strategy where we rename a field?
+302538c5_7e064dda,1012696,openstack/watcher-specs,specs/2027.1/approved/update-goals-and-strategies-in-place.rst,https://review.opendev.org/c/openstack/watcher-specs/+/1012696/comment/302538c5_7e064dda/,"Right, but we have the ""scope"" saved as an Audit attribute. If the scope is changed in a non-backward way, it would break continuous audits, no? So I believe tha is not cancelled by a mistake, but it shuold be too.
+We may want to add at least a test that don't allow that to happen while we don't propose an similar upgrade approach for it. Until there we only propose backward compatible updates to it.
+We should be able to include a continuous audit + scope test with grenade, to check if it continues to run."
+f8cf9929_4ddaec02,1012696,openstack/watcher-specs,specs/2027.1/approved/update-goals-and-strategies-in-place.rst,https://review.opendev.org/c/openstack/watcher-specs/+/1012696/comment/f8cf9929_4ddaec02/,Acknowledged
+7dde3736_732b27b0,1012696,openstack/watcher-specs,specs/2027.1/approved/update-goals-and-strategies-in-place.rst,https://review.opendev.org/c/openstack/watcher-specs/+/1012696/comment/7dde3736_732b27b0/,"https://docs.openstack.org/api-ref/resource-optimization/#update-audit
+
+PATHCH is used for cance and for genral updates
+
+so you will do the version update and parmter defaultign on cancel as well right.
+
+https://docs.openstack.org/api-ref/resource-optimization/#cancel-audit"
+db7b8233_d2f9d088,1012696,openstack/watcher-specs,specs/2027.1/approved/update-goals-and-strategies-in-place.rst,https://review.opendev.org/c/openstack/watcher-specs/+/1012696/comment/db7b8233_d2f9d088/,"yep i think this is correct but its also impoant to note our supprot bouanday end at teh in tree strategies.
+
+for out of tree stragies its the authors responsiblivty to ensure correct functionalty on upgrade.
+
+the only contract we have with out of tree plugins fo any kind is that when we amke an internal change that shoudl affeft them we shoudl include a upgrade release note but we do not guarentee we wont break them on any release.
+
+so this is a good plance. if we can detect its incompatiable then we fail safe"
+ef0ebaca_b2a4ba73,1012696,openstack/watcher-specs,specs/2027.1/approved/update-goals-and-strategies-in-place.rst,https://review.opendev.org/c/openstack/watcher-specs/+/1012696/comment/ef0ebaca_b2a4ba73/,"The spec stores a reserved `strategy_version` key inside the audit `parameters` JSON that is returned to API consumers, while the parameter validation rejects any POST or PATCH whose `parameters` contains that key. After this change, the `parameters` object returned by GET /v1/audits/<uuid> is therefore not valid as the `parameters` value of a subsequent parameters PATCH, so clients that GET an audit, modify `parameters`, and PATCH it back receive validation errors. The spec acknowledges the rejection in REST API Impact, but the no-microversion rationale (lines 283-285) reasons only that the new fields 'do not actually provide any functionality to the user other than viewing the versions', ignoring the request round-trip; the Testing section likewise claims the reserved key is 'the only API-visible change'.
+
+**Severity**: WARNING | **Confidence**: 0.8
+
+**Impact**: Clients using the common read-modify-write pattern on audit `parameters` start receiving validation errors after upgrading, with no microversion to preserve the old contract, and the failure is confusing because the data the API itself returned is rejected as input. The change also under-documents the API-visible surface in Testing, weakening the stated justification for skipping tempest coverage.
+
+**Suggestion**:
+Smallest safe fix: have the audits API accept and silently strip the reserved `strategy_version` key on input (integrity is still preserved because any user-supplied value is ignored), or reject only when the supplied marker differs from the stored or current strategy version. Alternatively, keep the strict rejection but explicitly justify the breaking request contract and gate the new response field behind a microversion, and correct the Testing section's 'only API-visible change' claim."
+ed8d7377_90ed3a0a,1012696,openstack/watcher-specs,specs/2027.1/approved/update-goals-and-strategies-in-place.rst,https://review.opendev.org/c/openstack/watcher-specs/+/1012696/comment/ed8d7377_90ed3a0a/,"nit, use ``note::`` instead:
+
+```suggestion
+.. note::
+   Correct functionality of out-of-tree strategies across upgrades is
+   the responsibility of the strategy authors. An upgrade release note will be
+   added as part of this spec to document the expected behavior and required
+   changes. Correct functionality of out-of-tree strategies is not guaranteed.
+```"
+159bcc55_1ed3b7f5,1012696,openstack/watcher-specs,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/watcher-specs/+/1012696/comment/159bcc55_1ed3b7f5/,Thanks for the new updates
+bce4644a_c49982d3,1012696,openstack/watcher-specs,specs/2027.1/approved/update-goals-and-strategies-in-place.rst,https://review.opendev.org/c/openstack/watcher-specs/+/1012696/comment/bce4644a_c49982d3/,"+1
+
+we shoudl use the actull rst note fucntioantly"
+2043d438_511aa2c7,1012696,openstack/watcher-specs,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/watcher-specs/+/1012696/comment/2043d438_511aa2c7/,"i think this is ok to proceedd with ill leave the +w ot joan incase they ahave any other feedback
+
+if you feel like resping fo rdogs nit
+take my impliced +2 and feel free to proceed."
+bcf1fc0c_edb4f084,1013507,openstack/neutron,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/neutron/+/1013507/comment/bcf1fc0c_edb4f084/,thanks
+9573b2f6_1e5daa4b,1013507,openstack/neutron,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/neutron/+/1013507/comment/9573b2f6_1e5daa4b/,have you open a bug somewhere?
+32258864_a40ad6ca,1013987,openstack/neutron,releasenotes/notes/bug-2172877-ovn-sync-locked-9285aab03abc707c.yaml,https://review.opendev.org/c/openstack/neutron/+/1013987/comment/32258864_a40ad6ca/,s/to the
+54c8dc03_8cdddf85,1014016,starlingx/openstack-armada-app,python3-k8sapp-openstack/k8sapp_openstack/k8sapp_openstack/common/constants.py,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014016/comment/54c8dc03_8cdddf85/,"Adding an unit to the variable name makes it more readable, like MASAKARI_API_READY_TIMEOUT_SECS, same with the next one"
+eb470ff3_b21fdbe5,1014016,starlingx/openstack-armada-app,python3-k8sapp-openstack/k8sapp_openstack/k8sapp_openstack/utils.py,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014016/comment/eb470ff3_b21fdbe5/,"We have a mix of f"""" string style and % style logging formats all over the change. Suggest sticking to one of them for consistency"
+a504c5c3_f4f4891f,1014016,starlingx/openstack-armada-app,python3-k8sapp-openstack/k8sapp_openstack/k8sapp_openstack/utils.py,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014016/comment/a504c5c3_f4f4891f/,It'd be nice to see the existing hosts in the log at DEBUG level here.
+05c43cb1_cf2d0c57,1014016,starlingx/openstack-armada-app,python3-k8sapp-openstack/k8sapp_openstack/k8sapp_openstack/lifecycle/lifecycle_openstack.py,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014016/comment/05c43cb1_cf2d0c57/,Thanks for the explanation.
+fe13051f_10a50243,1014016,starlingx/openstack-armada-app,python3-k8sapp-openstack/k8sapp_openstack/k8sapp_openstack/utils.py,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014016/comment/fe13051f_10a50243/,Please see my comment at line 4657.
+4244058f_1151841e,1014016,starlingx/openstack-armada-app,python3-k8sapp-openstack/k8sapp_openstack/k8sapp_openstack/utils.py,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014016/comment/4244058f_1151841e/,Acknowledged
+9108cc9a_90a8b94e,1014016,starlingx/openstack-armada-app,python3-k8sapp-openstack/k8sapp_openstack/k8sapp_openstack/common/constants.py,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014016/comment/9108cc9a_90a8b94e/,Acknowledged
+9f73fad0_fc55591e,1014016,starlingx/openstack-armada-app,python3-k8sapp-openstack/k8sapp_openstack/k8sapp_openstack/tests/lifecycle/test_lifecycle_openstack.py,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014016/comment/9f73fad0_fc55591e/,"Tests for the reconcile call exist for post_apply_manifest but not for post_apply (called only when APP_APPLIED is true, and an exception must not fail the apply). Please add them, and patch the reconcile in the existing post_apply tests (e.g. test_post_apply_prunes_on_success) to keep them isolated."
+c56313ef_31c5251d,1014016,starlingx/openstack-armada-app,upstream/helm-charts/openstack-helm/debian/trixie/deb_folder/patches/0077-Add-a-bootstrap-Job-to-the-Masakari-chart.patch,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014016/comment/c56313ef_31c5251d/,"Hosts are plain names, so reserved, type and control_attributes can't be set per host, and reserved_host / rh_priority can't be configured through overrides. Please accept either a name or a dict (name, reserved, type, control_attributes); openstack segment host create already has --reserved."
+0c360615_56b4d113,1014016,starlingx/openstack-armada-app,upstream/helm-charts/openstack-helm/debian/trixie/deb_folder/patches/0079-Add-a-bootstrap-Job-to-the-Masakari-chart.patch,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014016/comment/0c360615_56b4d113/,"For the upstream change, default this to quay.io/airshipit/openstack-client:2026.2-ubuntu_resolute, the tag the other charts' bootstrap Jobs and masakari's own ks/db jobs use on master. 
+
+P.s.: I checked that this image (and 2025.1-ubuntu_noble, python-masakariclient 8.6.0) has python-masakariclient and the openstack segment commands."
+bd7bb9a5_905742c5,1014016,starlingx/openstack-armada-app,upstream/helm-charts/openstack-helm/debian/trixie/deb_folder/patches/0077-Add-a-bootstrap-Job-to-the-Masakari-chart.patch,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014016/comment/bd7bb9a5_905742c5/,"Masakari host names are unique across all segments (UniqueConstraint name+deleted on hosts). With several segments, each one creates hosts before removing unlisted ones, and range walks segments in key order. So moving a host to a segment with an earlier key fails the create with 409, and set -e fails the Job and the release.
+
+Please do two passes: remove unlisted hosts from all segments first, then create the missing ones."
+9d3db0a8_a1c3a16c,1014016,starlingx/openstack-armada-app,/COMMIT_MSG,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014016/comment/9d3db0a8_a1c3a16c/,"12 of the 30 upstream bootstrap Jobs use this hook, and heat isn't the main reference. Please cite nova/neutron/glance too. The hook is what makes the Job re-run on every release upgrade, which is why masakari needs it."
+c46f1097_ba1d0e99,1014016,starlingx/openstack-armada-app,upstream/helm-charts/openstack-helm/debian/trixie/deb_folder/patches/0077-Add-a-bootstrap-Job-to-the-Masakari-chart.patch,https://review.opendev.org/c/starlingx/openstack-armada-app/+/1014016/comment/c46f1097_ba1d0e99/,Duplicated by comment posted after rebase on 0079
+93025c5e_a3af39a8,1014200,openstack/releases,deliverables/hibiscus/cloudkitty-tempest-plugin.yaml,https://review.opendev.org/c/openstack/releases/+/1014200/comment/93025c5e_a3af39a8/,this is also tagged as 2025.1-last as there haven't been merged any patches since. ✅
+e971fc89_ec524502,1014858,openstack/charm-nova-compute,templates/zed/nova.conf,https://review.opendev.org/c/openstack/charm-nova-compute/+/1014858/comment/e971fc89_ec524502/,"this config option has been available since Stein, is there a reason for implementing this for `>=zed`? - https://docs.openstack.org/releasenotes/nova/stein.html#release-notes-19-3-0-stein-eol-bug-fixes"
+a48b1a1a_54d78941,1014858,openstack/charm-nova-compute,templates/zed/nova.conf,https://review.opendev.org/c/openstack/charm-nova-compute/+/1014858/comment/a48b1a1a_54d78941/,fyi i dont think that revert i necessary anymore since a followup patch modified it already. ive asked the owner to abandon it.
+fb137aad149e92093739e1dfdee79e69982971c9,1015252,wandertracks/wandertracks,message,https://review.opendev.org/c/wandertracks/wandertracks/+/1015252#message-fb137aad149e92093739e1dfdee79e69982971c9,"The shared metadata helper preserves the existing single-track permission checks, inheritance, and side effects, while the bulk handler validates the patch and resolves the capped selection before writing. The trip-date batching is nestable and flushes on failure, and the tests cover partial results, selection parity, conflicts, permissions, and deduplicated rebuilds. I found no blocking issues in the source review. Tests were not run locally; execution is left to Zuul."
+30d32e35731c08cb7b69a74a1e18b0709a2ac5b3,1015268,wandertracks/wandertracks-web,message,https://review.opendev.org/c/wandertracks/wandertracks-web/+/1015268#message-30d32e35731c08cb7b69a74a1e18b0709a2ac5b3,"PS2 addresses my previous bounds concern: open airport endpoints now contribute independently of home-marker suppression, and the added regression covers a trip with an unrelated recording. The None/Automatic distinction, per-traveller controls, and open-origin flight handling look consistent. No further blocking issues found in source review. Tests were not run locally."
+ac60d3ee4a608136f416e1d8779636817a0c1fe1,1016103,inaugust/inaugust.com,message,https://review.opendev.org/c/inaugust/inaugust.com/+/1016103#message-ac60d3ee4a608136f416e1d8779636817a0c1fe1,"PS3 adds the required blank line before the nested cost breakdown list, making the reStructuredText nesting explicit. The rest is unchanged from the reviewed PS2; no blocking issues found. Build validation remains with Zuul."
+712dd052_bcb7b53f,1016341,starlingx/docs,doc/source/system_configuration/kubernetes/convert-a-gnss-only-configuration-to-hybrid-timing-811541396655.rst,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/712dd052_bcb7b53f/,"Could help add following? Thanks.
+
+.. note::
+
+   It is strongly recommended that you delete all existing |PTP| instances and
+   configure hybrid timing from the beginning, as described in
+   :ref:`Configure Hybrid Timing <configure-hybrid-timing-8692ad5d1aa4>`. To
+   delete the existing configuration, see
+   :ref:`Remove PTP Configurations <remove-ptp-configurations-4885c027dfa5>`.
+   This procedure is provided as an alternative for users who need the
+   flexibility of keeping their existing configuration."
+4841987e_ab471c42,1016341,starlingx/docs,/PATCHSET_LEVEL,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/4841987e_ab471c42/,.
+3b07635e_ad210330,1016341,starlingx/docs,doc/source/system_configuration/kubernetes/hybrid-timing-failover-behavior-4dd9b1d35f51.rst,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/3b07635e_ad210330/,nit: make this generic
+6fa38b6a_930ec0be,1016341,starlingx/docs,doc/source/system_configuration/kubernetes/configure-hybrid-timing-8692ad5d1aa4.rst,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/6fa38b6a_930ec0be/,|UUID|
+70d2a96f_0fe4dc8c,1016341,starlingx/docs,doc/source/system_configuration/kubernetes/configure-hybrid-timing-8692ad5d1aa4.rst,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/70d2a96f_0fe4dc8c/,Add some context here...
+271d7001_8381c2f2,1016341,starlingx/docs,doc/source/system_configuration/kubernetes/configure-hybrid-timing-8692ad5d1aa4.rst,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/271d7001_8381c2f2/,Are we adding Deployment Manager here or this is ds only....
+151343b5_e691b7e4,1016341,starlingx/docs,doc/source/system_configuration/kubernetes/configure-hybrid-timing-8692ad5d1aa4.rst,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/151343b5_e691b7e4/,this key....??
+b80eaf25_737c7dcf,1016341,starlingx/docs,doc/source/system_configuration/kubernetes/configure-hybrid-timing-8692ad5d1aa4.rst,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/b80eaf25_737c7dcf/,Verify the Configuration...
+b5128275_5e358792,1016341,starlingx/docs,doc/source/system_configuration/kubernetes/configure-hybrid-timing-8692ad5d1aa4.rst,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/b5128275_5e358792/,Is this required in brackets?
+01369da2_82467bd8,1016341,starlingx/docs,doc/source/system_configuration/kubernetes/configure-hybrid-timing-8692ad5d1aa4.rst,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/01369da2_82467bd8/,(Optional) Add the E....
+9bbb883a_49ed3fff,1016341,starlingx/docs,doc/source/system_configuration/kubernetes/convert-a-ptp-only-configuration-to-hybrid-timing-61441f8cca42.rst,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/9bbb883a_49ed3fff/,in the parked state.
+dfab25dd_f54ab7d9,1016341,starlingx/docs,doc/source/system_configuration/kubernetes/how-hybrid-timing-works-33140ff37911.rst,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/dfab25dd_f54ab7d9/,Is it possible to add some context here for this diagram...
+2a856d2f_0f424c52,1016341,starlingx/docs,doc/source/system_configuration/kubernetes/how-hybrid-timing-works-33140ff37911.rst,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/2a856d2f_0f424c52/,"and not on ""dpll0"":"
+61256527_67804695,1016341,starlingx/docs,doc/source/system_configuration/kubernetes/how-hybrid-timing-works-33140ff37911.rst,https://review.opendev.org/c/starlingx/docs/+/1016341/comment/61256527_67804695/,"Can we state as ""Reason for two Planes""??"
+d333a930_923c185c,1016514,openstack/manila,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/manila/+/1016514/comment/d333a930_923c185c/,"LGTM, thank you @[email removed]"
+097c76702c35e140005e321cdfe3fba80ad631b4,1016814,wandertracks/wandertracks-android,message,https://review.opendev.org/c/wandertracks/wandertracks-android/+/1016814#message-097c76702c35e140005e321cdfe3fba80ad631b4,"The lifecycle issue from PS1 is addressed: the replacement track ID is saved in SavedStateHandle, restored before loading, and covered by a ViewModel recreation test. The twin mapping, combine/refusal behavior, and focused tests look sound. No further blocking issues found in PS2. Tests were not run locally, per review policy."
+12e75629_77b7debb,1017429,starlingx/update,software/software/ostree_utils.py,https://review.opendev.org/c/starlingx/update/+/1017429/comment/12e75629_77b7debb/,nit: this could be checked outside the except block
+48691ede_089b64d8,1017618,openstack/manila,/PATCHSET_LEVEL,https://review.opendev.org/c/openstack/manila/+/1017618/comment/48691ede_089b64d8/,"LGTM, thanks for the fix. Still waiting on CI, even though the Ceph jobs are broken at the moment. The failures are consistent to the other failures though, meaning this isn't breaking the driver."
