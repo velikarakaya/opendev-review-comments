@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Plot how many review comments each report (change) received. Needs matplotlib.
 
-Reads data/november/changes.csv and writes figures/comment_distribution.png. The count is
-the `comments` column: comments by reviewers who are people, not the author (D06).
+Reads data/november/changes.csv and writes figures/comment_distribution.png,
+figures/comment_concentration.png and figures/comment_projects.png (the projects with the
+most reports). The count is the `comments` column: comments by reviewers who are people,
+not the author (D06).
 """
 import argparse
 import csv
@@ -108,6 +110,53 @@ def plot_total(counts, out):
     print(f"Saved {out}")
 
 
+TOP_PROJECTS = 15
+# One light-to-dark blue per comment group (0 is gray: no comment at all).
+GROUP_COLORS = ["#dedede", "#c6dbf3", "#86b4ea", "#3d84d6", "#1b4f8f"]
+
+
+def plot_projects(rows, bins, out):
+    """Per project (the TOP_PROJECTS with most reports): the share of its reports in each
+    comment group, sorted by the share with 2 or more comments."""
+    by_project = {}
+    for r in rows:
+        by_project.setdefault(r["project"], []).append(int(r["comments"]))
+    top = sorted(by_project, key=lambda p: -len(by_project[p]))[:TOP_PROJECTS]
+    several = lambda p: sum(c >= 2 for c in by_project[p]) / len(by_project[p])
+    top.sort(key=several)  # most "several" at the top of the chart
+    names = [bin_name(low, high) for low, high in bins]
+    figure, axis = plt.subplots(figsize=(12, 7.2))
+    left = np.zeros(len(top))
+    for (low, high), name, color in zip(bins, names, GROUP_COLORS):
+        share = np.array([sum(low <= c and (high is None or c <= high) for c in by_project[p])
+                          / len(by_project[p]) * 100 for p in top])
+        axis.barh(top, share, left=left, height=0.7, color=color, edgecolor="white", linewidth=2,
+                  label=f"{name} comment" + ("" if name == "1" else "s"))
+        left += share
+    for i, p in enumerate(top):
+        counts = by_project[p]
+        axis.text(101.5, i, f"{len(counts)} reports, mean {mean(counts):.1f}", va="center",
+                  fontsize=11, color=MUTED)
+    axis.set_xlim(0, 100)
+    axis.set_xticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
+    axis.set_xlabel("share of the project's reports", color=MUTED, fontsize=12)
+    axis.tick_params(axis="y", length=0, labelsize=11.5, labelcolor=INK)
+    axis.tick_params(axis="x", colors=INK, labelsize=11)
+    axis.spines[["top", "right", "left"]].set_visible(False)
+    axis.spines["bottom"].set_color("#cccccc")
+    axis.legend(ncol=len(bins), loc="lower left", bbox_to_anchor=(0, 1.0), frameon=False, fontsize=11.5,
+                handlelength=1.2, columnspacing=1.4)
+    axis.set_title(f"Reviewer comments per report in the {TOP_PROJECTS} projects with the most reports",
+                   loc="left", fontsize=15, color=INK, pad=34)
+    covered = sum(len(by_project[p]) for p in top)
+    figure.text(0.01, 0.015, f"{covered:,} of {len(rows):,} reports. Sorted by the share with 2 or more "
+                "comments (top: most).", color=MUTED, fontsize=11)
+    figure.tight_layout(rect=(0, 0.04, 0.86, 1))
+    figure.savefig(out, dpi=160, facecolor="white")
+    plt.close(figure)
+    print(f"Saved {out}")
+
+
 def plot_concentration(counts, cutoffs, out):
     """Left: Lorenz curve with the Gini. Right: share of reports with at least k comments
     (log-log), with the cut-offs of "several" marked."""
@@ -173,7 +222,8 @@ def main():
 
     out = Path("figures/comment_distribution.png")
     with args.input.open(newline="", encoding="utf-8") as handle:
-        counts = [int(r["comments"]) for r in csv.DictReader(handle)]  # all 4,202 (D03)
+        rows = list(csv.DictReader(handle))  # all 4,202 (D03)
+    counts = [int(r["comments"]) for r in rows]
     # Groups: 0, 1, then split at the cut-offs of "several" (deduplicated when median is 0).
     cutoffs = several_cutoffs(counts)
     edges = sorted(set([0, 1] + [k for _, k in cutoffs]))
@@ -205,6 +255,7 @@ def main():
     figure.savefig(out, dpi=160, facecolor="white")
 
     plot_concentration(counts, cutoffs, Path("figures/comment_concentration.png"))
+    plot_projects(rows, bins, Path("figures/comment_projects.png"))
     for name, value in zip(names, values):
         print(f"{name:>6} {value:6,} ({value / len(counts):5.1%})")
     for label, k in cutoffs:

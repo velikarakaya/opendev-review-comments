@@ -806,3 +806,20 @@ Veli's words: "case studies cover the pre-registered confirmatory hypotheses".
     claims), McIntosh et al. 2016 from H1 and the opening (it does not relate size to comment
     counts), Rigby & Bird from H1 and H2, Bacchelli & Bird from E2, Thongtanunam et al. 2017
     from H8 (it studies feedback delay as an outcome).
+
+## Per-project figure and collection time (2026-12-20)
+
+Veli, after the repository was checked against the original plan: "add the per-project
+figure and record the collection time".
+
+- Collection time: `scripts/record_collection_time.py` writes `data/november/collection.json`.
+  The download logs have no timestamps, so the times are the modification times of the
+  saved files in `data/raw/november/`. Change list and comments 2026-12-17 19:13–20:16 UTC,
+  messages 21:19 UTC, patch sets 22:13–22:18 UTC; file histories 2026-12-18 07:24–08:21 UTC.
+  Stated in README, REPORT.md §2.1 and section 1 of the results page.
+- Per-project figure: `figures/comment_projects.png` (drawn by `plot_distribution.py`). Claude's
+  calls: the 15 projects with the most reports (1,504 of 4,202 reports, 435 projects in all);
+  the same comment groups as the distribution figure (0, 1, 2–5, 6–9, 10+); sorted by the
+  share with 2 or more comments; each bar labelled with its number of reports and mean. Only
+  descriptive: no test per project. Added to REPORT.md §3, section 2 of the results page and
+  README.

@@ -186,6 +186,10 @@ def main():
     h2 = pd.read_csv(RESULTS / "h2.csv").query("group == 'primary'").set_index("measure")
     d = load()
     primary = changes[changes.change.isin(d.change)]
+    top15 = int(primary.project.value_counts().head(15).sum())
+    parts = json.loads(Path("data/november/collection.json").read_text())["parts"]
+    collected = "; ".join(f"{name} {t['first']}" + ("" if t["first"] == t["last"] else f" to {t['last']}")
+                          for name, t in parts.items())
     f = facts(d, variables)
     fill = lambda v: v.format(**f) if isinstance(v, str) else v
     compared = {k: tuple(map(fill, v)) if isinstance(v, tuple) else fill(v) for k, v in COMPARED.items()}
@@ -309,6 +313,7 @@ def main():
         ("data", "1. Data", f"""
 <p>Every report (Gerrit change) closed on <a href="https://review.opendev.org">review.opendev.org</a>
 in November 2026, merged or abandoned. Downloaded with <code>scripts/download_all.py</code>.</p>
+<p>Downloaded (times of the saved files, <code>data/november/collection.json</code>): {collected}.</p>
 <div class="tiles"><div><span>{len(changes):,}</span>reports closed</div>
 <div><span>{merged:,}</span>merged</div><div><span>{len(changes) - merged:,}</span>abandoned</div>
 <div><span>{changes.project.nunique():,}</span>projects</div></div>
@@ -332,6 +337,10 @@ reports get. The groups in the figure start at these cut-offs.</p>
 <p>Most comments go to a few reports.</p>
 <figure>{image("figures/comment_concentration.png", "Lorenz curve and long tail of comments")}</figure>
 {table(["", ""], concentration)}
+<h3>Per project</h3>
+<p>The 15 projects with the most reports ({top15:,} of {len(primary):,} reports), sorted by the share with
+2 or more comments.</p>
+<figure>{image("figures/comment_projects.png", "Reviewer comments per report in the 15 projects with the most reports")}</figure>
 <h3>Raw count against review comments</h3>
 <p>The same measures per report, before and after leaving out CI.</p>
 {table(["Per report", "Total", "Median", "Maximum", "Top 5% of reports get", "Gini"], raw_rows)}"""),

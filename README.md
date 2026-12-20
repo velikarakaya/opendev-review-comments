@@ -30,6 +30,7 @@ python3 -m venv .venv
 python3 scripts/download_all.py
 python3 scripts/download_revisions.py
 python3 scripts/export_discussions.py
+python3 scripts/record_collection_time.py
 ```
 
 1. `download_all.py` downloads every Gerrit change strictly closed in `[2026-11-01, 2026-12-01)` UTC (3,554 merged + 648 abandoned = 4,202 reports) with all comments and change messages to `data/raw/november/` (excluded from Git; resumable if interrupted), then builds `data/november/changes.csv` and `data/november/comments.csv` and verifies zero mismatches against Gerrit's `total_comment_count`.
@@ -38,6 +39,7 @@ python3 scripts/export_discussions.py
    ```bash
    python3 -c 'import gzip, json; d = json.load(gzip.open("data/november/discussions.json.gz", "rt")); print(len(d), d[0]["change"], d[0]["comment_count"])'
    ```
+4. `record_collection_time.py` writes `data/november/collection.json`: when each part was downloaded, taken from the saved files' modification times (the logs have no timestamps). This run: change list and comments 2026-12-17 19:13–20:16 UTC, messages 21:19 UTC, patch sets 22:13–22:18 UTC; file histories 2026-12-18 07:24–08:21 UTC.
 
 ### Comment Counting Definition (`changes.csv`)
 Following Thongtanunam et al. (EMSE 2017), Maipradit et al. (ASE 2023), and Brus et al. (ASE 2025):
@@ -58,6 +60,7 @@ python3 -m unittest discover tests
 - `plot_distribution.py` generates:
   - `figures/comment_distribution.png` — reviewer comment counts across all 4,202 reports grouped by the empirical "several" cut-offs (`0`, `1`, `2–5`, `6–9`, `10+`).
   - `figures/comment_concentration.png` — Lorenz curve (Gini = 0.84; top 5% get 56% of comments) and log-log complementary cumulative tail.
+  - `figures/comment_projects.png` — for the 15 projects with the most reports, the share of each project's reports in each comment group.
 - Adding `--total` draws `figures/comment_distribution_total.png` for the unfiltered raw counts across all 4,202 reports.
 - `python3 -m unittest discover tests` runs 24 unit tests covering closure windows, bot/CI-command rules, author rules, email redaction, and file classification.
 

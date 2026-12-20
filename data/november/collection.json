@@ -1,0 +1,31 @@
+{
+  "source": "https://review.opendev.org (Gerrit REST API)",
+  "how": "modification times of the saved files in data/raw/november/",
+  "parts": {
+    "change list": {
+      "files": 1,
+      "first": "2026-12-17 19:13 UTC",
+      "last": "2026-12-17 19:13 UTC"
+    },
+    "comments": {
+      "files": 2533,
+      "first": "2026-12-17 19:13 UTC",
+      "last": "2026-12-17 20:16 UTC"
+    },
+    "messages": {
+      "files": 1,
+      "first": "2026-12-17 21:19 UTC",
+      "last": "2026-12-17 21:19 UTC"
+    },
+    "revisions": {
+      "files": 4202,
+      "first": "2026-12-17 22:13 UTC",
+      "last": "2026-12-17 22:18 UTC"
+    },
+    "file histories": {
+      "files": 4202,
+      "first": "2026-12-18 07:24 UTC",
+      "last": "2026-12-18 08:21 UTC"
+    }
+  }
+}
