@@ -78,6 +78,12 @@ def model_rows(d):
     held = d.assign(log_patch_sets=np.log1p(d.patch_sets), log_days_open=np.log1p(d.days_open))
     runs.append(("H7 control: patch sets and time open held fixed", "H7 control",
                  hurdle(held, COUNT, MODEL + ["log_patch_sets", "log_days_open"])))
+    # The two Spearman subsets where H1 and H3a shrink most, refitted as hurdle models
+    # (decided 2026-12-20, after a review): do the model conclusions hold without the
+    # automated sub-ecosystems (bots, the AI agent) and without the AI reviewers' comments?
+    runs.append(("without bots, AI agent and DNM (3,413)", "D03", hurdle(d[d.excluded.isna()], COUNT, MODEL)))
+    runs.append(("people only, no AI reviewers", "D06",
+                 hurdle(swap(d, **{COUNT: "comments_people"}), COUNT, MODEL)))
     rows = []
     name = f"project fixed effects, {fe.project.nunique()} of 46 projects"
     try:

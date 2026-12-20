@@ -23,7 +23,7 @@ E3 main topic,compare,T,2,13
 E3 main topic,compare,X,0,13
 E3 main topic,compare,S,1,13
 E3 main topic,compare,P,3,13
-H3a asks for tests,has_test_first=False,y,5,16
+H3a asks for tests,has_test_first=False,y,5,11
 H3a asks for tests,has_test_first=True,y,8,14
 H3b asks why,short_no_rationale=False,y,13,22
 H3b asks why,short_no_rationale=True,y,5,8

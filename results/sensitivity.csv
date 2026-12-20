@@ -76,6 +76,38 @@ H7 control: patch sets and time open held fixed,H7 control,model,short_no_ration
 H7 control: patch sets and time open held fixed,H7 control,model,newcomer_project (how many (truncated NB)),2088,1.185,0.039189152502081506,1.709,True,True,True
 H7 control: patch sets and time open held fixed,H7 control,model,zuul_failed_any (how many (truncated NB)),2088,1.122,0.3028809654148342,2.316,True,False,True
 H7 control: patch sets and time open held fixed,H7 control,model,branch_main (how many (truncated NB)),2088,2.61,1.8547226183524994e-12,4.281,True,True,True
+"without bots, AI agent and DNM (3,413)",D03,model,log_lines (any comment (logit)),3413,1.275,2.681990813816051e-07,1.235,True,True,True
+"without bots, AI agent and DNM (3,413)",D03,model,log_files (any comment (logit)),3413,0.784,0.03460005521454988,0.895,True,True,False
+"without bots, AI agent and DNM (3,413)",D03,model,has_test_first (any comment (logit)),3413,1.05,0.7680245788158346,1.047,True,False,False
+"without bots, AI agent and DNM (3,413)",D03,model,no_code_first (any comment (logit)),3413,1.021,0.9259421784786268,0.844,False,False,False
+"without bots, AI agent and DNM (3,413)",D03,model,short_no_rationale (any comment (logit)),3413,0.692,0.07989415177481034,0.722,True,False,False
+"without bots, AI agent and DNM (3,413)",D03,model,newcomer_project (any comment (logit)),3413,2.674,7.953670820599281e-10,2.14,True,True,True
+"without bots, AI agent and DNM (3,413)",D03,model,zuul_failed_any (any comment (logit)),3413,1.382,0.004658801387025973,1.243,True,True,True
+"without bots, AI agent and DNM (3,413)",D03,model,branch_main (any comment (logit)),3413,2.29,0.0006613746620800351,1.795,True,True,True
+"without bots, AI agent and DNM (3,413)",D03,model,log_lines (how many (truncated NB)),1633,1.709,5.2006612050617153e-23,1.719,True,True,True
+"without bots, AI agent and DNM (3,413)",D03,model,log_files (how many (truncated NB)),1633,0.861,0.23433168927485815,0.824,True,False,False
+"without bots, AI agent and DNM (3,413)",D03,model,has_test_first (how many (truncated NB)),1633,0.672,0.008374112135184141,0.674,True,True,True
+"without bots, AI agent and DNM (3,413)",D03,model,no_code_first (how many (truncated NB)),1633,1.014,0.9290045039685909,0.999,False,False,False
+"without bots, AI agent and DNM (3,413)",D03,model,short_no_rationale (how many (truncated NB)),1633,1.064,0.7078981830145699,1.026,True,False,False
+"without bots, AI agent and DNM (3,413)",D03,model,newcomer_project (how many (truncated NB)),1633,1.513,0.0006092683190459269,1.709,True,True,True
+"without bots, AI agent and DNM (3,413)",D03,model,zuul_failed_any (how many (truncated NB)),1633,2.105,2.548250779493121e-08,2.316,True,True,True
+"without bots, AI agent and DNM (3,413)",D03,model,branch_main (how many (truncated NB)),1633,4.06,1.9724613022055715e-12,4.281,True,True,True
+"people only, no AI reviewers",D06,model,log_lines (any comment (logit)),4202,1.143,0.0280313333062389,1.235,True,True,True
+"people only, no AI reviewers",D06,model,log_files (any comment (logit)),4202,0.769,0.04262869380626333,0.895,True,True,False
+"people only, no AI reviewers",D06,model,has_test_first (any comment (logit)),4202,0.871,0.39994446862938937,1.047,False,False,False
+"people only, no AI reviewers",D06,model,no_code_first (any comment (logit)),4202,0.803,0.2950054759306818,0.844,True,False,False
+"people only, no AI reviewers",D06,model,short_no_rationale (any comment (logit)),4202,0.819,0.2638416027430256,0.722,True,False,False
+"people only, no AI reviewers",D06,model,newcomer_project (any comment (logit)),4202,2.807,1.711541094064535e-09,2.14,True,True,True
+"people only, no AI reviewers",D06,model,zuul_failed_any (any comment (logit)),4202,1.423,0.00016465690675019056,1.243,True,True,True
+"people only, no AI reviewers",D06,model,branch_main (any comment (logit)),4202,1.347,0.13156507043336965,1.795,True,False,True
+"people only, no AI reviewers",D06,model,log_lines (how many (truncated NB)),1809,1.756,5.8590434252725875e-22,1.719,True,True,True
+"people only, no AI reviewers",D06,model,log_files (how many (truncated NB)),1809,0.853,0.22729545252971517,0.824,True,False,False
+"people only, no AI reviewers",D06,model,has_test_first (how many (truncated NB)),1809,0.683,0.01852284241091336,0.674,True,True,True
+"people only, no AI reviewers",D06,model,no_code_first (how many (truncated NB)),1809,0.963,0.8139794468718006,0.999,True,False,False
+"people only, no AI reviewers",D06,model,short_no_rationale (how many (truncated NB)),1809,0.972,0.8650626077758662,1.026,False,False,False
+"people only, no AI reviewers",D06,model,newcomer_project (how many (truncated NB)),1809,1.669,7.473501892772063e-05,1.709,True,True,True
+"people only, no AI reviewers",D06,model,zuul_failed_any (how many (truncated NB)),1809,2.218,8.893369395360601e-09,2.316,True,True,True
+"people only, no AI reviewers",D06,model,branch_main (how many (truncated NB)),1809,4.705,2.4359146172567288e-18,4.281,True,True,True
 "project fixed effects, 43 of 46 projects",Q7,model,log_lines (any comment (logit)),2441,1.114,0.01825752566951158,1.235,True,True,True
 "project fixed effects, 43 of 46 projects",Q7,model,log_files (any comment (logit)),2441,1.094,0.41907045409557186,0.895,False,False,False
 "project fixed effects, 43 of 46 projects",Q7,model,has_test_first (any comment (logit)),2441,1.431,0.011705050928149786,1.047,True,True,False

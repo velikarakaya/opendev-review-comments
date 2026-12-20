@@ -1035,3 +1035,21 @@ Veli's words: "push both branches, I labeled 30 of them remove 31-40"
 - The 10 unread reports (worksheet rows 31-40: 3 top, 7 comparison) are removed from
   `reading_by_veli.csv` and from `reading_discussions.json.gz`, which now holds the 30 read reports.
   The draw itself (40 reports) is unchanged; the text says 30 of the 40 drawn were read.
+
+## Review points before submission (decided by Veli, 2026-12-20)
+
+A pasted review listed bugs and method points. Claude checked each against the code and data;
+Veli chose:
+- **Reading, H3a:** "Code only, weaker wording (Recommended)". As the codebook says, only code
+  reports count: 5 of 11 (45%) vs 8 of 14 (57%), described as a small gap on 25 reports.
+- **Rows 1-30:** "Yes, in order". Veli read rows 1-30 of the shuffled list in that order; rows
+  31-40 were not reached.
+- **Models:** "Refit on 2 subsets (Recommended)". The hurdle model is refitted on "people only"
+  and on "without bots, AI agent and DNM" (sensitivity.py), with a line in A4.
+- **teim-ci:** "Note only (Recommended)". 4 of its counted comments (zuul/zuul-jobs) are Zuul
+  config errors; noted in the appendix, no rerun.
+- **Text fixes (no result changes):** the codebook's dropped comment-coding lines, stale code
+  comments (analyse.py D06; comment_rules.py double posts, which R1 counts as review), the 79%
+  project name (wandertracks/wandertracks-android), and the case table's comment column.
+- **Not changed:** double posts stay counted (R1, 2026-12-18); the review called it a bug, but
+  it is a recorded decision.

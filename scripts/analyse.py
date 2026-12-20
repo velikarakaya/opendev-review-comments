@@ -114,8 +114,8 @@ MODELS = [
 AMENDED = {"H7": "changes with a failing Verified/Zuul result get more code review comments."}
 
 # Plain-English hypothesis statements aligned with the latest decisions (D06: reviewer comments
-# by people only, no bots/author replies/recheck; H3 single count; H7 directional). The verbatim
-# pre-registered wording remains preserved in DECISIONS.md section 5.
+# by people and AI code reviewers since 2026-12-20; no bots/author replies/recheck; H3 single
+# count; H7 directional). The verbatim pre-registered wording remains preserved in DECISIONS.md section 5.
 CURRENT_HYPOTHESES = {
     "H1": "Changes with more lines changed and more files changed get more reviewer comments.",
     "H2": "Very small changes (1–5 lines) have a higher comment density (reviewer comments per changed line) than medium-sized changes (6–127 lines).",

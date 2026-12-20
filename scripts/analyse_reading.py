@@ -23,7 +23,7 @@ def main():
     drawn = json.load(gzip.open(DATA / "reading_discussions.json.gz", "rt", encoding="utf-8"))
     group = pd.DataFrame([{"change": r["change"], "group": r["group"]} for r in drawn])
     variables = pd.read_csv(DATA / "variables.csv")[
-        ["change", "has_test_first", "short_no_rationale", "zuul_failed_any"]]
+        ["change", "has_test_first", "no_code_first", "short_no_rationale", "zuul_failed_any"]]
     d = labels.merge(group, on="change", how="left").merge(variables, on="change", how="left")
     assert d.group.notna().all() and d.has_test_first.notna().all()
     assert d.main_topic.isin(TOPICS).all()
@@ -41,10 +41,12 @@ def main():
             rows.append({"question": "E3 main topic", "subset": name, "value": t,
                          "reports": int((g.main_topic == t).sum()), "of": len(g)})
     # H3a, H3b, H7: share of reports where the thing happens at least once.
-    for q, by, code in (("H3a asks for tests", "has_test_first", "asks_tests"),
-                        ("H3b asks why", "short_no_rationale", "asks_why"),
-                        ("H7 mentions CI", "zuul_failed_any", "mentions_ci")):
-        for value, g in d.groupby(by):
+    # H3a uses code reports only (codebook; the specs have no code in patch set 1).
+    code_reports = d[d.no_code_first == False]  # noqa: E712
+    for q, by, code, subset in (("H3a asks for tests", "has_test_first", "asks_tests", code_reports),
+                                ("H3b asks why", "short_no_rationale", "asks_why", d),
+                                ("H7 mentions CI", "zuul_failed_any", "mentions_ci", d)):
+        for value, g in subset.groupby(by):
             rows.append({"question": q, "subset": f"{by}={bool(value)}", "value": "y",
                          "reports": int((g[code] == "y").sum()), "of": len(g)})
     out = pd.DataFrame(rows)

@@ -102,7 +102,8 @@ def comment_rows(record):
         author = item["author"]
         # Someone else can take over a change, so its uploaders are authors too.
         authors = (change["owner"]["_account_id"], uploaders.get(patch_set))
-        # Same person, text, file, line and patch set: a double post (decision C11 b).
+        # Same person, text, file, line and patch set: a double post. Marked only; since R1
+        # (2026-12-18) double posts count as review, and the mark allows a sensitivity run.
         place = (author["_account_id"], text.strip(), file, item.get("line"), patch_set)
         double_post = place in seen and not bot  # the rule is for human comments
         seen.add(place)

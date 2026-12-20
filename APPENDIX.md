@@ -11,7 +11,7 @@ A **report** is a Gerrit change. **Closed** means merged or abandoned between 20
 - **Completeness:** for every report, the number of downloaded comments matches Gerrit's own count.
 - **Archive:** all discussions are in [`data/november/discussions.json.gz`](data/november/discussions.json.gz).
 
-**What counts.** Most written items on a report are not review, so the reasoning was to count only what a reviewer says about the code. A **review comment** is a comment by a reviewer who is not the report's author: a person, as Thongtanunam et al. (2017) count review participation, or an AI code reviewer (Archon, teim-ci), whose text is code review, not a CI check. The table shows what that leaves.
+**What counts.** Most written items on a report are not review, so the reasoning was to count only what a reviewer says about the code. A **review comment** is a comment by a reviewer who is not the report's author: a person, as Thongtanunam et al. (2017) count review participation, or an AI code reviewer (Archon, teim-ci), whose text is code review, not a CI check. One exception was found late: on `zuul/zuul-jobs`, 4 teim-ci comments are Zuul configuration errors, not review. They are still counted; 4 of 10,024 cannot change a result. The table shows what that leaves.
 
 | Written items on the 4,202 reports | Total | Counted |
 |---|---:|:---:|
@@ -46,7 +46,7 @@ The figures use "more than once" (2+). The tests use the full count, so they do 
 
 ![Review comments per report](figures/comment_distribution.png)
 
-Projects differ a lot. Among the 15 largest, the share of reports with 2+ comments ranges from 2% (`openstack/mistral`) to 79% (`wandertracks`, whose reports are written by an AI coding agent and reviewed by the AI reviewer Archon).
+Projects differ a lot. Among the 15 largest, the share of reports with 2+ comments ranges from 2% (`openstack/mistral`) to 79% (`wandertracks/wandertracks-android`, whose reports are written by an AI coding agent and reviewed by the AI reviewer Archon).
 
 ![Review comments per report in the 15 projects with the most reports](figures/comment_projects.png)
 
@@ -121,6 +121,8 @@ The figure shows every predictor of the hurdle model, in the main model (blue ci
 In addition:
 - **Project fixed effects:** the model with fixed effects gives the same associations for size, newcomers, CI failure and main branch.
 - **People only:** counting only people's comments gives the same verdicts as the main count except H4, with weaker H1 (ρ = 0.178) and H3a (ρ = −0.076).
+- **Why the Spearman values shrink:** the 4,202 reports hold two automated groups at opposite ends. The AI coding agent's 289 large reports with tests get many comments, mostly from the AI reviewer Archon; the release and proposal bots' 422 small reports without tests get almost none. Together they stretch the rank correlation for size and tests.
+- **The two-part model on those subsets** (added 2026-12-20 after a review): refitted without bots, the AI agent and DNM (3,413 reports) and on people's comments only. Size (lines), test files, newcomers and CI failure keep their direction and significance in both. For tests the "how many" ratio stays at 0.67 and 0.68 (main 0.67). Two other terms change: the number of files becomes significant below 1 for "any comment" in both (OR 0.78 and 0.77), and the main branch is no longer significant for "any comment" with people only (OR 1.35, p = 0.13). Rows in `results/sensitivity.csv`.
 
 ## A5. Exploratory finding: design specifications (E2)
 
@@ -162,9 +164,9 @@ For each confirmatory hypothesis, two reports were chosen **by a written rule**,
 - **Fits:** the most typical report with 2+ comments in the situation the hypothesis describes.
 - **Goes against:** the report in the same situation with 0 comments that is closest in size.
 
-The 10 reports were read by hand.
+The cases were drawn on the people-only count, before AI reviewers were counted, so a "goes against" report can show AI comments in the *Comments* column, which uses the main count. The 10 reports were read by hand.
 
-| Case | Report | Comments | Supports? | What the report shows |
+| Case | Report | Comments (main count) | Supports? | What the report shows |
 |---|---|---:|:---:|---|
 | H1 fits | [#1014153](https://review.opendev.org/c/starlingx/stx-puppet/+/1014153) | 7 | Y | 332 lines; two reviewers raise real problems (a `dmsetup` grep that could remove another volume group's entries). Size is inflated by two mirrored files. |
 | H1 against | [#1014391](https://review.opendev.org/c/inaugust/gerrit-change-network/+/1014391) | 2 | N | 333 lines by the AI coding agent; the only comments are 2 messages by the AI reviewer, and a person approved without comment. Chosen as a 0-comment report on the people-only count. |
@@ -206,7 +208,7 @@ Decided by Veli on 2026-12-20, after the main results, to check what reviewers a
 - **Top 20:** the 20 reports with the most review comments (42 to 261 each).
 - **Comparison 20:** drawn at random (seed 2026) from reports with 2–10 review comments.
 - **Discussions:** the full discussion of each of the 30 read reports (3,634 items of all kinds, one record per report) is in [`data/november/reading_discussions.json.gz`](data/november/reading_discussions.json.gz).
-- **Who read:** Veli read 30 reports (17 top, 13 comparison), listed in shuffled order without the group, and labelled each report once: its main topic (codebook topics D, B, T, X, S, P), and y/n for whether any reviewer asks for tests, asks why, or mentions CI. Labels and notes: [`data/november/reading_by_veli.csv`](data/november/reading_by_veli.csv). The other 10 drawn reports (3 top, 7 comparison) were not read and were removed.
+- **Who read:** Veli read rows 1–30 of the shuffled list, in that order (17 top, 13 comparison), so where the reading stopped did not depend on the reports. The list was shuffled (seed 2026) and showed no group; and labelled each report once: its main topic (codebook topics D, B, T, X, S, P), and y/n for whether any reviewer asks for tests, asks why, or mentions CI. Labels and notes: [`data/november/reading_by_veli.csv`](data/november/reading_by_veli.csv). Rows 31–40 (3 top, 7 comparison) were not reached and were removed.
 - **Counts:** [`scripts/analyse_reading.py`](scripts/analyse_reading.py) joins the labels with the group and the report variables and writes [`results/reading_summary.csv`](results/reading_summary.csv) and [`results/reading_reports.csv`](results/reading_reports.csv).
 
 **E3, main topic per report:**
@@ -226,14 +228,14 @@ All 5 specs are design arguments. Among the 12 long code reports, only 3 are mai
 
 | Question | Group | Reports |
 |---|---|---:|
-| H3a: asks for tests | no test file in patch set 1 | 5 of 16 (31%) |
+| H3a: asks for tests (code reports only) | no test file in patch set 1 | 5 of 11 (45%) |
 | | test file in patch set 1 | 8 of 14 (57%) |
 | H3b: asks why | short message, no bug link | 5 of 8 (63%) |
 | | other messages | 13 of 22 (59%) |
 | H7: mentions CI | CI failed | 5 of 20 |
 | | CI did not fail | 1 of 10 |
 
-- **H3a:** this points the same way as the opposite result in §4: reviewers discuss tests that exist.
+- **H3a:** code reports only, as the codebook says (the 5 specs have no code). The gap is small on 25 reports: the same direction as the opposite result in §4, but not strong evidence.
 - **H3b:** no difference, which agrees with the weak result.
 - **H7:** in 15 of the 20 reports where CI failed, nobody talks about the failure. This supports the control model: failure marks longer reviews, not more discussion.
 
