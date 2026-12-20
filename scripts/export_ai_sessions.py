@@ -7,8 +7,9 @@ Writes:
                     shortened tool result
   session.jsonl.gz  the full transcripts (main session and subagents), redacted
 
-Redaction: every email address becomes "[email removed]", the labels of the blind audit
-key (data/raw/november/audit_key.csv) are removed, and so is every word listed, comma-separated,
+Redaction: secret patterns are removed first, then every email address becomes "[email
+removed]", the comment ids of the blind audit key (data/raw/november/audit_key.csv) are removed
+so no label can be tied to a comment, and so is every word listed, comma-separated,
 in the environment variable REDACT (for example the part of an email before the @). Downloaded papers (PDF) and screenshots
 are not exported.
 
@@ -36,7 +37,6 @@ SECRETS = [
     re.compile(r"(?<=://)[^/\s:@]+:[^/\s@]+(?=@)"),  # user:password@ in URLs
     re.compile(r"(?i)\b(?:[A-Z_]*(?:TOKEN|SECRET|API_KEY|PASSWORD|PASSWD))\s*=\s*\S+"),
 ]
-NEAR = 300  # characters after an audit comment id in which its label is removed
 SHORT = 1500  # characters kept of a tool call or tool result in trajectory.md
 
 
@@ -50,30 +50,23 @@ def audit_pairs():
     return pairs
 
 
-def audit_hits(text, pairs):
-    """(id, label) pairs whose label appears within NEAR characters after the id."""
-    return [(i, label) for i, label in pairs
-            for m in re.finditer(re.escape(i), text) if label in text[m.end():m.end() + NEAR]]
+def audit_ids_left(text, pairs):
+    found = {m.group().lower() for m in re.finditer("|".join(re.escape(i) for i, _ in pairs), text, re.I)}
+    return sorted(found)
 
 
 def redactor():
     pairs = audit_pairs()
     words = [w.strip() for w in os.environ.get("REDACT", "").split(",") if w.strip()]
+    ids = re.compile("|".join(re.escape(i) for i, _ in pairs), re.I)  # one pass for all audit ids
 
     def redact(text):
+        for pattern in SECRETS:  # first, so no later replacement can break a secret apart
+            text = pattern.sub("[secret removed]", text)
         text = EMAIL.sub("[email removed]", text)
         for word in words:
             text = re.sub(re.escape(word), "[removed]", text, flags=re.I)
-        for pattern in SECRETS:
-            text = pattern.sub("[secret removed]", text)
-        for comment_id, label in pairs:
-            start = 0
-            while (i := text.find(comment_id, start)) != -1:
-                end = i + len(comment_id)
-                window = text[end:end + NEAR].replace(label, "[audit label removed]")
-                text = text[:end] + window + text[end + NEAR:]
-                start = end
-        return text
+        return ids.sub("[audit id removed]", text)
     redact.pairs = pairs
     return redact
 
@@ -85,7 +78,7 @@ def redact_values(value, redact):
     if isinstance(value, list):
         return [redact_values(v, redact) for v in value]
     if isinstance(value, dict):
-        return {k: redact_values(v, redact) for k, v in value.items()}
+        return {redact(k): redact_values(v, redact) for k, v in value.items()}
     return value
 
 
@@ -175,7 +168,8 @@ def strings(value):
         for v in value:
             yield from strings(v)
     elif isinstance(value, dict):
-        for v in value.values():
+        for k, v in value.items():
+            yield k
             yield from strings(v)
 
 
@@ -183,19 +177,21 @@ def check(redact):
     """Search the written files (the JSON decoded) and fail if anything is left."""
     texts = [(OUT / name).read_text(encoding="utf-8") for name in ("prompts.md", "trajectory.md")]
     with gzip.open(OUT / "session.jsonl.gz", "rt", encoding="utf-8") as raw:
-        texts.append("\n".join(s for line in raw for s in strings(json.loads(line))))
+        lines = [line for line in raw.read().split("\n") if line]  # not splitlines: JSON strings hold U+2028
+    texts.append("\n".join(lines))  # the JSON text as written
+    texts.append("\n".join(s for line in lines for s in strings(json.loads(line))))  # decoded keys and values
     words = [w.strip() for w in os.environ.get("REDACT", "").split(",") if w.strip()]
     problems = []
     for text in texts:
         problems += [f"email {m}" for m in EMAIL.findall(text)]
         problems += [f"word {w}" for w in words if w.lower() in text.lower()]
         problems += [f"secret {m.group()[:12]}..." for p in SECRETS for m in p.finditer(text)]
-        problems += [f"audit label of {i}" for i, _ in audit_hits(text, redact.pairs)]
+        problems += [f"audit id {i}" for i in audit_ids_left(text, redact.pairs)]
     if problems:
         for name in ("prompts.md", "trajectory.md", "session.jsonl.gz"):
             (OUT / name).unlink()
         sys.exit(f"Export removed: {len(problems)} items left, e.g. {problems[:5]}")
-    print("Checked: no email, REDACT word, secret pattern or audit label left.")
+    print("Checked: no email, REDACT word, secret pattern or audit comment id left.")
 
 
 if __name__ == "__main__":

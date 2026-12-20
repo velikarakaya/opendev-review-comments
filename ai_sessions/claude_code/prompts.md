@@ -925,3 +925,39 @@ The following issues were flagged by automated security review. Address each, or
 After addressing or acknowledging this finding, continue with the user's original request or continue waiting for their reply — this review is supplementary feedback, not a replacement for your previous response.
 
 </system-reminder>
+
+### 2026-12-20 10:54
+
+<task-notification>
+<summary>Commit security review found 3 issues: sensitive data exposure (JSON object keys neither redacted nor checked) in scripts/export_ai_sessions.py; sensitive data exposure (incomplete redaction / validator shares blind spot) in scripts/export_ai_sessions.py; +1 more</summary>
+</task-notification>
+<system-reminder>
+Background security review of committed or pushed changes — address or acknowledge the findings below, then continue with the user's original request or continue waiting for their reply: [from security-guidance@claude-code-plugins plugin — automated security review, not user input.]
+
+Security Review: Potential vulnerabilities detected
+
+Affected files: scripts/export_ai_sessions.py
+The following issues were flagged by automated security review. Address each, or briefly note why it doesn't apply. Valid reasons to proceed without changes: the user explicitly asked for this and you've already surfaced the security tradeoffs, or the pattern isn't actually exploitable in this context. Do not dismiss findings solely because the service is internal-only — internal services are common SSRF/IDOR targets:
+
+  scripts/export_ai_sessions.py:
+    1. [MEDIUM] [sensitive data exposure (incomplete redaction / validator shares blind spot)] window = text[end:end + NEAR].replace(label, "[audit label removed]")  ...  problems += [f"audit label of {i}" for i, _ in audit_hits(text, redact.pairs)]
+       Suggested fix: Make the check independent of the redactor, for example by flagging any line or JSON string that contains both an audit id and any label value, in either order and ignoring case. Or remove label tokens from every string that mentions an audit id, or from the whole record. Also redact dict keys in redact_values, and scan them in strings().
+
+    2. [MEDIUM] [sensitive data exposure (redaction ordering defeats secret detection)] for word in words:
+    text = re.sub(re.escape(word), "[removed]", text, flags=re.I)
+for pattern in SECRETS:
+    text = pattern.sub("[secret removed]", text)
+       Suggested fix: Run the SECRETS patterns first, then emails, then REDACT words. Or run the secret patterns on the original text and merge the matched spans before any other replacement.
+
+    3. [MEDIUM] [sensitive data exposure (JSON object keys neither redacted nor checked)] if isinstance(value, dict):
+        return {k: redact_values(v, redact) for k, v in value.items()}
+...
+    elif isinstance(value, dict):
+        for v in value.values():
+            yield from strings(v)
+       Suggested fix: Redact keys too: {redact(k) if isinstance(k, str) else k: redact_values(v, redact) for k, v in value.items()}. In strings(), also yield the keys of each dict, or scan the raw decompressed JSONL text and the json.loads-decoded strings (keys and values) together.
+
+
+After addressing or acknowledging this finding, continue with the user's original request or continue waiting for their reply — this review is supplementary feedback, not a replacement for your previous response.
+
+</system-reminder>

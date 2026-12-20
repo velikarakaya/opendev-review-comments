@@ -21,7 +21,7 @@ The script reads the Claude Code transcripts of this project and writes the thre
 
 - Every email address is replaced by `[email removed]`. This covers the user's and OpenDev developers' addresses, which appeared in downloaded data.
 - Words given in `REDACT` (parts of the user's email) are replaced by `[removed]`.
-- The labels of the blind audit key (`data/raw/november/audit_key.csv`) are replaced by `[audit label removed]`. That audit was later dropped.
+- The 200 comment ids of the blind audit key (`data/raw/november/audit_key.csv`) are replaced by `[audit id removed]`, so no audit label can be tied to a comment. That audit was later dropped.
 - Token, key and password patterns are replaced by `[secret removed]` (none were real credentials).
 - Downloaded papers (PDF) and browser screenshots are not exported.
-- The script redacts the decoded JSON, then searches all three files again and deletes them if any email, listed word, secret pattern or audit label is left. Without the audit key it stops.
+- Secret patterns are removed first, then emails, listed words and audit ids. The script redacts the decoded JSON (keys and values), then searches all three files again, as written and decoded, and deletes them if any email, listed word, secret pattern or audit id is left. Without the audit key it stops.
