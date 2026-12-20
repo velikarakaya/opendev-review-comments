@@ -912,3 +912,16 @@ remove emails from commit 54aa382.
   pre-registered Spearman test is unchanged), with "but not once review length is held fixed";
   the conclusion names CI failure as the exception; the overview page labels the new row
   "Number of patch sets and time open held fixed (H7 control)".
+
+## Report presentation: model figure, concentration figure, summary, findings table (decided by Veli, 2026-12-20)
+
+Asked with options ("what might be potential improvement, such as visualization ? design of
+report.md?"), Veli chose: "1+2+5+6 (Recommended)". Not chosen: redrawing the E2 figure,
+re-binning the section 2 figure, grouping findings into three verdicts.
+
+- 1: a figure in section 4 with the hurdle model's odds ratios and rate ratios and their 95%
+  CIs, for the main model and the H7 control model side by side.
+- 2: the existing `figures/comment_concentration.png` placed in section 2.
+- 5: a short summary at the top of REPORT.md.
+- 6: p_Holm and the main model's OR / RR (95% CI) added to the findings table.
+- None of these changes a result; they show results already in `results/`.

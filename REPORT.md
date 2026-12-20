@@ -2,6 +2,14 @@
 
 **Closed Gerrit changes on review.opendev.org, November 2026 (N = 4,202)**
 
+**Summary.**
+- **Distribution:** half of the reports get no review comment; the top 5% get half of all comments.
+- **Associated with more comments:** larger changes and authors new to the project, also with the other predictors held fixed.
+- **CI failure:** associated with more comments, but not once the number of patch sets and the time open are held fixed. It marks longer reviews.
+- **Not found, or the opposite:** missing tests, short commit messages and frequently changed files.
+- **Exploratory:** design specifications are 0.8% of the reports but get 9.4% of the comments.
+- **Case studies:** only 2 of the 10 reports read by hand support their hypothesis. The counts seem to reflect how long a report stays open and who reviews it.
+
 Full tables, every sensitivity check and the case pages are in [`results/overview.html`](results/overview.html); every decision and its reason is in [`DECISIONS.md`](DECISIONS.md).
 
 ## 1. Data and what counts as a comment
@@ -33,6 +41,8 @@ A **report** is a Gerrit change. **Closed** means merged or abandoned between 20
 ## 2. How comments are distributed
 
 Half of the reports (**50.3%**) get **no** review comment (median 0, mean 2.39, maximum 261). Comments are very unequal: the **top 5% of reports get 50% of all comments** (Gini 0.80).
+
+![How unequal the comments are, and the long tail](figures/comment_concentration.png)
 
 The task does not define "several", so it was taken from the data:
 
@@ -75,20 +85,20 @@ Every confirmatory test is repeated under other assumptions (sensitivity checks)
 
 ## 4. Findings
 
-| | Result | ρ | Mean (yes vs no) |
-|---|---|---:|---|
-| **H1** lines | **Supported** | +0.332 | — |
-| **H1** files | **Supported**, but not once lines are held fixed | +0.235 | — |
-| H2 | Not interpreted: per-line density rises on its own when the line count is tiny | r = +0.081 | 0.31 vs 0.06 per line |
-| **H3a** | **Opposite**: changes *with* a test file get more comments | −0.192 | 1.81 vs 3.22 |
-| H3b | **Opposite** (short messages get fewer) | −0.169 | 1.67 vs 2.62 |
-| **H4** | **Opposite but not robust**: significant here (p_Holm = 0.022), not in 4 of the checks or in the model | −0.055 | — |
-| H5 | Not tested: needs its own hand labelling (future work) | — | — |
-| **H6** | **Supported** | +0.169 | 4.07 vs 2.08 |
-| **H7** | **Supported**, but not once review length is held fixed (see below) | +0.151 | 3.80 vs 1.52 |
-| H8 | **Weak**: with size fixed, associated with how many comments (RR 1.07, p = 0.044), not with getting any | +0.079 | — |
+| | Result | ρ | p_Holm | Mean (yes vs no) | Model: any comment, OR (95% CI) | Model: how many, RR (95% CI) |
+|---|---|---:|---:|---|---|---|
+| **H1** lines | **Supported** | +0.332 | 1 × 10⁻¹⁰⁷ | — | 1.24 (1.11–1.38) | 1.72 (1.54–1.91) |
+| **H1** files | **Supported**, but not once lines are held fixed | +0.235 | 7 × 10⁻⁵³ | — | 0.90 (0.69–1.16) | 0.82 (0.67–1.01) |
+| H2 | Not interpreted: per-line density rises on its own when the line count is tiny | r = +0.081 | *expl.* | 0.31 vs 0.06 per line | — | — |
+| **H3a** | **Opposite**: changes *with* a test file get more comments | −0.192 | 4 × 10⁻²⁶ | 1.81 vs 3.22 | with a test file: 1.05 (0.76–1.44) | with a test file: 0.67 (0.51–0.90) |
+| H3b | **Opposite** (short messages get fewer) | −0.169 | *expl.* | 1.67 vs 2.62 | 0.72 (0.50–1.05) | 1.03 (0.75–1.40) |
+| **H4** | **Opposite but not robust**: significant here, not in 4 of the checks or in the model | −0.055 | 0.022 | — | 0.84 (0.60–1.18)¹ | 1.08 (0.82–1.42)¹ |
+| H5 | Not tested: needs its own hand labelling (future work) | — | — | — | — | — |
+| **H6** | **Supported** | +0.169 | 1 × 10⁻²⁷ | 4.07 vs 2.08 | 2.14 (1.55–2.95) | 1.71 (1.36–2.15) |
+| **H7** | **Supported**, but not once review length is held fixed (see below) | +0.151 | 1 × 10⁻²² | 3.80 vs 1.52 | 1.24 (1.01–1.54) | 2.32 (1.83–2.93) |
+| H8 | **Weak**: with size fixed, associated with how many comments, not with getting any | +0.079 | *expl.* | — | 1.05 (0.99–1.11)² | 1.07 (1.00–1.14)² |
 
-All confirmatory results except H4 have p_Holm < 10⁻²¹.
+*expl.*: exploratory, not corrected. Model columns: the hurdle model with all predictors held fixed; OR and RR above 1 mean more comments. For size (H1) and H8 they are per log unit. ¹ The H4 model, on the 46 projects with a list of frequently changed files. ² The H8 model: waiting time, size and main branch, on reports reviewed by a person.
 
 **What holds up.** Four things are associated with more review comments, both alone and in the hurdle model with the others held fixed:
 - **Size:** 11% of the smallest quarter of reports get 2+ comments, against 52% of the largest quarter. The association is mainly with lines added (ρ = +0.341), not lines deleted (+0.058). Model: OR 1.24, RR 1.72 per log line.
@@ -105,6 +115,10 @@ All confirmatory results except H4 have p_Holm < 10⁻²¹.
   - So the H7 association comes from reports that stay open longer, with more patch sets, more CI runs and more review rounds.
   - Both controls are partly caused by the comments themselves, so the model tests an explanation; it does not estimate an effect.
   - Size, newcomer and main branch stay associated under the same control (RR 1.37, OR 1.65, RR 2.61).
+
+![Hurdle model estimates, main model and H7 control](figures/models.png)
+
+The figure shows every predictor of the hurdle model, in the main model (blue circles) and in the H7 control (orange squares). A line that does not cross 1 is significant at the 5% level.
 
 **Sensitivity.** H1, H3a, H6 and H7 give the same result in every check that repeats all six tests:
 - without bots, the AI agent and DNM;

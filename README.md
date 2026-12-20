@@ -81,12 +81,14 @@ python3 scripts/make_variables_check.py
 .venv/bin/python scripts/analyse.py
 PYTHONPATH=scripts .venv/bin/python scripts/sensitivity.py
 PYTHONPATH=scripts .venv/bin/python scripts/plot_hypotheses.py
+PYTHONPATH=scripts .venv/bin/python scripts/plot_models.py
 ```
 
 1. **Predictor & audit builders:** `file_rules.py` (generated/test/no-code file rules), `make_bot_accounts.py` (all 81 bot/agent accounts), `make_h3b_sample.py` (50-message H3b audit), `download_history.py` (author prior-change counts for H6), `build_variables.py` (`data/november/variables.csv`), and `clone_repos.py` + `build_core_files.py` (blobless clones of the 46 projects with 20+ reports to compute 12-month core-file churn for H4).
 2. **`analyse.py`:** Runs Spearman rank tests (Holm–Bonferroni over the 6 confirmatory tests), descriptive "several" threshold tables, two-part hurdle models (logit + zero-truncated negative binomial, SEs clustered by project), H2 density comparisons, and comment-group breakdowns—for all 4,202 reports and separately by status (`merged`, `abandoned`) and age (`<=30`, `31-365`, `>365` days)—writing `results/*.csv`.
 3. **`sensitivity.py`:** Repeats the 6 confirmatory tests across all sensitivity specifications (`without bots, AI agent and DNM (3,413)`, `people only, no AI reviewers`, `with linters and author replies`, `including CI commands`, `final patch set`, `inline comments only`, `master/main only`, `YAML as code`, `H4 any file`, `H4 touches any core file`, `H6 OpenDev-wide`, `H7 failed on final patch set`, plain NB, project fixed effects, and an H7 control model holding the number of patch sets and time open fixed), writing `results/sensitivity.csv`.
 4. **`plot_hypotheses.py`:** Generates `figures/h1.png`–`h8.png`, `e1.png`, and `e2.png`.
+5. **`plot_models.py`:** Refits the main hurdle model and the H7 control model, checks the estimates against `results/models.csv` and `results/sensitivity.csv`, and draws `figures/models.png` (odds ratios and rate ratios with 95% CIs, both models side by side).
 
 ---
 
