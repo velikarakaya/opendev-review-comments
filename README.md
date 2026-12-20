@@ -7,7 +7,7 @@ Why do certain code review reports on [OpenDev](https://review.opendev.org) rece
 - **[docs/analysis_plan.md](docs/analysis_plan.md):** Pre-registered statistical testing plan
 - **[results/overview.html](results/overview.html):** Self-contained offline results dashboard
 - **[data/november/discussions.json.gz](data/november/discussions.json.gz):** Compressed JSON archive of all 4,202 closed reports and their discussions (10 MB, emails redacted)
-- **[ai_sessions/](ai_sessions/):** AI assistant prompts and session trajectories (Claude Code; see its README)
+- **[ai_sessions/](ai_sessions/):** AI assistant prompts and session trajectories (Claude Code and Antigravity; see its README)
 
 ---
 
@@ -108,8 +108,9 @@ python3 scripts/check_hand_labels.py
 
 ## AI Assistance
 
-Claude Code was used throughout (data collection, rules, analysis, figures, report). The prompts and the full trajectory are in [`ai_sessions/claude_code/`](ai_sessions/claude_code/): `prompts.md` (every prompt typed), `trajectory.md` (prompts, replies, tool calls and shortened results) and `session.jsonl.gz` (the full transcript). They are exported, with emails removed, by:
+Two AI assistants were used: Claude Code throughout (data collection, rules, analysis, figures, report) and Antigravity (an independent comparison, an audit of the analysis, and a first draft of REPORT.md and README.md). Their prompts and trajectories are in [`ai_sessions/claude_code/`](ai_sessions/claude_code/) and [`ai_sessions/antigravity/`](ai_sessions/antigravity/), each with `prompts.md` (every prompt typed), `trajectory.md` (prompts, replies, tool calls and shortened results) and `session.jsonl.gz` (the full transcript). They are exported, with emails removed, by:
 
 ```bash
 REDACT="word1,word2" python3 scripts/export_ai_sessions.py
+REDACT="word1,word2" PYTHONPATH=scripts python3 scripts/export_antigravity_session.py
 ```
