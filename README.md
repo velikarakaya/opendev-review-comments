@@ -95,6 +95,6 @@ python3 scripts/label_server.py
 python3 scripts/check_hand_labels.py
 ```
 
-- `draw_cases.py` deterministically draws (fixed seed `20261223`, on all 4,202 reports and the reviewer-only count) the focused **6-case inspection set** into `data/november/cases.csv` (4 high-comment cases in `6–9` / `10+` and 2 zero-comment counter-examples covering H1–H8 + E1/E2) plus 20 sampled bot comments for H5 (`data/november/h5_bot_comments.csv`).
+- `draw_cases.py` chooses 16 cases by a written rule (no hand picking, no randomness) into `data/november/cases.csv`: per hypothesis, the most typical report with 2 or more reviewer comments in its situation, and the 0-comment report in the same situation closest in size. It also samples 20 bot comments for H5 (seed `20261223`, `data/november/h5_bot_comments.csv`).
 - `make_results_page.py` builds `results/overview.html`.
 - `label_server.py` serves the local inspection UI at `http://127.0.0.1:8770` (saving labels and notes to `data/november/hand_checks.json`). `check_hand_labels.py` computes agreement and Cohen's $\kappa$.
