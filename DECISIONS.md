@@ -1064,3 +1064,7 @@ labeled veli did this ı did this. it must be professional"
 - `data/november/reading_by_veli.csv` is renamed `data/november/reading_labels.csv`.
 - DECISIONS.md keeps names and quotations, since it is the record of who decided what.
 - No number or result changes.
+- Follow-up, Veli's words: "rewrite the other sections professionally too, then push both
+  branches". REPORT.md §1–4 and §6 are rewritten in the same formal style (title "Receive
+  Several Comments"; "Conclusion and limitations"). All numbers are unchanged; small numbers
+  are written out in words.
