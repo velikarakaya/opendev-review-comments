@@ -934,3 +934,18 @@ Asked "Should I add one sentence about this to the H3a bullet in section 4?", Ve
 - Added to the H3a bullet: in the H7 control model the rate ratio for a test file is 1.15
   (p = 0.19; `results/sensitivity.csv`, row `has_test_first (how many (truncated NB))`),
   against 0.67 in the main model.
+
+## Replication claim removed; report shortened (asked by Veli, 2026-12-20)
+
+Veli's instructions, word for word (in part): "Remove the unverifiable replication claim.
+Delete the "independent download on 2026-12-20, with its own scripts" bullet from REPORT.md.
+Check README.md and DECISIONS.md for the same claim. Keep the ai_sessions/antigravity/ export";
+"Cut REPORT.md to about 1,000 words"; "Reword "pre-registered." Use "documented before
+testing" and add one honest sentence: the outcome definition was refined after first results
+(CI commands excluded, AI reviewers added on 12-20)"; "Add one line to the limits: the data is
+a Dec 17 snapshot".
+
+- The reproducibility bullet is removed from REPORT.md: the independent download and its
+  scripts are not in this repository, so a reader cannot check it. README.md did not contain
+  it. The entry "Quick fixes and an H7 control model" above is kept as the record of what was
+  done, but its item 2 no longer stands.

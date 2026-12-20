@@ -19,7 +19,6 @@ A **report** is a Gerrit change. **Closed** means merged or abandoned between 20
 - **Scope:** 4,202 reports (3,554 merged, 648 abandoned) from 435 projects.
 - **Download:** via the Gerrit REST API on 2026-12-17/18 ([`data/november/collection.json`](data/november/collection.json)).
 - **Completeness:** for every report, the number of downloaded comments matches Gerrit's own count.
-- **Reproducibility:** an independent download on 2026-12-20, with its own scripts, selected the same 4,202 reports and the same 17,437 comment IDs.
 - **Archive:** all discussions are in [`data/november/discussions.json.gz`](data/november/discussions.json.gz).
 
 **What counts.** Most written items on a report are not review, so the reasoning was to count only what a reviewer says about the code. A **review comment** is a comment by a reviewer who is not the report's author: a person, as Thongtanunam et al. (2017) count review participation, or an AI code reviewer (Archon, teim-ci), whose text is code review, not a CI check. The table shows what that leaves.
