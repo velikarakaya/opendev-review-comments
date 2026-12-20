@@ -925,3 +925,12 @@ re-binning the section 2 figure, grouping findings into three verdicts.
 - 5: a short summary at the top of REPORT.md.
 - 6: p_Holm and the main model's OR / RR (95% CI) added to the findings table.
 - None of these changes a result; they show results already in `results/`.
+
+## H3a sentence on the H7 control model (decided by Veli, 2026-12-20)
+
+Asked "Should I add one sentence about this to the H3a bullet in section 4?", Veli answered:
+"yes add the H3a sentence, then push both branches".
+
+- Added to the H3a bullet: in the H7 control model the rate ratio for a test file is 1.15
+  (p = 0.19; `results/sensitivity.csv`, row `has_test_first (how many (truncated NB))`),
+  against 0.67 in the main model.

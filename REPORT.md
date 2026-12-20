@@ -107,7 +107,7 @@ Every confirmatory test is repeated under other assumptions (sensitivity checks)
 - **Main branch** (a control, not a hypothesis): RR 4.28.
 
 **What does not hold up.**
-- **H3a:** the opposite result for test files is partly size. With size held fixed, reports with a test file get fewer comments once commented (RR 0.67). With project fixed effects even that disappears.
+- **H3a:** the opposite result for test files is partly size. With size held fixed, reports with a test file get fewer comments once commented (RR 0.67). With project fixed effects even that disappears. It also disappears in the H7 control model, with the number of patch sets and the time open held fixed (RR 1.15, p = 0.19).
 - **H4:** the result depends on choices. Counting only people's comments gives no association at all (ρ = −0.016).
 - **H7:** a CI failure on the final patch set alone goes the other way (ρ = −0.051).
   - A control model adds the number of patch sets and the time open to the hurdle model.
