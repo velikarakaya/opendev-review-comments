@@ -2,13 +2,13 @@
 """Draw the 40 reports to read by hand (exploratory, see docs/reading_codebook.md).
 
 Top 20: the 20 reports with the most review comments. Comparison 20: drawn at random (seed 2026)
-from reports with 2-10 review comments. Writes the full discussion of each of the 40 reports
-(every item, all kinds, as in discussions.json.gz) to data/november/reading_discussions.json.gz,
-one record per report with its group added.
-Veli's labels per report are in data/november/reading_by_veli.csv (the worksheet lists the 40
-reports in shuffled order, seed 2026, without the group).
+from reports with 2-10 review comments. Veli read 30 of these 40 (data/november/reading_by_veli.csv,
+shuffled order, seed 2026, without the group); the 10 unread were removed. Writes the full
+discussion of each read report (every item, all kinds, as in discussions.json.gz) to
+data/november/reading_discussions.json.gz, one record per report with its group added.
 Run from the repository root: python3 scripts/draw_reading.py
 """
+import csv
 import gzip
 import io
 import json
@@ -27,13 +27,18 @@ def main():
     pool = sorted((r for r in reports if 2 <= r["comment_count"] <= 10), key=lambda r: r["change"])
     compare = random.Random(SEED).sample(pool, 20)
 
-    chosen = [dict(r, group=group) for group, rs in (("top", top), ("compare", compare)) for r in rs]
+    read = {int(r["change"]) for r in csv.DictReader(open(DATA / "reading_by_veli.csv", encoding="utf-8"))}
+    drawn = [dict(r, group=group) for group, rs in (("top", top), ("compare", compare)) for r in rs]
+    assert read <= {r["change"] for r in drawn}, "a labelled report was not drawn"
+    chosen = [r for r in drawn if r["change"] in read]
     # mtime=0 keeps the file byte-identical between runs.
     with gzip.GzipFile(DATA / "reading_discussions.json.gz", "wb", mtime=0) as raw, \
             io.TextIOWrapper(raw, encoding="utf-8") as handle:
         json.dump(chosen, handle, ensure_ascii=False, indent=1)
     items = sum(len(r["comments"]) for r in chosen)
-    print(f"{len(chosen)} reports ({len(top)} top, {len(compare)} compare), {items} discussion items")
+    n_top = sum(r["group"] == "top" for r in chosen)
+    print(f"{len(drawn)} drawn, {len(chosen)} read ({n_top} top, {len(chosen) - n_top} compare), "
+          f"{items} discussion items")
 
 
 if __name__ == "__main__":

@@ -205,8 +205,8 @@ Decided by Veli on 2026-12-20, after the main results, to check what reviewers a
 **What was read.**
 - **Top 20:** the 20 reports with the most review comments (42 to 261 each).
 - **Comparison 20:** drawn at random (seed 2026) from reports with 2–10 review comments.
-- **Discussions:** the full discussion of each of the 40 reports (4,260 items of all kinds, one record per report) is in [`data/november/reading_discussions.json.gz`](data/november/reading_discussions.json.gz).
-- **Who read:** Veli read 30 reports (17 top, 13 comparison), listed in shuffled order without the group, and labelled each report once: its main topic (codebook topics D, B, T, X, S, P), and y/n for whether any reviewer asks for tests, asks why, or mentions CI. Labels and notes: [`data/november/reading_by_veli.csv`](data/november/reading_by_veli.csv). Rows 31–40 (3 top, 7 comparison) are not read.
+- **Discussions:** the full discussion of each of the 30 read reports (3,634 items of all kinds, one record per report) is in [`data/november/reading_discussions.json.gz`](data/november/reading_discussions.json.gz).
+- **Who read:** Veli read 30 reports (17 top, 13 comparison), listed in shuffled order without the group, and labelled each report once: its main topic (codebook topics D, B, T, X, S, P), and y/n for whether any reviewer asks for tests, asks why, or mentions CI. Labels and notes: [`data/november/reading_by_veli.csv`](data/november/reading_by_veli.csv). The other 10 drawn reports (3 top, 7 comparison) were not read and were removed.
 - **Counts:** [`scripts/analyse_reading.py`](scripts/analyse_reading.py) joins the labels with the group and the report variables and writes [`results/reading_summary.csv`](results/reading_summary.csv) and [`results/reading_reports.csv`](results/reading_reports.csv).
 
 **E3, main topic per report:**

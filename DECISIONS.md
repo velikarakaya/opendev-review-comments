@@ -1027,3 +1027,11 @@ repository."
   result; H3b no difference; H7: nobody talks about the failure in 15 of 20 failed reports) is
   what REPORT.md and APPENDIX.md A8 now say. Claude's script recomputes Veli's counts from the
   labels and the report variables.
+
+## Reading: rows 31-40 removed (decided by Veli, 2026-12-20)
+
+Veli's words: "push both branches, I labeled 30 of them remove 31-40"
+
+- The 10 unread reports (worksheet rows 31-40: 3 top, 7 comparison) are removed from
+  `reading_by_veli.csv` and from `reading_discussions.json.gz`, which now holds the 30 read reports.
+  The draw itself (40 reports) is unchanged; the text says 30 of the 40 drawn were read.

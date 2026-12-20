@@ -88,7 +88,7 @@ The ten reports were read by hand.
 3. **Some measures miss the idea.** [#1013068](https://review.opendev.org/c/openstack/neutron-fwaas/+/1013068) counts as "code without tests" but only adds type annotations. The author of [#1014162](https://review.opendev.org/c/openstack/aodh/+/1014162) is new to the project but not to OpenDev.
 4. **Reports with no comment are often approved by votes alone or by one maintainer.** In [#978480](https://review.opendev.org/c/openstack/codegenerator/+/978480) the author approved and merged their own change after a CI failure.
 
-**Reading the discussions (exploratory, appendix A8).** To check what reviewers actually write, 40 reports were drawn: the 20 most-discussed and 20 random reports with 2–10 comments. Their full discussions are in [`reading_discussions.json.gz`](data/november/reading_discussions.json.gz). Veli read 30 of them (17 and 13) and labelled each report: its main topic, and whether reviewers ask for tests, ask why, or mention CI.
+**Reading the discussions (exploratory, appendix A8).** To check what reviewers actually write, 40 reports were drawn: the 20 most-discussed and 20 random reports with 2–10 comments. Veli read 30 of them (17 and 13) and labelled each report: its main topic, and whether reviewers ask for tests, ask why, or mention CI. Their full discussions are in [`reading_discussions.json.gz`](data/november/reading_discussions.json.gz).
 - **Design drives the specs, not the code.** All 5 specs are design arguments, but only 3 of the 12 long code reports are. Correctness is the most common main topic (12 of 30), and the AI reviewers' comments are mostly about correctness.
 - **H3a:** reviewers asked for tests in 5 of 16 reports without a test file and in 8 of 14 with one. This points the same way as the opposite result: reviewers discuss tests that exist.
 - **H3b:** reviewers asked why in 5 of 8 reports with a short message and in 13 of 22 others: no difference.
@@ -103,7 +103,7 @@ On OpenDev in November 2026, **larger changes** and **changes by authors new to 
 - **Discussion outside Gerrit:** IRC, mailing lists and meetings are not seen.
 - **Snapshot:** the data is a snapshot from 17–18 December 2026. A report closed in November but reopened before then is missing, and later activity is not seen.
 - **Cut-offs:** some cut-offs, such as the "several" thresholds, were set from the data after the first results.
-- **Reading:** one reader labelled 30 reports, one label per report; 10 of the 40 drawn reports are not read.
+- **Reading:** one reader labelled 30 reports, one label per report; the other 10 drawn reports were not read.
 - **Scope:** one month of one ecosystem.
 
 ## References

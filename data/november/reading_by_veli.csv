@@ -29,13 +29,3 @@ n,change,project,review_comments,url,main_topic,asks_tests,asks_why,mentions_ci,
 28,971174,openstack/cinder,152,https://review.opendev.org/c/openstack/cinder/+/971174,B,y,y,y,"Snapshot naming and cleanup on failure, tests. One reviewer's -1 doubted the code (""looks like it may be AI""). Third-party NetApp CI results discussed. Many LGTM/Ack"
 29,1001123,starlingx/stx-puppet,42,https://review.opendev.org/c/starlingx/stx-puppet/+/1001123,S,n,y,y,"Script location, logging, retries and timeouts. One mention of zuul/tox jobs enforcing file extensions (weak y)"
 30,1008081,openstack/nova-specs,261,https://review.opendev.org/c/openstack/nova-specs/+/1008081,D,n,y,n,"261 comments, 5 core reviewers. API shape, AZ parameter scope, microversions, rollout risk. Ends with a decision to merge and keep discussing in implementation"
-31,1016514,openstack/manila,2,https://review.opendev.org/c/openstack/manila/+/1016514,,,,,
-32,1014200,openstack/releases,3,https://review.opendev.org/c/openstack/releases/+/1014200,,,,,
-33,1016866,wandertracks/system-config,3,https://review.opendev.org/c/wandertracks/system-config/+/1016866,,,,,
-34,716903,openstack/neutron-vpnaas,3,https://review.opendev.org/c/openstack/neutron-vpnaas/+/716903,,,,,
-35,998603,openstack/cyborg,52,https://review.opendev.org/c/openstack/cyborg/+/998603,,,,,
-36,1016341,starlingx/docs,67,https://review.opendev.org/c/starlingx/docs/+/1016341,,,,,
-37,1013507,openstack/neutron,2,https://review.opendev.org/c/openstack/neutron/+/1013507,,,,,
-38,1017429,starlingx/update,3,https://review.opendev.org/c/starlingx/update/+/1017429,,,,,
-39,926042,openstack/trove,7,https://review.opendev.org/c/openstack/trove/+/926042,,,,,
-40,1000897,starlingx/ansible-playbooks,65,https://review.opendev.org/c/starlingx/ansible-playbooks/+/1000897,,,,,
