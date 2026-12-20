@@ -1,0 +1,17 @@
+group,topic,name,comments,share_all,share_substantive
+compare,D,design,8,0.11,0.151
+compare,B,correctness,10,0.137,0.189
+compare,T,tests,6,0.082,0.113
+compare,X,documentation and wording,10,0.137,0.189
+compare,S,style,2,0.027,0.038
+compare,P,process,17,0.233,0.321
+compare,A,acknowledgement only,18,0.247,
+compare,O,other,2,0.027,
+top,D,design,502,0.313,0.392
+top,B,correctness,191,0.119,0.149
+top,T,tests,101,0.063,0.079
+top,X,documentation and wording,273,0.17,0.213
+top,S,style,133,0.083,0.104
+top,P,process,80,0.05,0.062
+top,A,acknowledgement only,287,0.179,
+top,O,other,36,0.022,

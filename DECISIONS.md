@@ -983,3 +983,18 @@ hypothesis. Asked with options, Veli chose:
   before any comment is coded. Draw: 1,676 review comments (1,603 on the top 20, 73 on the
   comparison 20); 335 (20%) for Veli's blind check. Claude's calls, open to change: the topic
   list (D, B, T, X, S, P, A, O), the tie rule, and seed 2026.
+- Coding done by Claude on 2026-12-20, all 1,676 comments, codes in
+  `data/november/reading_codes.csv`. One clarification made during coding, not in the
+  committed codebook: names of API actions, API parameters and configuration keys are coded D
+  (interfaces); names inside the code S. Two early comments (API parameter names) were recoded
+  from S to D to match.
+- Results (one coder; Veli's blind check of 335 comments pending): design is the most frequent
+  topic in 10 of the top 20 reports (all 5 specs) and 1 of the comparison 20; 39% vs 15% of
+  substantive comments. Asks for tests 6.5% vs 4.6% of comments (code reports without vs with a
+  test file); asks why 4.2% vs 3.5% (short message vs other); mentions CI 1.1% of comments where
+  CI failed. On #997054 and #998603, 78 of 99 comments are the AI reviewer, often repeating a
+  finding on each patch set.
+- Claude's calls, open to change: results in APPENDIX.md A8 and a short part of REPORT.md
+  section 5; a sentence in the conclusion naming design uncertainty as an exploratory
+  hypothesis (E3) to test on another month; a limit line on the reading. REPORT.md grows to
+  about 1,425 words.

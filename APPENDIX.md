@@ -198,6 +198,64 @@ The 10 reports were read by hand.
 - **Snapshot:** the data is a snapshot from 17–18 December 2026. A report closed in November but reopened before then is missing, and later activity is not seen.
 - **Scope:** one month of one ecosystem.
 
+## A8. Reading 40 discussions (exploratory)
+
+Decided by Veli on 2026-12-20, after the main results, to check what reviewers actually write about; see DECISIONS.md, "Reading discussions". The codebook ([`docs/reading_codebook.md`](docs/reading_codebook.md)) and the draw ([`scripts/draw_reading.py`](scripts/draw_reading.py)) were committed before any comment was coded.
+
+**What was read.**
+- **Top 20:** the 20 reports with the most review comments (42 to 261 each).
+- **Comparison 20:** drawn at random (seed 2026) from reports with 2–10 review comments.
+- **Coding:** all 1,676 review comments on them (1,603 and 73). Each comment got one topic and three yes/no codes.
+- **Who coded:** Claude coded every comment. Veli labels a random 20% (335 comments) blind on the labelling page (tabs 9 and 10); Cohen's kappa is computed by [`scripts/reading_agreement.py`](scripts/reading_agreement.py). **The check is pending**, so these results are one coder's.
+- **Clarification during coding:** names of API actions, API parameters and configuration keys were coded as design (interfaces); names inside the code as style.
+- **Outputs:** [`data/november/reading_codes.csv`](data/november/reading_codes.csv); summaries by [`scripts/analyse_reading.py`](scripts/analyse_reading.py) in `results/reading_*.csv`.
+
+**Topics.** Share of substantive comments (without "acknowledgement only" and "other"):
+
+| Topic | Top 20 (1,280) | Comparison 20 (53) |
+|---|---:|---:|
+| Design | **39%** | 15% |
+| Correctness | 15% | 19% |
+| Tests | 8% | 11% |
+| Documentation and wording | 21% | 19% |
+| Style | 10% | 4% |
+| Process | 6% | 32% |
+
+Counted among comments by people only, design is 43% in the top 20 and 19% in the comparison.
+
+**What drives each report** (its most frequent substantive topic):
+
+| Most frequent topic | Top 20 | Comparison 20 |
+|---|---:|---:|
+| Design | **10** (all 5 specs, 5 code changes) | 1 |
+| Correctness | 5 | 6 |
+| Documentation and wording | 2 | 4 |
+| Style | 2 | 1 |
+| Tests | 1 | 2 |
+| Process | 0 | 6 |
+
+- **Design:** the specs (#1008081, #975635, #970214, #1006205, #1012696) and code changes that settle how a feature should work, for example Swift's Prometheus metrics (#981400) or a new Cyborg driver (#997050).
+- **Correctness:** long reviews of large changes, such as Cinder's ASAr2 snapshot support (#971174, 152 comments) or Swift's hash-mismatch quarantine option (#984562).
+- **Repeated AI findings:** on two Cyborg reports (#997054, #998603), 78 of the 99 review comments come from the AI reviewer. It often posts the same finding again on each new patch set: the same unlocked mutex is reported in more than ten comments.
+- **Documentation:** one report is a documentation change (#1016341), with many small wording requests.
+
+**Content of the comments, for H3a, H3b and H7:**
+
+| Comparison | Comments with the code | Reports with at least one |
+|---|---|---|
+| Asks for tests: code reports *without* a test file | 23 of 353 (6.5%) | 9 of 16 |
+| Asks for tests: code reports *with* a test file | 29 of 635 (4.6%) | 7 of 14 |
+| Asks why: short message, no bug link | 22 of 529 (4.2%) | 5 of 9 |
+| Asks why: other messages | 40 of 1,147 (3.5%) | 16 of 31 |
+| Mentions CI: reports where CI failed | 16 of 1,516 (1.1%) | 5 of 27 |
+| Mentions CI: reports where it did not | 7 of 160 (4.4%) | 2 of 13 |
+
+- **H3a:** reviewers rarely ask for tests, and only slightly more often where none were added.
+- **H3b:** a short message without a bug link does not make reviewers ask why more often.
+- **H7:** where CI failed, reviewers almost never talk about it. This fits the control model: the H7 association reflects longer reviews, not reactions to the failure.
+
+**Limits of this reading.** Forty reports; the top 20 hold 96% of the coded comments, and single reports weigh heavily (#1008081 alone has 261). One coder until the blind check is done. The comparisons describe; they do not test.
+
 ## References
 
 - Brus, Y., Maipradit, R., Barr, E. T., & McIntosh, S. (2025). *Rechecking Recheck Requests in Continuous Integration: An Empirical Study of OpenStack.* ASE 2025.
