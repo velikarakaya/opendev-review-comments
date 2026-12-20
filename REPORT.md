@@ -9,19 +9,19 @@
 Code review is used for knowledge transfer, team awareness and finding alternative solutions, not only for finding defects (Bacchelli & Bird, 2013); it also spreads knowledge of the system across developers (Rigby & Bird, 2013). This report looks at how review comments are spread over the **4,202 reports** (Gerrit changes) closed on [review.opendev.org](https://review.opendev.org) in November 2026 (**3,554 merged**, **648 abandoned**, **435 projects**).
 
 - **Comments are very unequal.** A review comment is a comment by a reviewer who is not the report's author: a person (as in Thongtanunam et al., 2017) or an AI code reviewer. Half of the reports (**50.3%**, 2,114) get **no** review comment (median **0**, mean **2.39**, maximum **261**). The **top 5%** of reports get **50.3%** of the 10,024 comments (Gini **0.80**).
-- **Four factors are associated with more comments** (Spearman with Holm correction over the six confirmatory tests; Holm, 1979; and a hurdle model, Zeileis et al., 2008):
-  1. **Size (H1):** lines changed, ρ = **+0.332**; files changed, ρ = **+0.235**. The association is with **lines added** (E1, ρ = +0.341).
+- **Three hypothesised factors, and the main branch, are associated with more comments** (Spearman with Holm correction over the six confirmatory tests; Holm, 1979; and a hurdle model, Zeileis et al., 2008):
+  1. **Size (H1):** lines changed, ρ = **+0.332**; files changed, ρ = **+0.235**. The association is mainly with **lines added** (E1, ρ = +0.341; lines deleted +0.058).
   2. **Newcomer author (H6):** fewer than 3 earlier changes in the project (Kovalenko & Bacchelli, 2018). Mean **4.07** vs **2.08**, ρ = **+0.169**.
   3. **CI failure (H7):** Zuul failed at least once. Mean **3.80** vs **1.52**, ρ = **+0.151**, with `recheck` and other CI commands not counted.
   4. **Main branch** (a control in the model): rate ratio **4.28** among reports that get a comment.
-- **Opposite to the hypotheses:** code changes **without** a test file get **fewer** comments (H3a, ρ = −0.192). Reports with only "core" (frequently changed) code files also get fewer (H4, ρ = −0.055), but this H4 result does not hold in four of the sensitivity checks.
+- **Opposite to the hypotheses:** code changes **without** a test file get **fewer** comments (H3a, ρ = −0.192). Reports with a larger share of "core" (frequently changed) code files also get fewer (H4, ρ = −0.055), but this H4 result does not hold in four of the sensitivity checks.
 
 ---
 
 ## 2. Data and Method
 
 ### 2.1 Data
-A report is a Gerrit change, and closed means `MERGED` or `ABANDONED` with a closing time in `[2026-11-01, 2026-12-01)` UTC: the submit time for merged changes, and the last abandon message for abandoned ones. `scripts/download_all.py` uses the Gerrit REST API (`mergedafter:`/`mergedbefore:` and checks each closing time, because `after:`/`before:` filter on the last update). This finds **20** November closures last updated in December and leaves out **19** earlier closures updated in November. Every report's comment count matches Gerrit's `total_comment_count`.
+A report is a Gerrit change, and closed means `MERGED` or `ABANDONED` with a closing time in `[2026-11-01, 2026-12-01)` UTC: the submit time for merged changes, and the last abandon message for abandoned ones. `scripts/download_all.py` uses the Gerrit REST API (`mergedafter:`/`mergedbefore:` and checks each closing time, because `after:`/`before:` filter on the last update). This finds **20** November closures last updated in December and leaves out **19** earlier closures updated in November. For every report, the number of downloaded Comments-tab comments matches Gerrit's `total_comment_count`.
 
 The data was downloaded on 2026-12-17 and 2026-12-18:
 - change list and comments: 19:13–20:16 UTC on Dec 17;
@@ -94,16 +94,16 @@ The 15 projects with the most reports hold 1,504 reports. Their share of reports
 
 | ID | Hypothesis | n | Spearman ρ | p (Holm for confirmatory) | Mean (yes vs no) | Result |
 |---|---|---:|---:|---:|---|---|
-| **H1** lines | Larger patch set 1 (lines changed) is associated with more comments. | 4,202 | **+0.332** | 1.0 × 10⁻¹⁰⁷ | — | **Supported** |
-| **H1** files | More files changed is associated with more comments. | 4,202 | **+0.235** | 6.5 × 10⁻⁵³ | — | **Supported** (not with lines held fixed) |
-| H2 *(expl.)* | Very small reports (1–5 lines) get more comments per line than medium ones (6–127). | 3,115 | r = +0.081 | 3.9 × 10⁻⁵ | 0.31 vs 0.06 per line (counts: 0.67 vs 1.62) | **Not interpreted** |
-| **H3a** | Code changes without a test file get more comments. | 3,041 | **−0.192** | 4.0 × 10⁻²⁶ | 1.81 vs 3.22 | **Opposite** |
-| H3b *(expl.)* | Short commit messages (≤ 22 words) without a bug link get more comments. | 4,202 | −0.169 | 2.7 × 10⁻²⁸ | 1.67 vs 2.62 | **Opposite** |
-| **H4** | Reports whose code files are mostly core files (top 10% by 12-month change frequency) get more comments. | 1,741 | **−0.055** | 0.022 | — | **Opposite**, not robust |
-| H5 *(expl.)* | Unclear review-bot line comments lead to questions from people. | — | — | — | — | **Not tested** (future work) |
-| **H6** | Newcomers (< 3 earlier changes in the project) get more comments. | 4,202 | **+0.169** | 1.1 × 10⁻²⁷ | 4.07 vs 2.08 | **Supported** |
-| **H7** | Reports where Zuul CI failed get more comments. | 4,202 | **+0.151** | 1.5 × 10⁻²² | 3.80 vs 1.52 | **Supported** |
-| H8 *(expl.)* | A longer wait for the first review by a person is associated with more comments. | 3,407 | +0.079 | 4.4 × 10⁻⁶ | — | **Associated**, weak |
+| **H1** lines | Changes with more lines changed and more files changed get more reviewer comments. | 4,202 | **+0.332** | 1.0 × 10⁻¹⁰⁷ | — | **Supported** |
+| **H1** files | (as above, files changed) | 4,202 | **+0.235** | 6.5 × 10⁻⁵³ | — | **Supported** (not with lines held fixed) |
+| H2 *(expl.)* | Very small changes (1–5 lines) have a higher comment density (reviewer comments per changed line) than medium-sized changes (6–127 lines). | 3,115 | r = +0.081 | 3.9 × 10⁻⁵ | 0.31 vs 0.06 per line (counts: 0.67 vs 1.62) | **Not interpreted** |
+| **H3a** | Code changes with no test files in the diff get more reviewer comments. | 3,041 | **−0.192** | 4.0 × 10⁻²⁶ | 1.81 vs 3.22 | **Opposite** |
+| H3b *(expl.)* | Changes with a short commit message (≤ 22 words) lacking rationale and no bug link get more reviewer comments. | 4,202 | −0.169 | 2.7 × 10⁻²⁸ | 1.67 vs 2.62 | **Opposite** |
+| **H4** | Changes touching files in the top 10% of 12-month change frequency in their project get more reviewer comments (tested as the share of such files). | 1,741 | **−0.055** | 0.022 | — | **Opposite**, not robust |
+| H5 *(expl.)* | In sampled case studies, ambiguous review-bot line comments are followed by human follow-up questions. | — | — | — | — | **Not tested** (future work) |
+| **H6** | Authors with fewer than 3 earlier changes in the project get more reviewer comments. | 4,202 | **+0.169** | 1.1 × 10⁻²⁷ | 4.07 vs 2.08 | **Supported** |
+| **H7** | Changes with a failing Verified/Zuul result get more reviewer comments (excluding CI commands such as `recheck`). | 4,202 | **+0.151** | 1.5 × 10⁻²² | 3.80 vs 1.52 | **Supported** |
+| H8 *(expl.)* | Longer time from ready-for-review to first human review is associated with more reviewer comments, controlling for size. | 3,407 | +0.079 | 4.4 × 10⁻⁶ | — | **Weak:** with size held fixed, associated with how many (RR 1.07, p = 0.044), not with getting any (p = 0.085) |
 | E1 *(expl.)* | Lines added vs lines deleted. | 4,202 | +0.341 / +0.058 | 7.5 × 10⁻¹¹⁵ / 1.5 × 10⁻⁴ | — | Added: associated; deleted: weak |
 | E2 *(expl.)* | Design specification projects (`*-specs`) get more comments. | 4,202 | +0.090 | 5.1 × 10⁻⁹ | 27.06 vs 2.18 | **Associated** |
 
@@ -139,7 +139,7 @@ Split by direction (**E1**): lines added go from 10% to 53% over their quarters 
 - **H4:** reports with a larger share of core files get slightly fewer comments (ρ = −0.055, p_Holm = 0.022). Two caveats:
   - This does not hold in four of the checks (Section 4.6), and the hurdle model finds no association.
   - The core-file measure (change frequency) differs from the "risky files" of Thongtanunam et al. (2015), which are files with earlier defects and which they found are reviewed less rigorously.
-- **H8:** a longer wait for the first review by a person is weakly associated with more comments (ρ = +0.079). A report that stays open longer has more time to collect comments, so this is hard to read.
+- **H8:** a longer wait for the first review by a person is weakly associated with more comments (ρ = +0.079). With size held fixed (H8 model below), it is associated with how many comments a report gets (RR 1.07, p = 0.044) but not with getting any (p = 0.085). A report that stays open longer has more time to collect comments, so this is hard to read.
 - **E2:** the **35** reports in design-specification projects (`*-specs`) average **27.06** comments (median 9; 66% get 2 or more), against 2.18 (median 0; 29%) elsewhere.
 
 ![H4 core files](figures/h4.png)
@@ -189,7 +189,7 @@ With the other predictors held fixed:
 
 **Other models.**
 - A plain negative binomial and a model with project fixed effects (43 of 46 projects) give the same associations for lines, newcomers, CI failure and main branch.
-- With project fixed effects, `has_test_first` is no longer associated in the count part (RR 0.90, p = 0.39).
+- With project fixed effects, `has_test_first` is no longer associated in the count part (RR 0.90, p = 0.39); in the any-comment part it is associated with a higher chance of a comment (OR 1.43, p = 0.012).
 
 ---
 
@@ -203,7 +203,7 @@ Cases were chosen on the count of comments by people, and the table shows the cu
 
 | Case | Report | Comments | Label | What the report shows |
 |---|---|---:|:---:|---|
-| H1 fits | [`#1014153`](https://review.opendev.org/c/starlingx/stx-puppet/+/1014153) `starlingx/stx-puppet` | 7 | **Y** | Large report (332 lines). Two reviewers left 7 substantive comments on patch sets 1–2, for example that a `dmsetup` grep can match and remove another volume group's entries. The size is inflated by two near-identical files (trixie and bullseye `lvm.pp`). |
+| H1 fits | [`#1014153`](https://review.opendev.org/c/starlingx/stx-puppet/+/1014153) `starlingx/stx-puppet` | 7 | **Y** | Large report (332 lines). Two reviewers left 7 comments on patch sets 1–2, six about the code and one a wording nit, for example that a `dmsetup` grep can match and remove another volume group's entries. The size is inflated by two near-identical files (trixie and bullseye `lvm.pp`). |
 | H1 against | [`#1014391`](https://review.opendev.org/c/inaugust/gerrit-change-network/+/1014391) `inaugust/gerrit-change-network` | 2 | **N** | Large report (333 lines) by the AI coding agent. The only comments are 2 messages by the AI reviewer Archon (one with Code-Review+1); a person gave +2 with no comment, and it merged the same day. It was chosen as a 0-comment report on the count of people; with AI reviewers counted it has 2. No evidence against size. |
 | H3a fits | [`#1008969`](https://review.opendev.org/c/starlingx/config/+/1008969) `starlingx/config` | 4 | **N** | No test file and a 107-word message. All 4 comments came on patch set 12 and are about design (duplicate code, a needless constant, a term, monitor counts), not missing tests. Abandoned on a feature branch after 13 patch sets. |
 | H3a against | [`#1013068`](https://review.opendev.org/c/openstack/neutron-fwaas/+/1013068) `openstack/neutron-fwaas` | 0 | **N** | Type annotations plus a `pyproject.toml` line. Two +2 votes with no comment; the only comment is a `recheck`. A change like this needs no tests, but H3a counts it as "code without tests". |
@@ -237,14 +237,14 @@ On OpenDev in November 2026, more review comments are associated with:
 - the main branch;
 - design-specification projects (exploratory).
 
-Reports with a test file get more comments, not fewer. Half of all closed reports get no review comment.
+Before holding size fixed, reports with a test file get more comments, not fewer; with size and the other predictors held fixed, they get fewer once commented (RR 0.67), and this does not hold with project fixed effects. Half of all closed reports get no review comment.
 
 ### Threats to validity
 - **Construct validity:**
   - Discussion outside Gerrit (IRC, mailing lists, meetings) is not observed, so the counts are a lower bound.
   - CI commands are left out whole; one of them (`#1016366`) also contained review text.
   - At least 76 comments that are not commands still discuss CI failures.
-  - 158 comments from people's accounts carry AI-tool markers (`KIRO Comment:`, `Automated review (`) and are counted as comments by people.
+  - 159 comments from people's accounts carry AI-tool markers (`KIRO…:`, `KIRO-holistic`, `Automated review (`) and are counted as comments by people.
   - Counting AI reviewers adds 1,545 comments, mostly on reports written by the AI coding agent.
   - The core-file measure (change frequency) differs from the defect-based "risky files" of Thongtanunam et al. (2015).
   - The DNM rule looks only at the title.
