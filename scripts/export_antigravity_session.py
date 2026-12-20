@@ -38,11 +38,15 @@ DEFAULT_TRANSCRIPT = (
 
 USER_REQ_RE = re.compile(r"<USER_REQUEST>\s*(.*?)\s*</USER_REQUEST>", re.S)
 META_RE = re.compile(r"<ADDITIONAL_METADATA>.*?</ADDITIONAL_METADATA>", re.S)
+OTHER_CONVS_RE = re.compile(r'\{"conversations":\[[^\n]*')
 
 
 def redact_values(value, redact):
     """Redact every decoded string inside a JSON record."""
     if isinstance(value, str):
+        value = OTHER_CONVS_RE.sub(
+            "[removed: list of other local conversations unrelated to this project]", value
+        )
         return redact(value)
     if isinstance(value, list):
         return [redact_values(v, redact) for v in value]
@@ -63,10 +67,10 @@ def extract_user_prompt(content):
     return text
 
 
-def check_exported(redact):
+def check_exported(out, redact):
     """Search the written files (including decoded JSON) and fail if anything sensitive remains."""
-    texts = [(OUT / name).read_text(encoding="utf-8") for name in ("prompts.md", "trajectory.md")]
-    with gzip.open(OUT / "session.jsonl.gz", "rt", encoding="utf-8") as raw:
+    texts = [(out / name).read_text(encoding="utf-8") for name in ("prompts.md", "trajectory.md")]
+    with gzip.open(out / "session.jsonl.gz", "rt", encoding="utf-8") as raw:
         lines = [line for line in raw.read().split("\n") if line]
     texts.append("\n".join(lines))
     texts.append("\n".join(s for line in lines for s in strings(json.loads(line))))
@@ -77,30 +81,41 @@ def check_exported(redact):
         problems += [f"word {w}" for w in words if w.lower() in text.lower()]
         problems += [f"secret {m.group()[:12]}..." for p in SECRETS for m in p.finditer(text)]
         problems += [f"audit id {i}" for i in audit_ids_left(text, redact.pairs)]
+        if OTHER_CONVS_RE.search(text):
+            problems.append("unrelated local conversations list")
     if problems:
         for name in ("prompts.md", "trajectory.md", "session.jsonl.gz"):
-            (OUT / name).unlink(missing_ok=True)
+            (out / name).unlink(missing_ok=True)
         sys.exit(f"Export removed: {len(problems)} items left, e.g. {problems[:5]}")
-    print("Checked: no email, REDACT word, secret pattern or audit comment id left.")
+    print("Checked: no email, REDACT word, secret pattern, audit comment id, or unrelated conversation list left.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--transcript", type=Path, default=DEFAULT_TRANSCRIPT)
+    parser.add_argument("--transcript", type=Path, default=None)
     parser.add_argument("--conversation-id", default=DEFAULT_CONVERSATION_ID)
+    parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()
 
-    if not args.transcript.exists():
-        sys.exit(f"Transcript not found: {args.transcript}")
+    transcript = args.transcript or (
+        Path.home()
+        / ".gemini/antigravity/brain"
+        / args.conversation_id
+        / ".system_generated/logs/transcript_full.jsonl"
+    )
+    out = args.out
+
+    if not transcript.exists():
+        sys.exit(f"Transcript not found: {transcript}")
 
     redact = redactor()
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
 
     prompts = []
     steps = [f"\n\n# main session ({args.conversation_id})\n"]
 
-    with gzip.open(OUT / "session.jsonl.gz", "wt", encoding="utf-8") as raw:
-        for line in args.transcript.open(encoding="utf-8"):
+    with gzip.open(out / "session.jsonl.gz", "wt", encoding="utf-8") as raw:
+        for line in transcript.open(encoding="utf-8"):
             if not line.strip():
                 continue
             record = redact_values(json.loads(line), redact)
@@ -136,8 +151,8 @@ def main():
         "Every message the user typed in the main Antigravity session, in order "
         "(times in UTC). Emails are removed.\n\n"
     )
-    (OUT / "prompts.md").write_text(header + "\n".join(prompts), encoding="utf-8")
-    (OUT / "trajectory.md").write_text(
+    (out / "prompts.md").write_text(header + "\n".join(prompts), encoding="utf-8")
+    (out / "trajectory.md").write_text(
         "# Antigravity trajectory\n\n"
         "Prompts, the assistant's replies, tool calls and shortened tool results "
         f"(first {SHORT:,} characters). The full record is session.jsonl.gz. Emails are removed.\n"
@@ -145,8 +160,8 @@ def main():
         encoding="utf-8",
     )
 
-    check_exported(redact)
-    print(f"{len(prompts)} prompts; wrote {OUT}/prompts.md, trajectory.md, session.jsonl.gz")
+    check_exported(out, redact)
+    print(f"{len(prompts)} prompts; wrote {out}/prompts.md, trajectory.md, session.jsonl.gz")
 
 
 if __name__ == "__main__":
