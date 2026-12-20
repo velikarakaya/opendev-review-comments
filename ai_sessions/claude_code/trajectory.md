@@ -29013,7 +29013,7 @@ File created successfully at: /Users/Veli-/Desktop/opendev-review-comments/scrip
 *Tool call: Bash*
 ```
 {
- "command": "python3 -B scripts/export_ai_sessions.py && ls -la ai_sessions/claude_code && python3 - <<'EOF'\nimport gzip,re\nfor f in ['ai_sessions/claude_code/prompts.md','ai_sessions/claude_code/trajectory.md']:\n    t=open(f).read(); print(f, len(t), 'emails', len(re.findall(r'[\\w.+-]+@[\\w-]+\\.[a-z]{2,}',t)), 'velik', t.lower().count('[removed]'))\nt=gzip.open('ai_sessions/claude_code/session.jsonl.gz','rt').read()\nprint('raw emails',len(re.findall(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count('bilkent.edu'))\nEOF\nhead -c 1500 ai_sessions/claude_code/prompts.md",
+ "command": "python3 -B scripts/export_ai_sessions.py && ls -la ai_sessions/claude_code && python3 - <<'EOF'\nimport gzip,re\nfor f in ['ai_sessions/claude_code/prompts.md','ai_sessions/claude_code/trajectory.md']:\n    t=open(f).read(); print(f, len(t), 'emails', len(re.findall(r'[\\w.+-]+@[\\w-]+\\.[a-z]{2,}',t)), 'velik', t.lower().count('[removed]'))\nt=gzip.open('ai_sessions/claude_code/session.jsonl.gz','rt').read()\nprint('raw emails',len(re.findall(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.count('[removed].edu'))\nEOF\nhead -c 1500 ai_sessions/claude_code/prompts.md",
  "description": "Run export and verify redaction"
 }
 ```
@@ -29029,7 +29029,7 @@ drwxr-xr-x@ 4 Veli-  staff       128 Dec 20 13:49 ..
 -rw-r--r--  1 Veli-  staff   1778151 Dec 20 13:49 trajectory.md
 ai_sessions/claude_code/prompts.md 46905 emails 0 velik 0
 ai_sessions/claude_code/trajectory.md 1760894 emails 0 velik 2
-raw emails 0 velik 6 bilkent 3
+raw emails 0 velik 6 [removed] 3
 # Prompts typed in Claude Code
 
 Every message the user typed in the main session, in order (times in UTC). Emails are removed.
@@ -29050,8 +29050,8 @@ We will go step by step
 
 ### 2026-12-17 18:37
 
-<ide_opened_file>The user opened the file /Users/Veli-/Desktop/opendev-review-comm
-… [548 more characters]
+<ide_opened_file>The user opened the file /Users/Veli-/Desktop/opendev-review-co
+… [550 more characters]
 ```
 
 **Assistant** [2026-12-20 10:49]
@@ -29061,7 +29061,7 @@ A few traces of your email survived in other encodings. Checking where:
 *Tool call: Bash*
 ```
 {
- "command": "python3 - <<'EOF'\nimport gzip,re\nt=gzip.open('ai_sessions/claude_code/session.jsonl.gz','rt').read()+open('ai_sessions/claude_code/trajectory.md').read()\nfor k in ['[removed]','bilkent.edu']:\n    for m in re.finditer(k,t): print(k, repr(t[max(0,m.start()-60):m.end()+40]))\nEOF",
+ "command": "python3 - <<'EOF'\nimport gzip,re\nt=gzip.open('ai_sessions/claude_code/session.jsonl.gz','rt').read()+open('ai_sessions/claude_code/trajectory.md').read()\nfor k in ['[removed]','[removed].edu']:\n    for m in re.finditer(k,t): print(k, repr(t[max(0,m.start()-60):m.end()+40]))\nEOF",
  "description": "Show leftover email fragments"
 }
 ```
@@ -29069,18 +29069,18 @@ A few traces of your email survived in other encodings. Checking where:
 *Tool result:*
 ```
 [removed] "\\w.+-]+@[\\\\w-]+\\\\.[a-z]{2,}',t)), 'velik', t.lower().count('[removed]'))\\nt=gzip.open('ai_sessions/claude_cod"
-[removed] "._%+-]+@[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count('bilkent.edu'))\\nEO"
+[removed] "._%+-]+@[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.count('[removed].edu'))\\nEO"
 [removed] "\\w.+-]+@[\\\\w-]+\\\\.[a-z]{2,}',t)), 'velik', t.lower().count('[removed]'))\\nt=gzip.open('ai_sessions/claude_cod"
-[removed] "._%+-]+@[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count('bilkent.edu'))\\nEO"
+[removed] "._%+-]+@[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.count('[removed].edu'))\\nEO"
 [removed] "\\w.+-]+@[\\\\w-]+\\\\.[a-z]{2,}',t)), 'velik', t.lower().count('[removed]'))\\nt=gzip.open('ai_sessions/claude_cod"
-[removed] "._%+-]+@[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count('bilkent.edu'))\\nEO"
+[removed] "._%+-]+@[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.count('[removed].edu'))\\nEO"
 [removed] "\\w.+-]+@[\\\\w-]+\\\\.[a-z]{2,}',t)), 'velik', t.lower().count('[removed]'))\\nt=gzip.open('ai_sessions/claude_cod"
-[removed] "._%+-]+@[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count('bilkent.edu'))\\nEO"
-bilkent.edu "z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count('bilkent.edu'))\\nEOF\\nhead -c 1500 ai_sessions/claud"
-bilkent.edu "z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count('bilkent.edu'))\\nEOF\\nhead -c 1500 ai_sessions/claud"
-bilkent.edu "z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count('bilkent.edu'))\\nEOF\\nhead -c 1500 ai_sessions/claud"
-bilkent.edu "z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count('bilkent.edu'))\\nEOF\\nhead -c 
-… [23 more characters]
+[removed] "._%+-]+@[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.count('[removed].edu'))\\nEO"
+[removed].edu "z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.count('[removed].edu'))\\nEOF\\nhead -c 1500 ai_sessions/claud"
+[removed].edu "z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.count('[removed].edu'))\\nEOF\\nhead -c 1500 ai_sessions/claud"
+[removed].edu "z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.count('[removed].edu'))\\nEOF\\nhead -c 1500 ai_sessions/claud"
+[removed].edu "z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.
+… [63 more characters]
 ```
 
 *Tool call: Bash*
@@ -29858,7 +29858,7 @@ ff-ok
 *Tool call: Bash*
 ```
 {
- "command": "git pull -q --ff-only origin november-dataset && git log --oneline -1 && python3 - <<'EOF'\nimport gzip,re,csv\nE=re.compile(r\"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\")\nS=re.compile(r\"\\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\\w{20,}|sk-ant-[\\w-]{20,}|AKIA[0-9A-Z]{16})|BEGIN [A-Z ]*PRIVATE KEY|(?i:bearer\\s+[A-Za-z0-9._-]{20,})\")\nids=[r['id'] for r in csv.DictReader(open('data/raw/november/audit_key.csv'))]\nfor f in ['prompts.md','trajectory.md','session.jsonl.gz']:\n    p='ai_sessions/antigravity/'+f\n    t=gzip.open(p,'rt',errors='ignore').read() if f.endswith('gz') else open(p,errors='ignore').read()\n    em=set(E.findall(t))\n    print(f, len(t), 'emails', sorted(em)[:8], 'secrets', len(S.findall(t)), '[removed]', '[removed]' in t.lower(), 'bilkent', 'bilkent' in t.lower(), 'audit ids', sum(i in t for i in ids))\nEOF\ngit diff 6586405 HEAD -- ai_sessions/README.md",
+ "command": "git pull -q --ff-only origin november-dataset && git log --oneline -1 && python3 - <<'EOF'\nimport gzip,re,csv\nE=re.compile(r\"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\")\nS=re.compile(r\"\\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\\w{20,}|sk-ant-[\\w-]{20,}|AKIA[0-9A-Z]{16})|BEGIN [A-Z ]*PRIVATE KEY|(?i:bearer\\s+[A-Za-z0-9._-]{20,})\")\nids=[r['id'] for r in csv.DictReader(open('data/raw/november/audit_key.csv'))]\nfor f in ['prompts.md','trajectory.md','session.jsonl.gz']:\n    p='ai_sessions/antigravity/'+f\n    t=gzip.open(p,'rt',errors='ignore').read() if f.endswith('gz') else open(p,errors='ignore').read()\n    em=set(E.findall(t))\n    print(f, len(t), 'emails', sorted(em)[:8], 'secrets', len(S.findall(t)), '[removed]', '[removed]' in t.lower(), '[removed]', '[removed]' in t.lower(), 'audit ids', sum(i in t for i in ids))\nEOF\ngit diff 6586405 HEAD -- ai_sessions/README.md",
  "description": "Pull and scan Antigravity export for private data"
 }
 ```
@@ -29866,9 +29866,9 @@ ff-ok
 *Tool result:*
 ```
 00f2cb2 ai_sessions: export redacted Antigravity session
-prompts.md 198643 emails [] secrets 0 [removed] False bilkent False audit ids 0
-trajectory.md 520951 emails [] secrets 0 [removed] False bilkent False audit ids 0
-session.jsonl.gz 1208722 emails [] secrets 0 [removed] False bilkent False audit ids 0
+prompts.md 198643 emails [] secrets 0 [removed] False [removed] False audit ids 0
+trajectory.md 520951 emails [] secrets 0 [removed] False [removed] False audit ids 0
+session.jsonl.gz 1208722 emails [] secrets 0 [removed] False [removed] False audit ids 0
 diff --git a/ai_sessions/README.md b/ai_sessions/README.md
 index f52b087..f94389c 100644
 --- a/ai_sessions/README.md
@@ -29878,8 +29878,8 @@ index f52b087..f94389c 100644
  |---|---|---|
  | **Claude Code** (Claude Opus) | Data collection, comment rules, analysis, figures, case selection, hand-check pages, report | [`claude_code/prompts.md`](claude_code/prompts.md): every prompt typed, in order<br>[`claude_code/trajectory.md`](claude_code/trajectory.md): prompts, replies, tool calls and shortened tool results<br>[`claude_code/session.jsonl.gz`](claude_code/session.jsonl.gz): the full transcript, main session and subagents |
 -| **Antigravity** | A first draft of REPORT.md and README.md, and a comparison with an independent version of the study | *to be added* |
-+| **Antigravity** (Google DeepMind) | Independent blind replication & comparison, `recheck` confounder & plot/model audit, 6-case setup, and `REPORT.md` / `README.md` drafting | [`antigravity/prompts.md`](antigravity/prompts.md): every prompt typed, in order<br>[`antigravity/trajectory.md`](antigravity/trajectory.m
-… [922 more characters]
++| **Antigravity** (Google DeepMind) | Independent blind replication & comparison, `recheck` confounder & plot/model audit, 6-case setup, and `REPORT.md` / `README.md` drafting | [`antigravity/prompts.md`](antigravity/prompts.md): every prompt typed, in order<br>[`antigravity/trajectory.md`](antigravity/trajec
+… [928 more characters]
 ```
 
 **Assistant** [2026-12-20 11:22]
@@ -29889,7 +29889,7 @@ The three Antigravity files are clean: no emails, secrets, parts of your email a
 *Tool call: Bash*
 ```
 {
- "command": "grep -niE \"velik|bilkent|@|token|REDACT|/Users|transcript_full|\\.gemini|antigravity/\" scripts/export_antigravity_session.py | head -20",
+ "command": "grep -niE \"velik|[removed]|@|token|REDACT|/Users|transcript_full|\\.gemini|antigravity/\" scripts/export_antigravity_session.py | head -20",
  "description": "Scan Antigravity export script for private strings"
 }
 ```
@@ -30086,15 +30086,15 @@ The tests pass. `antigravity-solution/`, `data/raw/` and `.github/` are all igno
 *Tool call: Bash*
 ```
 {
- "command": "python3 - <<'EOF'\nimport subprocess,gzip,re\nfiles=subprocess.run(['git','ls-files'],capture_output=True,text=True).stdout.split()\nE=re.compile(r\"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\")\nS=re.compile(r\"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\\w{20,}|sk-ant-[\\w-]{20,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY\")\nfor f in files:\n    if f.endswith('.png'): continue\n    try: t=gzip.open(f,'rt').read() if f.endswith('.gz') else open(f,errors='ignore').read()\n    except Exception as e: print('skip',f,e); continue\n    em={m for m in E.findall(t) if not m.endswith(('anthropic.com','example.com','users.noreply.github.com'))}\n    bad=[w for w in ('[removed]','bilkent') if w in t.lower()]\n    if em or S.search(t) or bad: print(f, sorted(em)[:5], bool(S.search(t)), bad)\nprint('scanned',len(files))\nEOF",
+ "command": "python3 - <<'EOF'\nimport subprocess,gzip,re\nfiles=subprocess.run(['git','ls-files'],capture_output=True,text=True).stdout.split()\nE=re.compile(r\"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\")\nS=re.compile(r\"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\\w{20,}|sk-ant-[\\w-]{20,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY\")\nfor f in files:\n    if f.endswith('.png'): continue\n    try: t=gzip.open(f,'rt').read() if f.endswith('.gz') else open(f,errors='ignore').read()\n    except Exception as e: print('skip',f,e); continue\n    em={m for m in E.findall(t) if not m.endswith(('anthropic.com','example.com','users.noreply.github.com'))}\n    bad=[w for w in ('[removed]','[removed]') if w in t.lower()]\n    if em or S.search(t) or bad: print(f, sorted(em)[:5], bool(S.search(t)), bad)\nprint('scanned',len(files))\nEOF",
  "description": "Scan all tracked files for private data"
 }
 ```
 
 *Tool result:*
 ```
-ai_sessions/claude_code/session.jsonl.gz [] False ['bilkent']
-ai_sessions/claude_code/trajectory.md [] False ['bilkent']
+ai_sessions/claude_code/session.jsonl.gz [] False ['[removed]']
+ai_sessions/claude_code/trajectory.md [] False ['[removed]']
 data/november/discussions.json.gz ['[email removed]', '[email removed]', '[email removed]'] False []
 scanned 77
 ```
@@ -30102,15 +30102,15 @@ scanned 77
 *Tool call: Bash*
 ```
 {
- "command": "grep -o \".\\{120\\}bilkent.\\{80\\}\" ai_sessions/claude_code/trajectory.md | head -3",
- "description": "See context of the bilkent mentions"
+ "command": "grep -o \".\\{120\\}[removed].\\{80\\}\" ai_sessions/claude_code/trajectory.md | head -3",
+ "description": "See context of the [removed] mentions"
 }
 ```
 
 *Tool result:*
 ```
-nprint('raw emails',len(re.findall(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count('bilkent.edu'))\nEOF\nhead -c 1500 ai_sessions/claude_code/prompts.md"
-claude_code/session.jsonl.gz','rt').read()+open('ai_sessions/claude_code/trajectory.md').read()\nfor k in ['[removed]','bilkent.edu']:\n    for m in re.finditer(k,t): print(k, repr(t[max(0,m.start()-60):m.en
+nprint('raw emails',len(re.findall(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.count('[removed].edu'))\nEOF\nhead -c 1500 ai_sessions/claude_code/prompts.md"
+claude_code/session.jsonl.gz','rt').read()+open('ai_sessions/claude_code/trajectory.md').read()\nfor k in ['[removed]','[removed].edu']:\n    for m in re.finditer(k,t): print(k, repr(t[max(0,m.start()-60):m.en
 ```
 
 *Tool call: Bash*
@@ -30267,7 +30267,7 @@ The repository is ready to submit. I found one small gap and fixed it locally (`
 - **Stale content:** none of the old people-only numbers or wording are left in the report, README or the results page text. No placeholders like "pending" or "to be added" remain.
 - **Private data:** none of the 77 tracked files contain emails, tokens or keys. Two false alarms:
   - the archive has three code decorators that look like emails (`@ddt.ddt`);
-  - the Claude Code trajectory shows "bilkent.edu" only as a search term inside my own check commands. That reveals the university domain but not your address.
+  - the Claude Code trajectory shows "[removed].edu" only as a search term inside my own check commands. That reveals the university domain but not your address.
 - **Kept out of Git:** `antigravity-solution/`, `data/raw/` and `.github/` are ignored. The largest file is the Claude Code transcript at 18 MB, well under GitHub's limit.
 
 **Fixed:** `check_ci_commands.py` wasn't in the README's run instructions; it's now listed in Step 4.
@@ -38071,7 +38071,7 @@ UNREFERENCED tests/test_rules.py
 *Tool call: Bash*
 ```
 {
- "command": "for f in $(git ls-files '*.gz'); do echo \"$f: $(gunzip -c $f | grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\\.[A-Za-z.]{2,}' | grep -v [email removed] | sort -u | head -5 | tr '\\n' ' ')\"; done; gunzip -c ai_sessions/claude_code/session.jsonl.gz | grep -c -i \"bilkent\\|[removed]\"; grep -c -i \"bilkent\\|[removed]\" ai_sessions/*/trajectory.md",
+ "command": "for f in $(git ls-files '*.gz'); do echo \"$f: $(gunzip -c $f | grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\\.[A-Za-z.]{2,}' | grep -v [email removed] | sort -u | head -5 | tr '\\n' ' ')\"; done; gunzip -c ai_sessions/claude_code/session.jsonl.gz | grep -c -i \"[removed]\\|[removed]\"; grep -c -i \"[removed]\\|[removed]\" ai_sessions/*/trajectory.md",
  "description": "Scan compressed files and AI session exports for emails"
 }
 ```
@@ -38090,18 +38090,18 @@ ai_sessions/claude_code/trajectory.md:11
 *Tool call: Bash*
 ```
 {
- "command": "grep -n -i -o \".\\{60\\}\\(bilkent\\|[removed]\\).\\{40\\}\" ai_sessions/claude_code/trajectory.md | head -11",
+ "command": "grep -n -i -o \".\\{60\\}\\([removed]\\|[removed]\\).\\{40\\}\" ai_sessions/claude_code/trajectory.md | head -11",
  "description": "See where the university name appears in the export"
 }
 ```
 
 *Tool result:*
 ```
-29016:-z0-9.-]+\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count('bilkent.edu'))\nEOF\nhead -c 
-29064:/claude_code/trajectory.md').read()\nfor k in ['[removed]','bilkent.edu']:\n    for m in re.finditer(k,t): 
-29079:z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count('bilkent.edu'))\\nEOF\\nhead -c 1500 ai_sessions
-29080:z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count('bilkent.edu'))\\nEOF\\nhead -c 1500 ai_sessions
-29081:z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count('bilkent.edu'))\\nEOF\\nhead -c 1500 ai_sessions
+29016:-z0-9.-]+\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.count('[removed].edu'))\nEOF\nhead -c 
+29064:/claude_code/trajectory.md').read()\nfor k in ['[removed]','[removed].edu']:\n    for m in re.finditer(k,t): 
+29079:z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.count('[removed].edu'))\\nEOF\\nhead -c 1500 ai_sessions
+29080:z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.count('[removed].edu'))\\nEOF\\nhead -c 1500 ai_sessions
+29081:z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.count('[removed].edu'))\\nEOF\\nhead -c 1500 ai_sessions
 ```
 
 **Assistant** [2026-12-20 16:16]
@@ -38331,10 +38331,10 @@ def redactor():
 30:AUDIT_KEY = ROOT / "data/raw/november/audit_key.csv"
 ls: ROOT / "data/raw/november/audit_key.csv": No such file or directory
 -z]{2,}',t)), 'velik', t.lower().count('[removed]'))\nt=gzip.open('ai
-]+\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count
-code/trajectory.md').read()\nfor k in ['[removed]','bilkent.edu']:\n 
+]+\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.count
+code/trajectory.md').read()\nfor k in ['[removed]','[removed].edu']:\n 
 -z]{2,}',t)), 'velik', t.lower().count('[removed]'))\\nt=gzip.open('a
-\\\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'bilkent',t.count
+\\\\.[A-Za-z]{2,}',t)),'velik',t.count('[removed]'),'[removed]',t.count
 ```
 
 *Tool call: Bash*
@@ -38378,6 +38378,1151 @@ you do it
 {
  "command": "REDACT=\"[removed],[removed]\" python3 scripts/export_ai_sessions.py 2>&1 | tail -15",
  "description": "Run the AI session export with the two redaction words",
+ "timeout": 600000
+}
+```
+
+*Tool result:*
+```
+Checked: no email, REDACT word, secret pattern or audit comment id left.
+147 prompts; wrote /Users/Veli-/Desktop/opendev-review-comments/ai_sessions/claude_code/prompts.md, trajectory.md, session.jsonl.gz
+```
+
+**Assistant** [2026-12-20 16:20]
+
+The export passed its own checks. Now an independent check of the output:
+
+*Tool call: Bash*
+```
+{
+ "command": "for f in ai_sessions/claude_code/prompts.md ai_sessions/claude_code/trajectory.md; do echo \"$f: $(grep -ciE '[removed]|[removed]|@gmail|[removed]\\.edu\\.tr' $f) leftovers, $(grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\\.[A-Za-z]{2,}' $f | grep -v noreply@anthropic | sort -u | wc -l | tr -d ' ') emails\"; done; gunzip -c ai_sessions/claude_code/session.jsonl.gz | grep -ciE '[removed]|[removed]|@gmail|[removed]\\.edu\\.tr'; grep -c \"I myself need to read reports\" ai_sessions/claude_code/prompts.md; git status --short; git diff --stat",
+ "description": "Check the export for leftovers and that it includes today's prompts"
+}
+```
+
+*Tool result:*
+```
+ai_sessions/claude_code/prompts.md: 0 leftovers, 0 emails
+ai_sessions/claude_code/trajectory.md: 0 leftovers, 0 emails
+0
+1
+ M ai_sessions/claude_code/prompts.md
+ M ai_sessions/claude_code/session.jsonl.gz
+ M ai_sessions/claude_code/trajectory.md
+ ai_sessions/claude_code/prompts.md       |  259 +
+ ai_sessions/claude_code/session.jsonl.gz |  Bin 18278935 -> 22664243 bytes
+ ai_sessions/claude_code/trajectory.md    | 8580 ++++++++++++++++++++++++++++--
+ 3 files changed, 8531 insertions(+), 308 deletions(-)
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "git add ai_sessions/claude_code && git commit -q -m \"AI sessions: re-export Claude Code sessions up to the reading work and final check (redacted)\n\nCo-Authored-By: Claude Opus 5.5 <[email removed]>\" && git push -q origin november-dataset && git checkout -q main && git merge -q --ff-only november-dataset && git push -q origin main && git checkout -q november-dataset && gh api repos/:owner/:repo/commits/main --jq '.sha[0:7]+\" \"+.commit.message' | head -1 && git status --short",
+ "description": "Commit the export and push both branches"
+}
+```
+
+*Tool result:*
+```
+f7921ac AI sessions: re-export Claude Code sessions up to the reading work and final check (redacted)
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "cd /Users/Veli-/.claude/projects/-Users-Veli--Desktop-opendev-review-comments/memory && python3 - <<'EOF'\np='project-status.md'; s=open(p).read()\na=s.index('- The AI session re-export'); b=s.index('\\n',a)\ns=s[:a]+'- AI session export redone by Claude at the user\\'s request (\"you do it\") with REDACT=\"[removed],[removed]\", checked clean, pushed to both branches as f7921ac. Re-run the same way before any later push that should include newer conversation.'+s[b:]\nopen(p,'w').write(s)\nm='MEMORY.md'; t=open(m).read().replace(\"pushed to both branches (6b5b4e5)\",\"final check done; AI export updated; pushed to both branches (f7921ac)\")\nopen(m,'w').write(t)\nEOF\ngrep -c f7921ac project-status.md MEMORY.md",
+ "description": "Record the export and push in memory"
+}
+```
+
+*Tool result:*
+```
+project-status.md:1
+MEMORY.md:1
+Shell cwd was reset to /Users/Veli-/Desktop/opendev-review-comments
+```
+
+**Assistant** [2026-12-20 16:21]
+
+The AI session export is updated, committed and pushed to both branches; GitHub shows main at **f7921ac**.
+
+- **Run:** I used your two email parts as the redaction words, `REDACT="[removed],[removed]"`.
+- **Script's own check:** it found no email address, redaction word, secret or audit comment id left, and exported 147 prompts.
+- **My separate search:** I looked for `[removed]`, `[removed]`, `@gmail` and `[removed].edu.tr`, and for any email address. There were none in `prompts.md`, `trajectory.md` or `session.jsonl.gz`.
+- **Coverage:** the export runs up to your latest prompts in this session, including "I myself need to read reports".
+
+Anything said after this point won't be in the export. Re-running the same command before a later push would include it.
+
+**Still open, both your call:**
+1. **The GitHub repo is private.** Graders need access, either as collaborators or by making it public.
+2. **Old commit 54aa382 still has email addresses in its data files.** Removing them needs a history rewrite and a force-push of both branches.
+
+---
+**User** [2026-12-20 16:28]
+
+1. Concrete Bugs & Inconsistencies to Fix
+
+H3a in the Reading Analysis (analyse_reading.py) violates its own codebook rule by including the 5 design specs in the denominator.
+
+docs/reading_codebook.md explicitly specifies: H3a content: ... (code reports only).
+However, analyse_reading.py groups all 30 labelled reports without filtering ~no_code_first, placing all 5 *-specs reports into has_test_first=False (design specs never have test files and never trigger "add unit tests" requests).
+Impact: In REPORT.md and APPENDIX.md, "5 of 16 (31%) vs 8 of 14 (57%)" becomes 5 of 11 (45%) vs 8 of 14 (57%) once restricted to the 25 code reports—a much narrower gap (12 pp instead of 26 pp) that is weak on n = 25 and shouldn't be oversold as pointing the same way as §4.
+
+double_post is detected in comment_rules.py but silently still counted in human_review.
+
+comment_rules.py flags exact duplicate posts as not_review = "double_post", yet comment_kind() (comment_rules.py) only checks row["not_review"] == "ci_command".
+Impact: Small in magnitude (7 human_review rows and 38 author_reply rows in data/november/comments.csv), but it is a clear code/spec mismatch with the docstring ("a double post (decision C11 b)") and test_only_exact_double_posts_are_marked.
+
+teim-ci is dual-purpose (4 of its 294 comments are Zuul YAML linter errors, not AI review).
+
+comment_rules.py maps all non-message comments from 28006 (teim-ci) to ai_review, and APPENDIX.md describes teim-ci as an AI code reviewer "whose text is code review, not a CI check".
+Across openstack/cyborg (173), openstack/watcher (58), watcher-specs (31), cyborg-tempest-plugin (23), and watcher-dashboard (5), teim-ci indeed posts substantive LLM reviews—good catch! On zuul/zuul-jobs (4 comments, e.g. #1012314), however, it posts plain Zuul config errors ("Requested ansible version '13' is unknown", "Job unittests not defined"). Tiny count (4/10,024), worth a 1-line note or content check.
+
+Minor stale documentation leftovers:
+
+docs/reading_codebook.md still points to Coding: data/november/reading_codes.csv (removed in 6759d95) and lines 17–18 / 51–58 still describe the dropped comment-level coding and 20% blind check below the callout banner.
+analyse.py has a stale comment saying D06: reviewer comments by people only even though COUNTED now includes ai_review.
+APPENDIX.md says 79% (wandertracks, ...); the exact 79.4% project is wandertracks/wandertracks-android (wandertracks/wandertracks is 75.2%).
+APPENDIX.md: In the 10-case table, H1 against (#1014391) is labelled as a "0-comment report" in §5 / A6 intro, yet the table prints Comments = 2 (only explained inside the note because cases were drawn on the earlier people-only rule). Worth making the table header explicitly clarify Comments (main) so a fast reader doesn't think the rule misfired.
+2. Deeper Methodological Points a PhD Reviewer Will Question
+
+Pooling Sword Nimi (AI coding agent, 
+𝑛
+=
+289
+n=289) + Release/Proposal Bots (
+𝑛
+=
+422
+n=422) + Humans (
+𝑛
+=
+3,413
+n=3,413) in the primary N = 4,202 analysis inflates headline Spearman correlations.
+
+Look directly at your own sensitivity.csv:
+On people only, no AI reviewers, H1 lines drops nearly in half (
+𝜌
+=
++
+0.332
+→
++
+0.178
+ρ=+0.332→+0.178) and H3a drops by more than half (
+𝜌
+=
+−
+0.192
+→
+−
+0.076
+ρ=−0.192→−0.076), while H4 vanishes (
+𝜌
+=
+−
+0.016
+,
+𝑝
+=
+0.50
+ρ=−0.016,p=0.50).
+On without bots, AI agent and DNM (3,413), H1 lines drops from 
++
+0.332
+→
++
+0.250
++0.332→+0.250, H3a from 
+−
+0.192
+→
+−
+0.102
+−0.192→−0.102, and H4 becomes non-significant (
+𝑝
+=
+0.072
+p=0.072).
+Why: Sword Nimi submits 289 large code+test patches (mean 4.37 comments, 97.5% from Archon), while OpenStack Release Bot and Proposal Bot submit 422 tiny no-test patches (mean 0.45 comments). Pooling two completely automated sub-ecosystems with human code review artificially stretches the correlation between size/tests and comment count.
+What is missing: Your sensitivity.csv reran Spearman on people only and without bots, AI agent and DNM, but did not refit the hurdle model on either of those subsets. Adding those two hurdle sensitivity checks (and briefly noting why people only shrinks H1 and H3a) would immediately disarm this critique.
+
+Missing status (MERGED vs. ABANDONED) and spec_project in the main hurdle model.
+
+You stratify Spearman tests by merged vs. abandoned in results/tests.csv, which is great—and tests.csv shows abandoned behaves noticeably differently (e.g., H3a 
+𝜌
+=
+−
+0.035
+,
+𝑝
+=
+0.44
+ρ=−0.035,p=0.44 vs. merged 
+−
+0.218
+−0.218; H1 
++
+0.178
++0.178 vs. 
++
+0.362
++0.362). Including status as a control (or showing the merged-only hurdle model from models.csv in APPENDIX.md) would show readers how abandoned silent self-abandons affect the hurdle OR vs. RR.
+Similarly, spec_project (*-specs) is 0.8% of reports but 9.4% of all comments (mean 27.1 vs. 2.2); right now no_code_first in the hurdle model lumps 35 design specs together with ~1,100 YAML/config/release/doc patches, making no_code_first appear null (RR = 0.999) even though it mixes two opposite regimes (*-specs huge positive vs. config/release negative). That's a great insight to note in A5!
+
+Stopping the Reading Exercise at 30 of 40 Drawn Reports (Selection Risk Check).
+
+You already note transparently in REPORT.md and APPENDIX.md that 10 of the 40 drawn reports (3 top, 7 comparison) were unread and dropped. Because the list was shuffled (seed 2026), reading the first 30 in shuffled order is effectively a random subsample (MCAR)—if you indeed read rows 1–30 strictly in shuffled order! Explicitly stating "rows 1–30 of the shuffled list were read in order; rows 31–40 were not reached" (which matches commit 6b5b4e5!) turns a potential reviewer worry about selective dropping into a clean defense of non-selective stopping.
+
+
+3. Recommended Pre-Submission Fixes (Highest Impact, ~15 Minutes)
+Fix analyse_reading.py for H3a (~no_code_first) and update the one line in REPORT.md (§5) and APPENDIX.md (A8) so the reading analysis matches docs/reading_codebook.md.
+State in REPORT.md / APPENDIX.md (A8) that the 30 read reports were strictly rows 1–30 of the shuffled draw (non-selective stopping).
+Add one hurdle-model sensitivity row for without bots, AI agent and DNM (3,413) (or people only) in sensitivity.py and briefly note in APPENDIX.md A4 why pooling Sword Nimi + release bots inflates raw Spearman 
+𝜌
+ρ for H1/H3a while the hurdle conclusions hold.
+Fix or explicitly document double_post in comment_rules.py (7 human_review rows) and clean up the stale reading_codes.csv line in docs/reading_codebook.md and wandertracks/wandertracks-android in APPENDIX.md.
+
+**Assistant** [2026-12-20 16:29]
+
+Before changing anything I'll check each claim against the code and data.
+
+*Tool call: Bash*
+```
+{
+ "command": "echo \"== 1 H3a code-only\"; .venv/bin/python - <<'EOF'\nimport pandas as pd\nr=pd.read_csv('results/reading_reports.csv'); v=pd.read_csv('data/november/variables.csv')[['change','no_code_first']]\nd=r.merge(v,on='change')\nprint(pd.crosstab([d.no_code_first,d.spec],d.has_test_first))\nc=d[d.no_code_first==False]\nfor k,g in c.groupby('has_test_first'): print('code only has_test_first',k,(g.asks_tests=='y').sum(),'of',len(g))\nfor k,g in d[d.spec==False].groupby('has_test_first'): print('non-spec has_test_first',k,(g.asks_tests=='y').sum(),'of',len(g))\nEOF\necho \"== 2 double_post\"; grep -n \"double_post\\|def comment_kind\\|ci_command\" scripts/comment_rules.py | head; .venv/bin/python -c \"\nimport pandas as pd;c=pd.read_csv('data/november/comments.csv',usecols=['not_review','comment_kind'],low_memory=False);print(pd.crosstab(c.not_review.fillna(''),c.comment_kind))\"",
+ "description": "Verify the H3a filter and double_post claims"
+}
+```
+
+*Tool result:*
+```
+== 1 H3a code-only
+has_test_first       False  True 
+no_code_first spec               
+False         False     11     14
+True          True       5      0
+code only has_test_first False 5 of 11
+code only has_test_first True 8 of 14
+non-spec has_test_first False 5 of 11
+non-spec has_test_first True 8 of 14
+== 2 double_post
+107:        double_post = place in seen and not bot  # the rule is for human comments
+119:            "not_review": not_review_content(text, kind) or ("double_post" if double_post else ""),
+152:    """Return "ci_command" or "" for a comment's text.
+156:    comment_rows marks a repeated copy of one comment as "double_post"."""
+160:        return "ci_command"
+167:    return is_human(row) and row["not_review"] != "ci_command"
+170:def comment_kind(row, account):
+172:    author_reply, ci_status and ci_command (not counted).
+174:    ci_command (decided 2026-12-19, after the first results): "recheck" and "run-..." typed
+176:    if not row["is_bot"] and row["not_review"] == "ci_command":
+comment_kind  ai_review  author_reply  ...  ci_status  human_review
+not_review                             ...                         
+                    658          5821  ...          0          8472
+ci_command            0             0  ...         64             0
+double_post           0            38  ...          0             7
+
+[3 rows x 6 columns]
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "sed -n 95,125p scripts/comment_rules.py; sed -n 150,200p scripts/comment_rules.py; grep -n -i \"double\" DECISIONS.md | head; grep -n \"double\" tests/test_rules.py | head -3",
+ "description": "Read the double-post rule and its decision history"
+}
+```
+
+*Tool result:*
+```
+change = record["change"]
+    page = f"{BASE}/c/{change['project']}/+/{change['_number']}"
+    uploaders = find_uploaders(change["messages"])
+    rows = []
+    seen = set()
+
+    def add(kind, item, date, patch_set, url, file, text, bot):
+        author = item["author"]
+        # Someone else can take over a change, so its uploaders are authors too.
+        authors = (change["owner"]["_account_id"], uploaders.get(patch_set))
+        # Same person, text, file, line and patch set: a double post (decision C11 b).
+        place = (author["_account_id"], text.strip(), file, item.get("line"), patch_set)
+        double_post = place in seen and not bot  # the rule is for human comments
+        seen.add(place)
+        rows.append({
+            "id": item["id"],
+            "url": url,
+            "change": change["_number"],
+            "date": date[:19],
+            "kind": kind,
+            "file": file,
+            "author": redact(author.get("display_name") or author.get("name", "")),
+            "is_bot": bot,
+            "by_author": author["_account_id"] in authors,
+            "not_review": not_review_content(text, kind) or ("double_post" if double_post else ""),
+            "text": redact(text),
+        })
+        rows[-1]["comment_kind"] = comment_kind(rows[-1], author["_account_id"])
+
+    for file, comments in record["inline_comments"].items():
+        kind = "patchset_level" if file == "/PATCHSET_LEVEL" else "inline"
+
+def not_review_content(text, kind="patchset_level"):
+   
+… [2,884 more characters]
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "sed -n 150,172p DECISIONS.md; sed -n 415,421p DECISIONS.md; echo \"== teim-ci\"; .venv/bin/python - <<'EOF'\nimport pandas as pd\nc=pd.read_csv('data/november/comments.csv',low_memory=False)\nv=pd.read_csv('data/november/variables.csv',usecols=['change','project'])\na=c[c.comment_kind=='ai_review'].merge(v,on='change')\nprint(a.groupby(['author','project']).size())\nz=a[a.project=='zuul/zuul-jobs']\nfor t in z.text.head(4): print('-',t[:150].replace('\\n',' '))\nEOF",
+ "description": "Read the double-post decision and check teim-ci on zuul-jobs"
+}
+```
+
+*Tool result:*
+```
+Confirmatory: H1, H3, H4, H6, H7. Exploratory: H2, H5, H8.
+
+## 6. Human comments for the hypotheses (decided 2026-12-18)
+
+**Changed by R1 (2026-12-18, before testing):** the primary count no longer leaves out
+anything below. CI commands and double posts count as human review; they stay marked in
+the `not_review` column of `comments.csv`, so a run without them is a sensitivity
+analysis. The rules below are kept as they were written, for the record.
+
+- **CI commands (change-level only):** every change-level comment that starts with
+  "recheck", with or without a reason, and one-line change-level comments starting with
+  "run-". Inline comments are never treated as CI commands.
+- **Acknowledgements are review (changed 2026-12-18, before testing).** At first, comments
+  consisting only of "Done", "Acknowledged", "LGTM" or "Thanks" were left out (Q2: "Votes
+  already record approval separately"). Changed by Veli: "done lgtm is still review do not
+  exlcude lgtm", then option "(c)": all four are kept as human review. This adds 728
+  primary comments (7,530 to 8,258). Reason: removing a bare "LGTM" while keeping "LGTM,
+  thanks!" (C4) was inconsistent.
+- **Double posts:** a copy of a comment by the same person, with the same text, on the
+  same file, line and patch set, is counted once. The same text on other lines, files
+  or patch sets is kept, because it points at another place to fix. This removes 3 of
+  7,533 comments (decision C11, option b).
+   `no_code_first` is left out bec
+… [1,724 more characters]
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "echo \"== codebook\"; grep -n \"reading_codes\\|20%\\|blind\\|kappa\\|Selection:\" docs/reading_codebook.md; echo \"== analyse.py\"; grep -n \"D06\\|people only\" scripts/analyse.py | head; echo \"== 79%\"; grep -n \"79%\" APPENDIX.md REPORT.md; echo \"== 1014391\"; grep -n \"1014391\" APPENDIX.md REPORT.md | cut -c1-300; echo \"== sensitivity\"; head -1 results/sensitivity.csv; grep -i -e \"people\" -e \"without bots\" results/sensitivity.csv | cut -c1-200 | head -12",
+ "description": "Check the stale docs, the 79% figure, case #1014391 and sensitivity rows"
+}
+```
+
+*Tool result:*
+```
+== codebook
+6:> below. Claude's comment-level coding and the blind 20% check below were dropped.
+17:- **Check:** a random 20% of the coded comments (seed 2026) is labelled blind by Veli on the
+18:  labelling page. Agreement is reported as Cohen's kappa, for the topic and for each yes/no code.
+20:Selection: `scripts/draw_reading.py`. Coding: `data/november/reading_codes.csv`.
+== analyse.py
+4:The count is `comments`: comments by reviewers who are not the author, people (D06, as in
+37:COUNTED = ["human_review", "ai_review"]  # D06: people and AI code reviewers, not the author; see comment_rules.py
+116:# Plain-English hypothesis statements aligned with the latest decisions (D06: reviewer comments
+117:# by people only, no bots/author replies/recheck; H3 single count; H7 directional). The verbatim
+== 79%
+APPENDIX.md:49:Projects differ a lot. Among the 15 largest, the share of reports with 2+ comments ranges from 2% (`openstack/mistral`) to 79% (`wandertracks`, whose reports are written by an AI coding agent and reviewed by the AI reviewer Archon).
+== 1014391
+APPENDIX.md:170:| H1 against | [#1014391](https://review.opendev.org/c/inaugust/gerrit-change-network/+/1014391) | 2 | N | 333 lines by the AI coding agent; the only comments are 2 messages by the AI reviewer, and a person approved without comment. Chosen as a 0-comment report on the people-only cou
+== sensitivity
+variant,decision,kind,test,changes,estimate,p,primary_estimate,same_direction,significant,primary_significant
+"with
+… [1,390 more characters]
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "cut -d, -f1-3 results/models.csv | sort | uniq -c | head -20; grep -n -i \"people only\\|without bots\" APPENDIX.md | cut -c1-250 | head; .venv/bin/python - <<'EOF'\nimport pandas as pd\nv=pd.read_csv('data/november/variables.csv'); d=pd.read_csv('results/comment_groups.csv') if False else None\nimport gzip,json\nx=json.load(gzip.open('data/november/discussions.json.gz','rt'))\ndf=pd.DataFrame([{'project':r['project'],'n':r['comment_count'],'ex':r['excluded']} for r in x])\ndf=df[df.ex=='']\nfor p in ['wandertracks/wandertracks','wandertracks/wandertracks-android']:\n    g=df[df.project==p]; print(p,len(g),round((g.n>=2).mean()*100,1))\ntop=df.project.value_counts().head(15).index\nprint(df[df.project.isin(top)].groupby('project').n.apply(lambda s:round((s>=2).mean()*100,1)).sort_values().tail(3))\nEOF",
+ "description": "Check model variants, appendix sensitivity text and project shares"
+}
+```
+
+*Tool result:*
+```
+19 abandoned,H4,comments
+  11 abandoned,H8,comments
+  19 abandoned,main,comments
+   1 group,model,outcome
+  19 merged,H4,comments
+  11 merged,H8,comments
+  19 merged,main,comments
+  19 open 31-365 days,H4,comments
+  11 open 31-365 days,H8,comments
+  19 open 31-365 days,main,comments
+  19 open <=30 days,H4,comments
+  11 open <=30 days,H8,comments
+  19 open <=30 days,main,comments
+   1 open >365 days,H4,comments
+   1 open >365 days,H8,comments
+  19 open >365 days,main,comments
+  19 primary,H4,comments
+  11 primary,H8,comments
+  19 primary,main,comments
+113:- without bots, the AI agent and DNM;
+114:- comments by people only;
+123:- **People only:** counting only people's comments gives the same verdicts as the main count except H4, with weaker H1 (ρ = 0.178) and H3a (ρ = −0.076).
+wandertracks/wandertracks 0 nan
+wandertracks/wandertracks-android 0 nan
+project
+openstack/manila    51.4
+starlingx/config    51.9
+openstack/nova      60.2
+Name: n, dtype: float64
+```
+
+*Tool call: Bash*
+```
+{
+ "command": ".venv/bin/python - <<'EOF'\nimport pandas as pd,gzip,json\nx=json.load(gzip.open('data/november/discussions.json.gz','rt'))\ndf=pd.DataFrame([{'project':r['project'],'n':r['comment_count'],'ex':r['excluded']} for r in x])\nprint(df.ex.value_counts(dropna=False).head())\ndf=df[df.ex.isna()|(df.ex=='')]\ns=df.groupby('project').n.agg(['size',lambda s:round((s>=2).mean()*100,1)])\nprint(s.sort_values('size').tail(16))\nEOF",
+ "description": "Compute the share of 2+ comment reports for the largest projects"
+}
+```
+
+*Tool result:*
+```
+ex
+                          3413
+OpenStack Release Bot      324
+AI agent (Sword Nimi)      289
+OpenStack Proposal Bot      98
+DNM in title                78
+Name: count, dtype: int64
+                                  size  <lambda_0>
+project                                           
+starlingx/ansible-playbooks         51        70.6
+starlingx/config                    54        51.9
+openstack/python-openstackclient    56        28.6
+starlingx/docs                      59        22.0
+openstack/swift                     60        36.7
+openstack/horizon                   61        19.7
+openstack/kolla-ansible             68        20.6
+openstack/manila                    70        51.4
+openstack/openstack-helm            70         8.6
+openstack/openstacksdk              77        27.3
+openstack/mistral                   82         1.2
+openstack/nova                      83        60.2
+openstack/releases                 143        31.5
+starlingx/test                     150        39.3
+openstack/ironic                   151        26.5
+openstack/neutron                  158        28.5
+```
+
+**Assistant** [2026-12-20 16:29]
+
+Still checking the review's claims — one figure left (the 79% project share), then I'll report back.
+
+*Tool call: Bash*
+```
+{
+ "command": ".venv/bin/python - <<'EOF'\nimport pandas as pd,gzip,json\nx=json.load(gzip.open('data/november/discussions.json.gz','rt'))\ndf=pd.DataFrame([{'project':r['project'],'n':r['comment_count']} for r in x])\ns=df.groupby('project').n.agg(['size',lambda s:round((s>=2).mean()*100,1)]).sort_values('size')\nprint(s.tail(15).sort_values('<lambda_0>'))\nEOF\ngrep -n \"def\\|groupby\\|79\" scripts/make_results_page.py | grep -i \"project\" | head",
+ "description": "Recompute the project share range over all 4,202 reports"
+}
+```
+
+*Tool result:*
+```
+size  <lambda_0>
+project                                            
+openstack/mistral                    83         2.4
+openstack/requirements               96         7.3
+openstack/openstack-helm             70         8.6
+openstack/kolla-ansible              78        17.9
+openstack/horizon                    67        19.4
+openstack/neutron                   172        26.2
+openstack/ironic                    151        26.5
+openstack/openstacksdk               79        27.8
+openstack/releases                  143        31.5
+openstack/swift                      64        34.4
+starlingx/test                      150        39.3
+openstack/manila                     72        50.0
+openstack/nova                       86        58.1
+wandertracks/wandertracks           125        75.2
+wandertracks/wandertracks-android    68        79.4
+```
+
+*Tool call: AskUserQuestion*
+```
+{
+ "questions": [
+  {
+   "question": "Reading, H3a: your codebook says 'code reports only', but the counts include the 5 specs (5 of 16 vs 8 of 14). Code reports only gives 5 of 11 (45%) vs 8 of 14 (57%). What should REPORT and A8 say?",
+   "header": "H3a reading",
+   "multiSelect": false,
+   "options": [
+    {
+     "label": "Code only, weaker wording (Recommended)",
+     "description": "Use 5 of 11 vs 8 of 14 as the codebook says, and say the gap is small on 25 reports: same direction as §4, not strong evidence."
+    },
+    {
+     "label": "Code only, keep wording",
+     "description": "Use 5 of 11 vs 8 of 14 but keep the sentence 'points the same way; reviewers discuss tests that exist'."
+    },
+    {
+     "label": "Keep all 30",
+     "description": "Keep 5 of 16 vs 8 of 14 and add a line saying this departs from the codebook."
+    }
+   ]
+  },
+  {
+   "question": "Reading: did you read rows 1-30 of the shuffled list in that order and stop there, so rows 31-40 were simply not reached?",
+   "header": "Rows 1-30",
+   "multiSelect": false,
+   "options": [
+    {
+     "label": "Yes, in order",
+     "description": "The report and A8 will say rows 1-30 of the shuffled list were read in order and 31-40 were not reached (a non-selective stop)."
+    },
+    {
+     "label": "No, not in order",
+     "description": "The text keeps saying only that 10 were not read and were removed."
+    }
+   ]
+  },
+  {
+   "question": "Models: the review says pooling the bots and the AI agent inflates H1 an
+… [1,540 more characters]
+```
+
+*Tool result:*
+```
+Your questions have been answered: "Reading, H3a: your codebook says 'code reports only', but the counts include the 5 specs (5 of 16 vs 8 of 14). Code reports only gives 5 of 11 (45%) vs 8 of 14 (57%). What should REPORT and A8 say?"="Code only, weaker wording (Recommended)", "Reading: did you read rows 1-30 of the shuffled list in that order and stop there, so rows 31-40 were simply not reached?"="Yes, in order", "Models: the review says pooling the bots and the AI agent inflates H1 and H3a, and asks for hurdle refits. What should be added?"="Refit on 2 subsets (Recommended)", "teim-ci: 4 of its comments (on zuul/zuul-jobs) are Zuul config errors, not AI review, but they are counted as ai_review. What to do?"="Note only (Recommended)". You can now continue with these answers in mind.
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "cat >> DECISIONS.md <<'EOF'\n\n## Review points before submission (decided by Veli, 2026-12-20)\n\nA pasted review listed bugs and method points. Claude checked each against the code and data;\nVeli chose:\n- **Reading, H3a:** \"Code only, weaker wording (Recommended)\". As the codebook says, only code\n  reports count: 5 of 11 (45%) vs 8 of 14 (57%), described as a small gap on 25 reports.\n- **Rows 1-30:** \"Yes, in order\". Veli read rows 1-30 of the shuffled list in that order; rows\n  31-40 were not reached.\n- **Models:** \"Refit on 2 subsets (Recommended)\". The hurdle model is refitted on \"people only\"\n  and on \"without bots, AI agent and DNM\" (sensitivity.py), with a line in A4.\n- **teim-ci:** \"Note only (Recommended)\". 4 of its counted comments (zuul/zuul-jobs) are Zuul\n  config errors; noted in the appendix, no rerun.\n- **Text fixes (no result changes):** the codebook's dropped comment-coding lines, stale code\n  comments (analyse.py D06; comment_rules.py double posts, which R1 counts as review), the 79%\n  project name (wandertracks/wandertracks-android), and the case table's comment column.\n- **Not changed:** double posts stay counted (R1, 2026-12-18); the review called it a bug, but\n  it is a recorded decision.\nEOF\ngrep -n \"def \\|hurdle\\|people only\\|without bots\\|VARIANTS\\|variants\" scripts/sensitivity.py | head -40",
+ "description": "Record the decisions, then look at the sensitivity script"
+}
+```
+
+*Tool result:*
+```
+16:from analyse import COUNT, MODEL, OUT, TESTS, hurdle, load, spearman_tests
+21:def only(hypothesis):
+25:def swap(d, **columns):
+33:def variants(d):
+36:    yield "without bots, AI agent and DNM (3,413)", "D03", d[d.excluded.isna()], CONFIRMATORY
+42:    yield "people only, no AI reviewers", "D06", swap(d, **{COUNT: "comments_people"}), CONFIRMATORY
+52:def plain_nb(d, predictors):
+64:def model_rows(d):
+65:    """The main model terms under each model sensitivity, next to the primary hurdle."""
+66:    primary = hurdle(d, COUNT, MODEL)
+80:                 hurdle(held, COUNT, MODEL + ["log_patch_sets", "log_days_open"])))
+84:        runs.append((name, "Q7", hurdle(pd.concat([fe, dummies], axis=1), COUNT,
+91:            # The plain NB's single count is set next to the hurdle's count part, a different
+103:def main():
+107:    for name, decision, data, tests in variants(d):
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "sed -n 1,140p scripts/sensitivity.py",
+ "description": "Read the sensitivity script"
+}
+```
+
+*Tool result:*
+```
+#!/usr/bin/env python3
+"""Repeat the confirmatory tests under each sensitivity analysis fixed in DECISIONS.md.
+
+Writes results/sensitivity.csv: one row per variant and test (or model term), with the
+primary estimate next to it, whether the direction is the same, and whether p < 0.05.
+
+Each variant is the primary data with one thing changed: a subset of changes, or one
+column swapped for another. The groups of S1 and S2 are in analyse.py, for every table.
+Run from the repository root:
+  .venv/bin/python scripts/sensitivity.py
+"""
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+
+from analyse import COUNT, MODEL, OUT, TESTS, hurdle, load, spearman_tests
+
+CONFIRMATORY = [t for t in TESTS if t[4] == "holm"]
+
+
+def only(hypothesis):
+    return [t for t in CONFIRMATORY if t[1] == hypothesis]
+
+
+def swap(d, **columns):
+    """A copy of d where each named column takes the values of another column."""
+    d = d.copy()
+    for target, source in columns.items():
+        d[target] = d[source]
+    return d
+
+
+def variants(d):
+    """(name, decision, data, tests) for every Spearman sensitivity run."""
+    yield "primary", "", d, CONFIRMATORY
+    yield "without bots, AI agent and DNM (3,413)", "D03", d[d.excluded.isna()], CONFIRMATORY
+    final = swap(d, lines_first="lines_final", files_first="files_final",
+                 no_test_first="no_test_final", no_code_first="no_code_final")
+    yield "final patch set", "H1, Q6", final, CONFIRMATORY
+    yield "inline comments only"
+… [5,509 more characters]
+```
+
+**Assistant** [2026-12-20 16:30]
+
+Adding the two hurdle refits to the sensitivity script:
+
+*Tool call: Edit*
+```
+{
+ "replace_all": false,
+ "file_path": "/Users/Veli-/Desktop/opendev-review-comments/scripts/sensitivity.py",
+ "old_string": "    rows = []\n    name = f\"project fixed effects",
+ "new_string": "    # The two Spearman subsets where H1 and H3a shrink most, refitted as hurdle models\n    # (decided 2026-12-20, after a review): do the model conclusions hold without the\n    # automated sub-ecosystems (bots, the AI agent) and without the AI reviewers' comments?\n    runs.append((\"without bots, AI agent and DNM (3,413)\", \"D03\", hurdle(d[d.excluded.isna()], COUNT, MODEL)))\n    runs.append((\"people only, no AI reviewers\", \"D06\",\n                 hurdle(swap(d, **{COUNT: \"comments_people\"}), COUNT, MODEL)))\n    rows = []\n    name = f\"project fixed effects"
+}
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "cp results/sensitivity.csv /private/tmp/claude-501/s/920501155773/scratchpad/sens_before.csv && .venv/bin/python scripts/sensitivity.py 2>&1 | tail -12 && .venv/bin/python - <<'EOF'\nimport pandas as pd\nb=pd.read_csv('/private/tmp/claude-501/s/920501155773/scratchpad/sens_before.csv'); a=pd.read_csv('results/sensitivity.csv')\nm=a.merge(b,how='left',on=['variant','kind','test'],suffixes=('','_b'),indicator=True)\nprint('old rows unchanged:', (m[m._merge=='both'].estimate.round(6)==m[m._merge=='both'].estimate_b.round(6)).all(), len(b), len(a))\nn=m[m._merge=='left_only']\npd.set_option('display.width',200)\nprint(n[['variant','test','changes','estimate','p','primary_estimate','significant','primary_significant']].to_string(index=False))\nEOF",
+ "description": "Run sensitivity with the new refits and show the new rows",
+ "timeout": 600000
+}
+```
+
+*Tool result:*
+```
+The file /Users/Veli-/Desktop/opendev-review-comments/scripts/sensitivity.py has been updated successfully.
+```
+
+*Tool result:*
+```
+125 rows in results/sensitivity.csv
+Spearman runs that change direction or significance:
+                               variant          test  changes  estimate        p  primary_estimate
+without bots, AI agent and DNM (3,413) H4 core files     1478    -0.047 0.072025            -0.055
+                  inline comments only H4 core files     1741    -0.037 0.124424            -0.055
+          people only, no AI reviewers H4 core files     1741    -0.016 0.498786            -0.055
+       with linters and author replies H4 core files     1741    -0.043 0.071661            -0.055
+              H4 touches any core file H4 core files     1741    -0.002 0.944245            -0.055
+          H7 failed on final patch set H7 CI failure     4202    -0.051 0.000857             0.151
+old rows unchanged: True 93 125
+                               variant                                         test  changes  estimate            p  primary_estimate  significant  primary_significant
+without bots, AI agent and DNM (3,413)              log_lines (any comment (logit))     3413     1.275 2.681991e-07             1.235         True                 True
+without bots, AI agent and DNM (3,413)              log_files (any comment (logit))     3413     0.784 3.460006e-02             0.895         True                False
+without bots, AI agent and DNM (3,413)         has_test_first (any comment (logit))     3413     1.050 7.680246e-01             1.047        False                False
+without bots, 
+… [4,857 more characters]
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "python3 - <<'EOF'\np='scripts/analyse_reading.py'; s=open(p).read()\nfor a,b in [('[\"change\", \"has_test_first\", \"short_no_rationale\", \"zuul_failed_any\"]]','[\"change\", \"has_test_first\", \"no_code_first\", \"short_no_rationale\", \"zuul_failed_any\"]]'),\n('''    # H3a, H3b, H7: share of reports where the thing happens at least once.\n    for q, by, code in ((\"H3a asks for tests\", \"has_test_first\", \"asks_tests\"),\n                        (\"H3b asks why\", \"short_no_rationale\", \"asks_why\"),\n                        (\"H7 mentions CI\", \"zuul_failed_any\", \"mentions_ci\")):\n        for value, g in d.groupby(by):''','''    # H3a, H3b, H7: share of reports where the thing happens at least once.\n    # H3a uses code reports only (codebook; the specs have no code in patch set 1).\n    code_reports = d[d.no_code_first == False]  # noqa: E712\n    for q, by, code, subset in ((\"H3a asks for tests\", \"has_test_first\", \"asks_tests\", code_reports),\n                                (\"H3b asks why\", \"short_no_rationale\", \"asks_why\", d),\n                                (\"H7 mentions CI\", \"zuul_failed_any\", \"mentions_ci\", d)):\n        for value, g in subset.groupby(by):''')]:\n    assert a in s; s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF\n.venv/bin/python scripts/analyse_reading.py | grep H3a; grep -n \"sensitivity\" scripts/make_results_page.py | head -5",
+ "description": "Restrict the H3a reading count to code reports and rerun"
+}
+```
+
+*Tool result:*
+```
+H3a asks for tests     has_test_first=False     y        5  11
+H3a asks for tests      has_test_first=True     y        8  14
+6:sensitivity.py:
+115:# Each sensitivity run: the assumption it checks and the alternative.
+188:    sens = pd.read_csv(RESULTS / "sensitivity.csv").query("kind == 'spearman' and variant != 'primary'")
+305:    models_sens = pd.read_csv(RESULTS / "sensitivity.csv").query("kind == 'model'")
+376:<code>models.csv</code>, <code>sensitivity.csv</code>, <code>h2.csv</code>.</p>"""),
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "sed -n 110,135p scripts/make_results_page.py; sed -n 300,325p scripts/make_results_page.py",
+ "description": "See how the overview page lists model sensitivity runs"
+}
+```
+
+*Tool result:*
+```
+"H8, Q13, V1"),
+    ("How it is tested", "Rank correlation (Spearman) for each hypothesis, and one model with all "
+     "predictors together (hurdle model, errors grouped by project).", "G3, Q9"),
+]
+
+# Each sensitivity run: the assumption it checks and the alternative.
+ASSUMPTIONS = {
+    "without bots, AI agent and DNM (3,413)": ("All 4,202 reports", "Leave out reports by bots, the AI agent and DNM"),
+    "people only, no AI reviewers": ("People and AI code reviewers are counted",
+                                     "Count only reviewers who are people"),
+    "with linters and author replies": ("Linters and the author's replies are not counted",
+                                        "Also count linters and the author's replies"),
+    "final patch set": ("Size and test files are measured on the first patch set", "Use the final patch set"),
+    "inline comments only": ("All reviewer comments count", "Only comments on lines of code"),
+    "including CI commands": ("“recheck” and other CI commands are not counted", "Count them as comments"),
+    "master/main only": ("Reports on every branch", "Only reports on the main branch"),
+    "YAML as code": ("YAML files are not code (H3a)", "YAML files count as code"),
+    "H4 any file": ("Core files are ranked among code files (H4)", "Rank all files"),
+    "H4 touches any core file": ("H4 uses the share of core files", "Touches at least one core file"),
+    "H6 OpenDev-wide": ("Newcomer = new to the project (H6)", "New to OpenDev as 
+… [2,359 more characters]
+```
+
+**Assistant** [2026-12-20 16:31]
+
+The overview page would mislabel the two new model runs as "project fixed effects". Fixing its labels:
+
+*Tool call: Edit*
+```
+{
+ "replace_all": false,
+ "file_path": "/Users/Veli-/Desktop/opendev-review-comments/scripts/make_results_page.py",
+ "old_string": "                 \"Number of patch sets and time open held fixed (H7 control)\" if name.startswith(\"H7 control\") else\n                 \"Reports compared only within their own project (\" + name.split(\", \", 1)[1] + \")\")",
+ "new_string": "                 \"Number of patch sets and time open held fixed (H7 control)\" if name.startswith(\"H7 control\") else\n                 ASSUMPTIONS[name][1] + \" (two-part model)\" if name in ASSUMPTIONS else\n                 \"Reports compared only within their own project (\" + name.split(\", \", 1)[1] + \")\")"
+}
+```
+
+*Tool call: Bash*
+```
+{
+ "command": ".venv/bin/python scripts/make_results_page.py 2>&1 | tail -2 && grep -o \"Leave out reports by bots, the AI agent and DNM (two-part model)</td><td>[^<]*\\|Count only reviewers who are people (two-part model)</td><td>[^<]*\" results/overview.html; .venv/bin/python scripts/plot_models.py 2>&1 | tail -1; git status --short",
+ "description": "Rebuild the overview page and models figure check"
+}
+```
+
+*Tool result:*
+```
+The file /Users/Veli-/Desktop/opendev-review-comments/scripts/make_results_page.py has been updated successfully.
+```
+
+*Tool result:*
+```
+Wrote results/overview.html
+Leave out reports by bots, the AI agent and DNM (two-part model)</td><td>13 of 16
+Count only reviewers who are people (two-part model)</td><td>12 of 16
+[8 rows x 4 columns]
+ M DECISIONS.md
+ M results/overview.html
+ M results/reading_reports.csv
+ M results/reading_summary.csv
+ M results/sensitivity.csv
+ M scripts/analyse_reading.py
+ M scripts/make_results_page.py
+ M scripts/sensitivity.py
+```
+
+**Assistant** [2026-12-20 16:31]
+
+Now the text. Let me see the A4 sensitivity passage, the case table header, and where teim-ci is described:
+
+*Tool call: Bash*
+```
+{
+ "command": "sed -n 108,135p APPENDIX.md; grep -n \"| Comments\\|^| H\" APPENDIX.md | head -5; grep -n \"teim-ci\" APPENDIX.md REPORT.md | cut -c1-250; grep -n \"0-comment\\|no comment\" APPENDIX.md | cut -c1-200 | head",
+ "description": "Read A4, the case table header and teim-ci mentions"
+}
+```
+
+*Tool result:*
+```
+![Hurdle model estimates, main model and H7 control](figures/models.png)
+
+The figure shows every predictor of the hurdle model, in the main model (blue circles) and in the H7 control (orange squares). A line that does not cross 1 is significant at the 5% level.
+
+**Sensitivity.** H1, H3a, H6 and H7 give the same result in every check that repeats all six tests:
+- without bots, the AI agent and DNM;
+- comments by people only;
+- with linters and author replies;
+- line comments only;
+- the final patch set;
+- the main branch only;
+- counting CI commands.
+
+In addition:
+- **Project fixed effects:** the model with fixed effects gives the same associations for size, newcomers, CI failure and main branch.
+- **People only:** counting only people's comments gives the same verdicts as the main count except H4, with weaker H1 (ρ = 0.178) and H3a (ρ = −0.076).
+
+## A5. Exploratory finding: design specifications (E2)
+
+E2 was found after the first results, so it is **exploratory**, not a test of a hypothesis written down beforehand.
+
+Some OpenDev projects hold design documents rather than code. Their names end in `-specs`, for example `openstack/nova-specs`. A spec proposes how a feature should work before it is built, so reviewers debate the design itself.
+
+| | Spec reports | Other reports |
+|---|---:|---:|
+| Reports | 35 (0.8%) | 4,167 |
+| Median comments | **9** | 0 |
+| Mean comments | 27.1 | 2.2 |
+18:| Comments by reviewers who are people | 8,479 | yes |
+19:| Comments by AI code reviewers 
+… [1,246 more characters]
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "sed -n 14,16p APPENDIX.md; sed -n 160,168p APPENDIX.md",
+ "description": "Read the counting rule paragraph and case table intro"
+}
+```
+
+*Tool result:*
+```
+**What counts.** Most written items on a report are not review, so the reasoning was to count only what a reviewer says about the code. A **review comment** is a comment by a reviewer who is not the report's author: a person, as Thongtanunam et al. (2017) count review participation, or an AI code reviewer (Archon, teim-ci), whose text is code review, not a CI check. The table shows what that leaves.
+
+| Written items on the 4,202 reports | Total | Counted |
+
+For each confirmatory hypothesis, two reports were chosen **by a written rule**, not by hand:
+- **Fits:** the most typical report with 2+ comments in the situation the hypothesis describes.
+- **Goes against:** the report in the same situation with 0 comments that is closest in size.
+
+The 10 reports were read by hand.
+
+| Case | Report | Comments | Supports? | What the report shows |
+|---|---|---:|:---:|---|
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "python3 - <<'EOF'\ndef sub(p, pairs):\n    s=open(p).read()\n    for a,b in pairs:\n        assert s.count(a)==1, (p,a); s=s.replace(a,b)\n    open(p,'w').write(s)\n\nsub('APPENDIX.md',[\n (\"or an AI code reviewer (Archon, teim-ci), whose text is code review, not a CI check. The table shows what that leaves.\",\n  \"or an AI code reviewer (Archon, teim-ci), whose text is code review, not a CI check. One exception was found late: on `zuul/zuul-jobs`, 4 teim-ci comments are Zuul configuration errors, not review. They are still counted; 4 of 10,024 cannot change a result. The table shows what that leaves.\"),\n (\"- **Goes against:** the report in the same situation with 0 comments that is closest in size.\\n\\nThe 10 reports were read by hand.\",\n  \"- **Goes against:** the report in the same situation with 0 comments that is closest in size.\\n\\nThe cases were drawn on the people-only count, before AI reviewers were counted, so a \\\"goes against\\\" report can show AI comments in the *Comments* column, which uses the main count. The 10 reports were read by hand.\"),\n (\"| Case | Report | Comments | Supports? |\", \"| Case | Report | Comments (main count) | Supports? |\"),\n (\"to 79% (`wandertracks`, whose reports\", \"to 79% (`wandertracks/wandertracks-android`, whose reports\"),\n (\"- **People only:** counting only people's comments gives the same verdicts as the main count except H4, with weaker H1 (ρ = 0.178) and H3a (ρ = −0.076).\",\n  \"\"\"- **Peopl
+… [4,225 more characters]
+```
+
+*Tool result:*
+```
+# H7 as amended before testing (DECISIONS.md, "H7 amended"); the original stays in point 5.
+AMENDED = {"H7": "changes with a failing Verified/Zuul result get more code review comments."}
+
+# Plain-English hypothesis statements aligned with the latest decisions (D06: reviewer comments
+# by people and AI code reviewers, 2026-12-20; earlier by people only, no bots/author replies/recheck; H3 single count; H7 directional). The verbatim
+# pre-registered wording remains preserved in DECISIONS.md section 5.
+CURRENT_HYPOTHESES = {
+    "H1": "Changes with more lines changed and more files changed get more reviewer comments.",
+# Codebook for reading the discussions (exploratory)
+
+> **Change, 2026-12-20 (Veli's decision, DECISIONS.md "Reading: Veli's own labels are used"):**
+> Veli read the reports and labelled each **report** once (main topic; y/n for asks_tests,
+> asks_why, mentions_ci, meaning at least one reviewer comment does so), using the definitions
+> below. Claude's comment-level coding and the blind 20% check below were dropped.
+
+Decided by Veli on 2026-12-20, after the main results; see DECISIONS.md, "Reading discussions".
+This codebook was fixed and committed **before any comment was coded**.
+
+## Which reports and comments
+
+- **Top 20:** the 20 reports with the most review comments (`comment_count`).
+- **Comparison 20:** 20 reports drawn at random (seed 2026) from those with 2–10 review comments.
+- **Reading:** Veli read rows 1–30 of the shuffled list of the 40 reports, in ord
+… [1,049 more characters]
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "sed -i '' \"s/Claude's comment-level coding and the blind 20% check below were dropped./Claude's comment-level coding and a blind 20% check were dropped./\" docs/reading_codebook.md && sed -n 30,60p docs/reading_codebook.md",
+ "description": "Fix the banner and read the rest of the codebook"
+}
+```
+
+*Tool result:*
+```
+| O | Other or cannot tell | |
+
+If a comment covers several topics, code the one that takes most of its text; if equal, the
+first in the table above.
+
+## Content codes (yes/no, independent of the topic)
+
+- **asks_tests:** asks the author to add, change or run tests, or asks whether a test covers the
+  case.
+- **asks_why:** asks the author to justify the change or the way it is done ("why is this
+  needed?", "why not X?", "what is the use case?"). A request to change something, without
+  asking for a reason, is not asks_why.
+- **mentions_ci:** refers to a CI job, a CI result or failure, a log from CI, or a recheck.
+
+## What is compared (stated before reading)
+
+All of this is **exploratory**, on 40 reports; it describes, it does not test.
+
+- **E3 design uncertainty:** in the top 20, a larger share of review comments has topic D than in
+  the comparison 20; and more of the top 20 reports have D as their most frequent topic
+  (ignoring A and O).
+- **H3a content:** the share of comments with asks_tests on reports without a test file in
+  patch set 1, against reports with one (code reports only).
+- **H3b content:** the share with asks_why on reports with a short message and no bug link,
+  against the others.
+- **H7 content:** on reports where CI failed, the share of comments with mentions_ci.
+
+Shares are given per group with the number of comments and of reports, since comments from one
+report are not independent.
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "printf '\\nWith Veli'\"'\"'s report-level labels (see the change note at the top), each comparison is instead the\\nnumber of reports where it happens at least once, and E3 uses the main topic per report\\n(APPENDIX.md A8).\\n' >> docs/reading_codebook.md && python3 - <<'EOF'\np='scripts/analyse.py'; s=open(p).read()\ns=s.replace(\"# by people and AI code reviewers, 2026-12-20; earlier by people only, no bots/author replies/recheck; H3 single count; H7 directional). The verbatim\\n# pre-registered wording\",\"# by people and AI code reviewers since 2026-12-20; no bots/author replies/recheck; H3 single\\n# count; H7 directional). The verbatim pre-registered wording\")\nopen(p,'w').write(s)\nEOF\nsed -n 115,118p scripts/analyse.py; python3 -m unittest discover tests 2>&1 | tail -1; python3 - <<'EOF'\nimport re,os\nfor f in ['REPORT.md','APPENDIX.md','README.md','docs/reading_codebook.md']:\n    for l in re.findall(r'\\]\\(([^)#\\s]+)', open(f).read()):\n        if not l.startswith('http') and not os.path.exists(l): print('MISSING',f,l)\nEOF\ngit diff --stat",
+ "description": "Finish codebook and comment fix, run tests and link check"
+}
+```
+
+*Tool result:*
+```
+# Plain-English hypothesis statements aligned with the latest decisions (D06: reviewer comments
+# by people and AI code reviewers since 2026-12-20; no bots/author replies/recheck; H3 single
+# count; H7 directional). The verbatim pre-registered wording remains preserved in DECISIONS.md section 5.
+OK
+ APPENDIX.md                  | 16 +++++++-----
+ DECISIONS.md                 | 18 +++++++++++++
+ REPORT.md                    |  6 ++---
+ docs/reading_codebook.md     | 13 +++++-----
+ results/overview.html        |  2 +-
+ results/reading_reports.csv  | 62 ++++++++++++++++++++++----------------------
+ results/reading_summary.csv  |  2 +-
+ results/sensitivity.csv      | 32 +++++++++++++++++++++++
+ scripts/analyse.py           |  4 +--
+ scripts/analyse_reading.py   | 12 +++++----
+ scripts/comment_rules.py     |  3 ++-
+ scripts/make_results_page.py |  1 +
+ scripts/sensitivity.py       |  6 +++++
+ 13 files changed, 120 insertions(+), 57 deletions(-)
+```
+
+**Assistant** [2026-12-20 16:32]
+
+Checking the two numbers I took from the review for the A4 note:
+
+*Tool call: Bash*
+```
+{
+ "command": ".venv/bin/python - <<'EOF'\nimport pandas as pd,gzip,json\nx=json.load(gzip.open('data/november/discussions.json.gz','rt'))\nv=pd.read_csv('data/november/variables.csv',usecols=['change','lines_first','has_test_first'])\ndf=pd.DataFrame([{'change':r['change'],'ex':r['excluded'],'n':r['comment_count'],'ai':r['ai_review']} for r in x]).merge(v,on='change')\ndf['g']=df.ex.replace({'':'people'}).fillna('people')\nprint(df.groupby('g').agg(reports=('n','size'),mean=('n','mean'),ai_share=('ai','sum'),total=('n','sum'),med_lines=('lines_first','median'),tests=('has_test_first','mean')).round(2))\nEOF",
+ "description": "Verify the AI agent and bot group sizes, comments and tests"
+}
+```
+
+*Tool result:*
+```
+reports  mean  ai_share  total  med_lines  tests
+g                                                                       
+AI agent (Sword Nimi)       289  4.37      1232   1264      308.0   0.78
+DNM in title                 78  0.03         2      2        6.0   0.14
+OpenStack Proposal Bot       98  0.64         0     63        2.0   0.00
+OpenStack Release Bot       324  0.39         0    125        2.0   0.00
+people                     3413  2.51       311   8570       32.0   0.43
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "git add -A -- . ':!antigravity-v2' && git commit -q -m \"Review points: H3a reading on code reports only; hurdle refits without bots/agent and people only; rows 1-30 read in order; teim-ci note; stale text fixed\n\nCo-Authored-By: Claude Opus 5.5 <[email removed]>\" && git log --oneline -1 && git status --short",
+ "description": "Commit the review fixes locally"
+}
+```
+
+*Tool result:*
+```
+Exit code 1
+The following paths are ignored by one of your .gitignore files:
+antigravity-v2
+hint: Use -f if you really want to add them.
+hint: Disable this message with "git config set advice.addIgnoredFile false"
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "git add -A && git commit -q -m \"Review points: H3a reading on code reports only; hurdle refits without bots/agent and people only; rows 1-30 read in order; teim-ci note; stale text fixed\n\nCo-Authored-By: Claude Opus 5.5 <[email removed]>\" && git log --oneline -1 && git status --short",
+ "description": "Commit the review fixes locally"
+}
+```
+
+*Tool result:*
+```
+56a26a7 Review points: H3a reading on code reports only; hurdle refits without bots/agent and people only; rows 1-30 read in order; teim-ci note; stale text fixed
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "cd /Users/Veli-/.claude/projects/-Users-Veli--Desktop-opendev-review-comments/memory && python3 - <<'EOF'\np='project-status.md'; s=open(p).read()\na=s.index('- AI session export redone'); b=s.index('\\n',a)\ns=s[:b]+\"\\n- 2026-12-20 (late): a pasted review was checked point by point; the user chose H3a reading on code reports only (5 of 11 vs 8 of 14), 'rows 1-30 read in order', hurdle refits on people-only and without-bots subsets (conclusions hold), teim-ci note only. double_post was NOT a bug (R1 counts it). Committed locally as 56a26a7, not pushed; AI export not redone since.\"+s[b:]\nopen(p,'w').write(s)\nm='MEMORY.md'; t=open(m).read().replace(\"pushed to both branches (f7921ac)\",\"f7921ac pushed; review fixes 56a26a7 local only\")\nopen(m,'w').write(t)\nEOF",
+ "description": "Record the review fixes in memory"
+}
+```
+
+*Tool result:*
+```
+Shell cwd was reset to /Users/Veli-/Desktop/opendev-review-comments
+```
+
+**Assistant** [2026-12-20 16:32]
+
+I've made every fix you chose from the review. They're committed on your machine as **56a26a7**, and nothing is pushed yet.
+
+**What changed:**
+1. **H3a reading:** the counts now use code reports only, as the codebook says: 5 of 11 against 8 of 14. The report and appendix A8 now call this the same direction as the main H3a result, but a small gap on 25 reports.
+2. **Rows 1–30:** the report, A8 and the codebook now say you read the first 30 reports of the shuffled list in order and never reached the last 10. That shows the 10 were not dropped by choice.
+3. **Model rerun on the two smaller sets** ("without bots, AI agent and DNM" and "people only"): the two-part model's conclusions hold on both.
+   - Size, test files, newcomers and CI failure keep their direction and significance in both.
+   - Two terms that no hypothesis is about changed:
+     - files gets a significant odds ratio below 1 for "any comment" (0.78 and 0.77);
+     - main branch loses significance for "any comment" in the people-only set.
+   - Appendix A4 now reports both changes and explains why the rank correlations shrink: the AI agent's large reports with tests and the release bots' tiny reports without tests sit at opposite ends of the data.
+   - The new rows are in `results/sensitivity.csv`, and I fixed the overview page so it labels them correctly.
+4. **teim-ci:** one line in the appendix says 4 of its counted comments are Zuul configuration errors. That is too few to change any result, so nothing was rerun.
+5. **Text-only fixes:**
+   - the codebook no longer describes my dropped coding;
+   - two out-of-date code comments are corrected;
+   - the 79% project is now named `wandertracks/wandertracks-android`;
+   - the case table's column is now "Comments (main count)", with a sentence explaining the 2-comment "against" case.
+
+**What I didn't change:** the review called the double-post rule a bug, but it isn't. Your decision R1 on 18 December says double posts count as review and stay marked so they can be left out in a check. I only corrected the code comment, which still pointed to the older decision C11.
+
+The tests pass and every link resolves. Your choices are recorded in DECISIONS.md, word for word.
+
+The AI session export dates from before this work. If you want this conversation in it, I'll rerun it with the same two words before pushing.
+
+Should I rerun the AI session export and then push both branches?
+
+---
+**User** [2026-12-20 16:33]
+
+update ai session export and push both branches
+
+*Tool call: Bash*
+```
+{
+ "command": "REDACT=\"[removed],[removed]\" python3 scripts/export_ai_sessions.py 2>&1 | tail -3 && for f in ai_sessions/claude_code/prompts.md ai_sessions/claude_code/trajectory.md; do echo \"$f: $(grep -ciE '[removed]|[removed]|@gmail|[removed]\\.edu\\.tr' $f) leftovers, $(grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\\.[A-Za-z]{2,}' $f | grep -v noreply@anthropic | sort -u | wc -l | tr -d ' ') emails\"; done; echo \"gz: $(gunzip -c ai_sessions/claude_code/session.jsonl.gz | grep -ciE '[removed]|[removed]|@gmail|[removed]\\.edu\\.tr')\"; grep -c \"update ai session export and push both branches\" ai_sessions/claude_code/prompts.md",
+ "description": "Re-export AI sessions and check for leftovers",
+ "timeout": 600000
+}
+```
+
+*Tool result:*
+```
+Checked: no email, REDACT word, secret pattern or audit comment id left.
+149 prompts; wrote /Users/Veli-/Desktop/opendev-review-comments/ai_sessions/claude_code/prompts.md, trajectory.md, session.jsonl.gz
+ai_sessions/claude_code/prompts.md: 0 leftovers, 0 emails
+ai_sessions/claude_code/trajectory.md: 3 leftovers, 0 emails
+gz: 6
+1
+```
+
+**Assistant** [2026-12-20 16:35]
+
+The script passed, but my own search finds 3 hits in the readable transcript. Let me see what they are:
+
+*Tool call: Bash*
+```
+{
+ "command": "grep -noiE '.{50}([removed]|[removed]|@gmail|[removed]\\.edu\\.tr).{30}' ai_sessions/claude_code/trajectory.md",
+ "description": "Show the leftover matches with context"
+}
+```
+
+*Tool result:*
+```
+38398:echo \"$f: $(grep -ciE '[removed]|[removed]|@gmail|[removed]\\.edu\\.tr' $f) lefto
+38398:n.jsonl.gz | grep -ciE '[removed]|[removed]|@gmail|[removed]\\.edu\\.tr'; grep -c 
+38452:search:** I looked for `[removed]`, `[removed]`, `@gmail` and `[removed].edu.tr`, and fo
+39405:echo \"$f: $(grep -ciE '[removed]|[removed]|@gmail|[removed]\\.edu\\.tr' $f) lefto
+39405:n.jsonl.gz | grep -ciE '[removed]|[removed]|@gmail|[removed]\\.edu\\.tr')\"; grep
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "REDACT='[removed],[removed],[removed],[removed]' python3 scripts/export_ai_sessions.py 2>&1 | tail -2 && P='[removed]|veli.{0,3}karakaya|gmail|[removed]' && for f in ai_sessions/claude_code/prompts.md ai_sessions/claude_code/trajectory.md ai_sessions/antigravity/prompts.md ai_sessions/antigravity/trajectory.md; do echo \"$f: $(grep -ciE \"$P\" $f)\"; done; for f in ai_sessions/*/session.jsonl.gz; do echo \"$f: $(gunzip -c $f | grep -ciE \"$P\")\"; done",
+ "description": "Re-export with the escaped form and domain redacted, recheck all exports",
+ "timeout": 600000
+}
+```
+
+*Tool result:*
+```
+Checked: no email, REDACT word, secret pattern or audit comment id left.
+149 prompts; wrote /Users/Veli-/Desktop/opendev-review-comments/ai_sessions/claude_code/prompts.md, trajectory.md, session.jsonl.gz
+ai_sessions/claude_code/prompts.md: 0
+ai_sessions/claude_code/trajectory.md: 32
+ai_sessions/antigravity/prompts.md: 0
+ai_sessions/antigravity/trajectory.md: 6
+ai_sessions/antigravity/session.jsonl.gz: 5
+ai_sessions/antigravity_review/session.jsonl.gz: 2
+ai_sessions/claude_code/session.jsonl.gz: 1216
+```
+
+**Assistant** [2026-12-20 16:37]
+
+My broader search also matches your plain name and the word "gmail", so I'll break the hits down by kind:
+
+*Tool call: Bash*
+```
+{
+ "command": "git status --short; for f in ai_sessions/claude_code/trajectory.md ai_sessions/antigravity/trajectory.md; do echo \"== $f\"; grep -oiE '[removed]|veli.{0,3}karakaya|[a-z0-9.]*gmail[a-z0-9.]*|[removed][a-z.]*' $f | sort | uniq -c; done; echo \"== cc gz\"; gunzip -c ai_sessions/claude_code/session.jsonl.gz | grep -oiE '[removed]|veli.{0,3}karakaya|[a-z0-9.]*gmail[a-z0-9.]*|[removed][a-z.]*' | sort | uniq -c",
+ "description": "Break down the remaining matches by kind"
+}
+```
+
+*Tool result:*
+```
+M ai_sessions/README.md
+ M ai_sessions/claude_code/prompts.md
+ M ai_sessions/claude_code/session.jsonl.gz
+ M ai_sessions/claude_code/trajectory.md
+ M scripts/export_antigravity_session.py
+?? ai_sessions/antigravity_review/
+== ai_sessions/claude_code/trajectory.md
+   8 Veli Karakaya
+  12 gmail
+   4 [removed]
+  16 velikarakaya
+== ai_sessions/antigravity/trajectory.md
+   6 velikarakaya
+== cc gz
+  30 Gmail
+   3 VeX8kTL7zwgnusK4PaunWutgMAILXpPHnUqFE2duzYbL91Ol
+  54 Veli Karakaya
+  33 gmail
+3494 velikarakaya
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "git diff ai_sessions/README.md scripts/export_antigravity_session.py | head -80; ls -la ai_sessions/antigravity_review/",
+ "description": "Show the changes not made in this session"
+}
+```
+
+*Tool result:*
+```
+diff --git a/ai_sessions/README.md b/ai_sessions/README.md
+index f94389c..0a5b057 100644
+--- a/ai_sessions/README.md
++++ b/ai_sessions/README.md
+@@ -6,6 +6,7 @@ AI assistants were used in this project. As the submission guidelines ask, the p
+ |---|---|---|
+ | **Claude Code** (Claude Opus) | Data collection, comment rules, analysis, figures, case selection, hand-check pages, report | [`claude_code/prompts.md`](claude_code/prompts.md): every prompt typed, in order<br>[`claude_code/trajectory.md`](claude_code/trajectory.md): prompts, replies, tool calls and shortened tool results<br>[`claude_code/session.jsonl.gz`](claude_code/session.jsonl.gz): the full transcript, main session and subagents |
+ | **Antigravity** (Google DeepMind) | Independent blind replication & comparison, `recheck` confounder & plot/model audit, 6-case setup, and `REPORT.md` / `README.md` drafting | [`antigravity/prompts.md`](antigravity/prompts.md): every prompt typed, in order<br>[`antigravity/trajectory.md`](antigravity/trajectory.md): prompts, replies, tool calls and shortened tool results<br>[`antigravity/session.jsonl.gz`](antigravity/session.jsonl.gz): the full redacted transcript |
++| **Antigravity** (Google DeepMind — review session) | Early repository evaluation & code review, comment/file rule fixes, blind audit UI update, H5 operational definition, and unfiltered total distribution plot | [`antigravity_review/prompts.md`](antigravity_review/prompts.md): every prompt typed, in order<br>[`antigravi
+… [5,120 more characters]
+```
+
+*Tool call: Bash*
+```
+{
+ "command": "REDACT='[removed],[removed],[removed],[removed],[removed],[removed]' python3 scripts/export_ai_sessions.py 2>&1 | tail -2 && P='[removed]|veli[^a-z ]{1,6}karakaya|[removed]' && for f in ai_sessions/claude_code/prompts.md ai_sessions/claude_code/trajectory.md; do echo \"$f: $(grep -ciE \"$P\" $f)\"; done; echo \"gz: $(gunzip -c ai_sessions/claude_code/session.jsonl.gz | grep -ciE \"$P\")\"; echo \"emails: $(cat ai_sessions/claude_code/*.md <(gunzip -c ai_sessions/claude_code/session.jsonl.gz) | grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\\.[A-Za-z]{2,}' | grep -v noreply@anthropic | sort -u | head)\"",
+ "description": "Re-export with all escaped variants and recheck",
  "timeout": 600000
 }
 ```

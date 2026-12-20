@@ -1246,3 +1246,132 @@ what words?
 ### 2026-12-20 16:18
 
 you do it
+
+### 2026-12-20 16:28
+
+1. Concrete Bugs & Inconsistencies to Fix
+
+H3a in the Reading Analysis (analyse_reading.py) violates its own codebook rule by including the 5 design specs in the denominator.
+
+docs/reading_codebook.md explicitly specifies: H3a content: ... (code reports only).
+However, analyse_reading.py groups all 30 labelled reports without filtering ~no_code_first, placing all 5 *-specs reports into has_test_first=False (design specs never have test files and never trigger "add unit tests" requests).
+Impact: In REPORT.md and APPENDIX.md, "5 of 16 (31%) vs 8 of 14 (57%)" becomes 5 of 11 (45%) vs 8 of 14 (57%) once restricted to the 25 code reports—a much narrower gap (12 pp instead of 26 pp) that is weak on n = 25 and shouldn't be oversold as pointing the same way as §4.
+
+double_post is detected in comment_rules.py but silently still counted in human_review.
+
+comment_rules.py flags exact duplicate posts as not_review = "double_post", yet comment_kind() (comment_rules.py) only checks row["not_review"] == "ci_command".
+Impact: Small in magnitude (7 human_review rows and 38 author_reply rows in data/november/comments.csv), but it is a clear code/spec mismatch with the docstring ("a double post (decision C11 b)") and test_only_exact_double_posts_are_marked.
+
+teim-ci is dual-purpose (4 of its 294 comments are Zuul YAML linter errors, not AI review).
+
+comment_rules.py maps all non-message comments from 28006 (teim-ci) to ai_review, and APPENDIX.md describes teim-ci as an AI code reviewer "whose text is code review, not a CI check".
+Across openstack/cyborg (173), openstack/watcher (58), watcher-specs (31), cyborg-tempest-plugin (23), and watcher-dashboard (5), teim-ci indeed posts substantive LLM reviews—good catch! On zuul/zuul-jobs (4 comments, e.g. #1012314), however, it posts plain Zuul config errors ("Requested ansible version '13' is unknown", "Job unittests not defined"). Tiny count (4/10,024), worth a 1-line note or content check.
+
+Minor stale documentation leftovers:
+
+docs/reading_codebook.md still points to Coding: data/november/reading_codes.csv (removed in 6759d95) and lines 17–18 / 51–58 still describe the dropped comment-level coding and 20% blind check below the callout banner.
+analyse.py has a stale comment saying D06: reviewer comments by people only even though COUNTED now includes ai_review.
+APPENDIX.md says 79% (wandertracks, ...); the exact 79.4% project is wandertracks/wandertracks-android (wandertracks/wandertracks is 75.2%).
+APPENDIX.md: In the 10-case table, H1 against (#1014391) is labelled as a "0-comment report" in §5 / A6 intro, yet the table prints Comments = 2 (only explained inside the note because cases were drawn on the earlier people-only rule). Worth making the table header explicitly clarify Comments (main) so a fast reader doesn't think the rule misfired.
+2. Deeper Methodological Points a PhD Reviewer Will Question
+
+Pooling Sword Nimi (AI coding agent, 
+𝑛
+=
+289
+n=289) + Release/Proposal Bots (
+𝑛
+=
+422
+n=422) + Humans (
+𝑛
+=
+3,413
+n=3,413) in the primary N = 4,202 analysis inflates headline Spearman correlations.
+
+Look directly at your own sensitivity.csv:
+On people only, no AI reviewers, H1 lines drops nearly in half (
+𝜌
+=
++
+0.332
+→
++
+0.178
+ρ=+0.332→+0.178) and H3a drops by more than half (
+𝜌
+=
+−
+0.192
+→
+−
+0.076
+ρ=−0.192→−0.076), while H4 vanishes (
+𝜌
+=
+−
+0.016
+,
+𝑝
+=
+0.50
+ρ=−0.016,p=0.50).
+On without bots, AI agent and DNM (3,413), H1 lines drops from 
++
+0.332
+→
++
+0.250
++0.332→+0.250, H3a from 
+−
+0.192
+→
+−
+0.102
+−0.192→−0.102, and H4 becomes non-significant (
+𝑝
+=
+0.072
+p=0.072).
+Why: Sword Nimi submits 289 large code+test patches (mean 4.37 comments, 97.5% from Archon), while OpenStack Release Bot and Proposal Bot submit 422 tiny no-test patches (mean 0.45 comments). Pooling two completely automated sub-ecosystems with human code review artificially stretches the correlation between size/tests and comment count.
+What is missing: Your sensitivity.csv reran Spearman on people only and without bots, AI agent and DNM, but did not refit the hurdle model on either of those subsets. Adding those two hurdle sensitivity checks (and briefly noting why people only shrinks H1 and H3a) would immediately disarm this critique.
+
+Missing status (MERGED vs. ABANDONED) and spec_project in the main hurdle model.
+
+You stratify Spearman tests by merged vs. abandoned in results/tests.csv, which is great—and tests.csv shows abandoned behaves noticeably differently (e.g., H3a 
+𝜌
+=
+−
+0.035
+,
+𝑝
+=
+0.44
+ρ=−0.035,p=0.44 vs. merged 
+−
+0.218
+−0.218; H1 
++
+0.178
++0.178 vs. 
++
+0.362
++0.362). Including status as a control (or showing the merged-only hurdle model from models.csv in APPENDIX.md) would show readers how abandoned silent self-abandons affect the hurdle OR vs. RR.
+Similarly, spec_project (*-specs) is 0.8% of reports but 9.4% of all comments (mean 27.1 vs. 2.2); right now no_code_first in the hurdle model lumps 35 design specs together with ~1,100 YAML/config/release/doc patches, making no_code_first appear null (RR = 0.999) even though it mixes two opposite regimes (*-specs huge positive vs. config/release negative). That's a great insight to note in A5!
+
+Stopping the Reading Exercise at 30 of 40 Drawn Reports (Selection Risk Check).
+
+You already note transparently in REPORT.md and APPENDIX.md that 10 of the 40 drawn reports (3 top, 7 comparison) were unread and dropped. Because the list was shuffled (seed 2026), reading the first 30 in shuffled order is effectively a random subsample (MCAR)—if you indeed read rows 1–30 strictly in shuffled order! Explicitly stating "rows 1–30 of the shuffled list were read in order; rows 31–40 were not reached" (which matches commit 6b5b4e5!) turns a potential reviewer worry about selective dropping into a clean defense of non-selective stopping.
+
+
+3. Recommended Pre-Submission Fixes (Highest Impact, ~15 Minutes)
+Fix analyse_reading.py for H3a (~no_code_first) and update the one line in REPORT.md (§5) and APPENDIX.md (A8) so the reading analysis matches docs/reading_codebook.md.
+State in REPORT.md / APPENDIX.md (A8) that the 30 read reports were strictly rows 1–30 of the shuffled draw (non-selective stopping).
+Add one hurdle-model sensitivity row for without bots, AI agent and DNM (3,413) (or people only) in sensitivity.py and briefly note in APPENDIX.md A4 why pooling Sword Nimi + release bots inflates raw Spearman 
+𝜌
+ρ for H1/H3a while the hurdle conclusions hold.
+Fix or explicitly document double_post in comment_rules.py (7 human_review rows) and clean up the stale reading_codes.csv line in docs/reading_codebook.md and wandertracks/wandertracks-android in APPENDIX.md.
+
+### 2026-12-20 16:33
+
+update ai session export and push both branches
